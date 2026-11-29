@@ -8,6 +8,7 @@ import 'package:movify/core/theme/cubit/theme_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
+import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/settings/presentation/cubits/settings_cubit.dart';
 import 'package:movify/main_widgets/custom_material_app.dart';
 
@@ -25,6 +26,10 @@ class MainMultiProvieders extends StatelessWidget {
       BlocProvider(create: (_) => getIt.get<FavoriteCubit>(), lazy: false),
       BlocProvider(
         create: (_) => getIt.get<ViewingHistoryCubit>()..load(),
+        lazy: false,
+      ),
+      BlocProvider(
+        create: (_) => getIt.get<ReminderCubit>()..load(),
         lazy: false,
       ),
       BlocProvider(

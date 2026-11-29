@@ -1,0 +1,52 @@
+import 'package:equatable/equatable.dart';
+import 'package:movify/core/utils/enums/content_type.dart';
+
+/// A release the user asked to be reminded about: a movie, a series premiere,
+/// or one episode of a series.
+class Reminder extends Equatable {
+  const Reminder({
+    required this.id,
+    required this.contentType,
+    required this.title,
+    required this.posterPath,
+    required this.releaseDate,
+    this.seasonNumber,
+    this.episodeNumber,
+  });
+
+  /// TMDB id of the movie or series.
+  final int id;
+
+  /// [ContentType.movies] or [ContentType.series].
+  final ContentType contentType;
+  final String title;
+  final String posterPath;
+
+  /// Local date of the release. The time of day comes from the preferences.
+  final DateTime releaseDate;
+
+  /// Set together for an episode reminder.
+  final int? seasonNumber;
+  final int? episodeNumber;
+
+  bool get isEpisode => seasonNumber != null && episodeNumber != null;
+
+  /// One reminder per release: a movie, a series, or one episode of it.
+  String get key => isEpisode
+      ? '${contentType.name}-$id-s$seasonNumber-e$episodeNumber'
+      : '${contentType.name}-$id';
+
+  /// "Title" or "Title S2 E5".
+  String get label => isEpisode ? '$title S$seasonNumber E$episodeNumber' : title;
+
+  @override
+  List<Object?> get props => [
+    id,
+    contentType,
+    title,
+    posterPath,
+    releaseDate,
+    seasonNumber,
+    episodeNumber,
+  ];
+}

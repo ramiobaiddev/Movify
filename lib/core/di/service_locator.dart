@@ -71,7 +71,13 @@ import 'package:movify/features/discover/domain/use_cases/fetch_series_by_genre_
 import 'package:movify/features/discover/domain/use_cases/fetch_series_by_keywords_use_case.dart';
 import 'package:movify/features/discover/presentation/cubits/fetch_items_by_keywords_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source.dart';
+import 'package:movify/core/notification/notification_service.dart';
 import 'package:movify/features/recently_viewed/data/viewing_history_repo_impl.dart';
+import 'package:movify/features/reminders/data/local_reminder_notifier.dart';
+import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
+import 'package:movify/features/reminders/domain/reminder_notifier.dart';
+import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/recently_viewed/domain/repo/viewing_history_repo.dart';
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source_impl.dart';
@@ -319,6 +325,10 @@ void _registerRepositories() {
     ),
   );
   getIt.registerLazySingleton<ViewingHistoryRepo>(ViewingHistoryRepoImpl.new);
+  getIt.registerLazySingleton<ReminderRepo>(ReminderRepoImpl.new);
+  getIt.registerLazySingleton<ReminderNotifier>(
+    () => LocalReminderNotifier(NotificationService.instance.local),
+  );
   getIt.registerLazySingleton<SettingsRepo>(
     () => SettingsRepoImpl(localDataSource: getIt<SettingsLocalDataSource>()),
   );
@@ -557,6 +567,9 @@ void _registerCubits() {
       getIt<DeleteSearchHistoryUseCase>(),
       getIt<ClearSearchHistoryUseCase>(),
     ),
+  );
+  getIt.registerFactory<ReminderCubit>(
+    () => ReminderCubit(getIt<ReminderRepo>(), getIt<ReminderNotifier>()),
   );
   getIt.registerFactory<ViewingHistoryCubit>(
     () => ViewingHistoryCubit(getIt<ViewingHistoryRepo>()),

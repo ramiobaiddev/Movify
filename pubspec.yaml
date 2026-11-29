@@ -78,6 +78,7 @@ dependencies:
   flutter_animate: ^4.5.2
   firebase_messaging: ^16.1.1
   flutter_local_notifications: ^20.0.0
+  timezone: ^0.10.1
   hydrated_bloc: ^10.1.1
   bloc_concurrency: ^0.3.0
   stream_transform: ^2.1.1
