@@ -13,10 +13,10 @@ class DiscoverGenre {
 
   static const all = <DiscoverGenre>[
     DiscoverGenre('Action', 28, 10759),
-    DiscoverGenre('Comedy', 35, 35),
-    DiscoverGenre('Drama', 18, 18),
-    DiscoverGenre('Crime', 80, 80),
+    DiscoverGenre('Adventure', 12, 10759),
     DiscoverGenre('Animation', 16, 16),
+    DiscoverGenre('Thriller', 53, 80),
+    DiscoverGenre('Family', 10751, 10751),
   ];
 }
 

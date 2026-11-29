@@ -12,6 +12,7 @@ import 'package:movify/features/home/presentation/extensions/main_vertical_card_
 import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';
 import 'package:movify/features/search/domain/entities/search_history_entity.dart';
 import 'package:movify/features/search/presentation/cubits/search_cubit/search_cubit.dart';
+import 'package:movify/features/search/presentation/widgets/animated_grid_card.dart';
 import 'package:movify/features/search/presentation/widgets/search_empty_state.dart';
 import 'package:movify/features/see_all/presentation/widgets/grid/see_all_grid_skeleton.dart';
 import 'package:movify/shared/presentation/models/card_display_mappers.dart';
@@ -25,14 +26,12 @@ class SearchPosterGrid extends StatelessWidget {
   final bool isMulti;
 
   void _onItemTapped(BuildContext context, CardDisplayModel item) {
-    // Save to search history
     context.read<SearchCubit>().addToHistory(
       SearchHistoryEntity(
         id: item.id,
         title: item.title,
         posterPath: item.posterPath,
         backdropPath: item.backdropPath ?? item.posterPath,
-
         historyContentType: item.contentType,
         searchedAt: DateTime.now(),
         rating: item.rating ?? 0,
@@ -64,10 +63,10 @@ class SearchPosterGrid extends StatelessWidget {
       emptyBuilder: (context) => const SearchEmptyState(),
       itemBuilder: (context, item, index) {
         final subtitle = isMulti
-            ? '${item.contentType == ContentType.movies ? "Movie" : "Series"}${item.year.isNotEmpty ? " Â· ${item.year}" : ""}'
+            ? '${item.contentType == ContentType.movies ? "Movie" : "Series"}${item.year.isNotEmpty ? " · ${item.year}" : ""}'
             : item.year;
 
-        return PosterCard(
+        final card = PosterCard(
           imageUrl: tmdbImageSize(TmdbImageSize.w500, item.posterPath),
           title: item.title,
           subtitle: subtitle,
@@ -77,6 +76,17 @@ class SearchPosterGrid extends StatelessWidget {
             size: PosterRowMetrics.heartSize,
           ),
           onTap: () => _onItemTapped(context, item),
+        );
+
+        if (index >= 12) {
+          return card;
+        }
+
+        return AnimatedGridCard(
+          key: ValueKey('${item.contentType.name}-${item.id}'),
+          index: index,
+          layout: layout,
+          child: card,
         );
       },
     );

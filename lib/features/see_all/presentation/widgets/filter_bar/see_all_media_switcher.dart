@@ -18,32 +18,40 @@ class SeeAllMediaSwitcher extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return Container(
-      width: 126,
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerTonal,
-        borderRadius: BorderRadius.circular(Radii.md),
-        border: Border.all(color: colors.surfaceDivider.withValues(alpha: 0.6)),
-      ),
-      child: Row(
-        spacing: Space.xsm,
-        children: [
-          Expanded(
-            child: PillItem(
-              title: 'Movies',
-              isSelected: selectedKind == ContentType.movies,
-              onTap: () => onKindChanged(ContentType.movies),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 126),
+      child: IntrinsicWidth(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerTonal,
+            borderRadius: BorderRadius.circular(Radii.md),
+            border: Border.all(
+              color: colors.surfaceDivider.withValues(alpha: 0.6),
             ),
           ),
-          Expanded(
-            child: PillItem(
-              title: 'Series',
-              isSelected: selectedKind == ContentType.series,
-              onTap: () => onKindChanged(ContentType.series),
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: Row(
+              spacing: Space.xsm,
+              children: [
+                Expanded(
+                  child: PillItem(
+                    title: 'Movies',
+                    isSelected: selectedKind == ContentType.movies,
+                    onTap: () => onKindChanged(ContentType.movies),
+                  ),
+                ),
+                Expanded(
+                  child: PillItem(
+                    title: 'Series',
+                    isSelected: selectedKind == ContentType.series,
+                    onTap: () => onKindChanged(ContentType.series),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

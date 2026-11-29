@@ -15,22 +15,21 @@ class SearchTabsBar extends StatelessWidget {
   final ValueChanged<SearchTab> onTabSelected;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: 38,
-    child: ListView.separated(
-      scrollDirection: Axis.horizontal,
-
-      itemCount: SearchTab.values.length,
-      separatorBuilder: (_, _) => const SizedBox(width: Space.sm),
-      itemBuilder: (context, index) {
-        final tab = SearchTab.values[index];
-        return AppChip(
-          label: tab.label,
-          selected: tab == selectedTab,
-          pill: true,
-          onTap: () => onTabSelected(tab),
-        );
-      },
+  Widget build(BuildContext context) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    physics: const BouncingScrollPhysics(),
+    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+    child: Row(
+      spacing: Space.sm,
+      children: [
+        for (final tab in SearchTab.values)
+          AppChip(
+            label: tab.label,
+            selected: tab == selectedTab,
+            pill: true,
+            onTap: () => onTabSelected(tab),
+          ),
+      ],
     ),
   );
 }

@@ -64,12 +64,68 @@ class SearchCubit extends Cubit<SearchState> {
   }
 
   void _triggerSearch() {
-    _closeActiveLists();
-    final revision = state is SearchActive
-        ? (state as SearchActive).revision + 1
-        : 1;
+    final current = state is SearchActive ? state as SearchActive : null;
     final query = _query;
     final tab = _currentTab;
+
+    // Keep-previous-data: reuse the active PagedCubit when the new tab uses
+    // the same list type so existing results stay visible while loading.
+    if (current != null) {
+      final reused = switch (tab) {
+        SearchTab.moviesAndSeries ||
+        SearchTab.movies ||
+        SearchTab.series when current.mediaList != null => () {
+          current.mediaList!.replaceFetcher(_mediaFetcher(tab, query));
+          emit(
+            SearchActive(
+              query: query,
+              tab: tab,
+              revision: current.revision,
+              mediaKind: _mediaKind,
+              mediaList: current.mediaList,
+            ),
+          );
+          return true;
+        }(),
+        SearchTab.people when current.peopleList != null => () {
+          current.peopleList!.replaceFetcher(
+            (page) => _searchRepo.searchPeople(query: query, page: page),
+          );
+          emit(
+            SearchActive(
+              query: query,
+              tab: tab,
+              revision: current.revision,
+              mediaKind: _mediaKind,
+              peopleList: current.peopleList,
+            ),
+          );
+          return true;
+        }(),
+        SearchTab.keywords when current.keywordList != null => () {
+          current.keywordList!.replaceFetcher(
+            (page) => _searchRepo.searchKeywords(query: query, page: page),
+          );
+          emit(
+            SearchActive(
+              query: query,
+              tab: tab,
+              revision: current.revision,
+              mediaKind: _mediaKind,
+              keywordList: current.keywordList,
+            ),
+          );
+          return true;
+        }(),
+        _ => false,
+      };
+      if (reused) {
+        return;
+      }
+    }
+
+    _closeActiveLists();
+    final revision = current != null ? current.revision + 1 : 1;
 
     emit(switch (tab) {
       SearchTab.moviesAndSeries ||

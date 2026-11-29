@@ -19,6 +19,7 @@ class SeeAllGridSkeleton extends StatelessWidget {
     final colors = context.colors;
 
     return GridView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -31,12 +32,17 @@ class SeeAllGridSkeleton extends StatelessWidget {
       itemBuilder: (context, index) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AspectRatio(
-            aspectRatio: 2 / 3,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surfacePlaceholderImage,
-                borderRadius: BorderRadius.circular(Radii.lg),
+          Expanded(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: AspectRatio(
+                aspectRatio: 2 / 3,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.surfacePlaceholderImage,
+                    borderRadius: BorderRadius.circular(Radii.lg),
+                  ),
+                ),
               ),
             ),
           ),

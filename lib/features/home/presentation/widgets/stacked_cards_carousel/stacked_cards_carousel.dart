@@ -37,6 +37,16 @@ class _StackedCardsCarouselState extends State<StackedCardsCarousel>
   }
 
   @override
+  void didUpdateWidget(covariant StackedCardsCarousel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.cardModel.isEmpty) {
+      current = 0;
+    } else if (current >= widget.cardModel.length) {
+      current = widget.cardModel.length - 1;
+    }
+  }
+
+  @override
   void dispose() {
     _controller.dispose();
     super.dispose();

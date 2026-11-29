@@ -37,7 +37,6 @@ class SeasonViewBody extends StatelessWidget {
           children: [
             ScreenGutter(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   DetailsTitleBlock(
                     title: content.title,

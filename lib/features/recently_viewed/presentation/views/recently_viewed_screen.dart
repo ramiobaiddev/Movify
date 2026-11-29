@@ -22,24 +22,26 @@ class RecentlyViewedScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: context.colors.surfacePrimary,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-          child: BlocBuilder<ViewingHistoryCubit, ViewingHistoryState>(
-            builder: (context, state) => CustomScrollView(
-              slivers: [
-                const SliverToBoxAdapter(
-                  child: SeeAllTopBar(
-                    title: 'Recently viewed',
-                    showResetButton: false,
-                  ),
+        child: BlocBuilder<ViewingHistoryCubit, ViewingHistoryState>(
+          builder: (context, state) => CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(
+                child: SeeAllTopBar(
+                  title: 'Recently viewed',
+                  showResetButton: false,
                 ),
-                if (state.items.isEmpty)
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: RecentlyViewedEmpty(),
-                  )
-                else
-                  SliverGrid.builder(
+              ),
+              if (state.items.isEmpty)
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: RecentlyViewedEmpty(),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsetsGeometry.symmetric(
+                    horizontal: Space.lg,
+                  ),
+                  sliver: SliverGrid.builder(
                     gridDelegate: layout.delegate,
                     itemCount: state.items.length,
                     itemBuilder: (context, index) {
@@ -53,9 +55,9 @@ class RecentlyViewedScreen extends StatelessWidget {
                       );
                     },
                   ),
-                const SliverToBoxAdapter(child: SizedBox(height: Space.lg)),
-              ],
-            ),
+                ),
+              const SliverToBoxAdapter(child: SizedBox(height: Space.lg)),
+            ],
           ),
         ),
       ),

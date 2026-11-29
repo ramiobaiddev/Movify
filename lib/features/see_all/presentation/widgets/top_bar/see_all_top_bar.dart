@@ -26,7 +26,11 @@ class SeeAllTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: Space.md),
+    padding: const EdgeInsets.only(
+      bottom: Space.md,
+      top: Space.md,
+      right: Space.lg,
+    ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -34,7 +38,7 @@ class SeeAllTopBar extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SeeAllBackButton(onTap: onBackTap),
-            const SizedBox(width: Space.md),
+
             SeeAllCategoryTitle(title: title),
           ],
         ),

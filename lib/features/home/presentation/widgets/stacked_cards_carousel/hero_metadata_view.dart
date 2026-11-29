@@ -47,7 +47,7 @@ class HeroMetadataView extends StatelessWidget {
         ),
       ),
       child: Column(
-        key: ValueKey<int>(cardModel.id),
+        key: ValueKey<String>('${cardModel.contentType.name}-${cardModel.id}'),
         mainAxisSize: MainAxisSize.min,
         children: [
           // ── Title ──
@@ -60,7 +60,6 @@ class HeroMetadataView extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: textTheme.headlineMedium?.copyWith(
                 color: colors.textPrimary,
-                fontWeight: FontWeight.bold,
               ),
             ),
           ),
@@ -99,17 +98,16 @@ class HeroMetadataView extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.star_rounded,
-                          color: Color(0xFFFFAA01),
+                          color: colors.statusWarning,
                           size: 20,
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: Space.xsm),
                         Text(
                           rating,
                           style: textTheme.bodyLarge?.copyWith(
                             color: colors.textPrimary,
-                            fontWeight: FontWeight.normal,
                           ),
                         ),
                       ],
@@ -130,12 +128,17 @@ class _BadgePill extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+  Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       color: context.colors.surfaceContainerTonal.withValues(alpha: 0.5),
       borderRadius: BorderRadius.circular(Radii.sm),
     ),
-    child: child,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: Space.lg,
+        vertical: Space.xsm,
+      ),
+      child: child,
+    ),
   );
 }

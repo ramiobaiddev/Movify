@@ -128,7 +128,7 @@ class AppColors extends ThemeExtension<AppColors> {
     surfacePrimary: BrandColors.neutral0,
     surfaceSuccess: BrandColors.green300,
     surfaceError: BrandColors.red500,
-    surfaceCommentCard: BrandColors.neutral500,
+    surfaceCommentCard: BrandColors.neutral400,
     surfaceEpisodeNumber: Color(0x80000000),
     surfaceBottomSheet: BrandColors.neutral300,
     surfaceGenre: BrandColors.neutral500,

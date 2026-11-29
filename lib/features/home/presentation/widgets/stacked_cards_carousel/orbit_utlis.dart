@@ -17,13 +17,7 @@ double deckScale(double w) {
 }
 
 /// Responsive height of the deck container so rotated and scaled cards never clip or overlap metadata
-double deckHeight(double w) {
-  final s = deckScale(w);
-  if (w < 600) {
-    return 320.0;
-  }
-  return 270 * s; // ~486px on tablet (fully encloses the 450px cards)
-}
+double deckHeight(double w) => 320.0 * deckScale(w);
 
 /// Natural semantic spacing between the deck and metadata
 double deckSpacing(double w) {

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/home/presentation/widgets/stacked_cards_carousel/orbit_utlis.dart';
@@ -17,56 +19,54 @@ class HomeHeroSkeleton extends StatelessWidget {
         final h = deckHeight(w);
         final spacing = deckSpacing(w);
 
-        return SizedBox(
-          height: h + spacing + 70,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Center card skeleton
-              Container(
-                width: 196 * s,
-                height: 295 * s,
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerTonal,
-                  borderRadius: BorderRadius.circular(Radii.lg),
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Center card skeleton
+            SizedBox(
+              height: math.max(h, 295 * s),
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerTonal,
+                    borderRadius: BorderRadius.circular(Radii.lg),
+                  ),
+                  child: SizedBox(width: 196 * s, height: 295 * s),
                 ),
               ),
-              SizedBox(height: spacing),
-              // Title skeleton
-              Container(
-                width: 160 * s,
-                height: 20 * s,
-                decoration: BoxDecoration(
-                  color: colors.surfaceContainerTonal,
-                  borderRadius: BorderRadius.circular(Radii.sm),
+            ),
+            SizedBox(height: spacing),
+            // Title skeleton
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerTonal,
+                borderRadius: BorderRadius.circular(Radii.sm),
+              ),
+              child: SizedBox(width: 160 * s, height: 20 * s),
+            ),
+            SizedBox(height: Space.sm * s),
+            // Chips skeleton
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerTonal,
+                    borderRadius: BorderRadius.circular(Radii.sm),
+                  ),
+                  child: SizedBox(width: 70 * s, height: 24 * s),
                 ),
-              ),
-              SizedBox(height: Space.sm * s),
-              // Chips skeleton
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 70 * s,
-                    height: 24 * s,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceContainerTonal,
-                      borderRadius: BorderRadius.circular(Radii.sm),
-                    ),
+                SizedBox(width: Space.sm * s),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerTonal,
+                    borderRadius: BorderRadius.circular(Radii.sm),
                   ),
-                  SizedBox(width: Space.sm * s),
-                  Container(
-                    width: 50 * s,
-                    height: 24 * s,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceContainerTonal,
-                      borderRadius: BorderRadius.circular(Radii.sm),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                  child: SizedBox(width: 50 * s, height: 24 * s),
+                ),
+              ],
+            ),
+          ],
         );
       },
     );

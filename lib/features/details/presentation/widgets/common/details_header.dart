@@ -19,6 +19,7 @@ class DetailsHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasBackdrop = data.backdropImage.nonEmptyOrNull != null;
     final backdrop = data.backdropImage.nonEmptyOrNull ?? data.posterImage;
 
     return PhotoHeader(
@@ -28,6 +29,7 @@ class DetailsHeader extends StatelessWidget {
       portraitUrl: data.posterImage.isEmpty
           ? null
           : tmdbImageSize(TmdbImageSize.w500, data.posterImage),
+      isPortraitBackdrop: !hasBackdrop,
       portraitFallback: const Icon(Icons.movie_outlined, size: 48),
       portraitOverlay: onPlayTrailer == null
           ? null

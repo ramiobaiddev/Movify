@@ -19,7 +19,7 @@ typedef PageFetcher<T> =
 class PagedCubit<T> extends Cubit<PagedState<T>> {
   PagedCubit(this._fetch, {this.keyOf}) : super(const PagedState());
 
-  final PageFetcher<T> _fetch;
+  PageFetcher<T> _fetch;
 
   /// Identity of an item. When set, an item whose key is already in the list
   /// is dropped from later pages: TMDB pages are not a snapshot, so a title
@@ -43,6 +43,13 @@ class PagedCubit<T> extends Cubit<PagedState<T>> {
   /// Pull-to-refresh / retry after a first-page error. Keeps the old items
   /// on screen while loading.
   Future<void> refresh() => _loadFirstPage();
+
+  /// Swaps the fetcher (e.g. a refined search query) and reloads from page 1
+  /// while keeping the previous items visible until new results arrive.
+  Future<void> replaceFetcher(PageFetcher<T> next) {
+    _fetch = next;
+    return _loadFirstPage();
+  }
 
   Future<void> _loadFirstPage() async {
     final generation = ++_generation;

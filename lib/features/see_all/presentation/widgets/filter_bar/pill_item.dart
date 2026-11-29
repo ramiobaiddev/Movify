@@ -26,7 +26,10 @@ class PillItem extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeInOut,
-        padding: const EdgeInsets.symmetric(vertical: Space.sm),
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: Space.sm,
+        ),
         decoration: BoxDecoration(
           color: isSelected ? colors.surfaceGenreSelected : Colors.transparent,
           borderRadius: BorderRadius.circular(Radii.md),
@@ -34,6 +37,8 @@ class PillItem extends StatelessWidget {
         alignment: Alignment.center,
         child: Text(
           title,
+          maxLines: 1,
+          softWrap: false,
           style: textTheme.labelMedium?.copyWith(
             color: isSelected ? colors.textOnImage : colors.textContrast,
           ),

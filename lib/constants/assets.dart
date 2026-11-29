@@ -32,4 +32,12 @@ class Assets {
   static const String manSitIcon = "assets/images/man-sit-drink-icon.svg";
   static const String tmdbIcon = "assets/icons/tmdb_logo.svg";
   static const String guestAvatar = "assets/images/guest_icon.png";
+  static const String brainIcons = "assets/icons/brain_icon.svg";
+  static const String familyIcons = "assets/icons/family_icon.svg";
+  static const String fireIcons = "assets/icons/fire_icon.svg";
+  static const String detectiveIcons = "assets/icons/detective_icon.svg";
+  static const String smileIcons = "assets/icons/smile_icon.svg";
+  static const String rocketIcons = "assets/icons/rocket_icon.svg";
+  static const String orangeTheaterIcon =
+      "assets/icons/theater_icon_orange.svg";
 }

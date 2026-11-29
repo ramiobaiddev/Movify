@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
-import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_avatar.dart';
+import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 
 /// One user review: avatar, name, date, rating and the text (4 lines, then
 /// Read more).
@@ -80,7 +80,7 @@ class _Avatar extends StatelessWidget {
 
   final String? path;
 
-  static const double _size = 63;
+  static const double _size = 48;
 
   @override
   Widget build(BuildContext context) {
@@ -92,11 +92,10 @@ class _Avatar extends StatelessWidget {
           width: _size,
           height: _size,
           fit: BoxFit.cover,
-          errorWidget: (_, _, _) =>
-              const PersonAvatar(profilePath: null, size: _size),
+          errorWidget: (_, _, _) => const PersonAvatar(profilePath: null),
         ),
       );
     }
-    return PersonAvatar(profilePath: value, size: _size);
+    return PersonAvatar(profilePath: value);
   }
 }

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:movify/config/animations/widgets/shimmer_loading.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
-import 'package:movify/features/details/presentation/widgets/common/placeholder_block.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_title_block.dart';
+import 'package:movify/features/details/presentation/widgets/common/placeholder_block.dart';
+import 'package:movify/features/details/presentation/widgets/details/cast_placeholder.dart';
+import 'package:movify/features/details/presentation/widgets/details/chips_placeholder.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Title from the navigation data plus grey blocks where the sections go.
@@ -42,7 +44,7 @@ class DetailsSkeletonLoading extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _ChipsPlaceholder(),
+                ChipsPlaceholder(),
                 SizedBox(height: Space.x2xl),
                 PlaceholderBlock(width: 140, height: 24),
                 SizedBox(height: Space.sm),
@@ -50,7 +52,7 @@ class DetailsSkeletonLoading extends StatelessWidget {
                 SizedBox(height: Space.x2xl),
                 PlaceholderBlock(width: 160, height: 24),
                 SizedBox(height: Space.lg),
-                _CastPlaceholder(),
+                CastPlaceholder(),
               ],
             ),
           ),
@@ -58,36 +60,4 @@ class DetailsSkeletonLoading extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ChipsPlaceholder extends StatelessWidget {
-  const _ChipsPlaceholder();
-
-  @override
-  Widget build(BuildContext context) => const Row(
-    children: [
-      PlaceholderBlock(width: 96, height: 40),
-      SizedBox(width: Space.sm),
-      PlaceholderBlock(width: 96, height: 40),
-      SizedBox(width: Space.sm),
-      PlaceholderBlock(width: 96, height: 40),
-    ],
-  );
-}
-
-class _CastPlaceholder extends StatelessWidget {
-  const _CastPlaceholder();
-
-  @override
-  Widget build(BuildContext context) => const Row(
-    children: [
-      PlaceholderBlock(width: 80, height: 80),
-      SizedBox(width: Space.md),
-      PlaceholderBlock(width: 80, height: 80),
-      SizedBox(width: Space.md),
-      PlaceholderBlock(width: 80, height: 80),
-      SizedBox(width: Space.md),
-      PlaceholderBlock(width: 80, height: 80),
-    ],
-  );
 }

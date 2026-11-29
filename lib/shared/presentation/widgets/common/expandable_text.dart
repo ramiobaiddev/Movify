@@ -4,8 +4,12 @@ import 'package:movify/core/design_system/design_system.dart';
 /// Long text (biography, storyline, review) collapsed to a few lines with a
 /// Read more toggle that only appears when the text actually overflows.
 class ExpandableText extends StatefulWidget {
-  const ExpandableText({super.key, required this.text, this.maxLines = 6,
-    this.style});
+  const ExpandableText({
+    super.key,
+    required this.text,
+    this.maxLines = 6,
+    this.style,
+  });
 
   final String text;
   final int maxLines;
@@ -44,7 +48,9 @@ class _ExpandableTextState extends State<ExpandableText> {
               widget.text,
               style: style,
               maxLines: _expanded ? null : widget.maxLines,
-              overflow: _expanded ? TextOverflow.visible : TextOverflow.ellipsis,
+              overflow: _expanded
+                  ? TextOverflow.visible
+                  : TextOverflow.ellipsis,
             ),
             if (overflows)
               GestureDetector(

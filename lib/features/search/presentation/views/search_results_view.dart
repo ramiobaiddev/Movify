@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
+import 'package:movify/core/paging/paged_state.dart';
 import 'package:movify/features/search/presentation/cubits/search_cubit/search_cubit.dart';
 import 'package:movify/features/search/presentation/cubits/search_cubit/search_state.dart';
 import 'package:movify/features/search/presentation/models/search_tab.dart';
@@ -16,27 +17,6 @@ class SearchResultsView extends StatelessWidget {
 
   final SearchActive state;
 
-  /// Provides the tab's list to its grid. The key changes with every search,
-  /// so a new query or tab gets a fresh subtree.
-  Widget _results<T>(PagedCubit<T>? list, Widget sliver) {
-    if (list == null) {
-      return const SizedBox.shrink();
-    }
-    return BlocProvider<PagedCubit<T>>.value(
-      key: ValueKey('${state.tab.name}_${state.revision}'),
-      value: list,
-      child: CustomScrollView(
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.only(bottom: Space.x2xl),
-            sliver: sliver,
-          ),
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) => Column(
     children: [
@@ -47,25 +27,107 @@ class SearchResultsView extends StatelessWidget {
       ),
       const SizedBox(height: Space.x2xl),
       Expanded(
-        child: switch (state.tab) {
-          SearchTab.moviesAndSeries => _results(
-            state.mediaList,
-            const SearchPosterGrid(isMulti: true),
-          ),
-          SearchTab.movies || SearchTab.series => _results(
-            state.mediaList,
-            const SearchPosterGrid(),
-          ),
-          SearchTab.people => _results(
-            state.peopleList,
-            const SearchPeopleList(),
-          ),
-          SearchTab.keywords => _results(
-            state.keywordList,
-            SearchKeywordsList(kind: state.mediaKind),
-          ),
-        },
+        child: AnimatedSwitcher(
+          duration: Motion.durationFast,
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          child: switch (state.tab) {
+            SearchTab.moviesAndSeries => _SearchTabResults(
+              key: ValueKey('tab_${state.tab.name}'),
+              tabKey: '${state.tab.name}_${state.revision}',
+              list: state.mediaList,
+              sliver: const SearchPosterGrid(isMulti: true),
+            ),
+            SearchTab.movies || SearchTab.series => _SearchTabResults(
+              key: ValueKey('tab_${state.tab.name}'),
+              tabKey: '${state.tab.name}_${state.revision}',
+              list: state.mediaList,
+              sliver: const SearchPosterGrid(),
+            ),
+            SearchTab.people => _SearchTabResults(
+              key: ValueKey('tab_${state.tab.name}'),
+              tabKey: '${state.tab.name}_${state.revision}',
+              list: state.peopleList,
+              sliver: const SearchPeopleList(),
+            ),
+            SearchTab.keywords => _SearchTabResults(
+              key: ValueKey('tab_${state.tab.name}'),
+              tabKey: '${state.tab.name}_${state.revision}',
+              list: state.keywordList,
+              sliver: SearchKeywordsList(kind: state.mediaKind),
+            ),
+          },
+        ),
       ),
     ],
   );
+}
+
+class _SearchTabResults<T> extends StatelessWidget {
+  const _SearchTabResults({
+    super.key,
+    required this.tabKey,
+    required this.list,
+    required this.sliver,
+  });
+
+  final String tabKey;
+  final PagedCubit<T>? list;
+  final Widget sliver;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = list;
+    if (cubit == null) {
+      return const SizedBox.shrink();
+    }
+
+    return BlocProvider<PagedCubit<T>>.value(
+      key: ValueKey(tabKey),
+      value: cubit,
+      child: Column(
+        children: [
+          _RevalidatingBar<T>(cubit: cubit),
+          Expanded(
+            child: CustomScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.paddingOf(context).bottom + Space.x2xl,
+                  ),
+                  sliver: sliver,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RevalidatingBar<T> extends StatelessWidget {
+  const _RevalidatingBar({required this.cubit});
+
+  final PagedCubit<T> cubit;
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocBuilder<PagedCubit<T>, PagedState<T>>(
+        bloc: cubit,
+        builder: (context, state) {
+          final refreshing =
+              state.status == PagedStatus.loading && state.items.isNotEmpty;
+          if (!refreshing) {
+            return const SizedBox(height: 2);
+          }
+          return LinearProgressIndicator(
+            minHeight: 2,
+            color: context.colors.primaryDefault,
+            backgroundColor: Colors.transparent,
+          );
+        },
+      );
 }

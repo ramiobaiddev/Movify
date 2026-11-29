@@ -47,6 +47,7 @@ class PersonHeader extends StatelessWidget {
         PhotoHeader(
           backdropUrl: photoUrl,
           portraitUrl: photoUrl,
+          isPortraitBackdrop: true,
           portraitFallback: Icon(
             Icons.person_rounded,
             size: 64,
@@ -85,7 +86,7 @@ class PersonHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: Space.xsm),
                 Text(
-                  '${details.knownForDepartment} Â· ${details.creditCount} credits',
+                  '${details.knownForDepartment} · ${details.creditCount} credits',
                   style: secondary,
                 ),
                 if (birthLine != null) ...[

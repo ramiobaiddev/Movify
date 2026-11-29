@@ -24,7 +24,13 @@ extension DiscoverLinks on BuildContext {
   void openMood(ContentType kind, Mood mood) => _openSeeAll(
     SeeAllArgs.discover(
       kind: kind,
-      filters: DiscoverFilters(genreIds: mood.genresFor(kind), anyGenre: true),
+      filters: DiscoverFilters(
+        genreIds: mood.genresFor(kind),
+        anyGenre: true,
+        minRating: mood.minRating,
+        maxRuntime: kind == ContentType.movies ? mood.maxRuntime : null,
+        sort: mood.sort,
+      ),
       title: mood.label,
     ),
   );
