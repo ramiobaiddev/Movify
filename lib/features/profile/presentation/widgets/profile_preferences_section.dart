@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_appearance_tile.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_language_tile.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';
@@ -18,7 +20,7 @@ class ProfilePreferencesSection extends StatelessWidget {
         ProfileSettingTile(
           icon: Icons.notifications,
           title: "Notifications",
-          onTap: () {},
+          onTap: () => context.pushNamed(RouteName.notificationsSettings),
           trailing: Icon(
             Icons.arrow_forward_ios,
             size: 18,

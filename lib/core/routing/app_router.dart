@@ -118,6 +118,7 @@ class AppRouters {
     RoutePaths.discover,
     RoutePaths.seeAll,
     RoutePaths.recentlyViewed,
+    RoutePaths.notificationsSettings,
   };
 
   static const _blockedWhenGuest = {RoutePaths.root, RoutePaths.boardingZero};

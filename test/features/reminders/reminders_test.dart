@@ -5,6 +5,7 @@ import 'package:hive/hive.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/data/reminder_payload.dart';
 import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
+import 'package:movify/features/reminders/domain/announcement_topic.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
@@ -37,6 +38,19 @@ class _FakeNotifier implements ReminderNotifier {
 
   @override
   Future<void> cancelAll() async => cancelled++;
+}
+
+class _FakeTopic implements AnnouncementTopic {
+  final calls = <bool>[];
+  bool fail = false;
+
+  @override
+  Future<void> setSubscribed({required bool subscribed}) async {
+    if (fail) {
+      throw Exception('offline');
+    }
+    calls.add(subscribed);
+  }
 }
 
 void main() {
@@ -263,6 +277,7 @@ void main() {
     late Box<dynamic> reminders;
     late Box<dynamic> meta;
     late _FakeNotifier notifier;
+    late _FakeTopic topic;
     late ReminderCubit cubit;
 
     setUp(() async {
@@ -271,12 +286,14 @@ void main() {
       reminders = await Hive.openBox<dynamic>('reminders');
       meta = await Hive.openBox<dynamic>('meta');
       notifier = _FakeNotifier();
+      topic = _FakeTopic();
       cubit = ReminderCubit(
         ReminderRepoImpl(
           openReminders: () async => reminders,
           openMeta: () async => meta,
         ),
         notifier,
+        topic,
         now: () => now,
       );
     });
@@ -323,6 +340,28 @@ void main() {
       await cubit.load();
 
       expect(notifier.scheduled, hasLength(1));
+    });
+
+    test('load subscribes to announcements by default', () async {
+      await cubit.load();
+
+      expect(topic.calls, [true]);
+    });
+
+    test('only an announcements change touches the topic', () async {
+      await cubit.load();
+      await cubit.savePrefs(const NotificationPrefs(hour: 20));
+      await cubit.savePrefs(const NotificationPrefs(announcementsEnabled: false));
+
+      expect(topic.calls, [true, false]);
+    });
+
+    test('a topic failure does not break loading', () async {
+      topic.fail = true;
+      await cubit.save(_reminder(1, DateTime(2026, 12, 5)));
+      await cubit.load();
+
+      expect(cubit.state.reminders, hasLength(1));
     });
   });
 }
