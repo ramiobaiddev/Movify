@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/mappers/release_countdown.dart';
+import 'package:movify/features/details/presentation/mappers/reminder_mapper.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_title_block.dart';
 import 'package:movify/features/details/presentation/widgets/common/storyline_section.dart';
 import 'package:movify/features/details/presentation/widgets/details/genre_chips.dart';
 import 'package:movify/features/details/presentation/widgets/details/next_episode_card.dart';
 import 'package:movify/features/discover/presentation/models/discover_links.dart';
+import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Everything between the header and the cast: title, next episode, genres
@@ -22,6 +24,10 @@ class DetailsIntro extends StatelessWidget {
     final upcoming = content.isUpcoming(today);
     final release = content.releaseDate;
     final nextEpisode = content.nextEpisode;
+    final titleReminder = upcoming ? content.toReminder() : null;
+    final episodeReminder = nextEpisode == null
+        ? null
+        : content.toEpisodeReminder(nextEpisode);
 
     return ScreenGutter(
       child: Column(
@@ -38,12 +44,17 @@ class DetailsIntro extends StatelessWidget {
                   : null,
             ),
           ),
+          if (titleReminder != null && nextEpisode == null) ...[
+            const SizedBox(height: Space.lg),
+            ReminderSection(reminder: titleReminder),
+          ],
           if (nextEpisode != null) ...[
             const SizedBox(height: Space.x2xl),
             NextEpisodeCard(
               episode: nextEpisode,
               today: today,
               fallbackStillPath: content.backdropPath ?? content.posterPath,
+              reminder: episodeReminder,
             ),
           ],
           if (content.genres.isNotEmpty) ...[

@@ -4,6 +4,8 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/mappers/release_countdown.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/episode_still.dart';
+import 'package:movify/features/reminders/domain/entities/reminder.dart';
+import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
 
 /// The episode that airs next, with a countdown when the date is known.
 class NextEpisodeCard extends StatelessWidget {
@@ -12,11 +14,15 @@ class NextEpisodeCard extends StatelessWidget {
     required this.episode,
     required this.today,
     this.fallbackStillPath,
+    this.reminder,
   });
 
   final EpisodeSummary episode;
   final DateTime today;
   final String? fallbackStillPath;
+
+  /// Reminder for this episode; null when it has no air date.
+  final Reminder? reminder;
 
   @override
   Widget build(BuildContext context) {
@@ -104,6 +110,10 @@ class NextEpisodeCard extends StatelessWidget {
                 ),
               ],
             ),
+            if (reminder != null) ...[
+              const SizedBox(height: Space.lg),
+              ReminderSection(reminder: reminder!),
+            ],
           ],
         ),
       ),
