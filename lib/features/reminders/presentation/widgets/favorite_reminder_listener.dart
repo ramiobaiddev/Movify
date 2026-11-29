@@ -7,7 +7,9 @@ import 'package:movify/features/reminders/domain/entities/favorite_series.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 
 /// Hands the favorite series to the reminders whenever the favorites load or
-/// change, which is what creates episode reminders when the app opens.
+/// change, and when the app comes back to the foreground, which is what
+/// creates episode reminders. The sync itself decides whether it is due, so
+/// most calls cost one small local read.
 class FavoriteReminderListener extends StatefulWidget {
   const FavoriteReminderListener({super.key, required this.child});
 
@@ -18,12 +20,27 @@ class FavoriteReminderListener extends StatefulWidget {
       _FavoriteReminderListenerState();
 }
 
-class _FavoriteReminderListenerState extends State<FavoriteReminderListener> {
+class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // The favorites may have loaded before this widget was built.
     _sync(context.read<FavoriteCubit>().state);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _sync(context.read<FavoriteCubit>().state);
+    }
   }
 
   void _sync(FavoriteState state) {
