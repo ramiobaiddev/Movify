@@ -6,6 +6,9 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/data/reminder_payload.dart';
 import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
+import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
@@ -38,6 +41,12 @@ class _FakeNotifier implements ReminderNotifier {
 
   @override
   Future<void> cancelAll() async => cancelled++;
+}
+
+class _NoSource implements UpcomingEpisodeSource {
+  @override
+  Future<List<UpcomingEpisode>?> upcoming(int seriesId, DateTime today) async =>
+      const [];
 }
 
 class _FakeTopic implements AnnouncementTopic {
@@ -287,13 +296,15 @@ void main() {
       meta = await Hive.openBox<dynamic>('meta');
       notifier = _FakeNotifier();
       topic = _FakeTopic();
+      final repo = ReminderRepoImpl(
+        openReminders: () async => reminders,
+        openMeta: () async => meta,
+      );
       cubit = ReminderCubit(
-        ReminderRepoImpl(
-          openReminders: () async => reminders,
-          openMeta: () async => meta,
-        ),
+        repo,
         notifier,
         topic,
+        FavoriteReminderSync(repo, _NoSource()),
         now: () => now,
       );
     });

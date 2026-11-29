@@ -53,6 +53,15 @@ class NotificationsSettingsScreen extends StatelessWidget {
                       cubit.savePrefs(prefs.copyWith(remindersEnabled: value)),
                 ),
                 const SizedBox(height: Space.lg),
+                NotificationToggleTile(
+                  icon: Icons.favorite_border_rounded,
+                  title: 'Favorited series',
+                  subtitle: 'New episodes of series in your favorites.',
+                  value: prefs.favoritesEnabled,
+                  onChanged: (value) =>
+                      cubit.savePrefs(prefs.copyWith(favoritesEnabled: value)),
+                ),
+                const SizedBox(height: Space.lg),
                 // Timing only matters while reminders are on.
                 Opacity(
                   opacity: prefs.remindersEnabled ? 1 : 0.4,

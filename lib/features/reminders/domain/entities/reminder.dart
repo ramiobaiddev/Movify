@@ -13,6 +13,7 @@ class Reminder extends Equatable {
     this.backdropPath,
     this.seasonNumber,
     this.episodeNumber,
+    this.auto = false,
   });
 
   /// TMDB id of the movie or series.
@@ -32,6 +33,10 @@ class Reminder extends Equatable {
   /// Set together for an episode reminder.
   final int? seasonNumber;
   final int? episodeNumber;
+
+  /// Created by following a favorite series, not by tapping Remind me. Not
+  /// part of equality: only the release itself is.
+  final bool auto;
 
   /// True from the release day on.
   bool isOut(DateTime now) =>

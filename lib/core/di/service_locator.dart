@@ -77,6 +77,9 @@ import 'package:movify/features/recently_viewed/data/viewing_history_repo_impl.d
 import 'package:movify/features/reminders/data/announcement_repo_impl.dart';
 import 'package:movify/features/reminders/data/fcm_announcement_topic.dart';
 import 'package:movify/features/reminders/data/local_reminder_notifier.dart';
+import 'package:movify/features/reminders/data/tmdb_upcoming_episode_source.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
 import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
@@ -577,6 +580,18 @@ void _registerCubits() {
       getIt<ClearSearchHistoryUseCase>(),
     ),
   );
+  getIt.registerLazySingleton<UpcomingEpisodeSource>(
+    () => TmdbUpcomingEpisodeSource(
+      getIt<FetchTvShowDetailsUseCase>(),
+      getIt<FetchSeriesSeasonDetailsUseCase>(),
+    ),
+  );
+  getIt.registerLazySingleton<FavoriteReminderSync>(
+    () => FavoriteReminderSync(
+      getIt<ReminderRepo>(),
+      getIt<UpcomingEpisodeSource>(),
+    ),
+  );
   getIt.registerLazySingleton<AnnouncementTopic>(
     () => FcmAnnouncementTopic(FirebaseMessaging.instance),
   );
@@ -588,6 +603,7 @@ void _registerCubits() {
       getIt<ReminderRepo>(),
       getIt<ReminderNotifier>(),
       getIt<AnnouncementTopic>(),
+      getIt<FavoriteReminderSync>(),
     ),
   );
   getIt.registerFactory<ViewingHistoryCubit>(

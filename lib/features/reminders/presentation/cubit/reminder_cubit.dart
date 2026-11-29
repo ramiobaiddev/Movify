@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
+import 'package:movify/features/reminders/domain/entities/favorite_series.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/reminder_planner.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
@@ -15,7 +17,8 @@ class ReminderCubit extends Cubit<ReminderState> {
   ReminderCubit(
     this._repo,
     this._notifier,
-    this._topic, {
+    this._topic,
+    this._favoriteSync, {
     DateTime Function()? now,
   })
     : _now = now ?? DateTime.now,
@@ -24,6 +27,10 @@ class ReminderCubit extends Cubit<ReminderState> {
   final ReminderRepo _repo;
   final ReminderNotifier _notifier;
   final AnnouncementTopic _topic;
+  final FavoriteReminderSync _favoriteSync;
+  List<FavoriteSeries> _favorites = const [];
+  bool _syncing = false;
+  bool _syncAgain = false;
   final DateTime Function() _now;
 
   /// Also runs at app start, which repairs the schedule after an update or
@@ -37,21 +44,58 @@ class ReminderCubit extends Cubit<ReminderState> {
   /// that moved, say).
   Future<void> save(Reminder reminder) async {
     await _repo.save(reminder);
+    await _repo.undismiss(reminder.key);
     await _refresh();
   }
 
+  /// Removing an automatic reminder remembers it, so the next sync does not
+  /// bring it back.
   Future<void> remove(String key) async {
+    final removed = state.reminders.where((r) => r.key == key);
     await _repo.remove(key);
+    if (removed.any((r) => r.auto)) {
+      await _repo.dismiss(key);
+    }
     await _refresh();
+  }
+
+  /// Creates reminders for the announced episodes of favorite series. Calls
+  /// that arrive while one is running are merged into a single follow-up.
+  Future<void> syncFavorites(
+    List<FavoriteSeries> favorites, {
+    bool force = false,
+  }) async {
+    _favorites = favorites;
+    if (_syncing) {
+      _syncAgain = true;
+
+      return;
+    }
+    _syncing = true;
+    try {
+      do {
+        _syncAgain = false;
+        if (await _favoriteSync.sync(_favorites, force: force)) {
+          await _refresh();
+        }
+      } while (_syncAgain && !isClosed);
+    } finally {
+      _syncing = false;
+    }
   }
 
   Future<void> savePrefs(NotificationPrefs prefs) async {
     final announcementsChanged =
         prefs.announcementsEnabled != state.prefs.announcementsEnabled;
+    final favoritesChanged =
+        prefs.favoritesEnabled != state.prefs.favoritesEnabled;
     await _repo.savePrefs(prefs);
     await _refresh();
     if (announcementsChanged) {
       await _syncTopic();
+    }
+    if (favoritesChanged) {
+      await syncFavorites(_favorites, force: true);
     }
   }
 

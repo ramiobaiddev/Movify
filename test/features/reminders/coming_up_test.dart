@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
+import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
@@ -27,6 +30,24 @@ class _MemoryRepo implements ReminderRepo {
   @override
   Future<NotificationPrefs> getPrefs() async => const NotificationPrefs();
 
+  final dismissed = <String>{};
+  FavoriteSyncState? syncState;
+
+  @override
+  Future<Set<String>> getDismissed() async => {...dismissed};
+
+  @override
+  Future<void> dismiss(String key) async => dismissed.add(key);
+
+  @override
+  Future<void> undismiss(String key) async => dismissed.remove(key);
+
+  @override
+  Future<FavoriteSyncState?> getSyncState() async => syncState;
+
+  @override
+  Future<void> saveSyncState(FavoriteSyncState state) async => syncState = state;
+
   @override
   Future<void> savePrefs(NotificationPrefs prefs) async {}
 }
@@ -40,6 +61,12 @@ class _Noop implements ReminderNotifier, AnnouncementTopic {
 
   @override
   Future<void> setSubscribed({required bool subscribed}) async {}
+}
+
+class _NoSource implements UpcomingEpisodeSource {
+  @override
+  Future<List<UpcomingEpisode>?> upcoming(int seriesId, DateTime today) async =>
+      const [];
 }
 
 Reminder _reminder(int id, DateTime release, {int? season, int? episode}) =>
@@ -64,7 +91,7 @@ void main() {
   Future<void> pump(WidgetTester tester, Widget child) async {
     repo = _MemoryRepo();
     final noop = _Noop();
-    cubit = ReminderCubit(repo, noop, noop);
+    cubit = ReminderCubit(repo, noop, noop, FavoriteReminderSync(repo, _NoSource()));
     await tester.pumpWidget(
       BlocProvider.value(
         value: cubit,

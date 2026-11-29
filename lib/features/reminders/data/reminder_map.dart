@@ -13,6 +13,7 @@ extension ReminderToMap on Reminder {
     'release': releaseDate.millisecondsSinceEpoch,
     'season': seasonNumber,
     'episode': episodeNumber,
+    'auto': auto,
   };
 }
 
@@ -39,6 +40,7 @@ Reminder? reminderFromMap(Object? raw) {
   final backdrop = raw['backdrop'];
   final season = raw['season'];
   final episode = raw['episode'];
+  final auto = raw['auto'];
 
   return Reminder(
     id: id,
@@ -49,6 +51,7 @@ Reminder? reminderFromMap(Object? raw) {
     releaseDate: DateTime.fromMillisecondsSinceEpoch(release),
     seasonNumber: season is int ? season : null,
     episodeNumber: episode is int ? episode : null,
+    auto: auto is bool && auto,
   );
 }
 
@@ -56,6 +59,7 @@ extension PrefsToMap on NotificationPrefs {
   Map<String, Object?> toMap() => {
     'reminders': remindersEnabled,
     'announcements': announcementsEnabled,
+    'favorites': favoritesEnabled,
     'when': remindWhen.name,
     'hour': hour,
     'minute': minute,
@@ -71,6 +75,7 @@ NotificationPrefs prefsFromMap(Object? raw) {
   const defaults = NotificationPrefs();
   final reminders = raw['reminders'];
   final announcements = raw['announcements'];
+  final favorites = raw['favorites'];
   final hour = raw['hour'];
   final minute = raw['minute'];
 
@@ -79,6 +84,7 @@ NotificationPrefs prefsFromMap(Object? raw) {
     announcementsEnabled: announcements is bool
         ? announcements
         : defaults.announcementsEnabled,
+    favoritesEnabled: favorites is bool ? favorites : defaults.favoritesEnabled,
     remindWhen: RemindWhen.values.asNameMap()[raw['when']] ?? defaults.remindWhen,
     hour: hour is int && hour >= 0 && hour < 24 ? hour : defaults.hour,
     minute: minute is int && minute >= 0 && minute < 60
