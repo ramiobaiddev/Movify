@@ -91,6 +91,16 @@ void main() {
       expect((await r.getAll()).map((t) => t.id), [5, 4, 3]);
     });
 
+    test('keeps newest when new key sorts alphabetically before existing keys', () async {
+      final r = repo(limit: 3);
+      await r.record(_title(500));
+      await r.record(_title(600));
+      await r.record(_title(700));
+      await r.record(_title(100));
+
+      expect((await r.getAll()).map((t) => t.id), [100, 700, 600]);
+    });
+
     test('skips records that are not valid entries', () async {
       await box.put('bad', {'id': 'not an int'});
       final r = repo();

@@ -39,11 +39,11 @@ class _DetailsScreenState extends State<DetailsScreen> {
       context.read<ViewingHistoryCubit>().record(viewed);
     }
     // Interstitial on enter, after the route transition.
-    Future.delayed(const Duration(milliseconds: 400), () {
-      if (mounted) {
-        context.read<InterstitialAdCubit>().showAd();
-      }
-    });
+    // Future.delayed(const Duration(milliseconds: 400), () {
+    //   if (mounted) {
+    //     context.read<InterstitialAdCubit>().showAd();
+    //   }
+    // });
   }
 
   @override

@@ -3,7 +3,7 @@ import 'package:movify/features/recently_viewed/domain/entities/viewed_title.dar
 
 /// Stored as a plain map, so the Hive box needs no generated adapter.
 extension ViewedTitleToMap on ViewedTitle {
-  Map<String, Object?> toMap() => {
+  Map<String, Object?> toMap({required int viewedAt}) => {
     'id': id,
     'type': contentType.name,
     'title': title,
@@ -11,8 +11,14 @@ extension ViewedTitleToMap on ViewedTitle {
     'backdrop': backdropPath,
     'rating': rating,
     'date': date,
+    'viewedAt': viewedAt,
   };
 }
+
+/// Timestamp used to order entries newest-first; defaults to `0` for legacy
+/// entries saved without one.
+int viewedAtFromMap(Object? raw) =>
+    raw is Map && raw['viewedAt'] is num ? (raw['viewedAt'] as num).toInt() : 0;
 
 /// Null when the map is not a valid entry, so one bad record never breaks
 /// the list.
