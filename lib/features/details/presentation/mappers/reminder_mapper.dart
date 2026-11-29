@@ -16,6 +16,7 @@ extension DetailsContentToReminder on DetailsContent {
       contentType: kind,
       title: title,
       posterPath: posterPath ?? '',
+      backdropPath: backdropPath,
       releaseDate: _dayOf(date),
     );
   }
@@ -32,6 +33,7 @@ extension DetailsContentToReminder on DetailsContent {
       contentType: kind,
       title: title,
       posterPath: posterPath ?? '',
+      backdropPath: backdropPath,
       releaseDate: _dayOf(date),
       seasonNumber: episode.seasonNumber,
       episodeNumber: episode.episodeNumber,

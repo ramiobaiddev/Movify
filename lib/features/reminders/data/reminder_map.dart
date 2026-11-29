@@ -9,6 +9,7 @@ extension ReminderToMap on Reminder {
     'type': contentType.name,
     'title': title,
     'poster': posterPath,
+    'backdrop': backdropPath,
     'release': releaseDate.millisecondsSinceEpoch,
     'season': seasonNumber,
     'episode': episodeNumber,
@@ -35,6 +36,7 @@ Reminder? reminderFromMap(Object? raw) {
     return null;
   }
 
+  final backdrop = raw['backdrop'];
   final season = raw['season'];
   final episode = raw['episode'];
 
@@ -43,6 +45,7 @@ Reminder? reminderFromMap(Object? raw) {
     contentType: type,
     title: title,
     posterPath: poster,
+    backdropPath: backdrop is String ? backdrop : null,
     releaseDate: DateTime.fromMillisecondsSinceEpoch(release),
     seasonNumber: season is int ? season : null,
     episodeNumber: episode is int ? episode : null,

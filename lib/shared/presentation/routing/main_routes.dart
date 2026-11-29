@@ -13,6 +13,7 @@ import 'package:movify/features/home/presentation/views/home_feed_view.dart';
 import 'package:movify/features/profile/presentation/views/about_view.dart';
 import 'package:movify/features/profile/presentation/views/profile_view.dart';
 import 'package:movify/features/recently_viewed/presentation/views/recently_viewed_screen.dart';
+import 'package:movify/features/reminders/presentation/views/coming_up_screen.dart';
 import 'package:movify/features/reminders/presentation/views/notifications_settings_screen.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
 import 'package:movify/features/see_all/presentation/views/see_all_view.dart';
@@ -52,6 +53,14 @@ class MainRoutes {
       name: RouteName.recentlyViewed,
       pageBuilder: (context, state) => AppTransitions.cupertino(
         child: const RecentlyViewedScreen(),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.comingUp,
+      name: RouteName.comingUp,
+      pageBuilder: (context, state) => AppTransitions.cupertino(
+        child: const ComingUpScreen(),
         state: state,
       ),
     ),

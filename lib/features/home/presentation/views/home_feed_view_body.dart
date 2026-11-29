@@ -12,6 +12,7 @@ import 'package:movify/features/home/presentation/widgets/rows/home_chip_row.dar
 import 'package:movify/features/home/presentation/widgets/rows/home_fixed_row.dart';
 import 'package:movify/features/people/presentation/widgets/popular_people_row.dart';
 import 'package:movify/features/recently_viewed/presentation/widgets/recently_viewed_row.dart';
+import 'package:movify/features/reminders/presentation/widgets/coming_up_row.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
 import 'package:movify/shared/domain/entites/discover_filters.dart';
 import 'package:movify/shared/domain/enums/discover_sort.dart';
@@ -60,6 +61,9 @@ class HomeFeedViewBody extends StatelessWidget {
         // ── 3. Discovery Feed Rows ──
         SliverList.list(
           children: [
+            // "Coming up for you" (hidden until the user sets a reminder)
+            const ComingUpRow(),
+
             // "Recently viewed" (hidden until the user opens a title)
             const RecentlyViewedRow(),
 

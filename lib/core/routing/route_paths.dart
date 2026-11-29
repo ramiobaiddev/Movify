@@ -19,6 +19,7 @@ class RoutePaths {
   static const String seeAll = '/app/seeAll';
   static const String recentlyViewed = '/app/recentlyViewed';
   static const String notificationsSettings = '/app/notificationsSettings';
+  static const String comingUp = '/app/comingUp';
   static const String genres = '/app/genres';
   static const String person = '/person/:id';
   static const String popularPeople = '/popularPeople';

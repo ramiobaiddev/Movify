@@ -14,6 +14,7 @@ class RouteName {
   static const String seeAll = 'seeAll';
   static const String recentlyViewed = 'recentlyViewed';
   static const String notificationsSettings = 'notificationsSettings';
+  static const String comingUp = 'comingUp';
   static const String genres = 'genres';
   static const String person = 'person';
   static const String popularPeople = 'popularPeople';

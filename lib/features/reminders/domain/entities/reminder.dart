@@ -10,6 +10,7 @@ class Reminder extends Equatable {
     required this.title,
     required this.posterPath,
     required this.releaseDate,
+    this.backdropPath,
     this.seasonNumber,
     this.episodeNumber,
   });
@@ -22,12 +23,19 @@ class Reminder extends Equatable {
   final String title;
   final String posterPath;
 
+  /// Wide image for the Home card; the poster is used when it is missing.
+  final String? backdropPath;
+
   /// Local date of the release. The time of day comes from the preferences.
   final DateTime releaseDate;
 
   /// Set together for an episode reminder.
   final int? seasonNumber;
   final int? episodeNumber;
+
+  /// True from the release day on.
+  bool isOut(DateTime now) =>
+      !releaseDate.isAfter(DateTime(now.year, now.month, now.day));
 
   bool get isEpisode => seasonNumber != null && episodeNumber != null;
 
@@ -45,6 +53,7 @@ class Reminder extends Equatable {
     contentType,
     title,
     posterPath,
+    backdropPath,
     releaseDate,
     seasonNumber,
     episodeNumber,
