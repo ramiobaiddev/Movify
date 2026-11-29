@@ -26,7 +26,7 @@ class CollectionsSection extends StatelessWidget {
       const SectionTitle('Collections'),
       const SizedBox(height: Space.lg),
       GridView.count(
-        crossAxisCount: 2,
+        crossAxisCount: 4,
         shrinkWrap: true,
         padding: EdgeInsets.zero,
         physics: const NeverScrollableScrollPhysics(),
@@ -75,7 +75,9 @@ class _CollectionCard extends StatelessWidget {
               fit: BoxFit.cover,
               errorWidget: (_, _, _) => const SizedBox.shrink(),
             ),
-            ColoredBox(color: colors.surfaceBlurBackground.withValues(alpha: 0.4)),
+            ColoredBox(
+              color: colors.surfaceBlurBackground.withValues(alpha: 0.4),
+            ),
             Positioned(
               left: Space.md,
               bottom: Space.sm,
@@ -83,7 +85,7 @@ class _CollectionCard extends StatelessWidget {
                 name,
                 style: Theme.of(
                   context,
-                ).textTheme.labelMedium?.copyWith(color: colors.iconPrimary),
+                ).textTheme.labelMedium?.copyWith(color: colors.textOnImage),
               ),
             ),
           ],

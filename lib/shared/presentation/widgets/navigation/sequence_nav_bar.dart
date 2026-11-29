@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
-/// Bottom bar to step through a sequence: previous, a button that opens the
-/// full list, next. Used for seasons and, later, episodes.
+/// Bottom bar to step through a sequence: a wide picker button on the left and
+/// compact previous/next stepper buttons on the right.
 ///
-/// A side is greyed out and ignores taps when its callback is null.
+/// A stepper is greyed out and ignores taps when its callback is null.
 class SequenceNavBar extends StatelessWidget {
   const SequenceNavBar({
     super.key,
@@ -16,8 +16,7 @@ class SequenceNavBar extends StatelessWidget {
     this.onNext,
   });
 
-  static const double height = 84;
-  static const double _sideWidth = 80;
+  static const double _buttonHeight = 48;
   static const double _unavailableOpacity = 0.42;
 
   final String centerLabel;
@@ -32,53 +31,34 @@ class SequenceNavBar extends StatelessWidget {
     final colors = context.colors;
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: colors.surfaceBottomSheet),
+      decoration: BoxDecoration(
+        color: colors.surfaceBottomSheet,
+        border: Border(
+          top: BorderSide(color: colors.surfaceDivider, width: 1),
+        ),
+      ),
       child: SafeArea(
         top: false,
-        child: SizedBox(
-          height: height,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: Space.lg,
+            vertical: Space.md,
+          ),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _Side(
-                label: previousLabel,
+              Expanded(
+                child: _PickerButton(label: centerLabel, onTap: onCenter),
+              ),
+              const SizedBox(width: Space.sm),
+              _StepperButton(
                 icon: Icons.chevron_left_rounded,
+                label: previousLabel,
                 onTap: onPrevious,
               ),
-              const SizedBox(width: Space.md),
-              GestureDetector(
-                onTap: onCenter,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: colors.primaryDefault,
-                    borderRadius: BorderRadius.circular(Radii.lg),
-                  ),
-                  child: SizedBox(
-                    width: 169,
-                    height: 48,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.menu_rounded,
-                          size: 16,
-                          color: colors.iconPrimary,
-                        ),
-                        const SizedBox(width: Space.sm),
-                        Text(
-                          centerLabel,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(color: colors.iconPrimary),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: Space.md),
-              _Side(
-                label: nextLabel,
+              const SizedBox(width: Space.sm),
+              _StepperButton(
                 icon: Icons.chevron_right_rounded,
+                label: nextLabel,
                 onTap: onNext,
               ),
             ],
@@ -89,38 +69,89 @@ class SequenceNavBar extends StatelessWidget {
   }
 }
 
-class _Side extends StatelessWidget {
-  const _Side({required this.label, required this.icon, required this.onTap});
+class _PickerButton extends StatelessWidget {
+  const _PickerButton({required this.label, required this.onTap});
 
   final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: colors.primaryDefault,
+            borderRadius: BorderRadius.circular(Radii.lg),
+          ),
+          child: SizedBox(
+            height: SequenceNavBar._buttonHeight,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.menu_rounded, size: 18, color: colors.iconPrimary),
+                  const SizedBox(width: Space.sm),
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                        color: colors.iconPrimary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StepperButton extends StatelessWidget {
+  const _StepperButton({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
   final IconData icon;
+  final String label;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
 
-    return Opacity(
-      opacity: onTap == null ? SequenceNavBar._unavailableOpacity : 1,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: SizedBox(
-          width: SequenceNavBar._sideWidth,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 24, color: colors.iconPrimary),
-              Text(
-                label,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyLarge?.copyWith(color: colors.textPrimary),
-                maxLines: 1,
-                overflow: TextOverflow.visible,
-                softWrap: false,
-              ),
-            ],
+    return Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: label,
+      child: Opacity(
+        opacity: onTap == null ? SequenceNavBar._unavailableOpacity : 1,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: colors.surfaceGenre,
+              borderRadius: BorderRadius.circular(Radii.lg),
+            ),
+            child: SizedBox.square(
+              dimension: SequenceNavBar._buttonHeight,
+              child: Icon(icon, size: 24, color: colors.iconPrimary),
+            ),
           ),
         ),
       ),

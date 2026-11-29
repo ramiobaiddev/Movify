@@ -209,8 +209,8 @@ void main() {
         ),
       );
 
-      await tester.tap(find.text('Previous'));
-      await tester.tap(find.text('Next Ã‚Â· S2'));
+      await tester.tap(find.byIcon(Icons.chevron_left_rounded));
+      await tester.tap(find.byIcon(Icons.chevron_right_rounded));
       await tester.tap(find.text('Seasons'));
 
       expect(next, 1);

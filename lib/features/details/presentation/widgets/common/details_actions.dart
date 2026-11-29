@@ -23,13 +23,14 @@ String shareUrlOf(DetailsNavigationData data) => switch (data) {
 /// Heart, share and home as dark round buttons, for the photo header.
 List<Widget> headerActions(BuildContext context, DetailsNavigationData data) =>
     [
-      HeaderCircle(
-        child: FavoriteButton(
-          favoriteEntity: FavoriteMapper.fromNavigationData(data),
-          size: 18,
-          shaded: false,
+      if (data.contentType == .movies || data.contentType == .series)
+        HeaderCircle(
+          child: FavoriteButton(
+            favoriteEntity: FavoriteMapper.fromNavigationData(data),
+            size: 18,
+            shaded: false,
+          ),
         ),
-      ),
       HeaderCircleAction(
         icon: Icons.ios_share_rounded,
         label: 'Share',
@@ -48,15 +49,16 @@ List<Widget> barActions(BuildContext context, DetailsNavigationData data) {
   final color = context.colors.textPrimary;
 
   return [
-    IconTheme(
-      data: IconThemeData(color: color),
-      child: FavoriteButton(
-        favoriteEntity: FavoriteMapper.fromNavigationData(data),
-        size: 24,
-        shaded: false,
-        color: context.colors.iconPrimary,
+    if (data.contentType == .movies || data.contentType == .series)
+      IconTheme(
+        data: IconThemeData(color: color),
+        child: FavoriteButton(
+          favoriteEntity: FavoriteMapper.fromNavigationData(data),
+          size: 24,
+          shaded: false,
+          color: context.colors.iconPrimary,
+        ),
       ),
-    ),
     _BarIcon(
       icon: Icons.ios_share_rounded,
       label: 'Share',
