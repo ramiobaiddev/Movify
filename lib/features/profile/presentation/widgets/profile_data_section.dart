@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/profile/presentation/widgets/clear_viewing_history_sheet.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';
+import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/l10n/app_localizations.dart';
-import 'package:movify/shared/presentation/utils/show_snack_bar.dart';
 
 /// Your data section containing viewing history and search history settings.
 class ProfileDataSection extends StatelessWidget {
@@ -34,16 +35,26 @@ class ProfileDataSection extends StatelessWidget {
         ),
         ProfileSettingTile(
           icon: Icons.delete_outline_rounded,
-
-          title: 'Clear Recent activity',
+          title: 'Clear viewing history',
           onTap: () {
             ClearViewingHistorySheet.show(
               context,
-              onConfirmClear: () {
-                showSnackBar(
-                  context,
-                  text: 'Clear Recent activity',
-                  color: colors.surfaceSuccess,
+              onConfirmClear: () async {
+                final messenger = ScaffoldMessenger.of(context);
+                final cleared = await context
+                    .read<ViewingHistoryCubit>()
+                    .clear();
+                messenger.showSnackBar(
+                  SnackBar(
+                    backgroundColor: cleared
+                        ? colors.surfaceSuccess
+                        : colors.surfaceError,
+                    content: Text(
+                      cleared
+                          ? 'Viewing history cleared'
+                          : 'Could not clear viewing history',
+                    ),
+                  ),
                 );
               },
             );

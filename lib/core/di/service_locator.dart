@@ -71,6 +71,9 @@ import 'package:movify/features/discover/domain/use_cases/fetch_series_by_genre_
 import 'package:movify/features/discover/domain/use_cases/fetch_series_by_keywords_use_case.dart';
 import 'package:movify/features/discover/presentation/cubits/fetch_items_by_keywords_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source.dart';
+import 'package:movify/features/recently_viewed/data/viewing_history_repo_impl.dart';
+import 'package:movify/features/recently_viewed/domain/repo/viewing_history_repo.dart';
+import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source_impl.dart';
 import 'package:movify/features/favorite/data/data_sources/remote/remote_favorite_data_source.dart';
 import 'package:movify/features/favorite/data/data_sources/remote/remote_favorite_data_source_impl.dart';
@@ -315,6 +318,7 @@ void _registerRepositories() {
       remoteSeriesDetailsDataSource: getIt<RemoteSeriesDetailsDataSource>(),
     ),
   );
+  getIt.registerLazySingleton<ViewingHistoryRepo>(ViewingHistoryRepoImpl.new);
   getIt.registerLazySingleton<SettingsRepo>(
     () => SettingsRepoImpl(localDataSource: getIt<SettingsLocalDataSource>()),
   );
@@ -553,6 +557,9 @@ void _registerCubits() {
       getIt<DeleteSearchHistoryUseCase>(),
       getIt<ClearSearchHistoryUseCase>(),
     ),
+  );
+  getIt.registerFactory<ViewingHistoryCubit>(
+    () => ViewingHistoryCubit(getIt<ViewingHistoryRepo>()),
   );
   getIt.registerLazySingleton<InterstitialAdCubit>(() => InterstitialAdCubit());
 }

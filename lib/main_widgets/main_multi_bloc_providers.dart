@@ -7,6 +7,7 @@ import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
+import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/settings/presentation/cubits/settings_cubit.dart';
 import 'package:movify/main_widgets/custom_material_app.dart';
 
@@ -22,6 +23,10 @@ class MainMultiProvieders extends StatelessWidget {
       BlocProvider.value(value: getIt.get<SettingsCubit>()..checkSettings()),
       BlocProvider.value(value: getIt.get<LanguageCubit>()),
       BlocProvider(create: (_) => getIt.get<FavoriteCubit>(), lazy: false),
+      BlocProvider(
+        create: (_) => getIt.get<ViewingHistoryCubit>()..load(),
+        lazy: false,
+      ),
       BlocProvider(
         create: (_) => getIt.get<InterstitialAdCubit>()..loadAd(),
         lazy: false,

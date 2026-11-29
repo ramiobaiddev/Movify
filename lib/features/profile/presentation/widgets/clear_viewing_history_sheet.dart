@@ -24,7 +24,7 @@ class ClearViewingHistorySheet extends StatelessWidget {
       iconBackgroundColor: colors.surfaceError.withValues(alpha: 0.15),
       title: 'Clear viewing history?',
       description:
-          'This removes your recently viewed titles and the "Continue exploring" row on this device. Your favorites and reminders aren\'t affected.',
+          'This removes the titles you recently viewed from this device. Your favorites and search history aren\'t affected.',
       confirmLabel: 'Clear history',
       confirmColor: colors.surfaceError,
       onConfirm: onConfirmClear,

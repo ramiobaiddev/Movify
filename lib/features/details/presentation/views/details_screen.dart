@@ -13,6 +13,8 @@ import 'package:movify/features/details/presentation/widgets/common/details_head
 import 'package:movify/features/details/presentation/widgets/details/details_loading.dart';
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
+import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
+import 'package:movify/features/recently_viewed/presentation/mappers/viewed_title_mapper.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
 
 /// Movie or series details (Figma "movie details" / "Series details").
@@ -32,6 +34,10 @@ class _DetailsScreenState extends State<DetailsScreen> {
   @override
   void initState() {
     super.initState();
+    final viewed = widget.data.toViewedTitle();
+    if (viewed != null) {
+      context.read<ViewingHistoryCubit>().record(viewed);
+    }
     // Interstitial on enter, after the route transition.
     Future.delayed(const Duration(milliseconds: 400), () {
       if (mounted) {

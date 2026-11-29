@@ -12,6 +12,7 @@ import 'package:movify/features/favorite/presentation/views/favorite_view.dart';
 import 'package:movify/features/home/presentation/views/home_feed_view.dart';
 import 'package:movify/features/profile/presentation/views/about_view.dart';
 import 'package:movify/features/profile/presentation/views/profile_view.dart';
+import 'package:movify/features/recently_viewed/presentation/views/recently_viewed_screen.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
 import 'package:movify/features/see_all/presentation/views/see_all_view.dart';
 import 'package:movify/shared/presentation/widgets/navigation/navigation_views.dart';
@@ -42,6 +43,14 @@ class MainRoutes {
           args: state.extra as SeeAllArgs? ??
               const SeeAllArgs.discover(kind: ContentType.movies),
         ),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.recentlyViewed,
+      name: RouteName.recentlyViewed,
+      pageBuilder: (context, state) => AppTransitions.cupertino(
+        child: const RecentlyViewedScreen(),
         state: state,
       ),
     ),
