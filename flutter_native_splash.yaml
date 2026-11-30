@@ -2,12 +2,12 @@ flutter_native_splash:
   android: true
   ios: true
 
-  color: "#070A14"
+  color: "#14151A"
   image: assets/icons/splash_logo.png
 
   android_gravity: center
   ios_content_mode: center
 
   android_12:
-    color: "#070A14"
+    color: "#14151A"
     image: assets/icons/splash_android12.png

@@ -7,7 +7,6 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/home/presentation/extensions/main_vertical_card_extention.dart';
 import 'package:movify/features/home/presentation/feeds/feed_fetchers.dart';
 import 'package:movify/features/home/presentation/widgets/home_hero_section.dart';
-import 'package:movify/features/home/presentation/widgets/home_top_bar.dart';
 import 'package:movify/features/home/presentation/widgets/rows/home_chip_row.dart';
 import 'package:movify/features/home/presentation/widgets/rows/home_fixed_row.dart';
 import 'package:movify/features/people/presentation/widgets/popular_people_row.dart';
@@ -185,9 +184,7 @@ class HomeFeedViewBody extends StatelessWidget {
 
         const SliverSafeArea(
           top: false,
-          sliver: SliverToBoxAdapter(
-            child: SizedBox(height: Space.lg),
-          ),
+          sliver: SliverToBoxAdapter(child: SizedBox(height: Space.lg)),
         ),
       ],
     );
