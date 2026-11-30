@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
+import 'package:movify/features/details/presentation/widgets/details/last_aired_info.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/episode_still.dart';
 
 /// The most recent episode; tapping it opens that episode.
@@ -21,7 +21,6 @@ class LastAiredCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
-    final airDate = episode.airDate;
 
     return GestureDetector(
       onTap: onTap,
@@ -34,7 +33,7 @@ class LastAiredCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: Space.lg,
-            vertical: Space.md,
+            vertical: Space.lg,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,37 +50,7 @@ class LastAiredCard extends StatelessWidget {
                     fallbackPath: fallbackStillPath,
                   ),
                   const SizedBox(width: Space.lg),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          episode.code,
-                          style: text.bodySmall?.copyWith(
-                            color: colors.textContrast,
-                          ),
-                        ),
-                        const SizedBox(height: Space.sm),
-                        Text(
-                          episode.name,
-                          style: text.titleSmall?.copyWith(
-                            color: colors.textPrimary,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        if (airDate != null) ...[
-                          const SizedBox(height: Space.sm),
-                          Text(
-                            'Aired ${DateFormat('d MMM y').format(airDate)}',
-                            style: text.bodySmall?.copyWith(
-                              color: colors.textContrast,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
+                  Expanded(child: LastAiredInfo(episode: episode)),
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 24,
@@ -89,7 +58,6 @@ class LastAiredCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: Space.lg),
             ],
           ),
         ),

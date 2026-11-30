@@ -56,7 +56,7 @@ class _SeasonsRowState extends State<SeasonsRow> {
             children: [
               Flexible(
                 child: SectionTitle(
-                  'Seasons ${sorted.length}',
+                  'Seasons (${sorted.length})',
                   onTap: widget.onTitleTap,
                 ),
               ),

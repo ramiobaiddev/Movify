@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
+import 'package:movify/features/see_all/presentation/widgets/top_bar/collapsed_title.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 /// Collapsible hero header above a collection (Figma "Cartoons · Cinematic
@@ -50,7 +51,7 @@ class SeeAllHero extends StatelessWidget {
           ),
         ),
       ),
-      title: _CollapsedTitle(title: title),
+      title: CollapsedTitle(title: title),
       flexibleSpace: FlexibleSpaceBar(
         background: Stack(
           fit: StackFit.expand,
@@ -102,34 +103,6 @@ class SeeAllHero extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _CollapsedTitle extends StatelessWidget {
-  const _CollapsedTitle({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final settings = context
-        .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
-    final collapsed =
-        settings != null &&
-        settings.currentExtent <= settings.minExtent + kToolbarHeight * 0.4;
-
-    return AnimatedOpacity(
-      opacity: collapsed ? 1 : 0,
-      duration: const Duration(milliseconds: 150),
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(color: context.colors.textPrimary),
       ),
     );
   }

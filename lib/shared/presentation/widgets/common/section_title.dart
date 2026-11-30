@@ -20,7 +20,7 @@ class SectionTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final baseStyle = style ?? Theme.of(context).textTheme.headlineMedium;
+    final baseStyle = style ?? Theme.of(context).textTheme.headlineSmall;
     final title = Text(
       text,
       maxLines: 1,

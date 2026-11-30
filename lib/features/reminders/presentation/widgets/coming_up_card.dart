@@ -51,8 +51,7 @@ class ComingUpCard extends StatelessWidget {
                               ),
                               fit: BoxFit.cover,
                               alignment: Alignment.topCenter,
-                              errorWidget: (_, _, _) =>
-                                  const SizedBox.shrink(),
+                              errorWidget: (_, _, _) => const SizedBox.shrink(),
                             ),
                     ),
                     Align(
@@ -66,9 +65,9 @@ class ComingUpCard extends StatelessWidget {
                           child: Center(
                             heightFactor: 1,
                             child: Text(
-                              DateFormat('d MMM y').format(
-                                reminder.releaseDate,
-                              ),
+                              DateFormat(
+                                'd MMM y',
+                              ).format(reminder.releaseDate),
                               style: text.labelSmall?.copyWith(
                                 color: colors.textOnImage,
                               ),

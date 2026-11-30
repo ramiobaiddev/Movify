@@ -11,9 +11,6 @@ import 'package:movify/shared/presentation/widgets/headers/header_button_row.dar
 class EpisodeHeader extends StatelessWidget {
   const EpisodeHeader({super.key, required this.data, required this.imagePath});
 
-  static const double _height = 189;
-  static const double _fadeHeight = 90;
-
   final EpisodeNavData data;
 
   /// TMDB path of the picture; null leaves the plain background.
@@ -23,9 +20,11 @@ class EpisodeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final path = imagePath;
+    final height = (MediaQuery.widthOf(context) * 0.52).clamp(400.0, 500.0);
+    final fadeHeight = height * 0.48;
 
     return SizedBox(
-      height: _height,
+      height: height,
       child: Stack(
         children: [
           if (path != null && path.isNotEmpty)
@@ -41,7 +40,7 @@ class EpisodeHeader extends StatelessWidget {
             left: 0,
             right: 0,
             bottom: 0,
-            height: _fadeHeight,
+            height: fadeHeight,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
