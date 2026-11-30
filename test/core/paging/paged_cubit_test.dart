@@ -222,12 +222,32 @@ void main() {
             results: page == 1 ? [1, 2] : [2, 3],
           ),
         ),
+        keyOf: (item) => item,
       );
 
       await cubit.load();
       await cubit.loadMore();
 
       expect(cubit.state.items, [1, 2, 3]);
+      await cubit.close();
+    });
+
+    test('loadMore: keeps every item when no keyOf is given', () async {
+      final cubit = PagedCubit<int>(
+        (page) async => Right(
+          PageResult<int>(
+            page: page,
+            totalPages: 3,
+            totalResults: 6,
+            results: page == 1 ? [1, 2] : [2, 3],
+          ),
+        ),
+      );
+
+      await cubit.load();
+      await cubit.loadMore();
+
+      expect(cubit.state.items, [1, 2, 2, 3]);
       await cubit.close();
     });
 

@@ -39,7 +39,7 @@ class HomePosterRow extends StatelessWidget {
   Widget build(BuildContext context) => KeepAliveWrapper(
     child: BlocProvider<PagedCubit<CardDisplayModel>>(
       key: ValueKey(queryKey),
-      create: (_) => PagedCubit<CardDisplayModel>(fetcher)..load(),
+      create: (_) => PagedCubit<CardDisplayModel>(fetcher, keyOf: cardKey)..load(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

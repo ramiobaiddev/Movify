@@ -79,8 +79,10 @@ class SearchCubit extends Cubit<SearchState> {
         tab: tab,
         revision: revision,
         mediaKind: _mediaKind,
-        mediaList: PagedCubit<CardDisplayModel>(_mediaFetcher(tab, query))
-          ..load(),
+        mediaList: PagedCubit<CardDisplayModel>(
+          _mediaFetcher(tab, query),
+          keyOf: cardKey,
+        )..load(),
       ),
       SearchTab.people => SearchActive(
         query: query,

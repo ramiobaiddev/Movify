@@ -30,7 +30,7 @@ class RelatedView extends StatelessWidget {
     final layout = PosterGridLayout.of(context);
 
     return BlocProvider<PagedCubit<CardDisplayModel>>(
-      create: (_) => PagedCubit<CardDisplayModel>(fetcher)..load(),
+      create: (_) => PagedCubit<CardDisplayModel>(fetcher, keyOf: cardKey)..load(),
       child: Scaffold(
         backgroundColor: context.colors.surfacePrimary,
         body: SafeArea(

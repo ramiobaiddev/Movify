@@ -18,7 +18,10 @@ class HomeHeroSection extends StatelessWidget {
   Widget build(
     BuildContext context,
   ) => BlocProvider<PagedCubit<CardDisplayModel>>(
-    create: (_) => PagedCubit<CardDisplayModel>(fetchers.trending())..load(),
+    create: (_) => PagedCubit<CardDisplayModel>(
+      fetchers.trending(),
+      keyOf: cardKey,
+    )..load(),
     child:
         BlocBuilder<PagedCubit<CardDisplayModel>, PagedState<CardDisplayModel>>(
           builder: (context, state) {

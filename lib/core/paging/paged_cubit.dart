@@ -17,9 +17,15 @@ typedef PageFetcher<T> =
     Future<Either<Failure, PageResult<T>>> Function(int page);
 
 class PagedCubit<T> extends Cubit<PagedState<T>> {
-  PagedCubit(this._fetch) : super(const PagedState());
+  PagedCubit(this._fetch, {this.keyOf}) : super(const PagedState());
 
   final PageFetcher<T> _fetch;
+
+  /// Identity of an item. When set, an item whose key is already in the list
+  /// is dropped from later pages: TMDB pages are not a snapshot, so a title
+  /// can come back on two pages when the list shifts or entries tie on the
+  /// sort key. Without it every item is kept.
+  final Object Function(T item)? keyOf;
 
   /// Bumped on every first-page load, so a slow response that belongs to an
   /// older load (or an older list) is thrown away instead of overwriting
@@ -103,12 +109,13 @@ class PagedCubit<T> extends Cubit<PagedState<T>> {
     );
   }
 
-  /// TMDB pages are not a snapshot: a title can come back on two pages when
-  /// the list shifts or entries tie on the sort key. Items equal (`==`) to one
-  /// already shown are dropped; types without value equality are unaffected.
   List<T> _unseen(List<T> incoming) {
-    final seen = state.items.toSet();
-    return incoming.where(seen.add).toList();
+    final key = keyOf;
+    if (key == null) {
+      return incoming;
+    }
+    final seen = state.items.map(key).toSet();
+    return incoming.where((item) => seen.add(key(item))).toList();
   }
 
   /// Retry button at the end of the list after a load-more error.

@@ -37,6 +37,7 @@ class SeeAllCubit extends Cubit<SeeAllState> {
     args.isFixed
         ? fetchers.fixed(kind, args.fixedEndPoint!)
         : fetchers.discover(kind, filters),
+    keyOf: cardKey,
   );
 
   void _replace({
