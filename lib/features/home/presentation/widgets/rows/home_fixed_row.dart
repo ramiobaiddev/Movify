@@ -21,7 +21,7 @@ class HomeFixedRow extends StatelessWidget {
   final ContentType kind;
   final String endPoint;
   final FeedFetchers fetchers;
-  final ValueChanged<CardDisplayModel> onItemTap;
+  final void Function(CardDisplayModel item, String heroTag) onItemTap;
   final VoidCallback onSeeAll;
 
   @override

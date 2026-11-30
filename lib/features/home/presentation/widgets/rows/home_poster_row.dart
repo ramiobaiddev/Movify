@@ -30,7 +30,9 @@ class HomePosterRow extends StatelessWidget {
   final String title;
   final PageFetcher<CardDisplayModel> fetcher;
   final Object queryKey;
-  final ValueChanged<CardDisplayModel> onItemTap;
+
+  /// Receives the tapped item and the hero tag of its poster.
+  final void Function(CardDisplayModel item, String heroTag) onItemTap;
   final VoidCallback? onSeeAll;
   final String? kindLabel;
   final VoidCallback? onKindTap;
@@ -54,8 +56,15 @@ class HomePosterRow extends StatelessWidget {
           PagedHorizontalList<CardDisplayModel>(
             height: PosterRowMetrics.height(context),
             loadingBuilder: (_) => const PosterRowSkeleton(),
-            itemBuilder: (context, item, _) =>
-                MediaPosterCard(item: item, onTap: () => onItemTap(item)),
+            itemBuilder: (context, item, _) {
+              final heroTag = '$title-${item.contentType.name}-${item.id}';
+
+              return MediaPosterCard(
+                item: item,
+                heroTag: heroTag,
+                onTap: () => onItemTap(item, heroTag),
+              );
+            },
           ),
         ],
       ),

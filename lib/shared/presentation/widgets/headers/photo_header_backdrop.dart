@@ -2,10 +2,11 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/shared/presentation/widgets/headers/centered_portrait_backdrop.dart';
+import 'package:movify/shared/presentation/widgets/headers/scroll_parallax.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 /// Full-width header backdrop image with a bottom gradient fade into
-/// `surfacePrimary`.
+/// `surfacePrimary`. The image drifts down slowly as the screen scrolls.
 class PhotoHeaderBackdrop extends StatelessWidget {
   const PhotoHeaderBackdrop({
     super.key,
@@ -37,14 +38,16 @@ class PhotoHeaderBackdrop extends StatelessWidget {
             left: 0,
             right: 0,
             height: backdropHeight,
-            child: useCenteredFade
-                ? CenteredPortraitBackdrop(imageUrl: url)
-                : CachedNetworkImage(
-                    imageUrl: url,
-                    fit: BoxFit.cover,
-                    alignment: Alignment.topCenter,
-                    errorWidget: (_, _, _) => const SizedBox.shrink(),
-                  ),
+            child: ScrollParallax(
+              child: useCenteredFade
+                  ? CenteredPortraitBackdrop(imageUrl: url)
+                  : CachedNetworkImage(
+                      imageUrl: url,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      errorWidget: (_, _, _) => const SizedBox.shrink(),
+                    ),
+            ),
           ),
         Positioned(
           left: 0,

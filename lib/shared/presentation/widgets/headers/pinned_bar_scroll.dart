@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/tokens/motion.dart';
 
 /// A [CustomScrollView] with a bar that fades in at the top once the content's
 /// own header buttons have scrolled away, and stays there.
@@ -56,7 +57,8 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
             ignoring: !visible,
             child: AnimatedOpacity(
               opacity: visible ? 1 : 0,
-              duration: const Duration(milliseconds: 150),
+              duration: Motion.reduced(context) ? Duration.zero : Motion.short,
+              curve: Motion.standard,
               child: bar,
             ),
           ),

@@ -25,7 +25,7 @@ class HomeFeedViewBody extends StatelessWidget {
 
   FeedFetchers get _fetchers => fetchers ?? getIt<FeedFetchers>();
 
-  void _openDetails(BuildContext context, CardDisplayModel item) {
+  void _openDetails(BuildContext context, CardDisplayModel item, String heroTag) {
     final routeName = item.contentType == ContentType.movies
         ? RouteName.movieDetail
         : RouteName.tvDetail;
@@ -33,7 +33,7 @@ class HomeFeedViewBody extends StatelessWidget {
     context.pushNamed(
       routeName,
       pathParameters: {'id': item.id.toString()},
-      extra: item.toNavigationData(),
+      extra: item.toNavigationData(heroTag: heroTag),
     );
   }
 
@@ -73,7 +73,7 @@ class HomeFeedViewBody extends StatelessWidget {
               title: 'For you',
               fetchers: f,
               filters: const DiscoverFilters(),
-              onItemTap: (item) => _openDetails(context, item),
+              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: (kind) => _openSeeAll(
                 context,
                 SeeAllArgs.discover(kind: kind, title: 'For you'),
@@ -88,7 +88,7 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.movies,
               endPoint: FeedEndpoint.movieUpcoming,
               fetchers: f,
-              onItemTap: (item) => _openDetails(context, item),
+              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
                 const SeeAllArgs.fixed(
@@ -112,7 +112,7 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.series,
               endPoint: FeedEndpoint.seriesOnTheAir,
               fetchers: f,
-              onItemTap: (item) => _openDetails(context, item),
+              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
                 const SeeAllArgs.fixed(
@@ -131,7 +131,7 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.series,
               endPoint: FeedEndpoint.seriesAiringToday,
               fetchers: f,
-              onItemTap: (item) => _openDetails(context, item),
+              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
                 const SeeAllArgs.fixed(
@@ -150,7 +150,7 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.movies,
               endPoint: FeedEndpoint.movieNowPlaying,
               fetchers: f,
-              onItemTap: (item) => _openDetails(context, item),
+              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
                 const SeeAllArgs.fixed(
@@ -169,7 +169,7 @@ class HomeFeedViewBody extends StatelessWidget {
               title: 'All-time favorites',
               fetchers: f,
               filters: const DiscoverFilters(sort: DiscoverSort.rating),
-              onItemTap: (item) => _openDetails(context, item),
+              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: (kind) => _openSeeAll(
                 context,
                 SeeAllArgs.discover(

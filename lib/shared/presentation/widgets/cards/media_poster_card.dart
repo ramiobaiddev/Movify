@@ -16,12 +16,16 @@ class MediaPosterCard extends StatelessWidget {
     required this.item,
     required this.onTap,
     this.width = PosterRowMetrics.posterWidth,
+    this.heroTag,
   });
 
   final CardDisplayModel item;
   final VoidCallback onTap;
   /// Null lets the card fill its parent (grids).
   final double? width;
+
+  /// Lets the poster fly into the Details header. Must be unique on screen.
+  final String? heroTag;
 
   @override
   Widget build(BuildContext context) => PosterCard(
@@ -35,5 +39,7 @@ class MediaPosterCard extends StatelessWidget {
       size: PosterRowMetrics.heartSize,
     ),
     onTap: onTap,
+    enableHero: heroTag != null,
+    heroTag: heroTag,
   );
 }

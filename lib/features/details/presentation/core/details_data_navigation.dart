@@ -10,12 +10,16 @@ sealed class DetailsNavigationData {
   final String? backdropImage;
   final int specificId;
 
+  /// Hero tag of the poster the user tapped, when it can fly into the header.
+  final String? heroTag;
+
   const DetailsNavigationData({
     required this.tmdbId,
     required this.contentType,
     required this.posterImage,
     this.backdropImage,
     required this.specificId,
+    this.heroTag,
   });
 
   /// Short name for the pinned app bar.
@@ -37,6 +41,7 @@ class MovieNavData extends DetailsNavigationData {
     super.backdropImage,
     this.genres,
     required super.specificId,
+    super.heroTag,
   }) : super(contentType: ContentType.movies);
 
   @override
@@ -58,6 +63,7 @@ class SeriesNavData extends DetailsNavigationData {
     super.backdropImage,
     this.genres,
     required super.specificId,
+    super.heroTag,
   }) : super(contentType: ContentType.series);
 
   @override

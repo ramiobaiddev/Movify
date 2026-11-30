@@ -29,7 +29,7 @@ class HomeChipRow extends StatelessWidget {
   /// Same filters for both kinds (popularity for "For you", rating for
   /// "All-time favorites").
   final DiscoverFilters filters;
-  final ValueChanged<CardDisplayModel> onItemTap;
+  final void Function(CardDisplayModel item, String heroTag) onItemTap;
 
   /// Receives the kind currently shown, so See all opens on the same one.
   final ValueChanged<ContentType> onSeeAll;
