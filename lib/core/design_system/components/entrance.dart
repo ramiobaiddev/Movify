@@ -4,12 +4,19 @@ import 'package:movify/core/design_system/tokens/motion.dart';
 /// Fades its child in while it rises [Motion.riseOffset], once, when it is
 /// first built. Give list items their [index] to stagger them; items at or
 /// past [Motion.staggerMaxItems], and everything under reduced motion,
-/// appear at once.
+/// appear at once. With [animate] false the child appears at once too, which
+/// lets a list keep the same widget tree for items that must not replay.
 class Entrance extends StatefulWidget {
-  const Entrance({super.key, required this.child, this.index = 0});
+  const Entrance({
+    super.key,
+    required this.child,
+    this.index = 0,
+    this.animate = true,
+  });
 
   final Widget child;
   final int index;
+  final bool animate;
 
   @override
   State<Entrance> createState() => _EntranceState();
@@ -45,7 +52,10 @@ class _EntranceState extends State<Entrance>
       return;
     }
     _started = true;
-    _skip = widget.index >= Motion.staggerMaxItems || Motion.reduced(context);
+    _skip =
+        !widget.animate ||
+        widget.index >= Motion.staggerMaxItems ||
+        Motion.reduced(context);
     if (_skip) {
       _controller.value = 1;
     } else {

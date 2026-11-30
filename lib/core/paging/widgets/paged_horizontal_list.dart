@@ -9,7 +9,9 @@ import 'package:movify/core/paging/widgets/paged_error_view.dart';
 /// asks it for more when the user scrolls near the end.
 ///
 /// It only decides *where* things go; what an item or a skeleton looks like is
-/// up to the caller.
+/// up to the caller. The skeleton, error and content cross-fade, and the
+/// first items rise in with a stagger. Items that arrive later (scrolling,
+/// load-more) appear without an entrance.
 class PagedHorizontalList<T> extends StatefulWidget {
   const PagedHorizontalList({
     super.key,
@@ -50,6 +52,9 @@ class PagedHorizontalList<T> extends StatefulWidget {
 class _PagedHorizontalListState<T> extends State<PagedHorizontalList<T>> {
   final _controller = ScrollController();
 
+  /// Set after the first content frame; items built after it appear at once.
+  bool _entered = false;
+
   @override
   void initState() {
     super.initState();
@@ -76,53 +81,77 @@ class _PagedHorizontalListState<T> extends State<PagedHorizontalList<T>> {
     final cubit = context.read<PagedCubit<T>>();
     return BlocBuilder<PagedCubit<T>, PagedState<T>>(
       builder: (context, state) {
+        final Widget child;
         if (state.isFirstLoading || state.status == PagedStatus.initial) {
-          return SizedBox(
+          child = SizedBox(
+            key: const ValueKey('loading'),
             height: widget.height,
             child: widget.loadingBuilder(context),
           );
-        }
-        if (state.isFirstError) {
+        } else if (state.isFirstError) {
           final message = state.error ?? '';
-          return SizedBox(
+          child = SizedBox(
+            key: const ValueKey('error'),
             height: widget.height,
             child:
                 widget.errorBuilder?.call(context, message, cubit.refresh) ??
                 PagedErrorView(message: message, onRetry: cubit.refresh),
           );
-        }
-        if (state.isEmpty) {
-          return widget.emptyBuilder?.call(context) ?? const SizedBox.shrink();
+        } else if (state.isEmpty) {
+          child = KeyedSubtree(
+            key: const ValueKey('empty'),
+            child: widget.emptyBuilder?.call(context) ?? const SizedBox.shrink(),
+          );
+        } else {
+          if (!_entered) {
+            WidgetsBinding.instance.addPostFrameCallback((_) => _entered = true);
+          }
+          final hasTail = state.isLoadingMore || state.hasLoadMoreError;
+          child = SizedBox(
+            key: const ValueKey('content'),
+            height: widget.height,
+            child: ListView.separated(
+              controller: _controller,
+              scrollDirection: Axis.horizontal,
+              padding: widget.padding,
+              itemCount: state.items.length + (hasTail ? 1 : 0),
+              separatorBuilder: (_, _) => SizedBox(width: widget.itemGap),
+              itemBuilder: (context, index) {
+                if (index < state.items.length) {
+                  final item = widget.itemBuilder(
+                    context,
+                    state.items[index],
+                    index,
+                  );
+                  return Entrance(
+                    index: index,
+                    animate: !_entered,
+                    child: item,
+                  );
+                }
+                return state.hasLoadMoreError
+                    ? Center(
+                        child: IconButton(
+                          onPressed: cubit.retryLoadMore,
+                          icon: const Icon(Icons.refresh),
+                        ),
+                      )
+                    : const Center(
+                        child: SizedBox.square(
+                          dimension: 24,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
+                      );
+              },
+            ),
+          );
         }
 
-        final hasTail = state.isLoadingMore || state.hasLoadMoreError;
-        return SizedBox(
-          height: widget.height,
-          child: ListView.separated(
-            controller: _controller,
-            scrollDirection: Axis.horizontal,
-            padding: widget.padding,
-            itemCount: state.items.length + (hasTail ? 1 : 0),
-            separatorBuilder: (_, _) => SizedBox(width: widget.itemGap),
-            itemBuilder: (context, index) {
-              if (index < state.items.length) {
-                return widget.itemBuilder(context, state.items[index], index);
-              }
-              return state.hasLoadMoreError
-                  ? Center(
-                      child: IconButton(
-                        onPressed: cubit.retryLoadMore,
-                        icon: const Icon(Icons.refresh),
-                      ),
-                    )
-                  : const Center(
-                      child: SizedBox.square(
-                        dimension: 24,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    );
-            },
-          ),
+        return AnimatedSwitcher(
+          duration: Motion.reduced(context) ? Duration.zero : Motion.short,
+          switchInCurve: Motion.enter,
+          switchOutCurve: Motion.exit,
+          child: child,
         );
       },
     );
