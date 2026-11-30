@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_image.dart';
+import 'package:movify/core/design_system/components/press_scale.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_metadata.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_rating_badge.dart';
-import 'package:movify/core/design_system/tokens/motion.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 
@@ -16,7 +16,7 @@ import 'package:movify/core/design_system/tokens/spacing.dart';
 /// - Top-right slot for any action button (e.g. `FavoriteButton`)
 /// - Title & media type subtitle with single-line ellipsis
 /// - Press feedback scale animation
-class PosterCard extends StatefulWidget {
+class PosterCard extends StatelessWidget {
   const PosterCard({
     super.key,
     required this.imageUrl,
@@ -50,71 +50,55 @@ class PosterCard extends StatefulWidget {
   final Object? heroTag;
 
   @override
-  State<PosterCard> createState() => _PosterCardState();
-}
-
-class _PosterCardState extends State<PosterCard> {
-  bool _isPressed = false;
-
-  @override
   Widget build(BuildContext context) {
     Widget card = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         AspectRatio(
-          aspectRatio: widget.aspectRatio,
+          aspectRatio: aspectRatio,
           child: Stack(
             fit: StackFit.expand,
             children: [
               PosterImage(
-                imageUrl: widget.imageUrl,
-                borderRadius: widget.borderRadius,
-                enableHero: widget.enableHero,
-                heroTag: widget.heroTag,
+                imageUrl: imageUrl,
+                borderRadius: borderRadius,
+                enableHero: enableHero,
+                heroTag: heroTag,
               ),
-              if (widget.rating != null && widget.rating! > 0)
+              if (rating != null && rating! > 0)
                 Positioned(
                   top: Space.sm,
                   left: Space.sm,
-                  child: PosterRatingBadge(rating: widget.rating!),
+                  child: PosterRatingBadge(rating: rating!),
                 ),
-              if (widget.actionButton != null)
+              if (actionButton != null)
                 Positioned(
                   top: Space.sm,
                   right: Space.sm,
-                  child: widget.actionButton!,
+                  child: actionButton!,
                 ),
             ],
           ),
         ),
         const SizedBox(height: Space.sm),
         Flexible(
-          child: PosterMetadata(title: widget.title, subtitle: widget.subtitle),
+          child: PosterMetadata(title: title, subtitle: subtitle),
         ),
       ],
     );
 
-    if (widget.width != null) {
-      card = SizedBox(width: widget.width, child: card);
+    if (width != null) {
+      card = SizedBox(width: width, child: card);
     }
 
     return Semantics(
-      button: widget.onTap != null,
-      onTap: widget.onTap,
-      child: GestureDetector(
-        onTap: widget.onTap,
-        onLongPress: widget.onLongPress,
-        onTapDown: (_) => setState(() => _isPressed = true),
-        onTapUp: (_) => setState(() => _isPressed = false),
-        onTapCancel: () => setState(() => _isPressed = false),
-        behavior: HitTestBehavior.opaque,
-        child: AnimatedScale(
-          scale: _isPressed ? 0.96 : 1.0,
-          duration: Motion.durationFast,
-          curve: Curves.easeInOut,
-          child: card,
-        ),
+      button: onTap != null,
+      onTap: onTap,
+      child: PressScale(
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: card,
       ),
     );
   }

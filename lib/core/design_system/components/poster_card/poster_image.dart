@@ -49,7 +49,7 @@ class PosterImage extends StatelessWidget {
                 memCacheWidth: constraints.maxWidth.isFinite
                     ? (constraints.maxWidth * pixelRatio).round()
                     : null,
-                fadeInDuration: Motion.durationFast,
+                fadeInDuration: Motion.short,
                 placeholder: (context, url) => placeholder,
                 errorWidget: (context, url, error_) => error(),
               ),
