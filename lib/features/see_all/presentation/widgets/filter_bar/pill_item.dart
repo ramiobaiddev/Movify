@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
+import 'package:movify/core/design_system/tokens/motion.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 
@@ -24,8 +25,8 @@ class PillItem extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeInOut,
+        duration: Motion.resolve(context, Motion.short),
+        curve: Motion.standard,
         padding: const EdgeInsets.symmetric(
           horizontal: Space.md,
           vertical: Space.sm,

@@ -28,15 +28,17 @@ class ParticleHeartButton extends HookWidget {
     final heartColor = context.colors.surfaceError;
     final defaultColor = color ?? context.colors.textOnImage;
 
+    // Rests at 1; becoming a favorite replays 0.7 -> 1 with an overshoot.
     final scaleController = useAnimationController(
-      duration: const Duration(milliseconds: 200),
+      duration: Motion.medium,
+      initialValue: 1,
     );
     final particleController = useAnimationController(
       duration: const Duration(milliseconds: 600),
     );
     final scaleAnimation = useMemoized(
-      () => Tween<double>(begin: 1.0, end: 1.2).animate(
-        CurvedAnimation(parent: scaleController, curve: Curves.easeOut),
+      () => Tween<double>(begin: 0.7, end: 1).animate(
+        CurvedAnimation(parent: scaleController, curve: Motion.spring),
       ),
       [scaleController],
     );
@@ -44,8 +46,10 @@ class ParticleHeartButton extends HookWidget {
     final prevIsFavorited = usePrevious(isFavorited);
     useEffect(() {
       if (isFavorited && prevIsFavorited == false) {
-        scaleController.forward().then((_) => scaleController.reverse());
-        particleController.forward(from: 0);
+        if (!Motion.reduced(context)) {
+          scaleController.forward(from: 0);
+          particleController.forward(from: 0);
+        }
       }
       return null;
     }, [isFavorited]);

@@ -148,7 +148,7 @@ class _PagedHorizontalListState<T> extends State<PagedHorizontalList<T>> {
         }
 
         return AnimatedSwitcher(
-          duration: Motion.reduced(context) ? Duration.zero : Motion.short,
+          duration: Motion.resolve(context, Motion.short),
           switchInCurve: Motion.enter,
           switchOutCurve: Motion.exit,
           child: child,

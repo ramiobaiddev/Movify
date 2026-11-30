@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
@@ -127,6 +128,21 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Change'), findsOneWidget);
+  });
+
+  testWidgets('the label cross-fades instead of jumping', (tester) async {
+    await pump(tester);
+
+    await tester.tap(find.text('Remind me'));
+    await tester.pump();
+    await tester.pump(Motion.quick);
+
+    expect(find.text('Remind me'), findsOneWidget);
+    expect(find.text('Reminder on'), findsOneWidget);
+
+    await tester.pumpAndSettle();
+    expect(find.text('Remind me'), findsNothing);
+    expect(find.text('Reminder on'), findsOneWidget);
   });
 
   testWidgets('tapping again removes it', (tester) async {

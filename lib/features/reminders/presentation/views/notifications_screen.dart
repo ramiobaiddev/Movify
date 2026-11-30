@@ -69,9 +69,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
             ),
             Expanded(
-              child: _announcements
-                  ? const AnnouncementsTab()
-                  : const ReleasesTab(),
+              child: AnimatedSwitcher(
+                duration: Motion.resolve(context, Motion.short),
+                switchInCurve: Motion.enter,
+                switchOutCurve: Motion.exit,
+                child: _announcements
+                    ? const AnnouncementsTab(key: ValueKey('announcements'))
+                    : const ReleasesTab(key: ValueKey('releases')),
+              ),
             ),
           ],
         ),

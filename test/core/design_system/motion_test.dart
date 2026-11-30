@@ -22,6 +22,39 @@ void main() {
     });
   });
 
+  group('Motion.resolve', () {
+    testWidgets('is the duration, or zero under reduced motion', (
+      tester,
+    ) async {
+      late Duration normal;
+      late Duration reduced;
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) {
+              normal = Motion.resolve(context, Motion.short);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) {
+              reduced = Motion.resolve(context, Motion.short);
+              return const SizedBox();
+            },
+          ),
+          reduced: true,
+        ),
+      );
+
+      expect(normal, Motion.short);
+      expect(reduced, Duration.zero);
+    });
+  });
+
   group('PressScale', () {
     testWidgets('scales down while pressed and back on release', (
       tester,

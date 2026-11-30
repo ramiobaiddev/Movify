@@ -92,22 +92,47 @@ class _ReminderSectionState extends State<ReminderSection> {
               child: FilledButton.icon(
                 onPressed: () => _toggle(isSet),
                 style: FilledButton.styleFrom(
+                  animationDuration: Motion.resolve(context, Motion.short),
                   backgroundColor: isSet
                       ? colors.surfaceReminderButton
                       : colors.buttonPrimary,
                 ),
-                icon: Icon(
-                  isSet
-                      ? Icons.check_rounded
-                      : Icons.notifications_none_rounded,
+                icon: AnimatedSwitcher(
+                  duration: Motion.resolve(context, Motion.short),
+                  child: Icon(
+                    isSet
+                        ? Icons.check_rounded
+                        : Icons.notifications_none_rounded,
+                    key: ValueKey(isSet),
+                  ),
                 ),
-                label: Text(isSet ? 'Reminder on' : 'Remind me'),
+                label: AnimatedSwitcher(
+                  duration: Motion.resolve(context, Motion.short),
+                  child: Text(
+                    isSet ? 'Reminder on' : 'Remind me',
+                    key: ValueKey(isSet),
+                  ),
+                ),
               ),
             ),
-            if (isSet) ...[
-              const SizedBox(height: Space.sm),
-              ReminderNote(reminder: widget.reminder, prefs: state.prefs),
-            ],
+            AnimatedSize(
+              duration: Motion.resolve(context, Motion.medium),
+              curve: Motion.standard,
+              alignment: Alignment.topCenter,
+              child: AnimatedSwitcher(
+                duration: Motion.resolve(context, Motion.short),
+                child: isSet
+                    ? Padding(
+                        key: const ValueKey('note'),
+                        padding: const EdgeInsets.only(top: Space.sm),
+                        child: ReminderNote(
+                          reminder: widget.reminder,
+                          prefs: state.prefs,
+                        ),
+                      )
+                    : const SizedBox(key: ValueKey('none'), width: double.infinity),
+              ),
+            ),
           ],
         );
       },

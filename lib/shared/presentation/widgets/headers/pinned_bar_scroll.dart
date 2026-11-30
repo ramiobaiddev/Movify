@@ -57,7 +57,7 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
             ignoring: !visible,
             child: AnimatedOpacity(
               opacity: visible ? 1 : 0,
-              duration: Motion.reduced(context) ? Duration.zero : Motion.short,
+              duration: Motion.resolve(context, Motion.short),
               curve: Motion.standard,
               child: bar,
             ),

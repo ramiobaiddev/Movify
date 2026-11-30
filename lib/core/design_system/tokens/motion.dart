@@ -37,5 +37,9 @@ abstract final class Motion {
   static bool reduced(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context);
 
+  /// [duration], or zero when the system asks for reduced motion.
+  static Duration resolve(BuildContext context, Duration duration) =>
+      reduced(context) ? Duration.zero : duration;
+
   static Duration staggerDelay(int index) => staggerStep * index;
 }
