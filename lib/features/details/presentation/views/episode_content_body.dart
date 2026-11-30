@@ -3,29 +3,32 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
 import 'package:movify/features/details/presentation/widgets/common/cast_row.dart';
+import 'package:movify/features/details/presentation/widgets/episodes/episode_breadcrumb.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episode_facts.dart';
-import 'package:movify/features/details/presentation/widgets/episodes/episode_series_link.dart';
 import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Title, facts, overview and guest stars of one episode.
-class EpisodeViewBody extends StatelessWidget {
-  const EpisodeViewBody({
+class EpisodeContentBody extends StatelessWidget {
+  const EpisodeContentBody({
     super.key,
     required this.episode,
     required this.seriesTitle,
+    required this.seasonTitle,
     required this.onSeries,
+    required this.onSeason,
   });
 
   final EpisodeItem episode;
   final String? seriesTitle;
+  final String seasonTitle;
   final VoidCallback onSeries;
+  final VoidCallback onSeason;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
-    final series = seriesTitle;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,13 +37,14 @@ class EpisodeViewBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (series != null && series.isNotEmpty)
-                EpisodeSeriesLink(title: series, onTap: onSeries),
-              const SizedBox(height: Space.xsm),
-              Text(
-                episode.name,
-                style: text.headlineLarge?.copyWith(color: colors.textPrimary),
+              EpisodeBreadcrumb(
+                seriesTitle: seriesTitle,
+                seasonTitle: seasonTitle,
+                onSeries: onSeries,
+                onSeason: onSeason,
               ),
+              const SizedBox(height: Space.xsm),
+              Text(episode.name, style: text.titleLarge),
               const SizedBox(height: Space.xsm),
               EpisodeFacts(episode: episode),
               if (episode.overview.isNotEmpty) ...[

@@ -7,9 +7,9 @@ import 'package:movify/features/details/presentation/core/details_data_navigatio
 import 'package:movify/features/details/presentation/core/mappers/favorite_mappers.dart';
 import 'package:movify/features/details/presentation/widgets/season/season_tabs_bloc_builder.dart';
 import 'package:movify/features/details/presentation/widgets/shared/custom_notifiacation_listener.dart';
-import 'package:movify/shared/presentation/widgets/headers/custom_tab_bar.dart';
 import 'package:movify/features/details/presentation/widgets/shared/details_sliver_app_bar.dart';
 import 'package:movify/features/details/presentation/widgets/shared/stacked_details_background.dart';
+import 'package:movify/shared/presentation/widgets/headers/custom_tab_bar.dart';
 
 class SeasonViewBody extends HookWidget {
   const SeasonViewBody({super.key});

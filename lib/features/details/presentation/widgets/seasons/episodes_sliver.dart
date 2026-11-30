@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
+import 'package:movify/features/details/presentation/widgets/seasons/episode_tile.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/show_all_button.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
-import 'package:movify/features/details/presentation/widgets/seasons/episode_tile.dart';
-import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
+import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Episodes of a season as slivers, newest first by default, with a sort
 /// toggle. Shows the first few and a "Show all episodes" button until

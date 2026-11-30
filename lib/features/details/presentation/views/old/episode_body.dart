@@ -7,11 +7,11 @@ import 'package:movify/features/details/presentation/core/mappers/favorite_mappe
 import 'package:movify/features/details/presentation/widgets/episode/episode_info_section.dart';
 import 'package:movify/features/details/presentation/widgets/episode/episode_tab_bar_body.dart';
 import 'package:movify/features/details/presentation/widgets/shared/custom_notifiacation_listener.dart';
-import 'package:movify/shared/presentation/widgets/headers/custom_tab_bar.dart';
 import 'package:movify/features/details/presentation/widgets/shared/details_sliver_app_bar.dart';
 import 'package:movify/features/home/presentation/widgets/opcaity_details_image.dart';
 import 'package:movify/hooks/ui/use_tab_controller_animation.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/widgets/headers/custom_tab_bar.dart';
 import 'package:movify/shared/presentation/widgets/layout/keep_alive_wrapper.dart';
 
 class EpisodeBody extends HookWidget {

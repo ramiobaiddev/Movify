@@ -67,7 +67,7 @@ void main() {
     expect(state.query, 'bat');
     expect(state.tab, SearchTab.moviesAndSeries);
     expect(state.mediaList, isNotNull);
-    verify(() => search.searchMulti(query: 'bat', page: 1)).called(1);
+    verify(() => search.searchMulti(query: 'bat')).called(1);
   });
 
   test('changing tab right after typing searches the typed text', () async {
@@ -80,7 +80,7 @@ void main() {
     final state = cubit.state as SearchActive;
     expect(state.query, 'batm');
     expect(state.tab, SearchTab.movies);
-    verify(() => search.searchMovies(query: 'batm', page: 1)).called(1);
+    verify(() => search.searchMovies(query: 'batm')).called(1);
   });
 
   test('every search gets a new revision and a new list', () async {

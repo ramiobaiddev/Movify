@@ -6,14 +6,14 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/data/reminder_payload.dart';
 import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
-import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
-import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
-import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
+import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/reminder_planner.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 
 Reminder _reminder(
@@ -130,7 +130,7 @@ void main() {
 
     test('moves into the previous month and respects the time of day', () {
       final slots = planSlots(
-        reminders: [_reminder(1, DateTime(2026, 12, 1))],
+        reminders: [_reminder(1, DateTime(2026, 12))],
         prefs: prefs.copyWith(
           remindWhen: RemindWhen.dayBefore,
           hour: 20,
@@ -146,7 +146,7 @@ void main() {
       final slots = planSlots(
         reminders: [
           _reminder(1, DateTime(2026, 11, 29)),
-          _reminder(2, DateTime(2026, 11, 1)),
+          _reminder(2, DateTime(2026, 11)),
         ],
         prefs: prefs,
         now: DateTime(2026, 11, 29, 9),
@@ -171,7 +171,13 @@ void main() {
     test('keys tell a title from each of its episodes', () {
       final movie = _reminder(1, now);
       final series = _reminder(1, now, type: ContentType.series);
-      final ep = _reminder(1, now, type: ContentType.series, season: 2, episode: 5);
+      final ep = _reminder(
+        1,
+        now,
+        type: ContentType.series,
+        season: 2,
+        episode: 5,
+      );
 
       expect({movie.key, series.key, ep.key}, hasLength(3));
       expect(ep.label, 'Title 1 S2 E5');
@@ -336,13 +342,16 @@ void main() {
       expect(notifier.scheduled!.single.fireAt, DateTime(2026, 12, 5, 20));
     });
 
-    test('turning reminders off cancels the schedule but keeps the list', () async {
-      await cubit.save(_reminder(1, DateTime(2026, 12, 5)));
-      await cubit.savePrefs(const NotificationPrefs(remindersEnabled: false));
+    test(
+      'turning reminders off cancels the schedule but keeps the list',
+      () async {
+        await cubit.save(_reminder(1, DateTime(2026, 12, 5)));
+        await cubit.savePrefs(const NotificationPrefs(remindersEnabled: false));
 
-      expect(notifier.cancelled, 1);
-      expect(cubit.state.reminders, hasLength(1));
-    });
+        expect(notifier.cancelled, 1);
+        expect(cubit.state.reminders, hasLength(1));
+      },
+    );
 
     test('load repairs the schedule from what is saved', () async {
       await cubit.save(_reminder(1, DateTime(2026, 12, 5)));
@@ -362,7 +371,9 @@ void main() {
     test('only an announcements change touches the topic', () async {
       await cubit.load();
       await cubit.savePrefs(const NotificationPrefs(hour: 20));
-      await cubit.savePrefs(const NotificationPrefs(announcementsEnabled: false));
+      await cubit.savePrefs(
+        const NotificationPrefs(announcementsEnabled: false),
+      );
 
       expect(topic.calls, [true, false]);
     });

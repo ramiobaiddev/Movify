@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
-import 'package:movify/core/utils/extensions/nullable_string_extension.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/core/episode_position.dart';
 import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/season_cubit/season_state.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
-import 'package:movify/features/details/presentation/views/episode_view_body.dart';
+import 'package:movify/features/details/presentation/views/episode_content_body.dart';
 import 'package:movify/features/details/presentation/widgets/common/centered_status.dart';
 import 'package:movify/features/details/presentation/widgets/common/content_error.dart';
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
@@ -58,12 +57,9 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
         final current = position.current;
         final nav = current == null ? data : data.forEpisode(current);
 
-        final fallbackImage =
-            data.backdropImage.nonEmptyOrNull ?? data.seriesPosterPath;
-        final headerImage =
-            current?.stillPath.nonEmptyOrNull ??
-            data.posterImage.nonEmptyOrNull ??
-            fallbackImage;
+        final seasonTitle = state is SeasonLoaded
+            ? state.content.title
+            : 'Season ${data.seasonNumber}';
 
         return Scaffold(
           backgroundColor: context.colors.surfacePrimary,
@@ -73,7 +69,7 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
                   episodes: episodes,
                   current: current,
                   position: position,
-                  fallbackStillPath: fallbackImage,
+                  fallbackStillPath: data.fallbackStillPath,
                   onSelect: (episode) =>
                       setState(() => _number = episode.number),
                 ),
@@ -86,27 +82,34 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
               SliverToBoxAdapter(
                 child: EpisodeHeader(
                   data: nav,
-                  imagePath: headerImage,
+                  imagePath: data.headerImageFor(current),
                 ),
               ),
               SliverToBoxAdapter(
                 child: current != null
-                    ? EpisodeViewBody(
+                    ? EpisodeContentBody(
                         episode: current,
                         seriesTitle: data.seriesTitle,
+                        seasonTitle: seasonTitle,
                         onSeries: () => context.openSeries(data),
-                      )
-                    : state is SeasonError
-                    ? ContentError(
-                        message: state.message,
-                        onRetry: () => context.read<SeasonCubit>().load(
-                          data.tmdbId,
-                          data.seasonNumber,
+                        onSeason: () => context.openEpisodeSeason(
+                          data,
+                          seasonName: seasonTitle,
                         ),
                       )
-                    : state is SeasonLoaded
-                    ? const CenteredStatus(child: Text('Episode not available'))
-                    : const CenteredStatus(),
+                    : switch (state) {
+                        SeasonError(:final message) => ContentError(
+                          message: message,
+                          onRetry: () => context.read<SeasonCubit>().load(
+                            data.tmdbId,
+                            data.seasonNumber,
+                          ),
+                        ),
+                        SeasonLoaded() => const CenteredStatus(
+                          child: Text('Episode not available'),
+                        ),
+                        _ => const CenteredStatus(),
+                      },
               ),
             ],
           ),

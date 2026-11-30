@@ -3,14 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
-import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
-import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
-import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
+import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
 
@@ -31,7 +31,6 @@ class _MemoryRepo implements ReminderRepo {
   Future<NotificationPrefs> getPrefs() async => prefs;
 
   @override
-
   final dismissed = <String>{};
   FavoriteSyncState? syncState;
 
@@ -48,7 +47,8 @@ class _MemoryRepo implements ReminderRepo {
   Future<FavoriteSyncState?> getSyncState() async => syncState;
 
   @override
-  Future<void> saveSyncState(FavoriteSyncState state) async => syncState = state;
+  Future<void> saveSyncState(FavoriteSyncState state) async =>
+      syncState = state;
 
   @override
   Future<void> savePrefs(NotificationPrefs prefs) async => this.prefs = prefs;
@@ -122,7 +122,10 @@ void main() {
 
     expect(repo.items.keys, [_reminder.key]);
     expect(find.text('Reminder on'), findsOneWidget);
-    expect(find.textContaining("We'll notify you on Nov 25 at"), findsOneWidget);
+    expect(
+      find.textContaining("We'll notify you on Nov 25 at"),
+      findsOneWidget,
+    );
     expect(find.text('Change'), findsOneWidget);
   });
 
@@ -175,7 +178,7 @@ void main() {
         contentType: ContentType.movies,
         title: _reminder.title,
         posterPath: '/p.jpg',
-        releaseDate: DateTime(2099, 11, 1),
+        releaseDate: DateTime(2099, 11),
       ),
     );
 

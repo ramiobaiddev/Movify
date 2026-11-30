@@ -4,8 +4,8 @@ import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/features/people/domain/entities/person_details.dart';
 import 'package:movify/features/people/presentation/widgets/person_header.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';
-import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_list_tile.dart';
+import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
   theme: MovifyTheme.dark(),

@@ -2,6 +2,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -13,6 +14,7 @@ import 'package:movify/core/network/api/services/api_service.dart';
 import 'package:movify/core/network/client/dio_client.dart';
 import 'package:movify/core/network/client/dio_factory.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
+import 'package:movify/core/notification/notification_service.dart';
 import 'package:movify/core/notification/settings/data/repos/notification_settings_repo_impl.dart';
 import 'package:movify/core/notification/settings/domain/repos/notification_settings_repo.dart';
 import 'package:movify/core/notification/settings/domain/usecases/check_notification_permanently_denied_usecase.dart';
@@ -24,7 +26,6 @@ import 'package:movify/core/routing/app_router.dart';
 import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/core/services/app_update_service.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:movify/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:movify/features/auth/data/data_sources/local/auth_local_data_source_impl.dart';
 import 'package:movify/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
@@ -56,10 +57,10 @@ import 'package:movify/features/details/domain/use_cases/tv/fetch_series_season_
 import 'package:movify/features/details/domain/use_cases/tv/fetch_similar_series_use_case.dart';
 import 'package:movify/features/details/domain/use_cases/tv/fetch_tv_show_details_use_case.dart';
 import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
-import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_details_cubit/fetch_details_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_series_season_details_cubit/fetch_series_season_details_cubit.dart';
+import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
 import 'package:movify/features/details/presentation/feeds/related_fetchers.dart';
 import 'package:movify/features/discover/data/data_sources/remote_discover_data_source.dart';
 import 'package:movify/features/discover/data/data_sources/remote_discover_data_source_impl.dart';
@@ -71,24 +72,6 @@ import 'package:movify/features/discover/domain/use_cases/fetch_series_by_genre_
 import 'package:movify/features/discover/domain/use_cases/fetch_series_by_keywords_use_case.dart';
 import 'package:movify/features/discover/presentation/cubits/fetch_items_by_keywords_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:movify/core/notification/notification_service.dart';
-import 'package:movify/features/recently_viewed/data/viewing_history_repo_impl.dart';
-import 'package:movify/features/reminders/data/announcement_repo_impl.dart';
-import 'package:movify/features/reminders/data/fcm_announcement_topic.dart';
-import 'package:movify/features/reminders/data/local_reminder_notifier.dart';
-import 'package:movify/features/reminders/data/tmdb_upcoming_episode_source.dart';
-import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
-import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
-import 'package:movify/features/reminders/domain/announcement_topic.dart';
-import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
-import 'package:movify/features/reminders/domain/reminder_notifier.dart';
-import 'package:movify/features/reminders/domain/repo/announcement_repo.dart';
-import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
-import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
-import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
-import 'package:movify/features/recently_viewed/domain/repo/viewing_history_repo.dart';
-import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source_impl.dart';
 import 'package:movify/features/favorite/data/data_sources/remote/remote_favorite_data_source.dart';
 import 'package:movify/features/favorite/data/data_sources/remote/remote_favorite_data_source_impl.dart';
@@ -116,6 +99,22 @@ import 'package:movify/features/people/domain/repo/people_repo.dart';
 import 'package:movify/features/people/domain/use_cases/get_person_details_use_case.dart';
 import 'package:movify/features/people/domain/use_cases/get_popular_people_use_case.dart';
 import 'package:movify/features/people/presentation/cubits/person_details_cubit.dart';
+import 'package:movify/features/recently_viewed/data/viewing_history_repo_impl.dart';
+import 'package:movify/features/recently_viewed/domain/repo/viewing_history_repo.dart';
+import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
+import 'package:movify/features/reminders/data/announcement_repo_impl.dart';
+import 'package:movify/features/reminders/data/fcm_announcement_topic.dart';
+import 'package:movify/features/reminders/data/local_reminder_notifier.dart';
+import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
+import 'package:movify/features/reminders/data/tmdb_upcoming_episode_source.dart';
+import 'package:movify/features/reminders/domain/announcement_topic.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
+import 'package:movify/features/reminders/domain/reminder_notifier.dart';
+import 'package:movify/features/reminders/domain/repo/announcement_repo.dart';
+import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
+import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
+import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/search/data/data_sources/local/local_search_history_data_source.dart';
 import 'package:movify/features/search/data/data_sources/local/local_search_history_data_source_impl.dart';
 import 'package:movify/features/search/data/data_sources/remote/remote_search_data_source.dart';
@@ -145,6 +144,7 @@ import 'package:movify/shared/domain/use_cases/discover_media_use_case.dart';
 import 'package:movify/shared/domain/use_cases/get_movie_feed_use_case.dart';
 import 'package:movify/shared/domain/use_cases/get_series_feed_use_case.dart';
 import 'package:movify/shared/domain/use_cases/get_trending_use_case.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -219,9 +219,7 @@ void _registerExternalDependencies() {
     );
   }
   if (!getIt.isRegistered<AppReviewService>()) {
-    getIt.registerLazySingleton<AppReviewService>(
-      () => AppReviewServiceImpl(),
-    );
+    getIt.registerLazySingleton<AppReviewService>(() => AppReviewServiceImpl());
   }
   if (!getIt.isRegistered<AppUpdateService>()) {
     getIt.registerLazySingleton<AppUpdateService>(

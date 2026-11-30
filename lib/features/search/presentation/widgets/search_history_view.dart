@@ -21,7 +21,7 @@ class SearchHistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: Motion.durationSlow,
+    duration: Motion.long,
     switchInCurve: Curves.easeOut,
     switchOutCurve: Curves.easeIn,
     transitionBuilder: (child, animation) => FadeTransition(

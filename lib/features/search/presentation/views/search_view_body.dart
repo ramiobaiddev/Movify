@@ -16,7 +16,7 @@ class SearchViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocBuilder<SearchCubit, SearchState>(
     builder: (context, state) => AnimatedSwitcher(
-      duration: Motion.durationFast,
+      duration: Motion.long,
       switchInCurve: Curves.easeOut,
       switchOutCurve: Curves.easeIn,
       child: switch (state) {

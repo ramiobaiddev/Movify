@@ -47,8 +47,10 @@ extension DetailsLinks on BuildContext {
       episodeNumber: episode.episodeNumber,
       rating: episode.rating,
       posterImage: series.backdropPath ?? series.posterPath ?? '',
+      backdropImage: series.backdropPath,
       seriesPosterPath: series.posterPath,
       seriesTitle: series.title,
+      seasons: series.seasons,
       specificId: episode.id,
     ),
   );
@@ -60,7 +62,7 @@ extension DetailsLinks on BuildContext {
         extra: SeasonNavData.fromItem(
           season,
           tmdbId: from.tmdbId,
-          seriesPosterPath: from.posterImage,
+          seriesPosterPath: from.seriesPosterPath ?? from.posterImage,
           backdropPath: from.backdropImage,
           seasons: from.seasons,
           seriesTitle: from.seriesTitle,
@@ -79,9 +81,31 @@ extension DetailsLinks on BuildContext {
               episode.stillPath.nonEmptyOrNull ??
               season.backdropImage.nonEmptyOrNull ??
               season.posterImage,
-          seriesPosterPath: season.posterImage,
+          backdropImage: season.backdropImage,
+          seriesPosterPath: season.seriesPosterPath ?? season.posterImage,
           seriesTitle: season.seriesTitle,
+          seasonPosterPath: season.posterImage,
+          seasons: season.seasons,
           specificId: episode.id,
+        ),
+      );
+
+  void openEpisodeSeason(EpisodeNavData episode, {String? seasonName}) =>
+      pushNamed(
+        RouteName.season,
+        extra: SeasonNavData(
+          tmdbId: episode.tmdbId,
+          seasonNumber: episode.seasonNumber,
+          seasonName: seasonName ?? 'Season ${episode.seasonNumber}',
+          seasons: episode.seasons,
+          seriesTitle: episode.seriesTitle,
+          seriesPosterPath: episode.seriesPosterPath,
+          posterImage:
+              episode.seasonPosterPath.nonEmptyOrNull ??
+              episode.seriesPosterPath.nonEmptyOrNull ??
+              episode.posterImage,
+          backdropImage: episode.backdropImage,
+          specificId: episode.tmdbId,
         ),
       );
 

@@ -27,7 +27,9 @@ class AppUpdateServiceImpl implements AppUpdateService {
   }) async {
     // In-App Update API is strictly Google Play on Android devices
     if (kIsWeb || !Platform.isAndroid) {
-      debugPrint('ℹ️ [AppUpdateService] In-app updates only supported on Android.');
+      debugPrint(
+        'ℹ️ [AppUpdateService] In-app updates only supported on Android.',
+      );
       return;
     }
 
@@ -42,7 +44,9 @@ class AppUpdateServiceImpl implements AppUpdateService {
       );
 
       if (updateInfo.installStatus == InstallStatus.downloaded) {
-        debugPrint('✅ [AppUpdateService] Update already downloaded. Prompting to complete...');
+        debugPrint(
+          '✅ [AppUpdateService] Update already downloaded. Prompting to complete...',
+        );
         if (onFlexibleUpdateDownloaded != null) {
           onFlexibleUpdateDownloaded();
         } else {
@@ -51,8 +55,8 @@ class AppUpdateServiceImpl implements AppUpdateService {
         return;
       }
 
-      final isAvailable = updateInfo.updateAvailability ==
-              UpdateAvailability.updateAvailable ||
+      final isAvailable =
+          updateInfo.updateAvailability == UpdateAvailability.updateAvailable ||
           updateInfo.updateAvailability ==
               UpdateAvailability.developerTriggeredUpdateInProgress;
 
@@ -63,7 +67,9 @@ class AppUpdateServiceImpl implements AppUpdateService {
         } else if (updateInfo.flexibleUpdateAllowed) {
           debugPrint('🚀 [AppUpdateService] Starting Flexible update flow...');
           final result = await InAppUpdate.startFlexibleUpdate();
-          debugPrint('📦 [AppUpdateService] Flexible update download result: $result');
+          debugPrint(
+            '📦 [AppUpdateService] Flexible update download result: $result',
+          );
 
           if (result == AppUpdateResult.success) {
             debugPrint('✅ [AppUpdateService] Flexible update downloaded.');
@@ -76,12 +82,16 @@ class AppUpdateServiceImpl implements AppUpdateService {
           }
         } else if (updateInfo.immediateUpdateAllowed) {
           // Fallback to immediate if flexible is not allowed
-          debugPrint('🚀 [AppUpdateService] Flexible not allowed, falling back to Immediate...');
+          debugPrint(
+            '🚀 [AppUpdateService] Flexible not allowed, falling back to Immediate...',
+          );
           await InAppUpdate.performImmediateUpdate();
         }
       }
     } catch (e, st) {
-      debugPrint('⚠️ [AppUpdateService] In-app update check failed or not available: $e');
+      debugPrint(
+        '⚠️ [AppUpdateService] In-app update check failed or not available: $e',
+      );
       if (kDebugMode) {
         debugPrint('$st');
       }
@@ -90,7 +100,9 @@ class AppUpdateServiceImpl implements AppUpdateService {
 
   @override
   Future<void> completeFlexibleUpdate() async {
-    if (kIsWeb || !Platform.isAndroid) return;
+    if (kIsWeb || !Platform.isAndroid) {
+      return;
+    }
 
     try {
       debugPrint('🔄 [AppUpdateService] Completing flexible update...');

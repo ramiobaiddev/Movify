@@ -7,13 +7,13 @@ import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/core/season_neighbours.dart';
 import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/season_cubit/season_state.dart';
+import 'package:movify/features/details/presentation/views/season_view_body.dart';
 import 'package:movify/features/details/presentation/widgets/common/content_error.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_header.dart';
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/season_bar.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/season_loading.dart';
-import 'package:movify/features/details/presentation/views/season_view_body.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
 
 /// One season of a series: header, story, cast, information, episodes, videos.

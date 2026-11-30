@@ -1,4 +1,5 @@
 import 'package:movify/core/utils/enums/content_type.dart';
+import 'package:movify/core/utils/extensions/nullable_string_extension.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
 
@@ -72,6 +73,7 @@ class SeasonNavData extends DetailsNavigationData {
   /// Every season of the series, for the previous / next bar.
   final List<SeasonItem> seasons;
   final String? seriesTitle;
+  final String? seriesPosterPath;
 
   const SeasonNavData({
     required super.tmdbId,
@@ -81,6 +83,7 @@ class SeasonNavData extends DetailsNavigationData {
     this.date,
     this.seasons = const [],
     this.seriesTitle,
+    this.seriesPosterPath,
     required super.posterImage,
     super.backdropImage,
     required super.specificId,
@@ -104,6 +107,7 @@ class SeasonNavData extends DetailsNavigationData {
     date: season.airDate,
     seasons: seasons,
     seriesTitle: seriesTitle,
+    seriesPosterPath: seriesPosterPath,
     posterImage: season.posterPath ?? seriesPosterPath ?? '',
     backdropImage: backdropPath,
     specificId: season.id,
@@ -117,6 +121,8 @@ class EpisodeNavData extends DetailsNavigationData {
   final double? rating;
   final String? seriesPosterPath;
   final String? seriesTitle;
+  final String? seasonPosterPath;
+  final List<SeasonItem> seasons;
 
   const EpisodeNavData({
     required super.tmdbId,
@@ -126,6 +132,8 @@ class EpisodeNavData extends DetailsNavigationData {
     this.rating,
     this.seriesPosterPath,
     this.seriesTitle,
+    this.seasonPosterPath,
+    this.seasons = const [],
     required super.posterImage,
     super.backdropImage,
     required super.specificId,
@@ -133,6 +141,16 @@ class EpisodeNavData extends DetailsNavigationData {
 
   @override
   String get barTitle => 'Episode $episodeNumber';
+
+  /// Backdrop or series poster used when an episode has no still of its own.
+  String? get fallbackStillPath =>
+      backdropImage.nonEmptyOrNull ?? seriesPosterPath.nonEmptyOrNull;
+
+  /// Best available header still for [current] (falling back to navigation data).
+  String? headerImageFor(EpisodeItem? current) =>
+      current?.stillPath.nonEmptyOrNull ??
+      posterImage.nonEmptyOrNull ??
+      fallbackStillPath;
 
   /// The same series and season, pointed at [episode].
   EpisodeNavData forEpisode(EpisodeItem episode) => EpisodeNavData(
@@ -143,6 +161,8 @@ class EpisodeNavData extends DetailsNavigationData {
     rating: episode.rating,
     seriesPosterPath: seriesPosterPath,
     seriesTitle: seriesTitle,
+    seasonPosterPath: seasonPosterPath,
+    seasons: seasons,
     posterImage: episode.stillPath ?? posterImage,
     backdropImage: backdropImage,
     specificId: episode.id,

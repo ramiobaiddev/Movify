@@ -93,7 +93,9 @@ void main() {
         // Wait for initial constructor events to settle
         await Future.delayed(Duration.zero);
         // Simulate user successfully logging in explicitly
-        sessionStreamController.add(SessionAuthenticated(user: testUser, isExplicitSignIn: true));
+        sessionStreamController.add(
+          SessionAuthenticated(user: testUser, isExplicitSignIn: true),
+        );
       },
       skip: 1, // Skips the async Loaded from the initial guest state
       expect: () => [isA<FavoriteLoading>(), isA<FavoriteLoaded>()],
@@ -123,7 +125,7 @@ void main() {
       skip: 1, // Skips the async Loaded from the initial auth state
       expect: () => [isA<FavoriteLoading>(), isA<FavoriteLoaded>()],
       verify: (cubit) {
-        // 1. Verify we never merged because the initial state was a hot restart, 
+        // 1. Verify we never merged because the initial state was a hot restart,
         // and sign out shouldn't merge either.
         verifyNever(() => mockMergeUseCase(any()));
 
@@ -196,24 +198,22 @@ void main() {
 
       await cubit.toggleFavorite(fav(1));
 
-      expect(
-        (cubit.state as FavoriteLoaded).items.map((f) => f.specificId),
-        [2],
-      );
+      expect((cubit.state as FavoriteLoaded).items.map((f) => f.specificId), [
+        2,
+      ]);
     });
 
     test('a failed add is undone and keeps the other items', () async {
-      when(
-        () => mockAddFavoriteUseCase(any()),
-      ).thenAnswer((_) async => Left(ServerFailure(errorMessage: 'boom')));
+      when(() => mockAddFavoriteUseCase(any())).thenAnswer(
+        (_) async => const Left(ServerFailure(errorMessage: 'boom')),
+      );
       final cubit = await loadedCubit([fav(1)]);
 
       await cubit.toggleFavorite(fav(2));
 
-      expect(
-        (cubit.state as FavoriteLoaded).items.map((f) => f.specificId),
-        [1],
-      );
+      expect((cubit.state as FavoriteLoaded).items.map((f) => f.specificId), [
+        1,
+      ]);
     });
 
     test('a failed removal puts the original back with its date', () async {
@@ -224,7 +224,9 @@ void main() {
           contentType: any(named: 'contentType'),
           userId: any(named: 'userId'),
         ),
-      ).thenAnswer((_) async => Left(ServerFailure(errorMessage: 'boom')));
+      ).thenAnswer(
+        (_) async => const Left(ServerFailure(errorMessage: 'boom')),
+      );
       final cubit = await loadedCubit([fav(1, addedAt: savedAt)]);
 
       await cubit.toggleFavorite(fav(1));

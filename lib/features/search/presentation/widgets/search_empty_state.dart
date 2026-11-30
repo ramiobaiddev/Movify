@@ -26,7 +26,7 @@ class SearchEmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(Assets.orangeTheaterIcon, width: 92, height: 92),
+            SvgPicture.asset(Assets.noSearchIcon, width: 92, height: 92),
             const SizedBox(height: Space.lg),
             Text(
               title,

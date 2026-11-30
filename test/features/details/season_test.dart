@@ -6,8 +6,8 @@ import 'package:movify/features/details/domain/value_objects/cast.dart';
 import 'package:movify/features/details/domain/value_objects/episode.dart';
 import 'package:movify/features/details/presentation/mappers/season_content_mapper.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
-import 'package:movify/features/details/presentation/widgets/seasons/episode_tile.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episodes_sheet.dart';
+import 'package:movify/features/details/presentation/widgets/seasons/episode_tile.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/episodes_sliver.dart';
 import 'package:movify/shared/presentation/widgets/navigation/sequence_nav_bar.dart';
 
@@ -115,7 +115,7 @@ void main() {
             seasonNumber: 1,
             number: 8,
             name: 'Peter',
-            airDate: DateTime(2026, 12, 1),
+            airDate: DateTime(2026, 12),
             runtime: 24,
           ),
           today: DateTime(2026, 11, 28),

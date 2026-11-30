@@ -40,4 +40,5 @@ class Assets {
   static const String rocketIcons = "assets/icons/rocket_icon.svg";
   static const String orangeTheaterIcon =
       "assets/icons/theater_icon_orange.svg";
+  static const String noSearchIcon = "assets/icons/no_search_icon.svg";
 }

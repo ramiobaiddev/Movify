@@ -28,7 +28,7 @@ class SearchResultsView extends StatelessWidget {
       const SizedBox(height: Space.x2xl),
       Expanded(
         child: AnimatedSwitcher(
-          duration: Motion.durationFast,
+          duration: Motion.long,
           switchInCurve: Curves.easeOut,
           switchOutCurve: Curves.easeIn,
           child: switch (state.tab) {

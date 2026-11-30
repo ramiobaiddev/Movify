@@ -13,8 +13,8 @@ import 'package:movify/features/details/presentation/models/related_args.dart';
 import 'package:movify/features/details/presentation/views/all_seasons_view.dart';
 import 'package:movify/features/details/presentation/views/cast_crew_view.dart';
 import 'package:movify/features/details/presentation/views/details_screen.dart';
-import 'package:movify/features/details/presentation/views/related_view.dart';
 import 'package:movify/features/details/presentation/views/episode_screen.dart';
+import 'package:movify/features/details/presentation/views/related_view.dart';
 import 'package:movify/features/details/presentation/views/reviews_view.dart';
 import 'package:movify/features/details/presentation/views/season_view.dart';
 

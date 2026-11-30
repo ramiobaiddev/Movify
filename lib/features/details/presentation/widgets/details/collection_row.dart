@@ -5,11 +5,11 @@ import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_states.dart';
 import 'package:movify/features/details/presentation/extensions/part_extension.dart';
-import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';
 import 'package:movify/shared/presentation/extensions/open_media_details.dart';
-import 'package:movify/shared/presentation/widgets/layout/keep_alive_wrapper.dart';
 import 'package:movify/shared/presentation/widgets/cards/media_poster_card.dart';
+import 'package:movify/shared/presentation/widgets/common/section_title.dart';
+import 'package:movify/shared/presentation/widgets/layout/keep_alive_wrapper.dart';
 
 /// Other films of the same collection (movies only). Collapses when the movie
 /// is the only one, or when the collection can't be loaded.

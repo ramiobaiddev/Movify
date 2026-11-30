@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
-import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_avatar_card.dart';
+import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 
 /// "Cast & crew": round photos with name and character.
 class CastRow extends StatelessWidget {
@@ -57,7 +57,8 @@ class CastRow extends StatelessWidget {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: Space.lg),
             itemCount: cast.length > previewCount ? previewCount : cast.length,
-            separatorBuilder: (_, _) => SizedBox(width: dense ? Space.sm : Space.md),
+            separatorBuilder: (_, _) =>
+                SizedBox(width: dense ? Space.sm : Space.md),
             itemBuilder: (context, index) {
               final person = cast[index];
               return PersonAvatarCard(

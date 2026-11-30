@@ -106,7 +106,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Similar'), findsOneWidget);
+    expect(find.text('Similar'), findsNothing);
     expect(find.byType(ListView), findsNothing);
   });
 }

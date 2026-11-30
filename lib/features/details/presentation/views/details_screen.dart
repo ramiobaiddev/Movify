@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movify/core/ads/cubits/interstitial_ad_cubit.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/details_cubit/details_state.dart';
 import 'package:movify/features/details/presentation/mappers/movie_content_mapper.dart';
 import 'package:movify/features/details/presentation/mappers/series_content_mapper.dart';
-import 'package:movify/features/details/presentation/widgets/details/details_body.dart';
 import 'package:movify/features/details/presentation/widgets/common/content_error.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_header.dart';
-import 'package:movify/features/details/presentation/widgets/details/details_loading.dart';
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
+import 'package:movify/features/details/presentation/widgets/details/details_body.dart';
+import 'package:movify/features/details/presentation/widgets/details/details_loading.dart';
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/recently_viewed/presentation/mappers/viewed_title_mapper.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
@@ -38,67 +37,54 @@ class _DetailsScreenState extends State<DetailsScreen> {
     if (viewed != null) {
       context.read<ViewingHistoryCubit>().record(viewed);
     }
-    // Interstitial on enter, after the route transition.
-    // Future.delayed(const Duration(milliseconds: 400), () {
-    //   if (mounted) {
-    //     context.read<InterstitialAdCubit>().showAd();
-    //   }
-    // });
   }
 
   @override
   Widget build(BuildContext context) {
     final data = widget.data;
 
-    return PopScope(
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) {
-          context.read<InterstitialAdCubit>().showAd();
-        }
-      },
-      child: Scaffold(
-        backgroundColor: context.colors.surfacePrimary,
-        body: BlocBuilder<DetailsCubit, DetailsState>(
-          builder: (context, state) {
-            final content = switch (state) {
-              DetailsMovieLoaded(:final movie) => movie.toContent(),
-              DetailsSeriesLoaded(:final series) => series.toContent(),
-              _ => null,
-            };
-            final trailer = content?.trailer;
+    return Scaffold(
+      backgroundColor: context.colors.surfacePrimary,
+      body: BlocBuilder<DetailsCubit, DetailsState>(
+        builder: (context, state) {
+          final content = switch (state) {
+            DetailsMovieLoaded(:final movie) => movie.toContent(),
+            DetailsSeriesLoaded(:final series) => series.toContent(),
+            _ => null,
+          };
+          final trailer = content?.trailer;
 
-            return PinnedBarScroll(
-              bar: PinnedDetailsBar(
-                title: content?.title ?? data.barTitle,
-                data: data,
+          return PinnedBarScroll(
+            bar: PinnedDetailsBar(
+              title: content?.title ?? data.barTitle,
+              data: data,
+            ),
+            slivers: [
+              SliverToBoxAdapter(
+                child: DetailsHeader(
+                  data: data,
+                  onPlayTrailer: trailer == null
+                      ? null
+                      : () => showTrailerPlayer(context, trailer),
+                ),
               ),
-              slivers: [
-                SliverToBoxAdapter(
-                  child: DetailsHeader(
-                    data: data,
-                    onPlayTrailer: trailer == null
-                        ? null
-                        : () => showTrailerPlayer(context, trailer),
-                  ),
-                ),
-                const SliverToBoxAdapter(child: SizedBox(height: Space.md)),
-                SliverToBoxAdapter(
-                  child: content != null
-                      ? DetailsBody(content: content)
-                      : state is DetailsError
-                      ? ContentError(
-                          message: state.message,
-                          onRetry: () => context.read<DetailsCubit>().load(
-                            data.contentType,
-                            data.tmdbId,
-                          ),
-                        )
-                      : DetailsSkeletonLoading(data: data),
-                ),
-              ],
-            );
-          },
-        ),
+              const SliverToBoxAdapter(child: SizedBox(height: Space.md)),
+              SliverToBoxAdapter(
+                child: content != null
+                    ? DetailsBody(content: content)
+                    : state is DetailsError
+                    ? ContentError(
+                        message: state.message,
+                        onRetry: () => context.read<DetailsCubit>().load(
+                          data.contentType,
+                          data.tmdbId,
+                        ),
+                      )
+                    : DetailsSkeletonLoading(data: data),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
