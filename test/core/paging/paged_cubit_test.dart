@@ -212,6 +212,25 @@ void main() {
       await cubit.close();
     });
 
+    test('loadMore: drops items that an earlier page already returned', () async {
+      final cubit = PagedCubit<int>(
+        (page) async => Right(
+          PageResult<int>(
+            page: page,
+            totalPages: 3,
+            totalResults: 6,
+            results: page == 1 ? [1, 2] : [2, 3],
+          ),
+        ),
+      );
+
+      await cubit.load();
+      await cubit.loadMore();
+
+      expect(cubit.state.items, [1, 2, 3]);
+      await cubit.close();
+    });
+
     test('a response arriving after close is ignored', () async {
       final gate = Completer<void>();
       final cubit = PagedCubit<int>((page) async {

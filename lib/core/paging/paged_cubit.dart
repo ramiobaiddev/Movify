@@ -94,13 +94,21 @@ class PagedCubit<T> extends Cubit<PagedState<T>> {
       ),
       (data) => emit(
         state.copyWith(
-          items: [...state.items, ...data.results],
+          items: [...state.items, ..._unseen(data.results)],
           page: nextPage,
           totalPages: data.totalPages,
           isLoadingMore: false,
         ),
       ),
     );
+  }
+
+  /// TMDB pages are not a snapshot: a title can come back on two pages when
+  /// the list shifts or entries tie on the sort key. Items equal (`==`) to one
+  /// already shown are dropped; types without value equality are unaffected.
+  List<T> _unseen(List<T> incoming) {
+    final seen = state.items.toSet();
+    return incoming.where(seen.add).toList();
   }
 
   /// Retry button at the end of the list after a load-more error.

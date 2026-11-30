@@ -13,6 +13,17 @@ final class CardDisplayModel {
   final num? popularity;
   final ContentType contentType;
 
+  /// Two cards are the same title when type and TMDB id match, so paged lists
+  /// can drop a title that TMDB returns on two pages.
+  @override
+  bool operator ==(Object other) =>
+      other is CardDisplayModel &&
+      other.id == id &&
+      other.contentType == contentType;
+
+  @override
+  int get hashCode => Object.hash(id, contentType);
+
   const CardDisplayModel({
     required this.id,
     required this.title,
