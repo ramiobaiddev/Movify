@@ -7,12 +7,25 @@ import 'package:movify/core/utils/extensions/nullable_string_extension.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 
 /// Home card for a reminder (Figma "continue Exploring Card"): wide image, a
-/// blurred release-date strip over its bottom edge, and the title below.
+/// semi-transparent release-date strip over its bottom edge, and the title
+/// below.
 class ComingUpCard extends StatelessWidget {
   const ComingUpCard({super.key, required this.reminder, required this.onTap});
 
   static const double width = 197;
   static const double imageHeight = 108;
+  static final DateFormat _dateFormat = DateFormat('d MMM y');
+
+  /// Height of the card including image, spacing, and a single scaled line
+  /// for the title.
+  static double rowHeight(BuildContext context) {
+    final textScale =
+        TextScale.of(context) *
+        MediaQuery.textScalerOf(context).scale(1.0).clamp(1.0, 1.5);
+    const titleHeight = 20.0;
+
+    return imageHeight + Space.sm + (titleHeight * textScale);
+  }
 
   final Reminder reminder;
   final VoidCallback onTap;
@@ -24,70 +37,78 @@ class ComingUpCard extends StatelessWidget {
     final image =
         reminder.backdropPath.nonEmptyOrNull ??
         reminder.posterPath.nonEmptyOrNull;
+    final releaseLabel = _dateFormat.format(reminder.releaseDate);
 
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: SizedBox(
-        width: width,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(Radii.md),
-              child: SizedBox(
-                height: imageHeight,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ColoredBox(
-                      color: colors.surfacePlaceholderImage,
-                      child: image == null
-                          ? null
-                          : CachedNetworkImage(
-                              imageUrl: tmdbImageSize(
-                                TmdbImageSize.w300,
-                                image,
+    return Semantics(
+      button: true,
+      label: '${reminder.label}, $releaseLabel',
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: SizedBox(
+          width: width,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(Radii.md),
+                child: SizedBox(
+                  height: imageHeight,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      ColoredBox(
+                        color: colors.surfacePlaceholderImage,
+                        child: image == null
+                            ? null
+                            : CachedNetworkImage(
+                                imageUrl: tmdbImageSize(
+                                  TmdbImageSize.w500,
+                                  image,
+                                ),
+                                fit: BoxFit.cover,
+                                alignment: Alignment.topCenter,
+                                errorWidget: (_, _, _) =>
+                                    const SizedBox.shrink(),
                               ),
-                              fit: BoxFit.cover,
-                              alignment: Alignment.topCenter,
-                              errorWidget: (_, _, _) => const SizedBox.shrink(),
+                      ),
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: ColoredBox(
+                          color: colors.surfaceBlurBackground,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: Space.sm,
+                              vertical: Space.xsm,
                             ),
-                    ),
-                    Align(
-                      alignment: Alignment.bottomCenter,
-                      child: ColoredBox(
-                        color: colors.surfaceBlurBackground,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            vertical: Space.xsm,
-                          ),
-                          child: Center(
-                            heightFactor: 1,
-                            child: Text(
-                              DateFormat(
-                                'd MMM y',
-                              ).format(reminder.releaseDate),
-                              style: text.labelSmall?.copyWith(
-                                color: colors.textOnImage,
+                            child: Center(
+                              heightFactor: 1,
+                              child: Text(
+                                releaseLabel,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.labelSmall?.copyWith(
+                                  color: colors.textOnImage,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: Space.sm),
-            Text(
-              reminder.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: text.labelSmall?.copyWith(color: colors.textContrast),
-            ),
-          ],
+              const SizedBox(height: Space.sm),
+              Text(
+                reminder.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: text.labelSmall?.copyWith(color: colors.textContrast),
+              ),
+            ],
+          ),
         ),
       ),
     );

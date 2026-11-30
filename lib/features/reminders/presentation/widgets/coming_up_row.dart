@@ -35,7 +35,7 @@ class ComingUpRow extends StatelessWidget {
                 ),
                 const SizedBox(height: Space.sm),
                 SizedBox(
-                  height: ComingUpCard.imageHeight + Space.x2xl,
+                  height: ComingUpCard.rowHeight(context),
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(horizontal: Space.lg),
