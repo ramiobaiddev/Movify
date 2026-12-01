@@ -1,0 +1,66 @@
+import 'package:equatable/equatable.dart';
+import 'package:movify/core/utils/enums/content_type.dart';
+
+/// A release the user asked to be reminded about: a movie, a series premiere,
+/// or one episode of a series.
+class Reminder extends Equatable {
+  const Reminder({
+    required this.id,
+    required this.contentType,
+    required this.title,
+    required this.posterPath,
+    required this.releaseDate,
+    this.backdropPath,
+    this.seasonNumber,
+    this.episodeNumber,
+    this.auto = false,
+  });
+
+  /// TMDB id of the movie or series.
+  final int id;
+
+  /// [ContentType.movies] or [ContentType.series].
+  final ContentType contentType;
+  final String title;
+  final String posterPath;
+
+  /// Wide image for the Home card; the poster is used when it is missing.
+  final String? backdropPath;
+
+  /// Local date of the release. The time of day comes from the preferences.
+  final DateTime releaseDate;
+
+  /// Set together for an episode reminder.
+  final int? seasonNumber;
+  final int? episodeNumber;
+
+  /// Created by following a favorite series, not by tapping Remind me. Not
+  /// part of equality: only the release itself is.
+  final bool auto;
+
+  /// True from the release day on.
+  bool isOut(DateTime now) =>
+      !releaseDate.isAfter(DateTime(now.year, now.month, now.day));
+
+  bool get isEpisode => seasonNumber != null && episodeNumber != null;
+
+  /// One reminder per release: a movie, a series, or one episode of it.
+  String get key => isEpisode
+      ? '${contentType.name}-$id-s$seasonNumber-e$episodeNumber'
+      : '${contentType.name}-$id';
+
+  /// "Title" or "Title S2 E5".
+  String get label => isEpisode ? '$title S$seasonNumber E$episodeNumber' : title;
+
+  @override
+  List<Object?> get props => [
+    id,
+    contentType,
+    title,
+    posterPath,
+    backdropPath,
+    releaseDate,
+    seasonNumber,
+    episodeNumber,
+  ];
+}

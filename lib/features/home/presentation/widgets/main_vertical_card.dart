@@ -4,12 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
-import 'package:movify/features/details/presentation/widgets/shared/safe_hero_card.dart';
 import 'package:movify/features/home/presentation/extensions/main_vertical_card_extention.dart';
 import 'package:movify/features/home/presentation/widgets/card_image_and_rating.dart';
 import 'package:movify/features/home/presentation/widgets/card_title.dart';
 import 'package:movify/features/search/presentation/widgets/simple_animated_card.dart';
 import 'package:movify/shared/presentation/models/card_display_model.dart';
+import 'package:movify/shared/presentation/widgets/cards/safe_hero_card.dart';
 
 class MainVerticalCard extends StatelessWidget {
   const MainVerticalCard({

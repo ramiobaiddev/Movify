@@ -1,91 +1,229 @@
+import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:meta/meta.dart';
-import 'package:movify/core/network/utils/safe_emit_state.dart';
-import 'package:movify/core/utils/sorting_methods.dart';
-import 'package:movify/features/search/data/models/search_result.dart';
+import 'package:movify/core/paging/paged_cubit.dart';
+import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/search/domain/entities/search_history_entity.dart';
-import 'package:movify/features/search/domain/use_cases/add_to_history_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/clear_search_history_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/delete_from_search_history_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/get_search_history_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/search_movie_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/search_tv_show_use_case.dart';
-
-part 'search_state.dart';
+import 'package:movify/features/search/domain/repo/search_history.dart';
+import 'package:movify/features/search/domain/repo/search_repo.dart';
+import 'package:movify/features/search/presentation/cubits/search_cubit/search_state.dart';
+import 'package:movify/features/search/presentation/models/search_tab.dart';
+import 'package:movify/shared/domain/entites/keyword.dart';
+import 'package:movify/shared/domain/entites/person_item.dart';
+import 'package:movify/shared/presentation/models/card_display_mappers.dart';
+import 'package:movify/shared/presentation/models/card_display_model.dart';
 
 class SearchCubit extends Cubit<SearchState> {
-  SearchCubit(
-    this.searchMovieUseCase,
-    this.searchTvShowUseCase,
-    this.addToHistoryUseCase,
-    this.clearSearchHistoryUseCase,
-    this.deleteFromSearchHistoryUseCase,
-    this.getSearchHistoryUseCase,
-  ) : super(SearchInitial());
-  final SearchMovieUseCase searchMovieUseCase;
-  final SearchSeriesUseCase searchTvShowUseCase;
-  final AddSearchHistoryUseCase addToHistoryUseCase;
-  final ClearSearchHistoryUseCase clearSearchHistoryUseCase;
-  final DeleteSearchHistoryUseCase deleteFromSearchHistoryUseCase;
-  final GetSearchHistoryUseCase getSearchHistoryUseCase;
-
-  Future<void> searchItems(String query) async {
-    final movieResult = await searchMovieUseCase.call(query);
-    final tvShowsResults = await searchTvShowUseCase.call(query);
-
-    movieResult.fold(
-      (failure) {
-        safeEmit(SearchFailure(errorMessage: failure.errorMessage));
-      },
-      (movies) {
-        tvShowsResults.fold(
-          (failure) {
-            safeEmit(SearchFailure(errorMessage: failure.errorMessage));
-          },
-          (tvshows) {
-            final combinedResults = <SearchResult>[
-              ...movies.map((movie) => MovieResult(movie)),
-              ...tvshows.map((tvshow) => TvShowResult(tvshow)),
-            ];
-            final sortedResults = sortSearchResultsByRatingAndDate(
-              combinedResults,
-            );
-            final sortedMoviesResults = sortSearchResultsByRatingAndDate(
-              movies.map((movie) => MovieResult(movie)).toList(),
-            );
-            final sortedTvShowsResults = sortSearchResultsByRatingAndDate(
-              tvshows.map((tvshow) => TvShowResult(tvshow)).toList(),
-            );
-
-            safeEmit(
-              SearchSuccess(
-                results: sortedResults,
-                movies: sortedMoviesResults,
-                tvShows: sortedTvShowsResults,
-              ),
-            );
-          },
-        );
-      },
-    );
+  SearchCubit({
+    required SearchRepo searchRepo,
+    required SearchHistoryRepo historyRepo,
+  }) : _searchRepo = searchRepo,
+       _historyRepo = historyRepo,
+       super(const SearchInitial()) {
+    loadHistory();
   }
 
-  Future<void> addToSearchHistory(SearchHistoryEntity searchHistory) async {
-    await addToHistoryUseCase.call(searchHistory);
+  final SearchRepo _searchRepo;
+  final SearchHistoryRepo _historyRepo;
+  Timer? _debounceTimer;
+  SearchTab _currentTab = SearchTab.moviesAndSeries;
+  String _query = '';
+
+  /// Last movies or series tab the user picked. Keyword results open See all
+  /// in this kind.
+  ContentType _mediaKind = ContentType.movies;
+
+  void onQueryChanged(String newQuery) {
+    _debounceTimer?.cancel();
+    _query = newQuery.trim();
+    if (_query.isEmpty) {
+      _closeActiveLists();
+      loadHistory();
+      return;
+    }
+
+    _debounceTimer = Timer(const Duration(milliseconds: 350), _triggerSearch);
   }
 
-  Future<void> clearSearchHistory() async {
-    await clearSearchHistoryUseCase.call();
-    getSearchHistory();
+  void onTabChanged(SearchTab newTab) {
+    if (newTab == _currentTab) {
+      return;
+    }
+    _currentTab = newTab;
+    switch (newTab) {
+      case SearchTab.movies:
+        _mediaKind = ContentType.movies;
+      case SearchTab.series:
+        _mediaKind = ContentType.series;
+      case SearchTab.moviesAndSeries || SearchTab.people || SearchTab.keywords:
+        break;
+    }
+    _debounceTimer?.cancel();
+    if (_query.isNotEmpty) {
+      _triggerSearch();
+    }
   }
 
-  Future<void> deleteSearchHistory(int id) async {
-    await deleteFromSearchHistoryUseCase.call(id);
-    getSearchHistory();
+  void _triggerSearch() {
+    final current = state is SearchActive ? state as SearchActive : null;
+    final query = _query;
+    final tab = _currentTab;
+
+    // Keep-previous-data: reuse the active PagedCubit when the new tab uses
+    // the same list type so existing results stay visible while loading.
+    if (current != null) {
+      final reused = switch (tab) {
+        SearchTab.moviesAndSeries ||
+        SearchTab.movies ||
+        SearchTab.series when current.mediaList != null => () {
+          current.mediaList!.replaceFetcher(_mediaFetcher(tab, query));
+          emit(
+            SearchActive(
+              query: query,
+              tab: tab,
+              revision: current.revision,
+              mediaKind: _mediaKind,
+              mediaList: current.mediaList,
+            ),
+          );
+          return true;
+        }(),
+        SearchTab.people when current.peopleList != null => () {
+          current.peopleList!.replaceFetcher(
+            (page) => _searchRepo.searchPeople(query: query, page: page),
+          );
+          emit(
+            SearchActive(
+              query: query,
+              tab: tab,
+              revision: current.revision,
+              mediaKind: _mediaKind,
+              peopleList: current.peopleList,
+            ),
+          );
+          return true;
+        }(),
+        SearchTab.keywords when current.keywordList != null => () {
+          current.keywordList!.replaceFetcher(
+            (page) => _searchRepo.searchKeywords(query: query, page: page),
+          );
+          emit(
+            SearchActive(
+              query: query,
+              tab: tab,
+              revision: current.revision,
+              mediaKind: _mediaKind,
+              keywordList: current.keywordList,
+            ),
+          );
+          return true;
+        }(),
+        _ => false,
+      };
+      if (reused) {
+        return;
+      }
+    }
+
+    _closeActiveLists();
+    final revision = current != null ? current.revision + 1 : 1;
+
+    emit(switch (tab) {
+      SearchTab.moviesAndSeries ||
+      SearchTab.movies ||
+      SearchTab.series => SearchActive(
+        query: query,
+        tab: tab,
+        revision: revision,
+        mediaKind: _mediaKind,
+        mediaList: PagedCubit<CardDisplayModel>(
+          _mediaFetcher(tab, query),
+          keyOf: cardKey,
+        )..load(),
+      ),
+      SearchTab.people => SearchActive(
+        query: query,
+        tab: tab,
+        revision: revision,
+        mediaKind: _mediaKind,
+        peopleList: PagedCubit<PersonItem>(
+          (page) => _searchRepo.searchPeople(query: query, page: page),
+        )..load(),
+      ),
+      SearchTab.keywords => SearchActive(
+        query: query,
+        tab: tab,
+        revision: revision,
+        mediaKind: _mediaKind,
+        keywordList: PagedCubit<Keyword>(
+          (page) => _searchRepo.searchKeywords(query: query, page: page),
+        )..load(),
+      ),
+    });
   }
 
-  Future<void> getSearchHistory() async {
-    final searchHistory = await getSearchHistoryUseCase.call();
-    safeEmit(SearchHistorySuccess(searchHistory: searchHistory));
+  PageFetcher<CardDisplayModel> _mediaFetcher(SearchTab tab, String query) =>
+      (page) async {
+        final result = switch (tab) {
+          SearchTab.movies => await _searchRepo.searchMovies(
+            query: query,
+            page: page,
+          ),
+          SearchTab.series => await _searchRepo.searchSeries(
+            query: query,
+            page: page,
+          ),
+          _ => await _searchRepo.searchMulti(query: query, page: page),
+        };
+        return result.map((p) => p.map((m) => m.toCardDisplay()));
+      };
+
+  void _closeActiveLists() {
+    final currentState = state;
+    if (currentState is SearchActive) {
+      currentState.mediaList?.close();
+      currentState.peopleList?.close();
+      currentState.keywordList?.close();
+    }
+  }
+
+  Future<void> loadHistory() async {
+    try {
+      final items = await _historyRepo.getSearchHistory();
+      if (!isClosed) {
+        emit(SearchHistoryLoaded(history: items));
+      }
+    } catch (_) {}
+  }
+
+  Future<void> addToHistory(SearchHistoryEntity item) async {
+    try {
+      await _historyRepo.addToSearchHistory(item);
+      if (state is SearchHistoryLoaded) {
+        await loadHistory();
+      }
+    } catch (_) {}
+  }
+
+  Future<void> deleteFromHistory(int id, ContentType type) async {
+    try {
+      await _historyRepo.deleteFromSearchHistory(id, type);
+      await loadHistory();
+    } catch (_) {}
+  }
+
+  Future<void> clearHistory() async {
+    try {
+      await _historyRepo.clearSearchHistory();
+      if (!isClosed) {
+        emit(const SearchHistoryLoaded(history: []));
+      }
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> close() {
+    _debounceTimer?.cancel();
+    _closeActiveLists();
+    return super.close();
   }
 }

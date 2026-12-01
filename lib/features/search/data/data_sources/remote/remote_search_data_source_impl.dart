@@ -1,68 +1,59 @@
-import 'package:dio/dio.dart';
 import 'package:movify/core/network/api/services/api_service.dart';
-import 'package:movify/features/home/data/models/movie_model.dart';
-import 'package:movify/features/home/data/models/series_model.dart';
+import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/search/data/data_sources/remote/remote_search_data_source.dart';
-import 'package:movify/features/search/data/models/search_actor_model/search_actor_model.dart';
+import 'package:movify/features/search/data/models/keyword_model.dart';
+import 'package:movify/shared/data/mappers/map_paged_response.dart';
+import 'package:movify/shared/data/models/media_item_model.dart';
+import 'package:movify/shared/data/models/person_item_model.dart';
 
 class RemoteSearchDataSourceImpl implements RemoteSearchDataSource {
+  const RemoteSearchDataSourceImpl({required this.apiService});
+
   final ApiService apiService;
-  final Map<String, CancelToken> _tokens = {};
-  CancelToken _refreshToken(String key) {
-    _tokens[key]?.cancel(); // cancel the previous one
-    final token = CancelToken();
-    _tokens[key] = token;
-    return token;
-  }
-
-  void dispose() {
-    for (final t in _tokens.values) {
-      t.cancel();
-    }
-    _tokens.clear();
-  }
-
-  RemoteSearchDataSourceImpl({required this.apiService});
-  @override
-  Future<List<MovieModel>> searchMovies(String query) async {
-    final data = await apiService.tmdb.search.searchMovies(
-      query,
-      cancelToken: _refreshToken('searchMovies'),
-    );
-    final suggestions = (data['results'] as List)
-        .where((e) => e['poster_path'] != null)
-        .map((e) => MovieModel.fromJson(e as Map<String, dynamic>))
-        .toList();
-    return suggestions;
-  }
 
   @override
-  Future<List<SearchActorModel>> searchActors(String query) async {
-    final data = await apiService.tmdb.search.searchActors(
-      query,
-      cancelToken: _refreshToken('searchActors'),
-    );
-    final actors = (data['results'] as List)
-        .where((element) => element['profile_path'] != null)
-        .map(
-          (element) =>
-              SearchActorModel.fromJson(element as Map<String, dynamic>),
-        )
-        .toList();
-
-    return actors;
-  }
+  Future<PageResult<MediaItemModel>> searchMulti({
+    required String query,
+    int page = 1,
+  }) async => mapPagedItems(
+    data: await apiService.tmdb.search.searchMulti(query, page: page),
+    parse: MediaItemModel.tryFromJson,
+  );
 
   @override
-  Future<List<SeriesModel>> searchSeries(String query) async {
-    final data = await apiService.tmdb.search.searchSeries(
-      query,
-      cancelToken: _refreshToken('searchSeries'),
-    );
-    final suggestions = (data['results'] as List)
-        .where((e) => e['poster_path'] != null)
-        .map((e) => SeriesModel.fromJson(e as Map<String, dynamic>))
-        .toList();
-    return suggestions;
-  }
+  Future<PageResult<MediaItemModel>> searchMovies({
+    required String query,
+    int page = 1,
+  }) async => mapPagedItems(
+    data: await apiService.tmdb.search.searchMovies(query, page: page),
+    parse: (json) => MediaItemModel.tryFromJson(json, kind: ContentType.movies),
+  );
+
+  @override
+  Future<PageResult<MediaItemModel>> searchSeries({
+    required String query,
+    int page = 1,
+  }) async => mapPagedItems(
+    data: await apiService.tmdb.search.searchSeries(query, page: page),
+    parse: (json) => MediaItemModel.tryFromJson(json, kind: ContentType.series),
+  );
+
+  @override
+  Future<PageResult<PersonItemModel>> searchPeople({
+    required String query,
+    int page = 1,
+  }) async => mapPagedItems(
+    data: await apiService.tmdb.search.searchActors(query, page: page),
+    parse: PersonItemModel.tryFromJson,
+  );
+
+  @override
+  Future<PageResult<KeywordModel>> searchKeywords({
+    required String query,
+    int page = 1,
+  }) async => mapPagedItems(
+    data: await apiService.tmdb.search.searchKeywords(query, page: page),
+    parse: KeywordModel.fromJson,
+  );
 }

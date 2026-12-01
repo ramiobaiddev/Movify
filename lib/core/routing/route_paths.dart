@@ -17,6 +17,14 @@ class RoutePaths {
   static const String series = '/app/series';
   static const String favorite = '/app/favorite';
   static const String seeAll = '/app/seeAll';
+  static const String recentlyViewed = '/app/recentlyViewed';
+  static const String notificationsSettings = '/app/notificationsSettings';
+  static const String notifications = '/app/notifications';
+  static const String comingUp = '/app/comingUp';
+  static const String genres = '/app/genres';
+  static const String person = '/person/:id';
+  static const String popularPeople = '/popularPeople';
+  static const String personCredits = '/personCredits';
   static const String profile = '/app/profile';
   static const String editProfile = '/app/editProfile';
   static const String navigation = '/app/navigation';
@@ -25,6 +33,10 @@ class RoutePaths {
   static const String movieDetail = '/movie/:id';
   static const String tvDetail = '/tv/:id';
   static const String season = '/tv/season';
+  static const String reviews = '/reviews';
+  static const String castCrew = '/castCrew';
+  static const String allSeasons = '/tv/seasons';
+  static const String related = '/related';
   static const String episode = '/tv/episode';
   // Onboarding Routes
 
@@ -49,4 +61,6 @@ class RoutePaths {
   // Remote Config Routes
   static const String maintenance = '/maintenance';
   static const String forceUpdate = '/forceUpdate';
+     static const String aboutview = '/aboutview';
+
 }

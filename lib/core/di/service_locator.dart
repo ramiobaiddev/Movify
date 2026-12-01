@@ -2,6 +2,7 @@
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -13,6 +14,7 @@ import 'package:movify/core/network/api/services/api_service.dart';
 import 'package:movify/core/network/client/dio_client.dart';
 import 'package:movify/core/network/client/dio_factory.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
+import 'package:movify/core/notification/notification_service.dart';
 import 'package:movify/core/notification/settings/data/repos/notification_settings_repo_impl.dart';
 import 'package:movify/core/notification/settings/domain/repos/notification_settings_repo.dart';
 import 'package:movify/core/notification/settings/domain/usecases/check_notification_permanently_denied_usecase.dart';
@@ -21,6 +23,8 @@ import 'package:movify/core/notification/settings/domain/usecases/open_notificat
 import 'package:movify/core/notification/settings/domain/usecases/request_notification_permission_usecase.dart';
 import 'package:movify/core/notification/settings/presentation/notification_settings/notification_settings_cubit.dart';
 import 'package:movify/core/routing/app_router.dart';
+import 'package:movify/core/services/app_review_service.dart';
+import 'package:movify/core/services/app_update_service.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
 import 'package:movify/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:movify/features/auth/data/data_sources/local/auth_local_data_source_impl.dart';
@@ -52,9 +56,12 @@ import 'package:movify/features/details/domain/use_cases/tv/fetch_series_recomme
 import 'package:movify/features/details/domain/use_cases/tv/fetch_series_season_details.dart';
 import 'package:movify/features/details/domain/use_cases/tv/fetch_similar_series_use_case.dart';
 import 'package:movify/features/details/domain/use_cases/tv/fetch_tv_show_details_use_case.dart';
+import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_details_cubit/fetch_details_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/fetch_series_season_details_cubit/fetch_series_season_details_cubit.dart';
+import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
+import 'package:movify/features/details/presentation/feeds/related_fetchers.dart';
 import 'package:movify/features/discover/data/data_sources/remote_discover_data_source.dart';
 import 'package:movify/features/discover/data/data_sources/remote_discover_data_source_impl.dart';
 import 'package:movify/features/discover/data/repos/discover_repo_impl.dart';
@@ -84,6 +91,30 @@ import 'package:movify/features/home/domian/use_cases/get_movies_use_case.dart';
 import 'package:movify/features/home/domian/use_cases/get_series_use_case.dart';
 import 'package:movify/features/home/presentation/blocs/movie_bloc.dart';
 import 'package:movify/features/home/presentation/blocs/series_bloc.dart';
+import 'package:movify/features/home/presentation/feeds/feed_fetchers.dart';
+import 'package:movify/features/people/data/data_sources/remote_people_data_source.dart';
+import 'package:movify/features/people/data/data_sources/remote_people_data_source_impl.dart';
+import 'package:movify/features/people/data/repos/people_repo_impl.dart';
+import 'package:movify/features/people/domain/repo/people_repo.dart';
+import 'package:movify/features/people/domain/use_cases/get_person_details_use_case.dart';
+import 'package:movify/features/people/domain/use_cases/get_popular_people_use_case.dart';
+import 'package:movify/features/people/presentation/cubits/person_details_cubit.dart';
+import 'package:movify/features/recently_viewed/data/viewing_history_repo_impl.dart';
+import 'package:movify/features/recently_viewed/domain/repo/viewing_history_repo.dart';
+import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
+import 'package:movify/features/reminders/data/announcement_repo_impl.dart';
+import 'package:movify/features/reminders/data/fcm_announcement_topic.dart';
+import 'package:movify/features/reminders/data/local_reminder_notifier.dart';
+import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
+import 'package:movify/features/reminders/data/tmdb_upcoming_episode_source.dart';
+import 'package:movify/features/reminders/domain/announcement_topic.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
+import 'package:movify/features/reminders/domain/reminder_notifier.dart';
+import 'package:movify/features/reminders/domain/repo/announcement_repo.dart';
+import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
+import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
+import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/search/data/data_sources/local/local_search_history_data_source.dart';
 import 'package:movify/features/search/data/data_sources/local/local_search_history_data_source_impl.dart';
 import 'package:movify/features/search/data/data_sources/remote/remote_search_data_source.dart';
@@ -96,9 +127,7 @@ import 'package:movify/features/search/domain/use_cases/add_to_history_use_case.
 import 'package:movify/features/search/domain/use_cases/clear_search_history_use_case.dart';
 import 'package:movify/features/search/domain/use_cases/delete_from_search_history_use_case.dart';
 import 'package:movify/features/search/domain/use_cases/get_search_history_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/search_movie_use_case.dart';
-import 'package:movify/features/search/domain/use_cases/search_tv_show_use_case.dart';
-import 'package:movify/features/search/presentation/blocs/search_bloc.dart';
+import 'package:movify/features/search/presentation/cubits/search_cubit/search_cubit.dart';
 import 'package:movify/features/search/presentation/cubits/search_history_cubit.dart';
 import 'package:movify/features/settings/data/data_sources/local/settings_local_data_source.dart';
 import 'package:movify/features/settings/data/data_sources/local/settings_local_data_source_impl.dart';
@@ -107,6 +136,15 @@ import 'package:movify/features/settings/domain/repos/settings_repo.dart';
 import 'package:movify/features/settings/domain/use_cases/get_is_first_time_use_case.dart';
 import 'package:movify/features/settings/domain/use_cases/set_is_first_time_use_case.dart';
 import 'package:movify/features/settings/presentation/cubits/settings_cubit.dart';
+import 'package:movify/shared/data/data_sources/remote_media_data_source.dart';
+import 'package:movify/shared/data/data_sources/remote_media_data_source_impl.dart';
+import 'package:movify/shared/data/repos/media_repo_impl.dart';
+import 'package:movify/shared/domain/repos/media_repo.dart';
+import 'package:movify/shared/domain/use_cases/discover_media_use_case.dart';
+import 'package:movify/shared/domain/use_cases/get_movie_feed_use_case.dart';
+import 'package:movify/shared/domain/use_cases/get_series_feed_use_case.dart';
+import 'package:movify/shared/domain/use_cases/get_trending_use_case.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final GetIt getIt = GetIt.instance;
@@ -131,6 +169,10 @@ Future<void> _registerCoreSync() async {
   final sharedPrefs = await SharedPreferences.getInstance();
   if (!getIt.isRegistered<SharedPreferences>()) {
     getIt.registerSingleton<SharedPreferences>(sharedPrefs);
+  }
+  final packageInfo = await PackageInfo.fromPlatform();
+  if (!getIt.isRegistered<PackageInfo>()) {
+    getIt.registerSingleton<PackageInfo>(packageInfo);
   }
   if (!getIt.isRegistered<ConnectivityCubit>()) {
     getIt.registerLazySingleton<ConnectivityCubit>(() => ConnectivityCubit());
@@ -176,16 +218,30 @@ void _registerExternalDependencies() {
       () => GoogleSignIn(scopes: ['email', 'profile']),
     );
   }
+  if (!getIt.isRegistered<AppReviewService>()) {
+    getIt.registerLazySingleton<AppReviewService>(() => AppReviewServiceImpl());
+  }
+  if (!getIt.isRegistered<AppUpdateService>()) {
+    getIt.registerLazySingleton<AppUpdateService>(
+      () => const AppUpdateServiceImpl(),
+    );
+  }
 }
 
 // ── 4. Data sources ───────────────────────────────────────────────────────
 
 void _registerDataSources() {
+  getIt.registerLazySingleton<RemoteMediaDataSource>(
+    () => RemoteMediaDataSourceImpl(apiService: getIt<ApiService>()),
+  );
   getIt.registerLazySingleton<RemoteHomeDataSource>(
     () => RemoteHomeDataSourceImpl(apiService: getIt<ApiService>()),
   );
   getIt.registerLazySingleton<RemoteSearchDataSource>(
     () => RemoteSearchDataSourceImpl(apiService: getIt<ApiService>()),
+  );
+  getIt.registerLazySingleton<RemotePeopleDataSource>(
+    () => RemotePeopleDataSourceImpl(apiService: getIt<ApiService>()),
   );
   getIt.registerLazySingleton<RemoteMovieDetailsDataSource>(
     () => RemoteMovieDetailsDataSourceImpl(apiService: getIt<ApiService>()),
@@ -226,11 +282,23 @@ void _registerDataSources() {
 // ── 5. Repositories ───────────────────────────────────────────────────────
 
 void _registerRepositories() {
+  getIt.registerLazySingleton<MediaRepo>(
+    () => MediaRepoImpl(remote: getIt<RemoteMediaDataSource>()),
+  );
   getIt.registerLazySingleton<HomeRepo>(
     () => HomeRepoImpl(remoteHomeDataSource: getIt<RemoteHomeDataSource>()),
   );
   getIt.registerLazySingleton<SearchRepo>(
     () => SearchRepoImpl(remoteDataSource: getIt<RemoteSearchDataSource>()),
+  );
+  getIt.registerLazySingleton<PeopleRepo>(
+    () => PeopleRepoImpl(remoteDataSource: getIt<RemotePeopleDataSource>()),
+  );
+  getIt.registerLazySingleton<GetPopularPeopleUseCase>(
+    () => GetPopularPeopleUseCase(getIt<PeopleRepo>()),
+  );
+  getIt.registerLazySingleton<GetPersonDetailsUseCase>(
+    () => GetPersonDetailsUseCase(getIt<PeopleRepo>()),
   );
   getIt.registerLazySingleton<SearchHistoryRepo>(
     () => SearchHistoryRepoImpl(
@@ -263,6 +331,14 @@ void _registerRepositories() {
       remoteSeriesDetailsDataSource: getIt<RemoteSeriesDetailsDataSource>(),
     ),
   );
+  getIt.registerLazySingleton<ViewingHistoryRepo>(ViewingHistoryRepoImpl.new);
+  getIt.registerLazySingleton<ReminderRepo>(ReminderRepoImpl.new);
+  getIt.registerLazySingleton<AnnouncementRepo>(
+    () => AnnouncementRepoImpl(getIt<FirebaseFirestore>()),
+  );
+  getIt.registerLazySingleton<ReminderNotifier>(
+    () => LocalReminderNotifier(NotificationService.instance.local),
+  );
   getIt.registerLazySingleton<SettingsRepo>(
     () => SettingsRepoImpl(localDataSource: getIt<SettingsLocalDataSource>()),
   );
@@ -274,7 +350,6 @@ void _registerUseCases() {
   _registerAuthUseCases();
   _registerHomeUseCases();
   _registerDetailsUseCases();
-  _registerSearchUseCases();
   _registerSearchHistoryUseCases();
   _registerDiscoverUseCases();
   _registerFavoriteUseCases();
@@ -304,6 +379,26 @@ void _registerAuthUseCases() {
 }
 
 void _registerHomeUseCases() {
+  getIt.registerLazySingleton<DiscoverMediaUseCase>(
+    () => DiscoverMediaUseCase(getIt<MediaRepo>()),
+  );
+  getIt.registerLazySingleton<GetTrendingUseCase>(
+    () => GetTrendingUseCase(getIt<MediaRepo>()),
+  );
+  getIt.registerLazySingleton<GetMovieFeedUseCase>(
+    () => GetMovieFeedUseCase(getIt<MediaRepo>()),
+  );
+  getIt.registerLazySingleton<GetSeriesFeedUseCase>(
+    () => GetSeriesFeedUseCase(getIt<MediaRepo>()),
+  );
+  getIt.registerLazySingleton<FeedFetchers>(
+    () => FeedFetchers(
+      getMovies: getIt<GetMovieFeedUseCase>(),
+      getSeries: getIt<GetSeriesFeedUseCase>(),
+      getTrending: getIt<GetTrendingUseCase>(),
+      discoverMedia: getIt<DiscoverMediaUseCase>(),
+    ),
+  );
   getIt.registerLazySingleton<GetMoviesUseCase>(
     () => GetMoviesUseCase(homeRepo: getIt<HomeRepo>()),
   );
@@ -335,6 +430,14 @@ void _registerDetailsUseCases() {
     () =>
         FetchSimilarMoviesUseCase(movieDetailsRepo: getIt<MovieDetailsRepo>()),
   );
+  getIt.registerLazySingleton<RelatedFetchers>(
+    () => RelatedFetchers(
+      movieRecommendations: getIt<FetchMoviesRecommendationsUseCase>(),
+      movieSimilar: getIt<FetchSimilarMoviesUseCase>(),
+      seriesRecommendations: getIt<FetchSeriesRecommendationsUseCase>(),
+      seriesSimilar: getIt<FetchSimilarSeriesUseCase>(),
+    ),
+  );
   getIt.registerLazySingleton<FetchSimilarSeriesUseCase>(
     () => FetchSimilarSeriesUseCase(
       seriesDetailsRepo: getIt<SeriesDetailsRepo>(),
@@ -347,15 +450,6 @@ void _registerDetailsUseCases() {
   );
   getIt.registerLazySingleton<FetchCollectionsUseCase>(
     () => FetchCollectionsUseCase(movieDetailsRepo: getIt<MovieDetailsRepo>()),
-  );
-}
-
-void _registerSearchUseCases() {
-  getIt.registerLazySingleton<SearchMovieUseCase>(
-    () => SearchMovieUseCase(searchRepo: getIt<SearchRepo>()),
-  );
-  getIt.registerLazySingleton<SearchSeriesUseCase>(
-    () => SearchSeriesUseCase(searchRepo: getIt<SearchRepo>()),
   );
 }
 
@@ -433,6 +527,7 @@ void _registerCubits() {
       removeFavoriteUseCase: getIt<RemoveFavoriteUseCase>(),
       sessionStream: getIt<SessionCubit>().stream,
       initialSessionState: getIt<SessionCubit>().state,
+      appReviewService: getIt<AppReviewService>(),
     ),
   );
 
@@ -442,10 +537,22 @@ void _registerCubits() {
       fetchTvShowDetailsUseCase: getIt<FetchTvShowDetailsUseCase>(),
     ),
   );
-  getIt.registerFactory<SearchBloc>(
-    () => SearchBloc(
-      searchMovieUseCase: getIt<SearchMovieUseCase>(),
-      searchSeriesUseCase: getIt<SearchSeriesUseCase>(),
+  getIt.registerFactory<DetailsCubit>(
+    () => DetailsCubit(
+      fetchMovie: getIt<FetchMovieDetailsUseCase>(),
+      fetchSeries: getIt<FetchTvShowDetailsUseCase>(),
+    ),
+  );
+  getIt.registerFactory<SeasonCubit>(
+    () => SeasonCubit(getIt<FetchSeriesSeasonDetailsUseCase>()),
+  );
+  getIt.registerFactory<PersonDetailsCubit>(
+    () => PersonDetailsCubit(getIt<GetPersonDetailsUseCase>()),
+  );
+  getIt.registerFactory<SearchCubit>(
+    () => SearchCubit(
+      searchRepo: getIt<SearchRepo>(),
+      historyRepo: getIt<SearchHistoryRepo>(),
     ),
   );
   getIt.registerFactory<FetchSeriesSeasonDetailsCubit>(
@@ -470,6 +577,35 @@ void _registerCubits() {
       getIt<DeleteSearchHistoryUseCase>(),
       getIt<ClearSearchHistoryUseCase>(),
     ),
+  );
+  getIt.registerLazySingleton<UpcomingEpisodeSource>(
+    () => TmdbUpcomingEpisodeSource(
+      getIt<FetchTvShowDetailsUseCase>(),
+      getIt<FetchSeriesSeasonDetailsUseCase>(),
+    ),
+  );
+  getIt.registerLazySingleton<FavoriteReminderSync>(
+    () => FavoriteReminderSync(
+      getIt<ReminderRepo>(),
+      getIt<UpcomingEpisodeSource>(),
+    ),
+  );
+  getIt.registerLazySingleton<AnnouncementTopic>(
+    () => FcmAnnouncementTopic(FirebaseMessaging.instance),
+  );
+  getIt.registerFactory<AnnouncementsCubit>(
+    () => AnnouncementsCubit(getIt<AnnouncementRepo>()),
+  );
+  getIt.registerFactory<ReminderCubit>(
+    () => ReminderCubit(
+      getIt<ReminderRepo>(),
+      getIt<ReminderNotifier>(),
+      getIt<AnnouncementTopic>(),
+      getIt<FavoriteReminderSync>(),
+    ),
+  );
+  getIt.registerFactory<ViewingHistoryCubit>(
+    () => ViewingHistoryCubit(getIt<ViewingHistoryRepo>()),
   );
   getIt.registerLazySingleton<InterstitialAdCubit>(() => InterstitialAdCubit());
 }

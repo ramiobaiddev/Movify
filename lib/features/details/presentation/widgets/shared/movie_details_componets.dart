@@ -13,7 +13,7 @@ import 'package:movify/features/details/presentation/widgets/shared/reviews_list
 import 'package:movify/features/details/presentation/widgets/shared/similar_tab_bar.dart';
 import 'package:movify/features/discover/domain/entities/genre_filter.dart';
 import 'package:movify/l10n/app_localizations.dart';
-import 'package:movify/shared/presentation/widgets/keep_alive_wrapper.dart';
+import 'package:movify/shared/presentation/widgets/layout/keep_alive_wrapper.dart';
 
 class MovieDetailComponets extends StatelessWidget {
   const MovieDetailComponets({super.key});
@@ -22,7 +22,6 @@ class MovieDetailComponets extends StatelessWidget {
   Widget build(BuildContext context) {
     final movieDetailsEntity = context.read<MovieDetailsEntity>();
     final reviews = movieDetailsEntity.kReviews;
-    final watchProviders = movieDetailsEntity.kWatchProviders?.results;
     final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -33,7 +32,6 @@ class MovieDetailComponets extends StatelessWidget {
               overview: movieDetailsEntity.overView,
               genreCategory: GenreCategory.movies,
               geners: movieDetailsEntity.kGeners,
-              watchProviders: watchProviders,
               child: const MovieAboutTabView(),
             ),
           ),
