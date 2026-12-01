@@ -19,6 +19,7 @@ import 'package:movify/features/reminders/presentation/views/notifications_setti
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
 import 'package:movify/features/see_all/presentation/views/see_all_view.dart';
 import 'package:movify/shared/presentation/widgets/navigation/navigation_views.dart';
+import 'package:movify/shared/presentation/widgets/navigation/tab_reselect_scope.dart';
 
 class MainRoutes {
   static List<RouteBase> get routes => [
@@ -110,7 +111,10 @@ class MainRoutes {
             GoRoute(
               path: RoutePaths.home,
               name: RouteName.home,
-              builder: (context, state) => const HomeFeedView(),
+              builder: (context, state) => const ScrollToTopOnTabReselect(
+                branchIndex: 0,
+                child: HomeFeedView(),
+              ),
             ),
           ],
         ),
@@ -120,7 +124,10 @@ class MainRoutes {
             GoRoute(
               path: RoutePaths.discover,
               name: RouteName.discover,
-              builder: (context, state) => const DiscoverScreen(),
+              builder: (context, state) => const ScrollToTopOnTabReselect(
+                branchIndex: 1,
+                child: DiscoverScreen(),
+              ),
             ),
           ],
         ),
@@ -130,7 +137,10 @@ class MainRoutes {
             GoRoute(
               path: RoutePaths.favorite,
               name: RouteName.favorite,
-              builder: (context, state) => const FavoriteView(),
+              builder: (context, state) => const ScrollToTopOnTabReselect(
+                branchIndex: 2,
+                child: FavoriteView(),
+              ),
             ),
           ],
         ),
@@ -140,7 +150,10 @@ class MainRoutes {
             GoRoute(
               path: RoutePaths.profile,
               name: RouteName.profile,
-              builder: (context, state) => const ProfileView(),
+              builder: (context, state) => const ScrollToTopOnTabReselect(
+                branchIndex: 3,
+                child: ProfileView(),
+              ),
             ),
           ],
         ),

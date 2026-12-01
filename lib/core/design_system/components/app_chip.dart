@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
@@ -42,7 +43,10 @@ class AppChip extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: onTap,
+        onTap: () {
+          HapticFeedback.lightImpact();
+          onTap();
+        },
         borderRadius: radius,
         child: Ink(
           padding: const EdgeInsets.symmetric(

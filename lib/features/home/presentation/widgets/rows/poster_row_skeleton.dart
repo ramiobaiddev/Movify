@@ -13,26 +13,12 @@ class PosterRowSkeleton extends StatelessWidget {
   final double posterWidth;
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return ListView.separated(
-      scrollDirection: Axis.horizontal,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-      itemCount: 6,
-      separatorBuilder: (_, _) => const SizedBox(width: Space.md),
-      itemBuilder: (_, _) => SizedBox(
-        width: posterWidth,
-        child: AspectRatio(
-          aspectRatio: 2 / 3,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colors.surfacePlaceholderImage,
-              borderRadius: BorderRadius.circular(Radii.lg),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ListView.separated(
+    scrollDirection: Axis.horizontal,
+    physics: const NeverScrollableScrollPhysics(),
+    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+    itemCount: 6,
+    separatorBuilder: (_, _) => const SizedBox(width: Space.md),
+    itemBuilder: (_, _) => PosterCardSkeleton(width: posterWidth),
+  );
 }

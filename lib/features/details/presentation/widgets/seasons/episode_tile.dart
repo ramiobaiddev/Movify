@@ -86,6 +86,7 @@ class EpisodeTile extends StatelessWidget {
                                     fit: BoxFit.cover,
                                     alignment: Alignment.topCenter,
                                     memCacheWidth: (_stillWidth * MediaQuery.devicePixelRatioOf(context)).round(),
+                                    fadeInDuration: Motion.short,
                                     errorWidget: (_, _, _) => fallbackIcon,
                                   ),
                           ),
@@ -107,6 +108,9 @@ class EpisodeTile extends StatelessWidget {
                               'E${episode.number}',
                               style: text.labelSmall?.copyWith(
                                 color: colors.iconPrimary,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                               ),
                             ),
                           ),

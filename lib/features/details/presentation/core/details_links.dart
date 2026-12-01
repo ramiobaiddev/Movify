@@ -46,7 +46,11 @@ extension DetailsLinks on BuildContext {
       seasonNumber: episode.seasonNumber,
       episodeNumber: episode.episodeNumber,
       rating: episode.rating,
-      posterImage: series.backdropPath ?? series.posterPath ?? '',
+      posterImage:
+          episode.stillPath.nonEmptyOrNull ??
+          series.backdropPath ??
+          series.posterPath ??
+          '',
       backdropImage: series.backdropPath,
       seriesPosterPath: series.posterPath,
       seriesTitle: series.title,

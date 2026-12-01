@@ -8,8 +8,7 @@ import 'package:movify/shared/presentation/widgets/headers/photo_header_portrait
 /// a full-width photo that fades into the screen colour, a portrait that
 /// overlaps the fade, and a row of round buttons on top.
 ///
-/// The photo drifts down slowly as the screen scrolls (parallax), and the
-/// portrait can be a [Hero] so a poster flies into it.
+/// The portrait can be a [Hero] so a poster flies into it.
 class PhotoHeader extends StatelessWidget {
   const PhotoHeader({
     super.key,

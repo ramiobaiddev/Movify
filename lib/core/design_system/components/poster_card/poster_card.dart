@@ -3,7 +3,6 @@ import 'package:movify/core/design_system/components/poster_card/poster_image.da
 import 'package:movify/core/design_system/components/poster_card/poster_metadata.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_rating_badge.dart';
 import 'package:movify/core/design_system/components/press_scale.dart';
-import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 
 /// Production-ready Poster Card component mirroring Figma node `10:1258`.
@@ -27,7 +26,6 @@ class PosterCard extends StatelessWidget {
     this.onTap,
     this.onLongPress,
     this.width,
-    this.borderRadius = Radii.lg,
     this.aspectRatio = 2 / 3,
     this.enableHero = false,
     this.heroTag,
@@ -44,7 +42,6 @@ class PosterCard extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final double? width;
-  final double borderRadius;
   final double aspectRatio;
   final bool enableHero;
   final Object? heroTag;
@@ -62,7 +59,6 @@ class PosterCard extends StatelessWidget {
             children: [
               PosterImage(
                 imageUrl: imageUrl,
-                borderRadius: borderRadius,
                 enableHero: enableHero,
                 heroTag: heroTag,
               ),

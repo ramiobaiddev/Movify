@@ -1,5 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/tokens/app_colors.dart';
+import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/formatters/formatted_date_method.dart';
 import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
 import 'package:movify/core/utils/app_styles.dart';
@@ -20,16 +22,27 @@ class MainCard extends StatelessWidget {
         SizedBox(
           height: 250,
           width: 175,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(24),
-            child: CachedNetworkImage(
-              imageUrl: tmdbImageSize(TmdbImageSize.w500, cardModel.posterPath),
-              filterQuality: .high,
-              fit: BoxFit.cover,
-              placeholder: (context, url) =>
-                  const Center(child: CircularProgressIndicator()),
-              errorWidget: (context, url, error) =>
-                  const Center(child: EmptyImage()),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Radii.lg),
+              border: Border.all(
+                color: context.colors.textPrimary.withValues(alpha: 0.15),
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: CachedNetworkImage(
+                imageUrl: tmdbImageSize(
+                  TmdbImageSize.w500,
+                  cardModel.posterPath,
+                ),
+                filterQuality: .high,
+                fit: BoxFit.cover,
+                placeholder: (context, url) =>
+                    const Center(child: CircularProgressIndicator()),
+                errorWidget: (context, url, error) =>
+                    const Center(child: EmptyImage()),
+              ),
             ),
           ),
         ),

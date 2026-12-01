@@ -24,8 +24,6 @@ extension SeriesDetailsContent on SeriesDetailsEntity {
         if (first != null) '${first.year}',
         if (numOfSeason > 0)
           '$numOfSeason ${numOfSeason == 1 ? 'Season' : 'Seasons'}',
-        if (numOfEpisoide > 0)
-          '$numOfEpisoide ${numOfEpisoide == 1 ? 'Episode' : 'Episodes'}',
       ],
       overview: overView ?? '',
       genres: genresOf(geners ?? const []),

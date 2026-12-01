@@ -22,8 +22,8 @@ class EpisodeStill extends StatelessWidget {
       child: Icon(Icons.movie_outlined, size: 24, color: colors.iconSecondary),
     );
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(Radii.sm),
+    return HairlineFrame(
+      borderRadius: Radii.sm,
       child: SizedBox(
         width: width,
         height: height,
@@ -37,6 +37,7 @@ class EpisodeStill extends StatelessWidget {
                   alignment: Alignment.topCenter,
                   memCacheWidth:
                       (width * MediaQuery.devicePixelRatioOf(context)).round(),
+                  fadeInDuration: Motion.short,
                   errorWidget: (_, _, _) => placeholder,
                 ),
         ),

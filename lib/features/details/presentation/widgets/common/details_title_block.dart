@@ -30,6 +30,11 @@ class DetailsTitleBlock extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
     final factStyle = textTheme.bodyLarge?.copyWith(color: colors.textContrast);
+    final items = <Widget>[
+      for (final fact in meta) Text(fact, style: factStyle),
+      if (comingSoon) const _ComingSoonBadge(),
+      if (rating != null) _Rating(rating: rating!),
+    ];
 
     return Column(
       children: [
@@ -42,11 +47,13 @@ class DetailsTitleBlock extends StatelessWidget {
         Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: Space.md,
+          spacing: Space.sm,
+          runSpacing: Space.xsm,
           children: [
-            for (final fact in meta) Text(fact, style: factStyle),
-            if (comingSoon) const _ComingSoonBadge(),
-            if (rating != null) _Rating(rating: rating!),
+            for (var i = 0; i < items.length; i++) ...[
+              if (i > 0) Text('·', style: factStyle),
+              items[i],
+            ],
           ],
         ),
         if (releaseLine != null) ...[
@@ -77,9 +84,10 @@ class _Rating extends StatelessWidget {
         const SizedBox(width: Space.xsm),
         Text(
           rating.toStringAsFixed(1),
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge?.copyWith(color: colors.textPrimary),
+          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: colors.textPrimary,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
         ),
       ],
     );

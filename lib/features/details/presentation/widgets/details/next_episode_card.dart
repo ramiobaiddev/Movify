@@ -3,11 +3,13 @@ import 'package:intl/intl.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/mappers/release_countdown.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
-import 'package:movify/features/details/presentation/widgets/seasons/episode_still.dart';
+import 'package:movify/features/details/presentation/widgets/details/episode_banner_card.dart';
+import 'package:movify/features/details/presentation/widgets/details/episode_time_card_info.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
 
-/// The episode that airs next, with a countdown when the date is known.
+/// The episode that airs next, with a countdown when the date is known and a
+/// reminder button below.
 class NextEpisodeCard extends StatelessWidget {
   const NextEpisodeCard({
     super.key,
@@ -30,92 +32,42 @@ class NextEpisodeCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final airDate = episode.airDate;
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceBottomSheet,
-        borderRadius: BorderRadius.circular(Radii.lg),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.lg,
-          vertical: Space.x2xl,
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return EpisodeBannerCard(
+      label: 'Next episode',
+      surfaceColor: colors.surfaceBottomSheet,
+      imagePath: episode.stillPath,
+      fallbackPath: fallbackStillPath,
+      trailing: airDate == null
+          ? null
+          : Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
+                Icon(
+                  Icons.schedule_rounded,
+                  size: 14,
+                  color: colors.primaryDefault,
+                ),
+                const SizedBox(width: Space.xsm),
                 Text(
-                  'NEXT EPISODE',
-                  style: text.titleSmall?.copyWith(color: colors.textContrast),
+                  daysUntil(airDate, today),
+                  style: text.labelSmall?.copyWith(color: colors.textOnImage),
                 ),
-                if (airDate != null)
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.schedule_rounded,
-                        size: 24,
-                        color: colors.primaryDefault,
-                      ),
-                      const SizedBox(width: Space.sm),
-                      Text(
-                        daysUntil(airDate, today),
-                        style: text.titleSmall?.copyWith(
-                          color: colors.primaryDefault,
-                        ),
-                      ),
-                    ],
-                  ),
               ],
             ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          EpisodeTimeCardInfo(
+            episode: episode,
+            dateLabel: airDate == null
+                ? null
+                : DateFormat('EEE, d MMM').format(airDate),
+          ),
+          if (reminder != null) ...[
             const SizedBox(height: Space.lg),
-            Row(
-              children: [
-                EpisodeStill(
-                  path: episode.stillPath,
-                  fallbackPath: fallbackStillPath,
-                ),
-                const SizedBox(width: Space.lg),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        episode.code,
-                        style: text.bodySmall?.copyWith(
-                          color: colors.textContrast,
-                        ),
-                      ),
-                      const SizedBox(height: Space.xsm),
-                      Text(
-                        episode.name,
-                        style: text.titleSmall?.copyWith(
-                          color: colors.textPrimary,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (airDate != null) ...[
-                        const SizedBox(height: Space.xsm),
-                        Text(
-                          DateFormat('EEE, d MMM').format(airDate),
-                          style: text.bodySmall?.copyWith(
-                            color: colors.textContrast,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if (reminder != null) ...[
-              const SizedBox(height: Space.lg),
-              ReminderSection(reminder: reminder!),
-            ],
+            ReminderSection(reminder: reminder!),
           ],
-        ),
+        ],
       ),
     );
   }

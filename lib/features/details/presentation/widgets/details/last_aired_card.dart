@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
-import 'package:movify/features/details/presentation/widgets/details/last_aired_info.dart';
-import 'package:movify/features/details/presentation/widgets/seasons/episode_still.dart';
+import 'package:movify/features/details/presentation/widgets/details/episode_banner_card.dart';
+import 'package:movify/features/details/presentation/widgets/details/episode_time_card_info.dart';
 
-/// The most recent episode; tapping it opens that episode.
+/// Wide banner card for the most recent episode; tapping opens that episode.
 class LastAiredCard extends StatelessWidget {
   const LastAiredCard({
     super.key,
@@ -20,43 +20,26 @@ class LastAiredCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final text = Theme.of(context).textTheme;
 
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.surfaceProfileRow,
-          borderRadius: BorderRadius.circular(Radii.lg),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: Space.lg,
-            vertical: Space.lg,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return Semantics(
+      button: true,
+      label: 'Last aired: ${episode.code} ${episode.name}',
+      child: GestureDetector(
+        onTap: onTap,
+        behavior: HitTestBehavior.opaque,
+        child: EpisodeBannerCard(
+          label: 'Last aired',
+          surfaceColor: colors.surfaceProfileRow,
+          imagePath: episode.stillPath,
+          fallbackPath: fallbackStillPath,
+          child: Row(
             children: [
-              Text(
-                'Last aired',
-                style: text.titleSmall?.copyWith(color: colors.textPrimary),
-              ),
-              const SizedBox(height: Space.lg),
-              Row(
-                children: [
-                  EpisodeStill(
-                    path: episode.stillPath,
-                    fallbackPath: fallbackStillPath,
-                  ),
-                  const SizedBox(width: Space.lg),
-                  Expanded(child: LastAiredInfo(episode: episode)),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    size: 24,
-                    color: colors.iconPrimary,
-                  ),
-                ],
+              Expanded(child: EpisodeTimeCardInfo(episode: episode)),
+              const SizedBox(width: Space.sm),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 24,
+                color: colors.iconPrimary,
               ),
             ],
           ),

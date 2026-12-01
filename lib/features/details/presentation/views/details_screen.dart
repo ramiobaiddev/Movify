@@ -70,17 +70,33 @@ class _DetailsScreenState extends State<DetailsScreen> {
               ),
               const SliverToBoxAdapter(child: SizedBox(height: Space.md)),
               SliverToBoxAdapter(
-                child: content != null
-                    ? DetailsBody(content: content)
-                    : state is DetailsError
-                    ? ContentError(
-                        message: state.message,
-                        onRetry: () => context.read<DetailsCubit>().load(
-                          data.contentType,
-                          data.tmdbId,
+                child: AnimatedSwitcher(
+                  duration: Motion.resolve(context, Motion.short),
+                  switchInCurve: Motion.enter,
+                  switchOutCurve: Motion.exit,
+                  layoutBuilder: (currentChild, previousChildren) => Stack(
+                    alignment: Alignment.topCenter,
+                    children: [...previousChildren, ?currentChild],
+                  ),
+                  child: content != null
+                      ? DetailsBody(
+                          key: const ValueKey('details_body'),
+                          content: content,
+                        )
+                      : state is DetailsError
+                      ? ContentError(
+                          key: const ValueKey('details_error'),
+                          message: state.message,
+                          onRetry: () => context.read<DetailsCubit>().load(
+                            data.contentType,
+                            data.tmdbId,
+                          ),
+                        )
+                      : DetailsSkeletonLoading(
+                          key: const ValueKey('details_loading'),
+                          data: data,
                         ),
-                      )
-                    : DetailsSkeletonLoading(data: data),
+                ),
               ),
             ],
           );

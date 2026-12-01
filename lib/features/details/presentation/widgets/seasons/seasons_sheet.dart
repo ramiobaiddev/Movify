@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
+import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
-import 'package:movify/shared/presentation/widgets/bottom_sheet/app_selection_bottom_sheet.dart';
 
 /// Picker with every season. Returns the chosen season, or null when nothing
 /// changed.
@@ -12,17 +13,10 @@ Future<SeasonItem?> showSeasonsSheet(
   required List<SeasonItem> seasons,
   required int currentNumber,
 }) async {
-  final scrollable = seasons.length > 6;
   final picked = await AppBottomSheet.show<int>(
     context,
     title: 'Seasons',
-    isScrollable: scrollable,
-    lazyList: scrollable,
-    child: _SeasonsList(
-      seasons: seasons,
-      currentNumber: currentNumber,
-      scrollable: scrollable,
-    ),
+    child: _SeasonsCarousel(seasons: seasons, currentNumber: currentNumber),
   );
   if (picked == null || picked == currentNumber) {
     return null;
@@ -30,60 +24,127 @@ Future<SeasonItem?> showSeasonsSheet(
   return seasons.firstWhere((s) => s.number == picked);
 }
 
-class _SeasonsList extends StatefulWidget {
-  const _SeasonsList({
-    required this.seasons,
-    required this.currentNumber,
-    required this.scrollable,
-  });
+class _SeasonsCarousel extends StatefulWidget {
+  const _SeasonsCarousel({required this.seasons, required this.currentNumber});
 
   final List<SeasonItem> seasons;
   final int currentNumber;
-  final bool scrollable;
 
   @override
-  State<_SeasonsList> createState() => _SeasonsListState();
+  State<_SeasonsCarousel> createState() => _SeasonsCarouselState();
 }
 
-class _SeasonsListState extends State<_SeasonsList> {
+class _SeasonsCarouselState extends State<_SeasonsCarousel> {
+  static const double _posterWidth = 105;
   bool _newestFirst = true;
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.colors;
+    final text = Theme.of(context).textTheme;
     final sorted = [...widget.seasons]
       ..sort(
         (a, b) => _newestFirst
             ? b.number.compareTo(a.number)
             : a.number.compareTo(b.number),
       );
-    final selection = AppSelectionBottomSheet<int>(
-      selectedValue: widget.currentNumber,
-      scrollable: widget.scrollable,
-      options: [
-        for (final season in sorted)
-          AppSelectionOption<int>(
-            season.name,
-            season.number,
-            subtitle: season.episodeCount == null
-                ? null
-                : '${season.episodeCount} episodes',
-          ),
-      ],
-    );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Align(
-          alignment: Alignment.centerRight,
-          child: SortToggle(
-            newestFirst: _newestFirst,
-            onTap: () => setState(() => _newestFirst = !_newestFirst),
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'Watching Season ${widget.currentNumber}',
+              style: text.bodyMedium?.copyWith(color: colors.textContrast),
+            ),
+            SortToggle(
+              newestFirst: _newestFirst,
+              onTap: () => setState(() => _newestFirst = !_newestFirst),
+            ),
+          ],
         ),
         const SizedBox(height: Space.md),
-        if (widget.scrollable) Flexible(child: selection) else selection,
+        SizedBox(
+          height: PosterRowMetrics.height(context, width: _posterWidth),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            itemCount: sorted.length,
+            separatorBuilder: (_, _) => const SizedBox(width: Space.md),
+            itemBuilder: (context, index) {
+              final season = sorted[index];
+              final isSelected = season.number == widget.currentNumber;
+
+              return _SeasonCarouselCard(
+                season: season,
+                width: _posterWidth,
+                selected: isSelected,
+                onTap: () => Navigator.of(
+                  context,
+                  rootNavigator: true,
+                ).pop(season.number),
+              );
+            },
+          ),
+        ),
       ],
+    );
+  }
+}
+
+class _SeasonCarouselCard extends StatelessWidget {
+  const _SeasonCarouselCard({
+    required this.season,
+    required this.width,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final SeasonItem season;
+  final double width;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final poster = season.posterPath;
+
+    return Opacity(
+      opacity: selected ? 1.0 : 0.72,
+      child: PosterCard(
+        width: width,
+        imageUrl: poster == null
+            ? ''
+            : tmdbImageSize(TmdbImageSize.w500, poster),
+        title: season.name,
+        subtitle: season.episodesLabel,
+        rating: season.rating,
+        actionButton: selected ? const _SelectedSeasonBadge() : null,
+        onTap: onTap,
+      ),
+    );
+  }
+}
+
+class _SelectedSeasonBadge extends StatelessWidget {
+  const _SelectedSeasonBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: colors.primaryDefault,
+        shape: BoxShape.circle,
+      ),
+      child: SizedBox(
+        width: 22,
+        height: 22,
+        child: Icon(Icons.check_rounded, size: 14, color: colors.textOnImage),
+      ),
     );
   }
 }

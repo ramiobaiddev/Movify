@@ -5,6 +5,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:movify/core/ads/consent_manager.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar.dart';
+import 'package:movify/shared/presentation/widgets/navigation/tab_reselect_scope.dart';
 
 class NavigationViews extends HookWidget {
   const NavigationViews({super.key, required this.navigationShell});
@@ -12,6 +13,9 @@ class NavigationViews extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reselectController = useMemoized(TabReselectController.new);
+    useEffect(() => reselectController.dispose, [reselectController]);
+
     useMemoized(() async {
       ConsentManager.initialize(
         onConsentGathered: () async {
@@ -23,38 +27,46 @@ class NavigationViews extends HookWidget {
       );
     });
 
-    return PopScope(
-      canPop: navigationShell.currentIndex == 0,
-      onPopInvokedWithResult: (didPop, result) async {
-        if (!didPop) {
-          _onItemTapped(0, context);
-        }
-      },
-      child: Scaffold(
-        extendBody: true,
-        body: navigationShell,
-        bottomNavigationBar: FloatingBottomBar(
-          currentIndex: navigationShell.currentIndex,
-          onTap: (index) => _onItemTapped(index, context),
-          destinations: NavigationItems.values
-              .map(
-                (item) => FloatingBottomBarDestination(
-                  label: item.localizedLabel(context),
-                  selectedIcon: item.selectedIcon,
-                  unselectedIcon: item.unselectedIcon,
-                ),
-              )
-              .toList(),
+    return TabReselectScope(
+      controller: reselectController,
+      child: PopScope(
+        canPop: navigationShell.currentIndex == 0,
+        onPopInvokedWithResult: (didPop, result) async {
+          if (!didPop) {
+            _onItemTapped(0, context, reselectController);
+          }
+        },
+        child: Scaffold(
+          extendBody: true,
+          body: navigationShell,
+          bottomNavigationBar: FloatingBottomBar(
+            currentIndex: navigationShell.currentIndex,
+            onTap: (index) => _onItemTapped(index, context, reselectController),
+            destinations: NavigationItems.values
+                .map(
+                  (item) => FloatingBottomBarDestination(
+                    label: item.localizedLabel(context),
+                    selectedIcon: item.selectedIcon,
+                    unselectedIcon: item.unselectedIcon,
+                  ),
+                )
+                .toList(),
+          ),
         ),
       ),
     );
   }
 
-  void _onItemTapped(int index, BuildContext context) {
-    navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
-    );
+  void _onItemTapped(
+    int index,
+    BuildContext context,
+    TabReselectController reselectController,
+  ) {
+    final reselected = index == navigationShell.currentIndex;
+    navigationShell.goBranch(index, initialLocation: reselected);
+    if (reselected) {
+      reselectController.notify(index);
+    }
   }
 }
 

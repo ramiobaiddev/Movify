@@ -3,7 +3,9 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/discover/presentation/models/discover_genre.dart';
 import 'package:movify/features/discover/presentation/models/discover_links.dart';
+import 'package:movify/features/discover/presentation/widgets/genre_card.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 /// Every genre for one kind, opened from the arrow next to "Genres".
 class GenresScreen extends StatelessWidget {
@@ -14,11 +16,13 @@ class GenresScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final genres = GenreOption.forKind(kind);
+    final columns = MediaQuery.widthOf(context) >= SizeConfig.tablet ? 3 : 2;
 
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Space.xl),
+          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -29,21 +33,26 @@ class GenresScreen extends StatelessWidget {
               ),
               const SizedBox(height: Space.lg),
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(bottom: Space.x3xl),
-                  child: Wrap(
-                    spacing: Space.sm,
-                    runSpacing: Space.sm,
-                    children: [
-                      for (final genre in genres)
-                        AppChip(
-                          label: genre.name,
-                          selected: false,
-                          onTap: () =>
-                              context.openGenre(kind, genre.id, genre.name),
-                        ),
-                    ],
+                child: GridView.builder(
+                  padding: EdgeInsets.only(
+                    bottom: MediaQuery.paddingOf(context).bottom + Space.x3xl,
                   ),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: Space.md,
+                    mainAxisSpacing: Space.md,
+                    childAspectRatio: 1.7,
+                  ),
+                  itemCount: genres.length,
+                  itemBuilder: (context, index) {
+                    final genre = genres[index];
+
+                    return GenreCard(
+                      genre: genre,
+                      onTap: () =>
+                          context.openGenre(kind, genre.id, genre.name),
+                    );
+                  },
                 ),
               ),
             ],

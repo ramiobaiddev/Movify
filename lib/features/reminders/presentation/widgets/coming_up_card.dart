@@ -51,8 +51,8 @@ class ComingUpCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(Radii.md),
+              HairlineFrame(
+                borderRadius: Radii.md,
                 child: SizedBox(
                   height: imageHeight,
                   child: Stack(
@@ -69,6 +69,13 @@ class ComingUpCard extends StatelessWidget {
                                 ),
                                 fit: BoxFit.cover,
                                 alignment: Alignment.topCenter,
+                                memCacheWidth:
+                                    (width *
+                                            MediaQuery.devicePixelRatioOf(
+                                              context,
+                                            ))
+                                        .round(),
+                                fadeInDuration: Motion.short,
                                 errorWidget: (_, _, _) =>
                                     const SizedBox.shrink(),
                               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
@@ -6,6 +7,7 @@ import 'package:movify/core/notification/settings/domain/usecases/request_notifi
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
+import 'package:movify/features/reminders/presentation/widgets/reminder_button.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_note.dart';
 
 /// "Remind me" button for one release, and the line saying when the reminder
@@ -55,6 +57,7 @@ class _ReminderSectionState extends State<ReminderSection> {
   }
 
   Future<void> _toggle(bool isSet) async {
+    HapticFeedback.successNotification();
     final cubit = context.read<ReminderCubit>();
     if (isSet) {
       await cubit.remove(widget.reminder.key);
@@ -78,64 +81,37 @@ class _ReminderSectionState extends State<ReminderSection> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
+  Widget build(BuildContext context) =>
+      BlocBuilder<ReminderCubit, ReminderState>(
+        builder: (context, state) {
+          final isSet = state.has(widget.reminder.key);
 
-    return BlocBuilder<ReminderCubit, ReminderState>(
-      builder: (context, state) {
-        final isSet = state.has(widget.reminder.key);
-
-        return Column(
-          children: [
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: () => _toggle(isSet),
-                style: FilledButton.styleFrom(
-                  animationDuration: Motion.resolve(context, Motion.short),
-                  backgroundColor: isSet
-                      ? colors.surfaceReminderButton
-                      : colors.buttonPrimary,
-                ),
-                icon: AnimatedSwitcher(
+          return Column(
+            children: [
+              ReminderButton(isSet: isSet, onPressed: () => _toggle(isSet)),
+              AnimatedSize(
+                duration: Motion.resolve(context, Motion.medium),
+                curve: Motion.standard,
+                alignment: Alignment.topCenter,
+                child: AnimatedSwitcher(
                   duration: Motion.resolve(context, Motion.short),
-                  child: Icon(
-                    isSet
-                        ? Icons.check_rounded
-                        : Icons.notifications_none_rounded,
-                    key: ValueKey(isSet),
-                  ),
-                ),
-                label: AnimatedSwitcher(
-                  duration: Motion.resolve(context, Motion.short),
-                  child: Text(
-                    isSet ? 'Reminder on' : 'Remind me',
-                    key: ValueKey(isSet),
-                  ),
-                ),
-              ),
-            ),
-            AnimatedSize(
-              duration: Motion.resolve(context, Motion.medium),
-              curve: Motion.standard,
-              alignment: Alignment.topCenter,
-              child: AnimatedSwitcher(
-                duration: Motion.resolve(context, Motion.short),
-                child: isSet
-                    ? Padding(
-                        key: const ValueKey('note'),
-                        padding: const EdgeInsets.only(top: Space.sm),
-                        child: ReminderNote(
-                          reminder: widget.reminder,
-                          prefs: state.prefs,
+                  child: isSet
+                      ? Padding(
+                          key: const ValueKey('note'),
+                          padding: const EdgeInsets.only(top: Space.sm),
+                          child: ReminderNote(
+                            reminder: widget.reminder,
+                            prefs: state.prefs,
+                          ),
+                        )
+                      : const SizedBox(
+                          key: ValueKey('none'),
+                          width: double.infinity,
                         ),
-                      )
-                    : const SizedBox(key: ValueKey('none'), width: double.infinity),
+                ),
               ),
-            ),
-          ],
-        );
-      },
-    );
-  }
+            ],
+          );
+        },
+      );
 }

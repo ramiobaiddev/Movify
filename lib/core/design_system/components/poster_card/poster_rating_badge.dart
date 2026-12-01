@@ -21,6 +21,7 @@ class PosterRatingBadge extends StatelessWidget {
         color: context.colors.textOnImage,
         fontWeight: FontWeight.w600,
         height: 1.1,
+        fontFeatures: const [FontFeature.tabularFigures()],
       ),
     ),
   );

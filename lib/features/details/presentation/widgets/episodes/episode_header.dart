@@ -33,6 +33,11 @@ class EpisodeHeader extends StatelessWidget {
                 imageUrl: tmdbImageSize(TmdbImageSize.w780, path),
                 fit: BoxFit.cover,
                 alignment: Alignment.topCenter,
+                memCacheWidth:
+                    (MediaQuery.widthOf(context) *
+                            MediaQuery.devicePixelRatioOf(context))
+                        .round(),
+                fadeInDuration: Motion.short,
                 errorWidget: (_, _, _) => const SizedBox.shrink(),
               ),
             ),

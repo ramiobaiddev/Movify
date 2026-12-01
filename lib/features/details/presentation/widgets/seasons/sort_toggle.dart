@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// "Newest ⇅" / "Oldest ⇅" text button that flips a list's order.
@@ -13,7 +14,10 @@ class SortToggle extends StatelessWidget {
     final colors = context.colors;
 
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        HapticFeedback.lightImpact();
+        onTap();
+      },
       behavior: HitTestBehavior.opaque,
       child: Row(
         mainAxisSize: MainAxisSize.min,

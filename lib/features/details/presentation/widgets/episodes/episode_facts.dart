@@ -23,22 +23,23 @@ class EpisodeFacts extends StatelessWidget {
 
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: Space.md,
+      spacing: Space.sm,
       children: [
         Text(
           facts,
-          style: text.titleSmall?.copyWith(color: colors.textContrast),
+          style: text.labelLarge?.copyWith(color: colors.textContrast),
         ),
         if (rating != null)
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                rating.toStringAsFixed(1),
-                style: text.bodyLarge?.copyWith(color: colors.textPrimary),
-              ),
               const SizedBox(width: Space.xsm),
               Icon(Icons.star_rounded, size: 24, color: colors.statusWarning),
+              const SizedBox(width: Space.xsm),
+              Text(
+                rating.toStringAsFixed(1),
+                style: text.labelLarge?.copyWith(color: colors.textPrimary),
+              ),
             ],
           ),
       ],
