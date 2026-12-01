@@ -11,6 +11,7 @@ import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/presentation/core/coming_up_groups.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/views/coming_up_screen.dart';
 import 'package:movify/features/reminders/presentation/widgets/coming_up_row.dart';
@@ -133,27 +134,54 @@ void main() {
     expect(find.text('Show 3'), findsNothing);
   });
 
-  testWidgets('the screen splits coming up from already out', (tester) async {
+  testWidgets('the screen groups by date and collapses already out', (
+    tester,
+  ) async {
     await pump(tester, const ComingUpScreen());
     await cubit.save(_reminder(1, tomorrow));
     await cubit.save(_reminder(2, lastWeek));
     await tester.pumpAndSettle();
 
-    expect(find.text('Coming up'), findsOneWidget);
-    expect(find.text('Already out'), findsOneWidget);
-    expect(find.text('Tap to open details'), findsOneWidget);
-    expect(find.textContaining('Tomorrow'), findsOneWidget);
-    expect(find.text('Series release'), findsOneWidget);
+    expect(find.text('Tomorrow'), findsOneWidget);
+    expect(find.text('Show 1'), findsOneWidget);
+    expect(find.text('Already out · 1'), findsOneWidget);
+    expect(find.text('Show 2'), findsNothing);
+
+    await tester.tap(find.text('Already out · 1'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Show 2'), findsOneWidget);
   });
 
-  testWidgets('the bell removes a reminder and Undo brings it back', (
+  testWidgets('episodes of one series fold into a row that expands', (
+    tester,
+  ) async {
+    await pump(tester, const ComingUpScreen());
+    await cubit.save(_reminder(7, tomorrow, season: 2, episode: 5));
+    await cubit.save(
+      _reminder(7, tomorrow.add(const Duration(days: 7)), season: 2, episode: 6),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('+1'), findsOneWidget);
+    expect(find.textContaining('Next: S2 E5'), findsOneWidget);
+    expect(find.text('S2 E6'), findsNothing);
+
+    await tester.tap(find.text('+1'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('S2 E5'), findsOneWidget);
+    expect(find.text('S2 E6'), findsOneWidget);
+  });
+
+  testWidgets('swiping a row removes it and Undo brings it back', (
     tester,
   ) async {
     await pump(tester, const ComingUpScreen());
     await cubit.save(_reminder(1, tomorrow));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('Remove reminder'));
+    await tester.drag(find.text('Show 1'), const Offset(-600, 0));
     await tester.pumpAndSettle();
 
     expect(repo.items, isEmpty);
@@ -163,5 +191,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.items, hasLength(1));
+    expect(find.text('Show 1'), findsOneWidget);
+  });
+
+  test('grouping buckets by day and folds series by their next episode', () {
+    final now = DateTime(2026, 12, 1, 8);
+    DateTime day(int n) => DateTime(2026, 12, 1 + n);
+    final sections = groupComingUp([
+      _reminder(1, day(0)),
+      _reminder(2, day(1)),
+      _reminder(3, day(3), season: 1, episode: 2),
+      _reminder(3, day(3), season: 1, episode: 1),
+      _reminder(3, day(10), season: 1, episode: 3),
+      _reminder(4, day(20)),
+    ], now);
+
+    expect(sections.map((s) => s.bucket), DateBucket.values);
+    final week = sections[2].entries.single as SeriesEntry;
+    expect(week.episodes.map((r) => r.episodeNumber), [1, 2, 3]);
+    expect(sections[3].entries, hasLength(1));
   });
 }

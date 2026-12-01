@@ -51,7 +51,15 @@ class ReminderCubit extends Cubit<ReminderState> {
   /// Removing an automatic reminder remembers it, so the next sync does not
   /// bring it back.
   Future<void> remove(String key) async {
-    final removed = state.reminders.where((r) => r.key == key);
+    final removed = state.reminders.where((r) => r.key == key).toList();
+    // Drop it from the list at once so a swiped row leaves the tree in the
+    // same frame; the refresh below confirms it from storage.
+    emit(
+      ReminderState(
+        reminders: state.reminders.where((r) => r.key != key).toList(),
+        prefs: state.prefs,
+      ),
+    );
     await _repo.remove(key);
     if (removed.any((r) => r.auto)) {
       await _repo.dismiss(key);
