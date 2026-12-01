@@ -38,9 +38,10 @@ class Reminder extends Equatable {
   /// part of equality: only the release itself is.
   final bool auto;
 
-  /// True from the release day on.
+  /// True once the release day has passed. The release only has a date, so
+  /// the day itself still counts as coming up.
   bool isOut(DateTime now) =>
-      !releaseDate.isAfter(DateTime(now.year, now.month, now.day));
+      releaseDate.isBefore(DateTime(now.year, now.month, now.day));
 
   bool get isEpisode => seasonNumber != null && episodeNumber != null;
 

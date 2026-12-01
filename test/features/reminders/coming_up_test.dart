@@ -103,11 +103,12 @@ void main() {
 
   tearDown(() => cubit.close());
 
-  test('a release is out from its day on', () {
+  test('a release is out once its day has passed', () {
     final now = DateTime(2026, 11, 29, 8);
 
     expect(_reminder(1, DateTime(2026, 11, 30)).isOut(now), isFalse);
-    expect(_reminder(1, DateTime(2026, 11, 29)).isOut(now), isTrue);
+    expect(_reminder(1, DateTime(2026, 11, 29)).isOut(now), isFalse);
+    expect(_reminder(1, DateTime(2026, 11, 28)).isOut(now), isTrue);
     expect(_reminder(1, DateTime(2026, 11, 1)).isOut(now), isTrue);
   });
 

@@ -86,7 +86,11 @@ void main() {
   late _MemoryRepo repo;
   late ReminderCubit cubit;
 
-  Future<void> pump(WidgetTester tester, {bool granted = true}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    bool granted = true,
+    Reminder reminder = _reminder,
+  }) async {
     repo = _MemoryRepo();
     cubit = ReminderCubit(
       repo,
@@ -101,7 +105,7 @@ void main() {
         child: MaterialApp(
           home: Scaffold(
             body: ReminderSection(
-              reminder: _reminder,
+              reminder: reminder,
               requestPermission: () async => granted,
             ),
           ),
@@ -111,6 +115,23 @@ void main() {
   }
 
   tearDown(() => cubit.close());
+
+  testWidgets('Remind me is hidden once the reminder time has passed', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      reminder: Reminder(
+        id: 2,
+        contentType: ContentType.movies,
+        title: 'Already out',
+        posterPath: '/p.jpg',
+        releaseDate: DateTime(2020),
+      ),
+    );
+
+    expect(find.text('Remind me'), findsNothing);
+  });
 
   testWidgets('Remind me saves the reminder and shows when it will fire', (
     tester,

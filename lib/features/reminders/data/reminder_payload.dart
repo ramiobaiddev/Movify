@@ -4,21 +4,15 @@ import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
 /// What a reminder notification carries, so a tap knows where to go.
 ///
 ///   reminder:movies:7   one title -> its Details
-///   reminders           several   -> the Coming up screen
+///   reminders           older notifications that grouped several -> Coming up
 sealed class ReminderPayload {
   const ReminderPayload();
 
   static const _single = 'reminder';
   static const _many = 'reminders';
 
-  static String forSlot(ReminderSlot slot) {
-    if (slot.reminders.length != 1) {
-      return _many;
-    }
-    final reminder = slot.reminders.first;
-
-    return '$_single:${reminder.contentType.name}:${reminder.id}';
-  }
+  static String forSlot(ReminderSlot slot) =>
+      '$_single:${slot.reminder.contentType.name}:${slot.reminder.id}';
 
   /// True for payloads written by [forSlot].
   static bool isReminder(String? payload) =>

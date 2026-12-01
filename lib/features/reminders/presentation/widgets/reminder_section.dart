@@ -85,6 +85,12 @@ class _ReminderSectionState extends State<ReminderSection> {
       BlocBuilder<ReminderCubit, ReminderState>(
         builder: (context, state) {
           final isSet = state.has(widget.reminder.key);
+          final fireAt = state.prefs.fireTimeFor(widget.reminder.releaseDate);
+          // Its time has passed, so it would never fire. Offer the button
+          // again if the user moves the reminder time later.
+          if (!isSet && !fireAt.isAfter(DateTime.now())) {
+            return const SizedBox.shrink();
+          }
 
           return Column(
             children: [

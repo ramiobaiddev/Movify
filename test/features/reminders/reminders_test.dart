@@ -79,7 +79,7 @@ void main() {
       expect(slots.single.daysAhead, 0);
     });
 
-    test('releases that fire together share one slot', () {
+    test('releases that fire together still get one slot each', () {
       final slots = planSlots(
         reminders: [
           _reminder(1, DateTime(2026, 12, 5)),
@@ -96,8 +96,8 @@ void main() {
         now: now,
       );
 
-      expect(slots, hasLength(1));
-      expect(slots.single.reminders, hasLength(3));
+      expect(slots, hasLength(3));
+      expect(slots.map((s) => s.notificationId).toSet(), hasLength(3));
     });
 
     test('different days make separate slots, soonest first', () {
@@ -155,7 +155,7 @@ void main() {
       expect(slots, isEmpty);
     });
 
-    test('removing one of two in a slot leaves a slot of one', () {
+    test('removing one of two leaves the other', () {
       final both = [
         _reminder(1, DateTime(2026, 12, 5)),
         _reminder(2, DateTime(2026, 12, 5)),
@@ -163,7 +163,17 @@ void main() {
 
       final slots = planSlots(reminders: both.take(1), prefs: prefs, now: now);
 
-      expect(slots.single.reminders.single.id, 1);
+      expect(slots.single.reminder.id, 1);
+    });
+
+    test('a notification id is the same every time', () {
+      ReminderSlot slot() => planSlots(
+        reminders: [_reminder(1, DateTime(2026, 12, 5))],
+        prefs: prefs,
+        now: now,
+      ).single;
+
+      expect(slot().notificationId, slot().notificationId);
     });
   });
 
@@ -185,11 +195,11 @@ void main() {
   });
 
   group('ReminderPayload', () {
-    ReminderSlot slot(List<Reminder> r) =>
-        ReminderSlot(fireAt: now, reminders: r, daysAhead: 0);
+    ReminderSlot slot(Reminder r) =>
+        ReminderSlot(fireAt: now, reminder: r, daysAhead: 0);
 
     test('a single reminder opens its title', () {
-      final payload = ReminderPayload.forSlot(slot([_reminder(7, now)]));
+      final payload = ReminderPayload.forSlot(slot(_reminder(7, now)));
       final parsed = ReminderPayload.parse(payload);
 
       expect(ReminderPayload.isReminder(payload), isTrue);
@@ -198,12 +208,8 @@ void main() {
       expect((parsed as OpenTitle).contentType, ContentType.movies);
     });
 
-    test('several reminders open the Coming up screen', () {
-      final payload = ReminderPayload.forSlot(
-        slot([_reminder(1, now), _reminder(2, now)]),
-      );
-
-      expect(ReminderPayload.parse(payload), isA<OpenComingUp>());
+    test('older grouped payloads still open the Coming up screen', () {
+      expect(ReminderPayload.parse('reminders'), isA<OpenComingUp>());
     });
 
     test('other payloads are ignored', () {
@@ -327,12 +333,12 @@ void main() {
       await cubit.save(_reminder(2, DateTime(2026, 12, 5)));
 
       expect(cubit.state.has(a.key), isTrue);
-      expect(notifier.scheduled!.single.reminders, hasLength(2));
+      expect(notifier.scheduled, hasLength(2));
 
       await cubit.remove(a.key);
 
       expect(cubit.state.has(a.key), isFalse);
-      expect(notifier.scheduled!.single.reminders, hasLength(1));
+      expect(notifier.scheduled, hasLength(1));
     });
 
     test('changing the time moves every slot', () async {
