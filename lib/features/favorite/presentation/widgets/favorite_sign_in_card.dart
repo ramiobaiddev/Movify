@@ -36,14 +36,13 @@ class FavoriteSignInCard extends StatelessWidget {
                       'Keep your favorites safe',
                       style: textTheme.titleSmall?.copyWith(
                         color: colors.textPrimary,
-                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     Text(
                       'Sign in to back these up and keep them on all your '
                       'devices.',
                       style: textTheme.bodySmall?.copyWith(
-                        color: colors.textSecondary,
+                        color: colors.textContrast,
                       ),
                     ),
                   ],
@@ -79,7 +78,6 @@ class FavoriteSignInCard extends StatelessWidget {
                 'Sign in',
                 style: textTheme.labelLarge?.copyWith(
                   color: colors.textOnImage,
-                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),

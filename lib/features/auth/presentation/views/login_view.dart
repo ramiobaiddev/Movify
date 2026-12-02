@@ -66,13 +66,7 @@ class LoginView extends StatelessWidget {
                 hasScrollBody: false,
                 // Sits at the bottom with a readable width, so a tablet
                 // does not leave a blank strip under the form.
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 480),
-                    child: SignInContent(),
-                  ),
-                ),
+                child: Align(child: SignInContent()),
               ),
             ],
           ),

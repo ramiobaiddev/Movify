@@ -28,7 +28,7 @@ class MoodTile extends StatelessWidget {
           padding: const EdgeInsets.all(Space.lg),
           child: Row(
             children: [
-              SvgPicture.asset(mood.emoji),
+              SvgPicture.asset(mood.emoji, height: 24, width: 24),
 
               const SizedBox(width: Space.sm),
               Expanded(

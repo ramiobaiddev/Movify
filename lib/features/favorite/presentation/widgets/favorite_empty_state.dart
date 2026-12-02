@@ -57,7 +57,6 @@ class FavoriteEmptyState extends StatelessWidget {
                 browseLabel,
                 style: textTheme.labelLarge?.copyWith(
                   color: colors.textOnImage,
-                  fontWeight: FontWeight.w700,
                 ),
               ),
             ),

@@ -15,7 +15,6 @@ import 'package:movify/features/discover/presentation/blocs/fetch_items_by_keywo
 import 'package:movify/features/discover/presentation/core/collection_model.dart';
 import 'package:movify/features/discover/presentation/views/collection_view.dart';
 import 'package:movify/features/discover/presentation/views/genre_view.dart';
-import 'package:movify/features/discover/presentation/views/notification_testing_view.dart';
 
 class DiscoverRouting {
   static List<GoRoute> routes = [
@@ -57,14 +56,6 @@ class DiscoverRouting {
             collectionModel: state.extra as CollectionModel,
           ),
         ),
-        state: state,
-      ),
-    ),
-    GoRoute(
-      path: RoutePaths.notificationTesting,
-      name: RouteName.notificationTesting,
-      pageBuilder: (context, state) => AppTransitions.fadeScaleAnimation(
-        child: const NotificationLabPage(),
         state: state,
       ),
     ),

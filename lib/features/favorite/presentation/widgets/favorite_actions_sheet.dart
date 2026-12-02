@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/domain/entities/favorite_entity.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
 import 'package:movify/features/favorite/presentation/models/favorite_card_mapper.dart';
-import 'package:movify/features/home/presentation/extensions/main_vertical_card_extention.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -39,14 +37,7 @@ class FavoriteActionsSheet extends StatelessWidget {
         item: item,
         onView: () {
           root.pop();
-          final card = item.toCardDisplay();
-          router.pushNamed(
-            card.contentType == ContentType.movies
-                ? RouteName.movieDetail
-                : RouteName.tvDetail,
-            pathParameters: {'id': card.id.toString()},
-            extra: card.toNavigationData(),
-          );
+          openFavoriteDetails(router, item);
         },
         onShare: () {
           root.pop();
