@@ -105,6 +105,7 @@ import 'package:movify/features/recently_viewed/presentation/cubit/viewing_histo
 import 'package:movify/features/reminders/data/announcement_repo_impl.dart';
 import 'package:movify/features/reminders/data/fcm_announcement_topic.dart';
 import 'package:movify/features/reminders/data/local_reminder_notifier.dart';
+import 'package:movify/features/reminders/data/notification_prompt_store.dart';
 import 'package:movify/features/reminders/data/reminder_repo_impl.dart';
 import 'package:movify/features/reminders/data/tmdb_upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
@@ -114,6 +115,7 @@ import 'package:movify/features/reminders/domain/repo/announcement_repo.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
 import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
+import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/search/data/data_sources/local/local_search_history_data_source.dart';
 import 'package:movify/features/search/data/data_sources/local/local_search_history_data_source_impl.dart';
@@ -602,6 +604,18 @@ void _registerCubits() {
       getIt<ReminderNotifier>(),
       getIt<AnnouncementTopic>(),
       getIt<FavoriteReminderSync>(),
+    ),
+  );
+  getIt.registerLazySingleton<NotificationPromptStore>(
+    () => NotificationPromptStore(),
+  );
+  getIt.registerFactory<NotificationAccessCubit>(
+    () => NotificationAccessCubit(
+      getStatus: getIt<GetNotificationStatusUseCase>(),
+      requestPermission: getIt<RequestNotificationPermissionUseCase>(),
+      openSettings: getIt<OpenNotificationSettingsUseCase>(),
+      checkPermanentlyDenied: getIt<CheckNotificationPermanentlyDeniedUseCase>(),
+      promptStore: getIt<NotificationPromptStore>(),
     ),
   );
   getIt.registerFactory<ViewingHistoryCubit>(

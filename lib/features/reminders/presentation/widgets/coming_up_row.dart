@@ -6,6 +6,7 @@ import 'package:movify/features/reminders/presentation/core/reminder_links.dart'
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/coming_up_card.dart';
+import 'package:movify/features/reminders/presentation/widgets/notification_off_strip.dart';
 
 /// Home row of releases the user is waiting for, soonest first. Collapses
 /// when there are none.
@@ -34,6 +35,7 @@ class ComingUpRow extends StatelessWidget {
                   onSeeAll: context.openComingUp,
                 ),
                 const SizedBox(height: Space.sm),
+                const NotificationOffStrip(),
                 SizedBox(
                   height: ComingUpCard.rowHeight(context),
                   child: ListView.separated(

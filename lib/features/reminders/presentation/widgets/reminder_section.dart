@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:movify/core/di/service_locator.dart';
-import 'package:movify/core/notification/settings/domain/usecases/request_notification_permission_usecase.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
+import 'package:movify/features/reminders/presentation/core/notification_prompt.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_button.dart';
@@ -13,16 +12,9 @@ import 'package:movify/features/reminders/presentation/widgets/reminder_note.dar
 /// "Remind me" button for one release, and the line saying when the reminder
 /// will fire once it is set. Needs the app-wide [ReminderCubit].
 class ReminderSection extends StatefulWidget {
-  const ReminderSection({
-    super.key,
-    required this.reminder,
-    this.requestPermission,
-  });
+  const ReminderSection({super.key, required this.reminder});
 
   final Reminder reminder;
-
-  /// Asks the phone for notification permission. Defaults to the app's own.
-  final Future<bool> Function()? requestPermission;
 
   @override
   State<ReminderSection> createState() => _ReminderSectionState();
@@ -65,18 +57,9 @@ class _ReminderSectionState extends State<ReminderSection> {
       return;
     }
 
-    final messenger = ScaffoldMessenger.of(context);
-    final request =
-        widget.requestPermission ??
-        () => getIt<RequestNotificationPermissionUseCase>()();
-    final granted = await request();
     await cubit.save(widget.reminder);
-    if (!granted) {
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Allow notifications to get this reminder.'),
-        ),
-      );
+    if (mounted) {
+      await promptForNotifications(context, force: true);
     }
   }
 

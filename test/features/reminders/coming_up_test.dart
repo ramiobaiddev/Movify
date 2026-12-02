@@ -13,9 +13,12 @@ import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
 import 'package:movify/features/reminders/presentation/core/coming_up_groups.dart';
+import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/views/coming_up_screen.dart';
 import 'package:movify/features/reminders/presentation/widgets/coming_up_row.dart';
+
+import 'notification_access_fakes.dart';
 
 class _MemoryRepo implements ReminderRepo {
   final items = <String, Reminder>{};
@@ -89,21 +92,34 @@ void main() {
 
   late _MemoryRepo repo;
   late ReminderCubit cubit;
+  late NotificationAccessCubit access;
+
+  var pumpGranted = true;
 
   Future<void> pump(WidgetTester tester, Widget child) async {
     repo = _MemoryRepo();
     final noop = _Noop();
+    access = accessCubit(granted: pumpGranted);
     cubit = ReminderCubit(repo, noop, noop, FavoriteReminderSync(repo, _NoSource()));
     await tester.pumpWidget(
-      BlocProvider.value(
-        value: cubit,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: cubit),
+          BlocProvider.value(value: access),
+        ],
         child: MaterialApp(
-        theme: MovifyTheme.dark(),home: Scaffold(body: child)),
+          theme: MovifyTheme.dark(),
+          home: Scaffold(body: child),
+        ),
       ),
     );
   }
 
-  tearDown(() => cubit.close());
+  tearDown(() {
+    pumpGranted = true;
+    cubit.close();
+    access.close();
+  });
 
   test('a release is out once its day has passed', () {
     final now = DateTime(2026, 11, 29, 8);
@@ -213,5 +229,24 @@ void main() {
     final week = sections[2].entries.single as SeriesEntry;
     expect(week.episodes.map((r) => r.episodeNumber), [1, 2, 3]);
     expect(sections[3].entries, hasLength(1));
+  });
+
+  testWidgets('the Home row warns when notifications are off', (tester) async {
+    pumpGranted = false;
+    await pump(tester, const ComingUpRow());
+    await access.refresh();
+    await cubit.save(_reminder(1, tomorrow));
+    await tester.pump();
+
+    expect(find.text('Notifications are off · Turn on'), findsOneWidget);
+  });
+
+  testWidgets('no warning while notifications are on', (tester) async {
+    await pump(tester, const ComingUpRow());
+    await access.refresh();
+    await cubit.save(_reminder(1, tomorrow));
+    await tester.pump();
+
+    expect(find.textContaining('Notifications are off'), findsNothing);
   });
 }

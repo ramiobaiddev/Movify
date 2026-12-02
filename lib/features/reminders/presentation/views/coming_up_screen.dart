@@ -7,6 +7,7 @@ import 'package:movify/features/reminders/presentation/core/reminder_links.dart'
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/already_out_section.dart';
+import 'package:movify/features/reminders/presentation/widgets/notification_off_strip.dart';
 import 'package:movify/features/reminders/presentation/widgets/coming_up_empty.dart';
 import 'package:movify/features/reminders/presentation/widgets/coming_up_section.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
@@ -61,6 +62,8 @@ class ComingUpScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (state.reminders.isNotEmpty)
+                  const SliverToBoxAdapter(child: NotificationOffStrip()),
                 if (state.reminders.isEmpty)
                   const SliverFillRemaining(
                     hasScrollBody: false,
