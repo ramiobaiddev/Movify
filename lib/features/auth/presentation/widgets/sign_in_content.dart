@@ -17,6 +17,7 @@ class SignInContent extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.x2xl, 0, Space.x2xl, Space.x3xl),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: Space.lg,
         children: [
