@@ -54,7 +54,7 @@ class NotificationToggleTile extends StatelessWidget {
             Switch(
               value: value,
               onChanged: onChanged,
-              thumbColor: WidgetStatePropertyAll(colors.textPrimary),
+              thumbColor: WidgetStatePropertyAll(colors.textOnImage),
               trackColor: WidgetStateProperty.resolveWith(
                 (states) => states.contains(WidgetState.selected)
                     ? colors.buttonPrimary

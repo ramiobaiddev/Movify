@@ -15,12 +15,20 @@ class FavoriteReminderSync {
     this._source, {
     DateTime Function()? now,
     this.minInterval = const Duration(hours: 20),
+    this.horizon = const Duration(days: 30),
+    this.maxPerSeries = 10,
   }) : _now = now ?? DateTime.now;
 
   final ReminderRepo _repo;
   final UpcomingEpisodeSource _source;
   final DateTime Function() _now;
   final Duration minInterval;
+
+  /// How far ahead automatic episode reminders are created.
+  final Duration horizon;
+
+  /// Maximum upcoming automatic episodes kept per series at one time.
+  final int maxPerSeries;
 
   /// True when reminders were added, changed or removed.
   Future<bool> sync(List<FavoriteSeries> favorites, {bool force = false}) async {
@@ -50,15 +58,27 @@ class FavoriteReminderSync {
 
     var changed = false;
 
-    // Unfavorited series lose their automatic reminders.
+    // Unfavorited series lose their automatic reminders and dismissed history,
+    // so re-favoriting the series later starts fresh.
     for (final reminder in autos.where((r) => !ids.contains(r.id))) {
       await _repo.remove(reminder.key);
       changed = true;
     }
 
     final dismissed = await _repo.getDismissed();
+    if (last != null) {
+      for (final seriesId in last.seriesIds.difference(ids)) {
+        final prefix = '${ContentType.series.name}-$seriesId-';
+        for (final key
+            in dismissed.where((k) => k.startsWith(prefix)).toList()) {
+          await _repo.undismiss(key);
+        }
+      }
+    }
     final manual = existing.where((r) => !r.auto).map((r) => r.key).toSet();
     final saved = {for (final r in autos) r.key: r};
+
+    final cutoff = DateTime(now.year, now.month, now.day).add(horizon);
 
     for (final series in favorites) {
       final episodes = await _source.upcoming(series.id, now);
@@ -66,8 +86,18 @@ class FavoriteReminderSync {
         continue;
       }
 
+      final upcoming =
+          episodes.where((e) => !e.airDate.isAfter(cutoff)).toList()
+            ..sort((a, b) {
+              final byDate = a.airDate.compareTo(b.airDate);
+
+              return byDate != 0
+                  ? byDate
+                  : a.episodeNumber.compareTo(b.episodeNumber);
+            });
+
       final wanted = <String, Reminder>{};
-      for (final episode in episodes) {
+      for (final episode in upcoming.take(maxPerSeries)) {
         final reminder = Reminder(
           id: series.id,
           contentType: ContentType.series,

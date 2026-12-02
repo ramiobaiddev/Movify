@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
+import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/core/episode_position.dart';
@@ -14,6 +15,7 @@ import 'package:movify/features/details/presentation/widgets/common/content_erro
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episode_bar.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episode_header.dart';
+import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
 
 /// One episode: still, series link, title, facts, overview, guest stars, and
@@ -91,6 +93,19 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
                         episode: current,
                         seriesTitle: data.seriesTitle,
                         seasonTitle: seasonTitle,
+                        reminder: current.airDate == null
+                            ? null
+                            : Reminder(
+                                id: data.tmdbId,
+                                contentType: ContentType.series,
+                                title: data.seriesTitle ?? '',
+                                posterPath:
+                                    data.seriesPosterPath ?? data.posterImage,
+                                backdropPath: data.backdropImage,
+                                releaseDate: current.airDate!,
+                                seasonNumber: current.seasonNumber,
+                                episodeNumber: current.number,
+                              ),
                         onSeries: () => context.openSeries(data),
                         onSeason: () => context.openEpisodeSeason(
                           data,

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/features/reminders/domain/repo/announcement_repo.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_state.dart';
@@ -22,7 +23,8 @@ class AnnouncementsCubit extends Cubit<AnnouncementsState> {
           ),
         );
       }
-    } on Object {
+    } on Object catch (e, st) {
+      debugPrint('Announcements load failed: $e\n$st');
       if (!isClosed) {
         emit(state.copyWith(status: AnnouncementsStatus.error));
       }

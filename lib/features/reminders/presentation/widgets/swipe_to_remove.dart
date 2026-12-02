@@ -39,7 +39,7 @@ class SwipeToRemove extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Padding(
               padding: const EdgeInsets.only(right: Space.lg),
-              child: Icon(Icons.delete_outline, color: colors.textPrimary),
+              child: Icon(Icons.delete_outline, color: colors.textOnImage),
             ),
           ),
         ),

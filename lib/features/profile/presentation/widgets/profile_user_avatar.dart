@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
@@ -18,15 +19,9 @@ class ProfileUserAvatar extends StatelessWidget {
         width: 48,
         height: 48,
         color: colors.surfaceGenre,
-        child: Image.asset(
-          Assets.guestAvatar,
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => Icon(
-            Icons.person_rounded,
-            size: size / 2,
-            color: colors.iconSecondary,
-          ),
-        ),
+        child: photoUrl == null
+            ? Image.asset(Assets.guestAvatar, fit: BoxFit.cover)
+            : CachedNetworkImage(imageUrl: photoUrl!),
       ),
     );
   }

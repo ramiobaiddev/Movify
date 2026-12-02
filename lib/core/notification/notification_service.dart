@@ -25,6 +25,17 @@ class NotificationService {
   /// notifications (reminders).
   FlutterLocalNotificationsPlugin get local => _local;
 
+  String? _pendingLaunchPayload;
+
+  /// Returns and clears the notification payload that launched the app from a
+  /// terminated state, if any.
+  String? consumeLaunchPayload() {
+    final payload = _pendingLaunchPayload;
+    _pendingLaunchPayload = null;
+
+    return payload;
+  }
+
   // Counter to generate unique notification IDs
   int _notificationId = 0;
 
@@ -89,6 +100,11 @@ class NotificationService {
         }
       },
     );
+
+    final launchDetails = await _local.getNotificationAppLaunchDetails();
+    if (launchDetails?.didNotificationLaunchApp ?? false) {
+      _pendingLaunchPayload = launchDetails?.notificationResponse?.payload;
+    }
 
     // Create Android notification channel
     await _local

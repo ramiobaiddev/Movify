@@ -5,6 +5,8 @@ import 'package:movify/features/details/presentation/models/season_content.dart'
 import 'package:movify/features/details/presentation/widgets/common/cast_row.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episode_breadcrumb.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episode_facts.dart';
+import 'package:movify/features/reminders/domain/entities/reminder.dart';
+import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
@@ -17,6 +19,7 @@ class EpisodeContentBody extends StatelessWidget {
     required this.seasonTitle,
     required this.onSeries,
     required this.onSeason,
+    this.reminder,
   });
 
   final EpisodeItem episode;
@@ -24,6 +27,10 @@ class EpisodeContentBody extends StatelessWidget {
   final String seasonTitle;
   final VoidCallback onSeries;
   final VoidCallback onSeason;
+
+  /// Reminder for this episode when it has an air date; [ReminderSection]
+  /// hides itself once the reminder time has passed.
+  final Reminder? reminder;
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +54,10 @@ class EpisodeContentBody extends StatelessWidget {
               Text(episode.name, style: text.titleLarge),
               const SizedBox(height: Space.xsm),
               EpisodeFacts(episode: episode),
+              if (reminder != null) ...[
+                const SizedBox(height: Space.lg),
+                ReminderSection(reminder: reminder!),
+              ],
               if (episode.overview.isNotEmpty) ...[
                 const SizedBox(height: Space.x2xl),
                 Text(

@@ -14,7 +14,12 @@ Future<void> handleReminderTap(String? payload) async {
     case OpenTitle():
       final reminders = await getIt<ReminderRepo>().getAll();
       final match = reminders.where(
-        (r) => r.id == target.id && r.contentType == target.contentType,
+        (r) =>
+            r.id == target.id &&
+            r.contentType == target.contentType &&
+            (!target.isEpisode ||
+                (r.seasonNumber == target.seasonNumber &&
+                    r.episodeNumber == target.episodeNumber)),
       );
       if (match.isNotEmpty) {
         openReminderTitle(router, match.first);

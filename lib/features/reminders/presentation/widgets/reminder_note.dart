@@ -19,10 +19,12 @@ class ReminderNote extends StatelessWidget {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
     final fireAt = prefs.fireTimeFor(reminder.releaseDate);
-    final message = prefs.remindersEnabled
-        ? "We'll notify you on ${DateFormat('MMM d').format(fireAt)} at "
-              '${TimeOfDay.fromDateTime(fireAt).format(context)}'
-        : 'Reminders are off';
+    final time = TimeOfDay.fromDateTime(fireAt).format(context);
+    final message = !prefs.remindersEnabled
+        ? 'Reminders are off'
+        : fireAt.isAfter(DateTime.now())
+        ? "We'll notify you on ${DateFormat('MMM d').format(fireAt)} at $time"
+        : 'Reminder time passed ($time)';
 
     return Text.rich(
       TextSpan(

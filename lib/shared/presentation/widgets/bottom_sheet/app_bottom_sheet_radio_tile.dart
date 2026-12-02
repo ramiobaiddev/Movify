@@ -33,9 +33,7 @@ class AppBottomSheetRadioTile extends StatelessWidget {
             vertical: Space.md,
           ),
           decoration: BoxDecoration(
-            color: isSelected
-                ? colors.surfaceCommentCard
-                : colors.surfaceContainerTonal.withValues(alpha: 0.3),
+            color: isSelected ? colors.surfaceCommentCard : null,
             borderRadius: BorderRadius.circular(Radii.md),
             border: isSelected
                 ? Border.all(
@@ -54,10 +52,9 @@ class AppBottomSheetRadioTile extends StatelessWidget {
                     Text(
                       title,
                       style: textTheme.titleSmall?.copyWith(
-                        fontWeight:
-                            isSelected ? FontWeight.w700 : FontWeight.w500,
-                        color:
-                            isSelected ? colors.textPrimary : colors.textContrast,
+                        color: isSelected
+                            ? colors.textPrimary
+                            : colors.textContrast,
                       ),
                     ),
                     if (subtitle != null) ...[

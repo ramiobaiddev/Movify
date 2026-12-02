@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/notification/notification_service.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_state.dart';
+import 'package:movify/features/reminders/data/reminder_payload.dart';
 import 'package:movify/features/reminders/domain/entities/favorite_series.dart';
+import 'package:movify/features/reminders/presentation/core/reminder_tap_handler.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 
 /// Hands the favorite series to the reminders whenever the favorites load or
@@ -28,6 +31,12 @@ class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
     WidgetsBinding.instance.addObserver(this);
     // The favorites may have loaded before this widget was built.
     _sync(context.read<FavoriteCubit>().state);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final payload = NotificationService.instance.consumeLaunchPayload();
+      if (ReminderPayload.isReminder(payload)) {
+        handleReminderTap(payload);
+      }
+    });
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/domain/entities/announcement.dart';
 
@@ -23,15 +24,9 @@ class AnnouncementTile extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerTonal,
-                borderRadius: BorderRadius.circular(Radii.sm),
-              ),
-              child: SizedBox.square(
-                dimension: 48,
-                child: Icon(Icons.campaign_outlined, color: colors.iconPrimary),
-              ),
+            ClipRRect(
+              borderRadius: .circular(Radii.full),
+              child: Image.asset(Assets.iconsAppIcon, width: 48, height: 48),
             ),
             const SizedBox(width: Space.md),
             Expanded(

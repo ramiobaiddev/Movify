@@ -128,21 +128,26 @@ class _FavoritesTabState extends State<FavoritesTab> {
                 Space.lg,
               ),
               sliver: SliverGrid.builder(
-              gridDelegate: layout.delegate,
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                return PosterCard(
-                  key: ValueKey('${item.contentType.name}_${item.specificId}'),
-                  imageUrl: tmdbImageSize(TmdbImageSize.w500, item.posterImage),
-                  title: item.title,
-                  subtitle: item.toCardDisplay().year,
-                  rating: item.rating,
-                  onTap: () => _open(item),
-                  onLongPress: () => FavoriteActionsSheet.show(context, item),
-                );
-              },
-            ),
+                gridDelegate: layout.delegate,
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return PosterCard(
+                    key: ValueKey(
+                      '${item.contentType.name}_${item.specificId}',
+                    ),
+                    imageUrl: tmdbImageSize(
+                      TmdbImageSize.w500,
+                      item.posterImage,
+                    ),
+                    title: item.title,
+                    subtitle: item.toCardDisplay().year,
+                    rating: item.rating,
+                    onTap: () => _open(item),
+                    onLongPress: () => FavoriteActionsSheet.show(context, item),
+                  );
+                },
+              ),
             ),
           ),
         ],
