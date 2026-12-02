@@ -32,7 +32,6 @@ class SignInPosterFan extends StatelessWidget {
         height: _designHeight * scale,
         width: constraints.maxWidth,
         child: Stack(
-          clipBehavior: Clip.hardEdge,
           children: [
             for (final (i, slot) in _slots.indexed)
               Positioned(

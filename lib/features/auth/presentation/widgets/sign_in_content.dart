@@ -15,17 +15,12 @@ class SignInContent extends StatelessWidget {
     final colors = context.colors;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.x2xl,
-        0,
-        Space.x2xl,
-        Space.x3xl,
-      ),
+      padding: const EdgeInsets.fromLTRB(Space.x2xl, 0, Space.x2xl, Space.x3xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: Space.lg,
         children: [
-          Image.asset(Assets.iconsAppIconForeground, height: 96),
+          Align(child: Image.asset(Assets.iconsAppIconForeground, height: 96)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: Space.sm,
