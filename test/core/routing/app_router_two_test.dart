@@ -150,63 +150,31 @@ void main() {
   // Once in onboarding routes, stay there.
 
   group('2️⃣  First time user → onboarding', () {
-    test('isFirstTime + already at boardingZero → null (stay)', () {
+    test('isFirstTime + already at welcome → null (stay)', () {
       expect(
-        redirect(_sessionUnauthenticated, _firstTime, RoutePaths.boardingZero),
+        redirect(_sessionUnauthenticated, _firstTime, RoutePaths.welcome),
         isNull,
       );
     });
 
-    test('isFirstTime + at boardingOne → null (stay)', () {
-      expect(
-        redirect(_sessionUnauthenticated, _firstTime, RoutePaths.boardingOne),
-        isNull,
-      );
-    });
-
-    test('isFirstTime + at boardingTwo → null (stay)', () {
-      expect(
-        redirect(_sessionUnauthenticated, _firstTime, RoutePaths.boardingTwo),
-        isNull,
-      );
-    });
-
-    test('isFirstTime + at boardingThree → null (stay)', () {
-      expect(
-        redirect(_sessionUnauthenticated, _firstTime, RoutePaths.boardingThree),
-        isNull,
-      );
-    });
-
-    test('isFirstTime + at onBoardingPageView → null (stay)', () {
-      expect(
-        redirect(
-          _sessionUnauthenticated,
-          _firstTime,
-          RoutePaths.onBoardingPageView,
-        ),
-        isNull,
-      );
-    });
-
-    test('isFirstTime + at home → redirect to boardingZero', () {
+    test('isFirstTime + at home → redirect to welcome', () {
       expect(
         redirect(_sessionUnauthenticated, _firstTime, RoutePaths.home),
-        equals(RoutePaths.boardingZero),
+        equals(RoutePaths.welcome),
       );
     });
 
-    test('isFirstTime + at login → redirect to boardingZero', () {
+    test('isFirstTime + at login → redirect to welcome', () {
       expect(
         redirect(_sessionUnauthenticated, _firstTime, RoutePaths.login),
-        equals(RoutePaths.boardingZero),
+        equals(RoutePaths.welcome),
       );
     });
 
-    test('isFirstTime + at root → redirect to boardingZero', () {
+    test('isFirstTime + at root → redirect to welcome', () {
       expect(
         redirect(_sessionUnauthenticated, _firstTime, RoutePaths.root),
-        equals(RoutePaths.boardingZero),
+        equals(RoutePaths.welcome),
       );
     });
 
@@ -216,7 +184,7 @@ void main() {
         // Onboarding takes priority over session state
         expect(
           redirect(_authenticated, _firstTime, RoutePaths.home),
-          equals(RoutePaths.boardingZero),
+          equals(RoutePaths.welcome),
         );
       },
     );
@@ -226,14 +194,14 @@ void main() {
       () {
         expect(
           redirect(_guest, _firstTime, RoutePaths.home),
-          equals(RoutePaths.boardingZero),
+          equals(RoutePaths.welcome),
         );
       },
     );
   });
 
   // ── GROUP 3: Authenticated user ────────────────────────────────────────
-  // Rule: authenticated users cannot access root, boardingZero, or login.
+  // Rule: authenticated users cannot access root, welcome, or login.
   // All other routes are free.
 
   group('3️⃣  SessionAuthenticated — blocked routes redirect to home', () {
@@ -244,9 +212,9 @@ void main() {
       );
     });
 
-    test('authenticated + boardingZero → redirect to home', () {
+    test('authenticated + welcome → redirect to home', () {
       expect(
-        redirect(_authenticated, _notFirstTime, RoutePaths.boardingZero),
+        redirect(_authenticated, _notFirstTime, RoutePaths.welcome),
         equals(RoutePaths.home),
       );
     });
@@ -301,7 +269,7 @@ void main() {
   });
 
   // ── GROUP 4: Guest user ────────────────────────────────────────────────
-  // Rule: guests are blocked from root and boardingZero only.
+  // Rule: guests are blocked from root and welcome only.
   // Guests CAN access login — they might want to sign in.
 
   group('4️⃣  SessionGuest — blocked routes redirect to home', () {
@@ -312,9 +280,9 @@ void main() {
       );
     });
 
-    test('guest + boardingZero → redirect to home', () {
+    test('guest + welcome → redirect to home', () {
       expect(
-        redirect(_guest, _notFirstTime, RoutePaths.boardingZero),
+        redirect(_guest, _notFirstTime, RoutePaths.welcome),
         equals(RoutePaths.home),
       );
     });
@@ -373,25 +341,6 @@ void main() {
   // ── GROUP 6: Edge cases ────────────────────────────────────────────────
 
   group('6️⃣  Edge cases', () {
-    test(
-      'authenticated + boardingOne → null (only boardingZero is blocked)',
-      () {
-        // boardingOne is NOT in _blockedWhenAuthenticated
-        // This documents that authenticated users can technically reach
-        // boarding sub-pages if linked directly — intentional?
-        expect(
-          redirect(_authenticated, _notFirstTime, RoutePaths.boardingOne),
-          isNull,
-        );
-      },
-    );
-
-    test(
-      'guest + boardingOne → null (only boardingZero is blocked for guests)',
-      () {
-        expect(redirect(_guest, _notFirstTime, RoutePaths.boardingOne), isNull);
-      },
-    );
 
     test('authenticated + youtubePlayer → null (utility routes are free)', () {
       expect(

@@ -23,11 +23,12 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:movify/features/auth/presentation/cubits/login_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/login_state.dart';
 import 'package:movify/features/auth/presentation/views/login_view.dart';
-import 'package:movify/features/auth/presentation/views/login_view_body.dart';
+import 'package:movify/features/auth/presentation/widgets/sign_in_content.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 // â”€â”€ Mocks â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -55,6 +56,7 @@ void main() {
   //   - Navigator (needed for any routing side effects)
   // BlocProvider.value injects our mock â€” NOT getIt
   Widget buildLoginView() => MaterialApp(
+        theme: MovifyTheme.dark(),
     home: BlocProvider<LoginCubit>.value(
       value: mockLoginCubit,
       child: const LoginView(),
@@ -77,11 +79,11 @@ void main() {
       when(() => mockLoginCubit.state).thenReturn(LoginInitial());
     });
 
-    testWidgets('LoginViewBody is visible', (tester) async {
+    testWidgets('SignInContent is visible', (tester) async {
       setTheScreenSize(tester);
       await tester.pumpWidget(buildLoginView());
 
-      expect(find.byType(LoginViewBody), findsOneWidget);
+      expect(find.byType(SignInContent), findsOneWidget);
     });
 
     testWidgets('Google sign in button is visible', (tester) async {
@@ -171,6 +173,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+        theme: MovifyTheme.dark(),
           navigatorObservers: [mockObserver],
           home: BlocProvider<LoginCubit>.value(
             value: mockLoginCubit,
@@ -248,7 +251,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Still on login view after failure
-      expect(find.byType(LoginViewBody), findsOneWidget);
+      expect(find.byType(SignInContent), findsOneWidget);
     });
   });
 
@@ -301,7 +304,7 @@ void main() {
       await tester.pump();
 
       expect(find.byType(SnackBar), findsNothing);
-      expect(find.byType(LoginViewBody), findsOneWidget);
+      expect(find.byType(SignInContent), findsOneWidget);
     });
   });
 }

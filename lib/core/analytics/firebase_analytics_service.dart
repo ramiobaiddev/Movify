@@ -26,6 +26,14 @@ class FirebaseAnalyticsService {
     );
   }
 
+  /// First launch is over; [method] is `guest` or `google`.
+  Future<void> logOnboardingComplete({required String method}) async {
+    await _analytics.logEvent(
+      name: 'onboarding_complete',
+      parameters: {'method': method},
+    );
+  }
+
   Future<void> logSearchQuery(String query) async {
     await _analytics.logSearch(searchTerm: query);
   }

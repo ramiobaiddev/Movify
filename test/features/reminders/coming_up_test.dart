@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
 import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
@@ -96,7 +97,8 @@ void main() {
     await tester.pumpWidget(
       BlocProvider.value(
         value: cubit,
-        child: MaterialApp(home: Scaffold(body: child)),
+        child: MaterialApp(
+        theme: MovifyTheme.dark(),home: Scaffold(body: child)),
       ),
     );
   }

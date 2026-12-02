@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/features/auth/presentation/cubits/login_cubit.dart';
@@ -9,8 +10,8 @@ import 'package:movify/features/auth/presentation/cubits/login_state.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_state.dart';
 import 'package:movify/features/auth/presentation/views/login_view.dart';
-import 'package:movify/features/auth/presentation/widgets/build_footer.dart';
-import 'package:movify/features/auth/presentation/widgets/login_tagline.dart';
+import 'package:movify/shared/presentation/widgets/terms_footer.dart';
+import 'package:movify/features/auth/presentation/widgets/sign_in_content.dart';
 
 class MockLoginCubit extends MockCubit<LoginState> implements LoginCubit {}
 
@@ -34,6 +35,7 @@ void main() {
   });
 
   Widget makeTestableWidget() => MaterialApp(
+        theme: MovifyTheme.dark(),
     home: BlocProvider<LoginCubit>(
       create: (context) => mockLoginCubit,
       child: const LoginView(),
@@ -48,7 +50,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
     }
 
-    testWidgets('LoginView renders LoginTagline and BuildFooter', (
+    testWidgets('LoginView renders SignInContent and TermsFooter', (
       tester,
     ) async {
       setDesktopSize(tester);
@@ -59,8 +61,8 @@ void main() {
       await tester.pumpWidget(makeTestableWidget());
 
       // ASSERT
-      expect(find.byType(LoginTagline), findsOneWidget);
-      expect(find.byType(BuildFooter), findsOneWidget);
+      expect(find.byType(SignInContent), findsOneWidget);
+      expect(find.byType(TermsFooter), findsOneWidget);
     });
 
     testWidgets('LoginView continues to render UI during LoginLoading state', (
@@ -75,8 +77,8 @@ void main() {
 
       // ASSERT: The view should still be on screen and haven't crashed
       expect(find.byType(LoginView), findsOneWidget);
-      expect(find.byType(LoginTagline), findsOneWidget);
-      expect(find.byType(BuildFooter), findsOneWidget);
+      expect(find.byType(SignInContent), findsOneWidget);
+      expect(find.byType(TermsFooter), findsOneWidget);
     });
 
     testWidgets('LoginView contains Scaffold widgets properly nested', (

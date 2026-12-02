@@ -25,6 +25,12 @@ abstract final class Motion {
   /// Delay between neighbours in a staggered entrance. Items past
   /// [staggerMaxItems] appear without an entrance.
   static const Duration staggerStep = Duration(milliseconds: 40);
+
+  /// One slow swing of an ambient float, up and back down.
+  static const Duration ambient = Duration(seconds: 6);
+
+  /// How far an ambient float moves, in logical pixels.
+  static const double driftDistance = 4;
   static const int staggerMaxItems = 8;
 
   /// Scale of a pressed tappable.

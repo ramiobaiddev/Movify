@@ -72,7 +72,7 @@ class AppRouters {
     if (settingsState is SettingsLoaded && settingsState.isFirstTime) {
       return _onboardingRoutes.contains(currentPath)
           ? null
-          : RoutePaths.boardingZero;
+          : RoutePaths.welcome;
     }
 
     // 3️⃣ Authenticated → block auth screens
@@ -96,17 +96,11 @@ class AppRouters {
     return null;
   }
 
-  static const _onboardingRoutes = {
-    RoutePaths.boardingZero,
-    RoutePaths.onBoardingPageView,
-    RoutePaths.boardingOne,
-    RoutePaths.boardingTwo,
-    RoutePaths.boardingThree,
-  };
+  static const _onboardingRoutes = {RoutePaths.welcome};
 
   static const _blockedWhenAuthenticated = {
     RoutePaths.root,
-    RoutePaths.boardingZero,
+    RoutePaths.welcome,
     RoutePaths.login,
   };
   static const _blockedWhenUnauthenticated = {
@@ -123,7 +117,7 @@ class AppRouters {
     RoutePaths.notifications,
   };
 
-  static const _blockedWhenGuest = {RoutePaths.root, RoutePaths.boardingZero};
+  static const _blockedWhenGuest = {RoutePaths.root, RoutePaths.welcome};
 
   List<RouteBase> routes = [
     ...AuthRoutes.routes,

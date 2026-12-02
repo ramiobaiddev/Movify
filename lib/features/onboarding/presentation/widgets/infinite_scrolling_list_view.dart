@@ -1,22 +1,23 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:movify/core/design_system/design_system.dart';
 
+/// One column of posters that scrolls itself slowly, without end. [speed] is
+/// milliseconds per pixel, so a bigger number is slower. Stays still under
+/// reduced motion.
 class InfiniteScrollingListView extends StatefulWidget {
-  final List<String> posters;
-  final int speed;
-  final double initialScrollOffset;
-  final double itemExtent;
-  final double topPadding;
-
   const InfiniteScrollingListView({
     super.key,
     required this.posters,
     required this.speed,
     required this.initialScrollOffset,
-    this.itemExtent = 166.0,
-    this.topPadding = 0,
+    this.itemExtent = 166,
   });
+
+  final List<String> posters;
+  final int speed;
+  final double initialScrollOffset;
+  final double itemExtent;
 
   @override
   State<InfiniteScrollingListView> createState() =>
@@ -24,74 +25,67 @@ class InfiniteScrollingListView extends StatefulWidget {
 }
 
 class _InfiniteScrollingListViewState extends State<InfiniteScrollingListView> {
-  late ScrollController _scrollController;
+  late final ScrollController _controller = ScrollController(
+    initialScrollOffset: widget.initialScrollOffset,
+  );
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController(
-      initialScrollOffset: widget.initialScrollOffset,
-    );
     WidgetsBinding.instance.addPostFrameCallback((_) => _autoScroll());
   }
 
   void _autoScroll() {
-    if (!_scrollController.hasClients) {
+    if (!mounted || !_controller.hasClients || Motion.reduced(context)) {
       return;
     }
+    final maxExtent = _controller.position.maxScrollExtent;
+    final distance = maxExtent - _controller.offset;
 
-    final double maxExtent = _scrollController.position.maxScrollExtent;
-    final double distance = maxExtent - _scrollController.offset;
-    final double durationMs = distance * widget.speed;
-
-    _scrollController.animateTo(
+    _controller.animateTo(
       maxExtent,
-      duration: Duration(milliseconds: durationMs.toInt()),
+      duration: Duration(milliseconds: (distance * widget.speed).toInt()),
       curve: Curves.linear,
     );
   }
 
   @override
-  Widget build(BuildContext context) => ListView.builder(
-    controller: _scrollController,
-    physics: const NeverScrollableScrollPhysics(),
-    itemCount: 10000,
-    padding: EdgeInsets.only(top: widget.topPadding),
-    itemExtent: widget.itemExtent, // ✅ Performance optimization
-    scrollCacheExtent: ScrollCacheExtent.viewport(
-      widget.itemExtent,
-    ), // Cache 3 items ahead/behind
-    itemBuilder: (context, index) {
-      final posterUrl = widget.posters[index % widget.posters.length];
-      return Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: _PosterCard(posterUrl: posterUrl),
-      );
-    },
-  );
-
-  @override
   void dispose() {
-    _scrollController.dispose();
+    _controller.dispose();
     super.dispose();
   }
-}
-
-class _PosterCard extends StatelessWidget {
-  const _PosterCard({required this.posterUrl});
-
-  final String posterUrl;
 
   @override
-  Widget build(BuildContext context) => CachedNetworkImage(
-    imageUrl: posterUrl,
-    height: 150,
-    imageBuilder: (context, imageProvider) => Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        image: DecorationImage(image: imageProvider, fit: .cover),
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: ListView.builder(
+      controller: _controller,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 10000,
+      itemExtent: widget.itemExtent,
+      scrollCacheExtent: ScrollCacheExtent.viewport(widget.itemExtent),
+      itemBuilder: (context, index) => Padding(
+        padding: const EdgeInsets.all(Space.sm),
+        child: _PosterTile(url: widget.posters[index % widget.posters.length]),
       ),
     ),
-    errorWidget: (context, url, error) => const SizedBox(),
+  );
+}
+
+class _PosterTile extends StatelessWidget {
+  const _PosterTile({required this.url});
+
+  final String url;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(Radii.lg),
+    child: ColoredBox(
+      color: context.colors.surfacePlaceholderImage,
+      child: CachedNetworkImage(
+        imageUrl: url,
+        fit: BoxFit.cover,
+        errorWidget: (_, _, _) => const SizedBox.shrink(),
+      ),
+    ),
   );
 }

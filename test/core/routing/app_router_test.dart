@@ -64,21 +64,21 @@ void main() {
         final result = appRouters.redirectLogic(
           SessionUnauthenticated(),
           const SettingsLoaded(isFirstTime: true),
-          RoutePaths.boardingOne,
+          RoutePaths.welcome,
         );
         expect(result, isNull);
       },
     );
 
     test(
-      'returns boardingZero if SettingsLoaded (first time) and path is not an onboarding route',
+      'returns welcome if SettingsLoaded (first time) and path is not an onboarding route',
       () {
         final result = appRouters.redirectLogic(
           SessionUnauthenticated(),
           const SettingsLoaded(isFirstTime: true),
           RoutePaths.home,
         );
-        expect(result, equals(RoutePaths.boardingZero));
+        expect(result, equals(RoutePaths.welcome));
       },
     );
 
