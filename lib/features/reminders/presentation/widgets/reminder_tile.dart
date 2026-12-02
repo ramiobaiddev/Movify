@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/core/reminder_timing.dart';
+import 'package:movify/features/reminders/presentation/widgets/following_tage.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_poster.dart';
 
 /// One reminder row (Figma "Reminder row"): poster, title, what it is, a
@@ -31,8 +32,10 @@ class ReminderTile extends StatelessWidget {
     final text = Theme.of(context).textTheme;
 
     return Material(
-      color: colors.surfaceProfileRow,
-      borderRadius: BorderRadius.circular(Radii.sm),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.sm),
+        side: BorderSide(color: colors.surfaceDivider.withValues(alpha: 0.45)),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
@@ -72,15 +75,31 @@ class ReminderTile extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: Space.xsm),
-                    Text(
-                      reminderTimeLabel(
-                        context,
-                        reminder,
-                        prefs,
-                        now,
-                        timeOnly: timeOnly,
-                      ),
-                      style: text.labelSmall?.copyWith(color: colors.primary300),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.schedule_rounded,
+                          size: 12,
+                          color: colors.primary300,
+                        ),
+                        const SizedBox(width: Space.xsm),
+                        Flexible(
+                          child: Text(
+                            reminderTimeLabel(
+                              context,
+                              reminder,
+                              prefs,
+                              now,
+                              timeOnly: timeOnly,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.labelSmall?.copyWith(
+                              color: colors.primary300,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -91,21 +110,4 @@ class ReminderTile extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Neutral chip on reminders made by following a favorite series.
-class FollowingTag extends StatelessWidget {
-  const FollowingTag({super.key});
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: context.colors.surfaceContainerTonal,
-      borderRadius: BorderRadius.circular(Radii.sm),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
-      child: Text('Following', style: Theme.of(context).textTheme.labelSmall),
-    ),
-  );
 }

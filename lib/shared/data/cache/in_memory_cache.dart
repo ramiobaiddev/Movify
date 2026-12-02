@@ -1,9 +1,10 @@
 // shared/data/cache/in_memory_cache.dart
 class InMemoryCache<T> {
   final Duration duration;
+  final int maxEntries;
   final Map<String, _CacheEntry<T>> _store = {};
 
-  InMemoryCache({required this.duration});
+  InMemoryCache({required this.duration, this.maxEntries = 40});
 
   T? get(String key) {
     final entry = _store[key];
@@ -14,10 +15,18 @@ class InMemoryCache<T> {
       _store.remove(key);
       return null;
     }
+    // Refresh insertion order for simple LRU eviction.
+    _store.remove(key);
+    _store[key] = entry;
     return entry.data;
   }
 
   void set(String key, T value) {
+    clearExpired();
+    _store.remove(key);
+    while (_store.length >= maxEntries) {
+      _store.remove(_store.keys.first);
+    }
     _store[key] = _CacheEntry(data: value, cachedAt: DateTime.now());
   }
 

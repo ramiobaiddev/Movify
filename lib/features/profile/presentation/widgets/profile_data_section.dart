@@ -35,7 +35,7 @@ class ProfileDataSection extends StatelessWidget {
         ),
         ProfileSettingTile(
           icon: Icons.delete_outline_rounded,
-          title: 'Clear viewing history',
+          title: 'Clear recent history',
           onTap: () {
             ClearViewingHistorySheet.show(
               context,

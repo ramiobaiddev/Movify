@@ -67,6 +67,9 @@ class ReminderCubit extends Cubit<ReminderState> {
     await _refresh();
   }
 
+  /// Forces a fresh sync of the latest known favorites (e.g. pull-to-refresh).
+  Future<void> refreshFavorites() => syncFavorites(_favorites, force: true);
+
   /// Creates reminders for the announced episodes of favorite series. Calls
   /// that arrive while one is running are merged into a single follow-up.
   Future<void> syncFavorites(

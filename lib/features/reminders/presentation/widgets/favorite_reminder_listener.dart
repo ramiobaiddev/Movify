@@ -60,18 +60,26 @@ class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
       return;
     }
 
-    final series = state
-        .ofType(ContentType.series)
-        .map(
-          (f) => FavoriteSeries(
-            id: f.specificId,
-            title: f.title,
-            posterPath: f.posterImage,
-            backdropPath: f.backdropImage,
-          ),
-        )
-        .toList();
-    context.read<ReminderCubit>().syncFavorites(series);
+    final items = [
+      for (final f in state.ofType(ContentType.series))
+        FavoriteSeries(
+          id: f.specificId,
+          title: f.title,
+          posterPath: f.posterImage,
+          backdropPath: f.backdropImage,
+          contentType: ContentType.series,
+        ),
+      for (final f in state.ofType(ContentType.movies))
+        FavoriteSeries(
+          id: f.specificId,
+          title: f.title,
+          posterPath: f.posterImage,
+          backdropPath: f.backdropImage,
+          contentType: ContentType.movies,
+          releaseDate: DateTime.tryParse(f.date),
+        ),
+    ];
+    context.read<ReminderCubit>().syncFavorites(items);
   }
 
   @override

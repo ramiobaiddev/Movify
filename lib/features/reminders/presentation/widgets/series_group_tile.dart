@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/core/reminder_timing.dart';
+import 'package:movify/features/reminders/presentation/widgets/following_tage.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_poster.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_count_pill.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_episode_row.dart';
@@ -18,6 +19,7 @@ class SeriesGroupTile extends StatefulWidget {
     required this.now,
     required this.onOpen,
     required this.onRemove,
+    this.timeOnly = false,
   });
 
   final List<Reminder> episodes;
@@ -25,6 +27,9 @@ class SeriesGroupTile extends StatefulWidget {
   final DateTime now;
   final ValueChanged<Reminder> onOpen;
   final ValueChanged<Reminder> onRemove;
+
+  /// The section header already gives the day.
+  final bool timeOnly;
 
   @override
   State<SeriesGroupTile> createState() => _SeriesGroupTileState();
@@ -39,13 +44,23 @@ class _SeriesGroupTileState extends State<SeriesGroupTile> {
     final text = Theme.of(context).textTheme;
     final next = widget.episodes.first;
     final following = widget.episodes.any((r) => r.auto);
-    final nextTime = reminderTimeLabel(context, next, widget.prefs, widget.now);
+    final nextTime = reminderTimeLabel(
+      context,
+      next,
+      widget.prefs,
+      widget.now,
+      timeOnly: widget.timeOnly,
+    );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: Space.sm),
       child: Material(
-        color: colors.surfaceProfileRow,
-        borderRadius: BorderRadius.circular(Radii.sm),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.sm),
+          side: BorderSide(
+            color: colors.surfaceDivider.withValues(alpha: 0.45),
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: Column(
           children: [
@@ -68,21 +83,41 @@ class _SeriesGroupTileState extends State<SeriesGroupTile> {
                             style: text.titleSmall,
                           ),
                           const SizedBox(height: Space.xsm),
-                          Text(
-                            following ? 'Series · Following' : 'Series',
-                            style: text.labelSmall?.copyWith(
-                              color: colors.textContrast,
-                            ),
+                          Row(
+                            children: [
+                              Text(
+                                'Series',
+                                style: text.labelSmall?.copyWith(
+                                  color: colors.textContrast,
+                                ),
+                              ),
+                              if (following) ...[
+                                const SizedBox(width: Space.sm),
+                                const FollowingTag(),
+                              ],
+                            ],
                           ),
                           const SizedBox(height: Space.xsm),
-                          Text(
-                            'Next: S${next.seasonNumber} E${next.episodeNumber}'
-                            ' · $nextTime',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: text.labelSmall?.copyWith(
-                              color: colors.primary300,
-                            ),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.schedule_rounded,
+                                size: 12,
+                                color: colors.primary300,
+                              ),
+                              const SizedBox(width: Space.xsm),
+                              Flexible(
+                                child: Text(
+                                  'Next: S${next.seasonNumber} E${next.episodeNumber}'
+                                  ' · $nextTime',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: text.labelSmall?.copyWith(
+                                    color: colors.primary300,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),

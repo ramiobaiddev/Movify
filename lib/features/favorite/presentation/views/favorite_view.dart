@@ -38,7 +38,7 @@ class FavoriteView extends StatelessWidget {
                 ),
                 TabBar(
                   labelColor: colors.textPrimary,
-                  unselectedLabelColor: colors.textSecondary,
+                  unselectedLabelColor: colors.textContrast,
                   labelStyle: textTheme.titleSmall,
                   indicatorColor: colors.primaryDefault,
                   dividerColor: colors.surfaceDivider,

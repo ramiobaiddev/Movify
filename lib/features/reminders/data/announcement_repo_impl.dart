@@ -23,7 +23,7 @@ class AnnouncementRepoImpl implements AnnouncementRepo {
   Future<List<Announcement>> fetch() async {
     final snapshot = await _firestore
         .collection('announcements')
-        .orderBy('createdAt', descending: true)
+        .orderBy('createdAt', descending: false)
         .limit(limit)
         .get();
 

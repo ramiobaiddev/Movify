@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// Empty state shown when TMDB search yields no results matching Figma node `784:9159`.
@@ -26,7 +24,11 @@ class SearchEmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(Assets.noSearchIcon, width: 92, height: 92),
+            Icon(
+              Icons.search_off_outlined,
+              color: context.colors.iconPrimary,
+              size: 96,
+            ),
             const SizedBox(height: Space.lg),
             Text(
               title,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/di/service_locator.dart';
+import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
 import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/core/services/app_update_service.dart';
 import 'package:movify/features/home/presentation/views/home_feed_view_body.dart';
@@ -19,6 +21,7 @@ class _HomeFeedViewState extends State<HomeFeedView> {
       if (mounted) {
         getIt<AppReviewService>().recordAppOpenMilestone();
         getIt<AppUpdateService>().checkForUpdate(
+          immediate: true,
           onFlexibleUpdateDownloaded: () {
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
@@ -40,6 +43,16 @@ class _HomeFeedViewState extends State<HomeFeedView> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      const Scaffold(body: SafeArea(bottom: false, child: HomeFeedViewBody()));
+  Widget build(BuildContext context) {
+    final languageCode = context.select<LanguageCubit, String>(
+      (cubit) => cubit.state.locale.languageCode,
+    );
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: HomeFeedViewBody(key: ValueKey('home-feed-$languageCode')),
+      ),
+    );
+  }
 }

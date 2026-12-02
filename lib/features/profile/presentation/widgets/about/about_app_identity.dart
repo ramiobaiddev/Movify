@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movify/constants/assets.dart';
+import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -26,28 +26,7 @@ class AboutAppIdentity extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(Radii.md),
-          child: Image.asset(
-            Assets.iconsMovify,
-            width: 80,
-            height: 80,
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) => Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: colors.surfaceProfileRow,
-                borderRadius: BorderRadius.circular(Radii.md),
-              ),
-              child: Icon(
-                Icons.movie_rounded,
-                size: 40,
-                color: colors.iconPrimary,
-              ),
-            ),
-          ),
-        ),
+        const AppIcon(size: 80),
         const SizedBox(height: Space.md),
         Text('Movify', style: textTheme.titleLarge),
         const SizedBox(height: Space.xsm),

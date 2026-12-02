@@ -55,8 +55,9 @@ class NotificationsSettingsScreen extends StatelessWidget {
                 const SizedBox(height: Space.lg),
                 NotificationToggleTile(
                   icon: Icons.favorite_border_rounded,
-                  title: 'Favorited series',
-                  subtitle: 'New episodes of series in your favorites.',
+                  title: 'Favorited titles',
+                  subtitle:
+                      'Upcoming movies and new episodes in your favorites.',
                   value: prefs.favoritesEnabled,
                   onChanged: (value) =>
                       cubit.savePrefs(prefs.copyWith(favoritesEnabled: value)),

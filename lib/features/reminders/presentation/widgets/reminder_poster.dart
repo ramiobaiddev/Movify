@@ -10,8 +10,8 @@ class ReminderPoster extends StatelessWidget {
   final String posterPath;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(Radii.sm),
+  Widget build(BuildContext context) => HairlineFrame(
+    borderRadius: Radii.sm,
     child: SizedBox(
       width: 52,
       height: 78,

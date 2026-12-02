@@ -13,14 +13,13 @@ class FavoriteStatusBadge extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
 
-    return BlocBuilder<FavoriteCubit, FavoriteState>(
-      buildWhen: (previous, current) => current is FavoriteLoaded,
-      builder: (context, state) {
-        if (state is! FavoriteLoaded) {
+    return BlocSelector<FavoriteCubit, FavoriteState, bool?>(
+      selector: (state) => state is FavoriteLoaded ? state.isGuest : null,
+      builder: (context, isGuest) {
+        if (isGuest == null) {
           return const SizedBox.shrink();
         }
-        final isGuest = state.isGuest;
-        final color = isGuest ? colors.textSecondary : colors.surfaceSuccess;
+        final color = isGuest ? colors.textContrast : colors.surfaceSuccess;
 
         return Row(
           mainAxisSize: MainAxisSize.min,
@@ -29,11 +28,11 @@ class FavoriteStatusBadge extends StatelessWidget {
             Icon(
               isGuest ? Icons.cloud_off_outlined : Icons.cloud_done_outlined,
               color: color,
-              size: 24,
+              size: 18,
             ),
             Text(
               isGuest ? 'Saved on phone' : 'Synced',
-              style: textTheme.labelMedium?.copyWith(color: color),
+              style: textTheme.labelSmall?.copyWith(color: color),
             ),
           ],
         );

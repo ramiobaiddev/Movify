@@ -3,7 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 
-/// Shown to guests who have saved something: signing in backs favorites up.
+/// Compact banner shown to guests who have saved favorites: signing in backs
+/// them up across devices.
 class FavoriteSignInCard extends StatelessWidget {
   const FavoriteSignInCard({super.key, required this.onDismiss});
 
@@ -14,75 +15,88 @@ class FavoriteSignInCard extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      padding: const EdgeInsets.all(Space.lg),
+    return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.surfaceCommentCard,
-        borderRadius: BorderRadius.circular(Radii.lg),
+        borderRadius: BorderRadius.circular(Radii.md),
+        border: Border.all(color: colors.surfaceDivider.withValues(alpha: 0.6)),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Space.md,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Space.sm,
-                  children: [
-                    Text(
-                      'Keep your favorites safe',
-                      style: textTheme.titleSmall?.copyWith(
-                        color: colors.textPrimary,
-                      ),
-                    ),
-                    Text(
-                      'Sign in to back these up and keep them on all your '
-                      'devices.',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.textContrast,
-                      ),
-                    ),
-                  ],
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.md,
+          vertical: Space.md,
+        ),
+        child: Row(
+          children: [
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.primaryDefault.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(Radii.sm),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.sm),
+                child: Icon(
+                  Icons.cloud_upload_outlined,
+                  color: colors.primary300,
+                  size: 20,
                 ),
               ),
-              GestureDetector(
-                onTap: onDismiss,
-                behavior: HitTestBehavior.opaque,
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.xsm),
-                  child: Icon(
-                    Icons.close_rounded,
-                    color: colors.iconSecondary,
-                    size: 20,
+            ),
+            const SizedBox(width: Space.md),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Keep your favorites safe', style: textTheme.titleSmall),
+                  const SizedBox(height: Space.xsm),
+                  Text(
+                    'Sign in to sync across devices',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colors.textContrast,
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-          SizedBox(
-            height: 48,
-            width: double.infinity,
-            child: ElevatedButton(
+            ),
+            const SizedBox(width: Space.sm),
+            FilledButton(
               onPressed: () => context.pushNamed(RouteName.login),
-              style: ElevatedButton.styleFrom(
+              style: FilledButton.styleFrom(
                 backgroundColor: colors.buttonPrimary,
-                elevation: 0,
+                foregroundColor: colors.textOnImage,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.md,
+                  vertical: Space.sm,
+                ),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Radii.lg),
+                  borderRadius: BorderRadius.circular(Radii.full),
                 ),
               ),
               child: Text(
                 'Sign in',
-                style: textTheme.labelLarge?.copyWith(
+                style: textTheme.labelMedium?.copyWith(
                   color: colors.textOnImage,
                 ),
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: Space.xsm),
+            GestureDetector(
+              onTap: onDismiss,
+              behavior: HitTestBehavior.opaque,
+              child: Padding(
+                padding: const EdgeInsets.all(Space.xsm),
+                child: Icon(
+                  Icons.close_rounded,
+                  color: colors.iconSecondary,
+                  size: 18,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,6 +1,8 @@
 // movie_details_repo_impl.dart
 import 'package:dartz/dartz.dart';
+import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/errors/failure.dart';
+import 'package:movify/core/network/api/services/api_service.dart';
 import 'package:movify/core/pagination/domain/entites/page_result.dart';
 import 'package:movify/core/types/domain_types.dart';
 import 'package:movify/features/details/data/data_sources/remote/movies/remote_movie_details_data_source.dart';
@@ -12,8 +14,14 @@ import 'package:movify/shared/domain/entites/movie_entity.dart';
 
 class MovieDetailsRepoImpl implements MovieDetailsRepo {
   final RemoteMovieDetailsDataSource remoteDataSource;
+  final String Function()? _getLanguage;
 
-  MovieDetailsRepoImpl({required this.remoteDataSource});
+  MovieDetailsRepoImpl({
+    required this.remoteDataSource,
+    String Function()? getLanguage,
+  }) : _getLanguage = getLanguage;
+
+  String get _lang => _getLanguage?.call() ?? getIt<ApiService>().language;
 
   // Cache is just a field — no boilerplate
   final _detailsCache = InMemoryCache<MovieDetailsEntity>(
@@ -31,7 +39,7 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
 
   @override
   MovieDetailsResult fetchMovieDetails(int movieId) async {
-    final key = 'movie-$movieId';
+    final key = '$_lang-movie-$movieId';
     final cached = _detailsCache.get(key); // ← one line, no boilerplate
     if (cached != null) {
       return Right(cached);
@@ -49,7 +57,7 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
 
   @override
   CollectionResult fetchMovieCollections(int collectionId) async {
-    final key = 'collection-$collectionId';
+    final key = '$_lang-collection-$collectionId';
     final cached = _collectionCache.get(key);
     if (cached != null) {
       return Right(cached);
@@ -69,7 +77,7 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
     int id,
     int? page,
   ) async {
-    final key = 'recommendations-$id-$page';
+    final key = '$_lang-recommendations-$id-$page';
     final cached = _recommendationsCache.get(key);
     if (cached != null) {
       return Right(cached);
@@ -89,7 +97,7 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
     int id,
     int? page,
   ) async {
-    final key = 'similar-$id-$page';
+    final key = '$_lang-similar-$id-$page';
     final cached = _similarCache.get(key);
     if (cached != null) {
       return Right(cached);

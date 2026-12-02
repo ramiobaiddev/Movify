@@ -76,6 +76,7 @@ class ComingUpSectionView extends StatelessWidget {
                 episodes: episodes,
                 prefs: prefs,
                 now: now,
+                timeOnly: dayIsKnown,
                 onOpen: onOpen,
                 onRemove: onRemove,
               ),

@@ -75,12 +75,6 @@ class AppBottomSheetRadioTile extends StatelessWidget {
                   Icons.check_circle_rounded,
                   color: colors.surfaceGenreSelected,
                   size: 22,
-                )
-              else
-                Icon(
-                  Icons.radio_button_unchecked_rounded,
-                  color: colors.iconSecondary,
-                  size: 22,
                 ),
             ],
           ),

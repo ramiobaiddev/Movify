@@ -31,7 +31,7 @@ class SearchHistoryModelAdapter extends TypeAdapter<SearchHistoryModel> {
   @override
   void write(BinaryWriter writer, SearchHistoryModel obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(8)
       ..writeByte(0)
       ..write(obj.query)
       ..writeByte(1)

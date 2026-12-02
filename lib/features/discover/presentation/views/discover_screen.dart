@@ -41,12 +41,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           child: ListView(
             children: [
               const SizedBox(height: Space.xl),
-              Text(
-                'Discover',
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  color: context.colors.textPrimary,
-                ),
-              ),
+              Text('Discover', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: Space.lg),
               DiscoverSearchField(
                 onTap: () => context.pushNamed(RouteName.search),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movify/constants/assets.dart';
+import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/auth/presentation/widgets/benefit_row.dart';
 import 'package:movify/features/auth/presentation/widgets/google_sign_in_button.dart';
@@ -21,7 +21,7 @@ class SignInContent extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: Space.lg,
         children: [
-          Align(child: Image.asset(Assets.iconsAppIconForeground, height: 96)),
+          const Align(child: AppIcon(size: 96)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: Space.sm,

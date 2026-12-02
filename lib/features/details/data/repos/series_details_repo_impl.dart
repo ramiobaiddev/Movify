@@ -1,5 +1,7 @@
 import 'package:dartz/dartz.dart';
+import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/errors/failure.dart';
+import 'package:movify/core/network/api/services/api_service.dart';
 import 'package:movify/core/pagination/domain/entites/page_result.dart';
 import 'package:movify/core/types/domain_types.dart';
 import 'package:movify/features/details/data/data_sources/remote/series/remote_series_details_data_source.dart';
@@ -11,7 +13,14 @@ import 'package:movify/shared/domain/entites/series_entity.dart';
 
 class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
   final RemoteSeriesDetailsDataSource remoteSeriesDetailsDataSource;
-  SeriesDetailsRepoImpl({required this.remoteSeriesDetailsDataSource});
+  final String Function()? _getLanguage;
+
+  SeriesDetailsRepoImpl({
+    required this.remoteSeriesDetailsDataSource,
+    String Function()? getLanguage,
+  }) : _getLanguage = getLanguage;
+
+  String get _lang => _getLanguage?.call() ?? getIt<ApiService>().language;
 
   final _seriesCache = InMemoryCache<SeriesDetailsEntity>(
     duration: const Duration(minutes: 30),
@@ -27,7 +36,7 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
   );
   @override
   SeriesDetailsResult fetchSeriesDetails(int seriesId) async {
-    final key = 'series-$seriesId';
+    final key = '$_lang-series-$seriesId';
     final cached = _seriesCache.get(key);
     if (cached != null) {
       return Right(cached);
@@ -49,7 +58,7 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     int id,
     int? page,
   ) async {
-    final key = 'series_recommendations-$id-$page';
+    final key = '$_lang-series_recommendations-$id-$page';
     final cached = _seriesRecommendationCache.get(key);
     if (cached != null) {
       return Right(cached);
@@ -70,7 +79,7 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     int seriesId,
     int seasonNumber,
   ) async {
-    final key = 'series_season-$seriesId-$seasonNumber';
+    final key = '$_lang-series_season-$seriesId-$seasonNumber';
     final cached = _seasonCache.get(key);
     if (cached != null) {
       return Right(cached);
@@ -93,7 +102,7 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     int id,
     int? page,
   ) async {
-    final key = 'series_similar-$id-$page';
+    final key = '$_lang-series_similar-$id-$page';
     final cached = _seriesSimilarCache.get(key);
     if (cached != null) {
       return Right(cached);
