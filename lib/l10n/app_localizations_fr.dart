@@ -889,4 +889,70 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get noReleasesYet => "Aucune sortie pour le moment";
+
+  @override
+  String get today => "Aujourd’hui";
+
+  @override
+  String get tomorrow => "Demain";
+
+  @override
+  String get thisWeek => "Cette semaine";
+
+  @override
+  String get later => "Plus tard";
+
+  @override
+  String get alreadyOut => "Déjà sortis";
+
+  @override
+  String get notificationsOff => "Les notifications sont désactivées";
+
+  @override
+  String get turnOn => "Activer";
+
+  @override
+  String get notificationsBlocked => "Les notifications sont bloquées";
+
+  @override
+  String get dismiss => "Ignorer";
+
+  @override
+  String get notificationsBlockedDescription => "Vous ne recevrez aucun rappel tant que vous ne les autoriserez pas dans les réglages du téléphone.";
+
+  @override
+  String get openPhoneSettings => "Ouvrir les réglages du téléphone";
+
+  @override
+  String get getRemindedWhenReleased => "Soyez averti à sa sortie";
+
+  @override
+  String get notificationPermissionDescription => "Activez les notifications pour être averti de la sortie du prochain épisode ou d’un film à venir. Rien d’autre.";
+
+  @override
+  String get openSettings => "Ouvrir les réglages";
+
+  @override
+  String get allowNotifications => "Autoriser les notifications";
+
+  @override
+  String get notNow => "Pas maintenant";
+
+  @override
+  String get at => "À";
+
+  @override
+  String get reminderTimeDescription => "Heure de tous les rappels.";
+
+  @override
+  String get remindMe => "Me rappeler";
+
+  @override
+  String get reminderTimingDescription => "Quand être averti avant une sortie.";
+
+  @override
+  String get onTheDay => "Le jour de la sortie";
+
+  @override
+  String get oneDayBefore => "1 jour avant";
 }

@@ -877,4 +877,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noReleasesYet => "لا توجد إصدارات بعد";
+
+  @override
+  String get today => "اليوم";
+
+  @override
+  String get tomorrow => "غدًا";
+
+  @override
+  String get thisWeek => "هذا الأسبوع";
+
+  @override
+  String get later => "لاحقًا";
+
+  @override
+  String get alreadyOut => "متاح بالفعل";
+
+  @override
+  String get notificationsOff => "الإشعارات متوقفة";
+
+  @override
+  String get turnOn => "تشغيل";
+
+  @override
+  String get notificationsBlocked => "تم حظر الإشعارات";
+
+  @override
+  String get dismiss => "إغلاق";
+
+  @override
+  String get notificationsBlockedDescription => "لن تصلك التذكيرات حتى تسمح بالإشعارات من إعدادات الهاتف.";
+
+  @override
+  String get openPhoneSettings => "فتح إعدادات الهاتف";
+
+  @override
+  String get getRemindedWhenReleased => "ذكّرني عند صدوره";
+
+  @override
+  String get notificationPermissionDescription => "فعّل الإشعارات لنخبرك بصدور الحلقة التالية أو الفيلم القادم فقط.";
+
+  @override
+  String get openSettings => "فتح الإعدادات";
+
+  @override
+  String get allowNotifications => "السماح بالإشعارات";
+
+  @override
+  String get notNow => "ليس الآن";
+
+  @override
+  String get at => "في";
+
+  @override
+  String get reminderTimeDescription => "وقت إرسال جميع التذكيرات.";
+
+  @override
+  String get remindMe => "ذكّرني";
+
+  @override
+  String get reminderTimingDescription => "متى يتم الإشعار قبل الإصدار.";
+
+  @override
+  String get onTheDay => "في يوم الإصدار";
+
+  @override
+  String get oneDayBefore => "قبل يوم واحد";
 }

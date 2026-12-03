@@ -889,4 +889,70 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noReleasesYet => "Aún no hay estrenos";
+
+  @override
+  String get today => "Hoy";
+
+  @override
+  String get tomorrow => "Mañana";
+
+  @override
+  String get thisWeek => "Esta semana";
+
+  @override
+  String get later => "Más adelante";
+
+  @override
+  String get alreadyOut => "Ya estrenados";
+
+  @override
+  String get notificationsOff => "Las notificaciones están desactivadas";
+
+  @override
+  String get turnOn => "Activar";
+
+  @override
+  String get notificationsBlocked => "Las notificaciones están bloqueadas";
+
+  @override
+  String get dismiss => "Descartar";
+
+  @override
+  String get notificationsBlockedDescription => "No recibirás recordatorios hasta que los permitas en los ajustes del teléfono.";
+
+  @override
+  String get openPhoneSettings => "Abrir ajustes del teléfono";
+
+  @override
+  String get getRemindedWhenReleased => "Recibe un aviso cuando se estrene";
+
+  @override
+  String get notificationPermissionDescription => "Activa las notificaciones para avisarte cuando se estrene el próximo episodio o una película. Nada más.";
+
+  @override
+  String get openSettings => "Abrir ajustes";
+
+  @override
+  String get allowNotifications => "Permitir notificaciones";
+
+  @override
+  String get notNow => "Ahora no";
+
+  @override
+  String get at => "A las";
+
+  @override
+  String get reminderTimeDescription => "Hora de todos los recordatorios.";
+
+  @override
+  String get remindMe => "Recordármelo";
+
+  @override
+  String get reminderTimingDescription => "Cuándo avisarte antes de un estreno.";
+
+  @override
+  String get onTheDay => "El día del estreno";
+
+  @override
+  String get oneDayBefore => "1 día antes";
 }

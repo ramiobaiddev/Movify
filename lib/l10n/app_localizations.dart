@@ -1694,6 +1694,29 @@ abstract class AppLocalizations {
   String get couldNotLoadAnnouncements;
   String get noAnnouncementsYet;
   String get noReleasesYet;
+
+  String get today;
+  String get tomorrow;
+  String get thisWeek;
+  String get later;
+  String get alreadyOut;
+  String get notificationsOff;
+  String get turnOn;
+  String get notificationsBlocked;
+  String get dismiss;
+  String get notificationsBlockedDescription;
+  String get openPhoneSettings;
+  String get getRemindedWhenReleased;
+  String get notificationPermissionDescription;
+  String get openSettings;
+  String get allowNotifications;
+  String get notNow;
+  String get at;
+  String get reminderTimeDescription;
+  String get remindMe;
+  String get reminderTimingDescription;
+  String get onTheDay;
+  String get oneDayBefore;
 }
 
 class _AppLocalizationsDelegate

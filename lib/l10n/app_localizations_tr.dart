@@ -883,4 +883,70 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get noReleasesYet => "Henüz yayın yok";
+
+  @override
+  String get today => "Bugün";
+
+  @override
+  String get tomorrow => "Yarın";
+
+  @override
+  String get thisWeek => "Bu hafta";
+
+  @override
+  String get later => "Daha sonra";
+
+  @override
+  String get alreadyOut => "Yayınlandı";
+
+  @override
+  String get notificationsOff => "Bildirimler kapalı";
+
+  @override
+  String get turnOn => "Aç";
+
+  @override
+  String get notificationsBlocked => "Bildirimler engellendi";
+
+  @override
+  String get dismiss => "Kapat";
+
+  @override
+  String get notificationsBlockedDescription => "Telefon ayarlarından izin verene kadar hatırlatıcılar sana ulaşamaz.";
+
+  @override
+  String get openPhoneSettings => "Telefon ayarlarını aç";
+
+  @override
+  String get getRemindedWhenReleased => "Yayınlandığında hatırlat";
+
+  @override
+  String get notificationPermissionDescription => "Yeni bölüm veya yaklaşan bir film yayınlandığında haber verebilmemiz için bildirimleri aç. Başka bir şey göndermeyiz.";
+
+  @override
+  String get openSettings => "Ayarları aç";
+
+  @override
+  String get allowNotifications => "Bildirimlere izin ver";
+
+  @override
+  String get notNow => "Şimdi değil";
+
+  @override
+  String get at => "Saat";
+
+  @override
+  String get reminderTimeDescription => "Tüm hatırlatıcıların saati.";
+
+  @override
+  String get remindMe => "Beni hatırlat";
+
+  @override
+  String get reminderTimingDescription => "Yayın öncesinde ne zaman bildirim alacağın.";
+
+  @override
+  String get onTheDay => "Yayınlandığı gün";
+
+  @override
+  String get oneDayBefore => "1 gün önce";
 }

@@ -880,4 +880,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noReleasesYet => "No releases yet";
+
+  @override
+  String get today => "Today";
+
+  @override
+  String get tomorrow => "Tomorrow";
+
+  @override
+  String get thisWeek => "This week";
+
+  @override
+  String get later => "Later";
+
+  @override
+  String get alreadyOut => "Already out";
+
+  @override
+  String get notificationsOff => "Notifications are off";
+
+  @override
+  String get turnOn => "Turn on";
+
+  @override
+  String get notificationsBlocked => "Notifications are blocked";
+
+  @override
+  String get dismiss => "Dismiss";
+
+  @override
+  String get notificationsBlockedDescription => "Reminders can't reach you until you allow them in phone settings.";
+
+  @override
+  String get openPhoneSettings => "Open phone settings";
+
+  @override
+  String get getRemindedWhenReleased => "Get reminded when it's out";
+
+  @override
+  String get notificationPermissionDescription => "Turn on notifications so we can tell you when the next episode or an upcoming movie is released. Nothing else.";
+
+  @override
+  String get openSettings => "Open settings";
+
+  @override
+  String get allowNotifications => "Allow notifications";
+
+  @override
+  String get notNow => "Not now";
+
+  @override
+  String get at => "At";
+
+  @override
+  String get reminderTimeDescription => "Time of day for all reminders.";
+
+  @override
+  String get remindMe => "Remind me";
+
+  @override
+  String get reminderTimingDescription => "When to notify before a release.";
+
+  @override
+  String get onTheDay => "On the day";
+
+  @override
+  String get oneDayBefore => "1 day before";
 }
