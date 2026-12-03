@@ -8,6 +8,7 @@ import 'package:movify/features/search/presentation/widgets/search_empty_state.d
 import 'package:movify/features/search/presentation/widgets/search_keyword_tile.dart';
 import 'package:movify/features/search/presentation/widgets/search_list_skeleton.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/discover_filters.dart';
 import 'package:movify/shared/domain/entites/keyword.dart';
 
@@ -37,11 +38,14 @@ class SearchKeywordsList extends StatelessWidget {
       mainAxisSpacing: Space.xsm,
     ),
     loadingBuilder: (context) => const SearchListSkeleton(),
-    emptyBuilder: (context) => const SearchEmptyState(
-      title: 'No keywords found',
-      message:
-          'Try searching for generic topics like "space", "zombie", or "heist".',
-    ),
+    emptyBuilder: (context) {
+      final l10n = AppLocalizations.of(context)!;
+
+      return SearchEmptyState(
+        title: l10n.noKeywordsFound,
+        message: l10n.noKeywordsMessage,
+      );
+    },
     itemBuilder: (context, keyword, index) => SearchKeywordTile(
       keyword: keyword,
       onTap: () => _onKeywordTap(context, keyword),

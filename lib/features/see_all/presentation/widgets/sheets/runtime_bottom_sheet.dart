@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/preset_chips.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
@@ -48,7 +49,7 @@ abstract final class RuntimeBottomSheet {
     required void Function(int? min, int? max) onSelectRuntime,
   }) => DraftSheet.show<_Range>(
     context,
-    title: 'Runtime',
+    title: AppLocalizations.of(context)!.runtime,
     initial: (minRuntime, maxRuntime),
     emptyValue: (null, null),
     onApply: (r) => onSelectRuntime(r.$1, r.$2),

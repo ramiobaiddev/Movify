@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/details/episode_banner_card.dart';
 import 'package:movify/features/details/presentation/widgets/details/episode_time_card_info.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Wide banner card for the most recent episode; tapping opens that episode.
 class LastAiredCard extends StatelessWidget {
@@ -20,15 +21,16 @@ class LastAiredCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return Semantics(
       button: true,
-      label: 'Last aired: ${episode.code} ${episode.name}',
+      label: l10n.lastAiredEpisode(episode.code, episode.name),
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: EpisodeBannerCard(
-          label: 'Last aired',
+          label: l10n.lastAired,
           surfaceColor: colors.surfaceProfileRow,
           imagePath: episode.stillPath,
           fallbackPath: fallbackStillPath,

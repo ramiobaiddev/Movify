@@ -5,6 +5,7 @@ import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/layout/poster_grid_layout.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
@@ -40,7 +41,7 @@ class _AllSeasonsViewState extends State<AllSeasonsView> {
             SliverToBoxAdapter(
               child: ScreenGutter(
                 child: SeeAllTopBar(
-                  title: 'Seasons',
+                  title: AppLocalizations.of(context)!.seasons,
                   showResetButton: false,
                   trailing: SortToggle(
                     newestFirst: _newestFirst,

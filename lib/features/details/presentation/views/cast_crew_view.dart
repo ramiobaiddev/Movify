@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_list_tile.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
@@ -21,9 +22,12 @@ class CastCrewView extends StatelessWidget {
       bottom: false,
       child: CustomScrollView(
         slivers: [
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: ScreenGutter(
-              child: SeeAllTopBar(title: 'Cast & crew', showResetButton: false),
+              child: SeeAllTopBar(
+                title: AppLocalizations.of(context)!.castAndCrew,
+                showResetButton: false,
+              ),
             ),
           ),
           SliverPadding(

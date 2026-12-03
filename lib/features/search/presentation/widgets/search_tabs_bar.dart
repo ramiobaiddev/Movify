@@ -24,7 +24,7 @@ class SearchTabsBar extends StatelessWidget {
       children: [
         for (final tab in SearchTab.values)
           AppChip(
-            label: tab.label,
+            label: tab.localizedLabel(context),
             selected: tab == selectedTab,
             pill: true,
             onTap: () => onTabSelected(tab),

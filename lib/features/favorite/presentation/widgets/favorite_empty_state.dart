@@ -15,6 +15,7 @@ class FavoriteEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+
     final browseLabel = kind == ContentType.movies
         ? 'Browse movies'
         : 'Browse series';

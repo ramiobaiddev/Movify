@@ -61,11 +61,11 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 title: l10n.genres,
                 onTitleTap: () =>
                     context.pushNamed(RouteName.genres, extra: _kind),
-                labels: [for (final g in genres) g.name],
+                labels: [for (final g in genres) g.localizedName(context)],
                 onTap: (i) => context.openGenre(
                   _kind,
                   genres[i].idFor(_kind),
-                  genres[i].name,
+                  genres[i].localizedName(context),
                 ),
               ),
               const SizedBox(height: Space.x2xl),

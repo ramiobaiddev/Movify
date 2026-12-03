@@ -35,7 +35,7 @@ class InformationSection extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        row.label,
+                        _localizedLabel(row.label, l10n),
                         style: textTheme.bodyLarge?.copyWith(
                           color: colors.textPrimary,
                         ),
@@ -66,3 +66,20 @@ class InformationSection extends StatelessWidget {
     );
   }
 }
+
+String _localizedLabel(String label, AppLocalizations l10n) => switch (label) {
+  'Country' => l10n.country,
+  'Language' => l10n.language,
+  'Company' => l10n.company,
+  'Status' => l10n.status,
+  'Budget' => l10n.budget,
+  'Revenue' => l10n.revenue,
+  'Runtime' => l10n.runtime,
+  'Release date' => l10n.releaseDate,
+  'Episodes' => l10n.episodes,
+  'Total runtime' => l10n.totalRuntime,
+  'First air date' => l10n.firstAirDate,
+  'Last air date' => l10n.lastAirDate,
+  'Seasons' => l10n.seasons,
+  _ => label,
+};

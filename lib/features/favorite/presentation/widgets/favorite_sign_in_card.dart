@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_poster_fan.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Shown to guests who have saved something: says how many favorites exist
 /// only on this phone and offers to back them up by signing in. The whole
@@ -61,7 +62,7 @@ class FavoriteSignInCard extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Sign in to back them up',
+                            AppLocalizations.of(context)!.signInToBackThemUp,
                             style: text.bodySmall?.copyWith(
                               color: colors.textSecondary,
                             ),
@@ -78,7 +79,7 @@ class FavoriteSignInCard extends StatelessWidget {
               right: 0,
               child: Semantics(
                 button: true,
-                label: 'Dismiss',
+                label: AppLocalizations.of(context)!.dismiss,
                 child: GestureDetector(
                   onTap: onDismiss,
                   behavior: HitTestBehavior.opaque,

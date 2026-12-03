@@ -1,4 +1,3 @@
-import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +6,7 @@ import 'package:movify/features/search/domain/entities/search_history_entity.dar
 import 'package:movify/features/search/presentation/cubits/search_cubit/search_cubit.dart';
 import 'package:movify/features/search/presentation/views/search_view_body.dart';
 import 'package:movify/features/search/presentation/widgets/search_text_field.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 /// Top-level Search screen with search bar and responsive body.

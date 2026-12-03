@@ -20,9 +20,9 @@ class SignOutSheet {
       iconColor: colors.buttonPrimary,
       iconBackgroundColor: colors.buttonPrimary.withValues(alpha: 0.15),
       title: l10n.signOutTitle,
-      description:
-          l10n.signOutDescription,
+      description: l10n.signOutDescription,
       confirmLabel: l10n.authLogout,
+
       confirmColor: colors.buttonPrimary,
       onConfirm: onConfirmSignOut,
     );

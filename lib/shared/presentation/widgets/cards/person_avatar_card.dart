@@ -49,7 +49,9 @@ class PersonAvatarCard extends StatelessWidget {
             if (subtitle != null)
               Text(
                 subtitle!,
-                style: textTheme.bodySmall?.copyWith(color: colors.textContrast),
+                style: textTheme.bodySmall?.copyWith(
+                  color: colors.textContrast,
+                ),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

@@ -63,7 +63,7 @@ class _InfiniteScrollingListViewState extends State<InfiniteScrollingListView> {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 10000,
       itemExtent: widget.itemExtent,
-      scrollCacheExtent: ScrollCacheExtent.viewport(widget.itemExtent),
+      scrollCacheExtent: ScrollCacheExtent.pixels(widget.itemExtent),
       itemBuilder: (context, index) => Padding(
         padding: const EdgeInsets.all(Space.sm),
         child: _PosterTile(url: widget.posters[index % widget.posters.length]),

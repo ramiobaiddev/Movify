@@ -7,6 +7,7 @@ import 'package:movify/features/recently_viewed/presentation/mappers/open_viewed
 import 'package:movify/features/recently_viewed/presentation/mappers/viewed_title_mapper.dart';
 import 'package:movify/features/recently_viewed/presentation/widgets/recently_viewed_empty.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/cards/media_poster_card.dart';
 import 'package:movify/shared/presentation/widgets/layout/poster_grid_layout.dart';
 
@@ -25,9 +26,9 @@ class RecentlyViewedScreen extends StatelessWidget {
         child: BlocBuilder<ViewingHistoryCubit, ViewingHistoryState>(
           builder: (context, state) => CustomScrollView(
             slivers: [
-              const SliverToBoxAdapter(
+              SliverToBoxAdapter(
                 child: SeeAllTopBar(
-                  title: 'Recently viewed',
+                  title: AppLocalizations.of(context)!.recentlyViewed,
                   showResetButton: false,
                 ),
               ),

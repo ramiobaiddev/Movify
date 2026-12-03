@@ -1163,5 +1163,166 @@
   },
   "@following": {
     "description": "Localized reminder details"
+  },
+  "signInBenefitTitle": "Keep your favorites safe",
+  "@signInBenefitTitle": {
+    "description": "Title on the sign-in screen"
+  },
+  "signInBenefitDescription": "Sign in to back up your movies and series and use them on all your devices.",
+  "@signInBenefitDescription": {
+    "description": "Subtitle on the sign-in screen"
+  },
+  "signInBenefitBackup": "Back up your favorites",
+  "@signInBenefitBackup": {
+    "description": "First benefit item on the sign-in screen"
+  },
+  "signInBenefitDevices": "Use them on every device",
+  "@signInBenefitDevices": {
+    "description": "Second benefit item on the sign-in screen"
+  },
+  "signInBenefitReminders": "Your reminders stay on this phone",
+  "@signInBenefitReminders": {
+    "description": "Third benefit item on the sign-in screen"
+  },
+  "noKeywordsFound": "No keywords found",
+  "@noKeywordsFound": {
+    "description": "Empty state title when keyword search returns no results"
+  },
+  "noKeywordsMessage": "Try searching for generic topics like \"space\", \"zombie\", or \"heist\".",
+  "@noKeywordsMessage": {
+    "description": "Empty state message when keyword search returns no results"
+  },
+  "noPeopleFound": "No people found",
+  "@noPeopleFound": {
+    "description": "Empty state title when people search returns no results"
+  },
+  "noPeopleMessage": "Try checking your spelling for the actor or director name.",
+  "@noPeopleMessage": {
+    "description": "Empty state message when people search returns no results"
+  },
+  "recentlyViewed": "Recently viewed",
+  "@recentlyViewed": {
+    "description": "Section and screen title for recently viewed titles"
+  },
+  "nothingViewedYet": "Nothing viewed yet",
+  "@nothingViewedYet": {
+    "description": "Empty state title for recently viewed screen"
+  },
+  "nothingViewedDescription": "Movies and shows you open will show up here.",
+  "@nothingViewedDescription": {
+    "description": "Empty state description for recently viewed screen"
+  },
+  "view": "View",
+  "@view": {
+    "description": "Action label to open item details"
+  },
+  "signInToBackThemUp": "Sign in to back them up",
+  "@signInToBackThemUp": {
+    "description": "Subtitle on the favorites sign-in prompt card"
+  },
+  "originalLanguage": "Original Language",
+  "@originalLanguage": {
+    "description": "Filter sheet title for original language"
+  },
+  "popularity": "Popularity",
+  "@popularity": {
+    "description": "Sort option label for popularity"
+  },
+  "totalRuntime": "Total runtime",
+  "@totalRuntime": {
+    "description": "Info row label for total runtime of a season"
+  },
+  "castAndCrew": "Cast & crew",
+  "@castAndCrew": {
+    "description": "Title for cast and crew screen"
+  },
+  "episodeNotAvailable": "Episode not available",
+  "@episodeNotAvailable": {
+    "description": "Fallback text when an episode cannot be loaded"
+  },
+  "playTrailer": "Play trailer",
+  "@playTrailer": {
+    "description": "Accessibility label for play trailer button"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "Close button label"
+  },
+  "lastAired": "Last aired",
+  "@lastAired": {
+    "description": "Label for last aired episode card"
+  },
+  "lastAiredEpisode": "Last aired: {code} {name}",
+  "@lastAiredEpisode": {
+    "description": "Semantic label for last aired episode card",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "allEpisodes": "All episodes",
+  "@allEpisodes": {
+    "description": "Title and button label for all episodes sheet"
+  },
+  "showAllEpisodes": "Show all episodes",
+  "@showAllEpisodes": {
+    "description": "Button label to show all episodes"
+  },
+  "episodeNumber": "Episode {number}",
+  "@episodeNumber": {
+    "description": "Episode title with number",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "oldest": "Oldest",
+  "@oldest": {
+    "description": "Sort toggle label for oldest first"
+  },
+  "newest": "Newest",
+  "@newest": {
+    "description": "Sort toggle label for newest first"
+  },
+  "savedOnPhone": "Saved on phone",
+  "@savedOnPhone": {
+    "description": "Status badge for locally saved favorites"
+  },
+  "synced": "Synced",
+  "@synced": {
+    "description": "Status badge for cloud-synced favorites"
+  },
+  "mediaType": "Type",
+  "@mediaType": {
+    "description": "Title for the media type selection bottom sheet"
+  },
+  "studios": "Studios",
+  "@studios": {
+    "description": "Filter chip label for movie studios"
+  },
+  "networks": "Networks",
+  "@networks": {
+    "description": "Filter chip label for TV networks"
+  },
+  "selected": "Selected",
+  "@selected": {
+    "description": "Fallback label when a filter item is selected"
+  },
+  "moviesAndSeries": "Movies & series",
+  "@moviesAndSeries": {
+    "description": "Search tab label for combined movies and series"
+  },
+  "people": "People",
+  "@people": {
+    "description": "Search tab label for people"
+  },
+  "keywords": "Keywords",
+  "@keywords": {
+    "description": "Search tab label for keywords"
   }
 }

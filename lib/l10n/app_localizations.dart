@@ -1678,58 +1678,527 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get appearance;
 
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Coming Up for You'**
   String get comingUpForYou;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
   String get notificationSettings;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder removed'**
   String get reminderRemoved;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
   String get undo;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
   String get announcements;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Releases'**
   String get releases;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'New features and important news. A few per month at most.'**
   String get announcementsDescription;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
   String get reminders;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Releases you asked to be reminded about.'**
   String get remindersDescription;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Favorited titles'**
   String get favoritedTitles;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming movies and new episodes in your favorites.'**
   String get favoritesDescription;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'No reminders yet'**
   String get noRemindersYet;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Remind me on an upcoming movie or episode and it will show up here.'**
   String get noRemindersDescription;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load announcements'**
   String get couldNotLoadAnnouncements;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'No announcements yet'**
   String get noAnnouncementsYet;
+
+  /// Localized reminders and notifications UI text
+  ///
+  /// In en, this message translates to:
+  /// **'No releases yet'**
   String get noReleasesYet;
 
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
   String get today;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
   String get tomorrow;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
   String get thisWeek;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
   String get later;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Already out'**
   String get alreadyOut;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
   String get notificationsOff;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
   String get turnOn;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked'**
   String get notificationsBlocked;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
   String get dismiss;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders can\'t reach you until you allow them in phone settings.'**
   String get notificationsBlockedDescription;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
   String get openPhoneSettings;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Get reminded when it\'s out'**
   String get getRemindedWhenReleased;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on notifications so we can tell you when the next episode or an upcoming movie is released. Nothing else.'**
   String get notificationPermissionDescription;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
   String get openSettings;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
   String get allowNotifications;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
   String get notNow;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'At'**
   String get at;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day for all reminders.'**
   String get reminderTimeDescription;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
   String get remindMe;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'When to notify before a release.'**
   String get reminderTimingDescription;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'On the day'**
   String get onTheDay;
+
+  /// Localized reminder and notification UI text
+  ///
+  /// In en, this message translates to:
+  /// **'1 day before'**
   String get oneDayBefore;
 
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off'**
   String get notificationsAreOff;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are off'**
   String get remindersAreOff;
-  String get change;
-  String get outToday;
-  String get movieType;
-  String get seriesType;
-  String get following;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll notify you on {date} at {time}'**
   String notifyOnDateAtTime(String date, String time);
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder time passed ({time})'**
   String reminderTimePassed(String time);
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Out {date}'**
   String outOnDate(String date);
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Out today'**
+  String get outToday;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Movie'**
+  String get movieType;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Series'**
+  String get seriesType;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Series · Episode S{season} E{episode}'**
   String episodeType(String season, String episode);
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get following;
+
+  /// Localized reminder details
+  ///
+  /// In en, this message translates to:
+  /// **'Next: S{season} E{episode}'**
   String nextEpisodeLabel(String season, String episode);
+
+  /// Title on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your favorites safe'**
+  String get signInBenefitTitle;
+
+  /// Subtitle on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to back up your movies and series and use them on all your devices.'**
+  String get signInBenefitDescription;
+
+  /// First benefit item on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Back up your favorites'**
+  String get signInBenefitBackup;
+
+  /// Second benefit item on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Use them on every device'**
+  String get signInBenefitDevices;
+
+  /// Third benefit item on the sign-in screen
+  ///
+  /// In en, this message translates to:
+  /// **'Your reminders stay on this phone'**
+  String get signInBenefitReminders;
+
+  /// Empty state title when keyword search returns no results
+  ///
+  /// In en, this message translates to:
+  /// **'No keywords found'**
+  String get noKeywordsFound;
+
+  /// Empty state message when keyword search returns no results
+  ///
+  /// In en, this message translates to:
+  /// **'Try searching for generic topics like \"space\", \"zombie\", or \"heist\".'**
+  String get noKeywordsMessage;
+
+  /// Empty state title when people search returns no results
+  ///
+  /// In en, this message translates to:
+  /// **'No people found'**
+  String get noPeopleFound;
+
+  /// Empty state message when people search returns no results
+  ///
+  /// In en, this message translates to:
+  /// **'Try checking your spelling for the actor or director name.'**
+  String get noPeopleMessage;
+
+  /// Section and screen title for recently viewed titles
+  ///
+  /// In en, this message translates to:
+  /// **'Recently viewed'**
+  String get recentlyViewed;
+
+  /// Empty state title for recently viewed screen
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing viewed yet'**
+  String get nothingViewedYet;
+
+  /// Empty state description for recently viewed screen
+  ///
+  /// In en, this message translates to:
+  /// **'Movies and shows you open will show up here.'**
+  String get nothingViewedDescription;
+
+  /// Action label to open item details
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get view;
+
+  /// Subtitle on the favorites sign-in prompt card
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to back them up'**
+  String get signInToBackThemUp;
+
+  /// Filter sheet title for original language
+  ///
+  /// In en, this message translates to:
+  /// **'Original Language'**
+  String get originalLanguage;
+
+  /// Sort option label for popularity
+  ///
+  /// In en, this message translates to:
+  /// **'Popularity'**
+  String get popularity;
+
+  /// Info row label for total runtime of a season
+  ///
+  /// In en, this message translates to:
+  /// **'Total runtime'**
+  String get totalRuntime;
+
+  /// Title for cast and crew screen
+  ///
+  /// In en, this message translates to:
+  /// **'Cast & crew'**
+  String get castAndCrew;
+
+  /// Fallback text when an episode cannot be loaded
+  ///
+  /// In en, this message translates to:
+  /// **'Episode not available'**
+  String get episodeNotAvailable;
+
+  /// Accessibility label for play trailer button
+  ///
+  /// In en, this message translates to:
+  /// **'Play trailer'**
+  String get playTrailer;
+
+  /// Close button label
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// Label for last aired episode card
+  ///
+  /// In en, this message translates to:
+  /// **'Last aired'**
+  String get lastAired;
+
+  /// Semantic label for last aired episode card
+  ///
+  /// In en, this message translates to:
+  /// **'Last aired: {code} {name}'**
+  String lastAiredEpisode(String code, String name);
+
+  /// Title and button label for all episodes sheet
+  ///
+  /// In en, this message translates to:
+  /// **'All episodes'**
+  String get allEpisodes;
+
+  /// Button label to show all episodes
+  ///
+  /// In en, this message translates to:
+  /// **'Show all episodes'**
+  String get showAllEpisodes;
+
+  /// Episode title with number
+  ///
+  /// In en, this message translates to:
+  /// **'Episode {number}'**
+  String episodeNumber(int number);
+
+  /// Sort toggle label for oldest first
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest'**
+  String get oldest;
+
+  /// Sort toggle label for newest first
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get newest;
+
+  /// Status badge for locally saved favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on phone'**
+  String get savedOnPhone;
+
+  /// Status badge for cloud-synced favorites
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get synced;
+
+  /// Title for the media type selection bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get mediaType;
+
+  /// Filter chip label for movie studios
+  ///
+  /// In en, this message translates to:
+  /// **'Studios'**
+  String get studios;
+
+  /// Filter chip label for TV networks
+  ///
+  /// In en, this message translates to:
+  /// **'Networks'**
+  String get networks;
+
+  /// Fallback label when a filter item is selected
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selected;
+
+  /// Search tab label for combined movies and series
+  ///
+  /// In en, this message translates to:
+  /// **'Movies & series'**
+  String get moviesAndSeries;
+
+  /// Search tab label for people
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get people;
+
+  /// Search tab label for keywords
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords'**
+  String get keywords;
 }
 
 class _AppLocalizationsDelegate

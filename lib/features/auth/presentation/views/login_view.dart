@@ -7,6 +7,7 @@ import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/auth/presentation/widgets/login_listener.dart';
 import 'package:movify/features/auth/presentation/widgets/sign_in_content.dart';
 import 'package:movify/features/auth/presentation/widgets/sign_in_poster_fan.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 /// Sign in (Figma "Sign in", variant A): a fan of posters, what an account
@@ -41,7 +42,7 @@ class LoginView extends StatelessWidget {
                   padding: const EdgeInsets.all(8.0),
                   child: HeaderCircleAction(
                     icon: Icons.arrow_back_ios_new_outlined,
-                    label: 'Back',
+                    label: AppLocalizations.of(context)!.back,
                     onTap: context.pop,
                   ),
                 ),

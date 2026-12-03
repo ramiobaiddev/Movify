@@ -11,6 +11,7 @@ import 'package:movify/features/details/presentation/widgets/details/details_int
 import 'package:movify/features/details/presentation/widgets/details/related_sections.dart';
 import 'package:movify/features/details/presentation/widgets/details/reviews_section.dart';
 import 'package:movify/features/details/presentation/widgets/details/series_episode_sections.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Everything under the header once the details have loaded, in order.
 class DetailsBody extends StatelessWidget {
@@ -21,6 +22,7 @@ class DetailsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final collectionId = content.collectionId;
+    final local = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,6 +30,7 @@ class DetailsBody extends StatelessWidget {
         DetailsIntro(content: content),
         const SizedBox(height: Space.x2xl),
         CastRow(
+          title: local.castAndCrew,
           cast: content.cast,
           onTap: (person) => context.openPerson(person.id),
           onTitleTap: () => context.openCastCrew(content.cast),

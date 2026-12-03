@@ -831,152 +831,285 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearance => 'المظهر';
 
   @override
-  String get comingUpForYou => "قريبًا لك";
+  String get comingUpForYou => 'قريبًا لك';
 
   @override
-  String get notificationSettings => "إعدادات الإشعارات";
+  String get notificationSettings => 'إعدادات الإشعارات';
 
   @override
-  String get reminderRemoved => "تمت إزالة التذكير";
+  String get reminderRemoved => 'تمت إزالة التذكير';
 
   @override
-  String get undo => "تراجع";
+  String get undo => 'تراجع';
 
   @override
-  String get announcements => "الإعلانات";
+  String get announcements => 'الإعلانات';
 
   @override
-  String get releases => "الإصدارات";
+  String get releases => 'الإصدارات';
 
   @override
-  String get announcementsDescription => "ميزات جديدة وأخبار مهمة. بضع مرات شهريًا على الأكثر.";
+  String get announcementsDescription =>
+      'ميزات جديدة وأخبار مهمة. بضع مرات شهريًا على الأكثر.';
 
   @override
-  String get reminders => "التذكيرات";
+  String get reminders => 'التذكيرات';
 
   @override
-  String get remindersDescription => "الإصدارات التي طلبت تذكيرك بها.";
+  String get remindersDescription => 'الإصدارات التي طلبت تذكيرك بها.';
 
   @override
-  String get favoritedTitles => "العناوين المفضلة";
+  String get favoritedTitles => 'العناوين المفضلة';
 
   @override
-  String get favoritesDescription => "الأفلام القادمة والحلقات الجديدة ضمن مفضلاتك.";
+  String get favoritesDescription =>
+      'الأفلام القادمة والحلقات الجديدة ضمن مفضلاتك.';
 
   @override
-  String get noRemindersYet => "لا توجد تذكيرات بعد";
+  String get noRemindersYet => 'لا توجد تذكيرات بعد';
 
   @override
-  String get noRemindersDescription => "اضغط على «ذكّرني» في فيلم أو حلقة قادمة وستظهر هنا.";
+  String get noRemindersDescription =>
+      'اضغط على «ذكّرني» في فيلم أو حلقة قادمة وستظهر هنا.';
 
   @override
-  String get couldNotLoadAnnouncements => "تعذّر تحميل الإعلانات";
+  String get couldNotLoadAnnouncements => 'تعذّر تحميل الإعلانات';
 
   @override
-  String get noAnnouncementsYet => "لا توجد إعلانات بعد";
+  String get noAnnouncementsYet => 'لا توجد إعلانات بعد';
 
   @override
-  String get noReleasesYet => "لا توجد إصدارات بعد";
+  String get noReleasesYet => 'لا توجد إصدارات بعد';
 
   @override
-  String get today => "اليوم";
+  String get today => 'اليوم';
 
   @override
-  String get tomorrow => "غدًا";
+  String get tomorrow => 'غدًا';
 
   @override
-  String get thisWeek => "هذا الأسبوع";
+  String get thisWeek => 'هذا الأسبوع';
 
   @override
-  String get later => "لاحقًا";
+  String get later => 'لاحقًا';
 
   @override
-  String get alreadyOut => "متاح بالفعل";
+  String get alreadyOut => 'متاح بالفعل';
 
   @override
-  String get notificationsOff => "الإشعارات متوقفة";
+  String get notificationsOff => 'الإشعارات متوقفة';
 
   @override
-  String get turnOn => "تشغيل";
+  String get turnOn => 'تشغيل';
 
   @override
-  String get notificationsBlocked => "تم حظر الإشعارات";
+  String get notificationsBlocked => 'تم حظر الإشعارات';
 
   @override
-  String get dismiss => "إغلاق";
+  String get dismiss => 'إغلاق';
 
   @override
-  String get notificationsBlockedDescription => "لن تصلك التذكيرات حتى تسمح بالإشعارات من إعدادات الهاتف.";
+  String get notificationsBlockedDescription =>
+      'لن تصلك التذكيرات حتى تسمح بالإشعارات من إعدادات الهاتف.';
 
   @override
-  String get openPhoneSettings => "فتح إعدادات الهاتف";
+  String get openPhoneSettings => 'فتح إعدادات الهاتف';
 
   @override
-  String get getRemindedWhenReleased => "ذكّرني عند صدوره";
+  String get getRemindedWhenReleased => 'ذكّرني عند صدوره';
 
   @override
-  String get notificationPermissionDescription => "فعّل الإشعارات لنخبرك بصدور الحلقة التالية أو الفيلم القادم فقط.";
+  String get notificationPermissionDescription =>
+      'فعّل الإشعارات لنخبرك بصدور الحلقة التالية أو الفيلم القادم فقط.';
 
   @override
-  String get openSettings => "فتح الإعدادات";
+  String get openSettings => 'فتح الإعدادات';
 
   @override
-  String get allowNotifications => "السماح بالإشعارات";
+  String get allowNotifications => 'السماح بالإشعارات';
 
   @override
-  String get notNow => "ليس الآن";
+  String get notNow => 'ليس الآن';
 
   @override
-  String get at => "في";
+  String get at => 'في';
 
   @override
-  String get reminderTimeDescription => "وقت إرسال جميع التذكيرات.";
+  String get reminderTimeDescription => 'وقت إرسال جميع التذكيرات.';
 
   @override
-  String get remindMe => "ذكّرني";
+  String get remindMe => 'ذكّرني';
 
   @override
-  String get reminderTimingDescription => "متى يتم الإشعار قبل الإصدار.";
+  String get reminderTimingDescription => 'متى يتم الإشعار قبل الإصدار.';
 
   @override
-  String get onTheDay => "في يوم الإصدار";
+  String get onTheDay => 'في يوم الإصدار';
 
   @override
-  String get oneDayBefore => "قبل يوم واحد";
+  String get oneDayBefore => 'قبل يوم واحد';
 
   @override
-  String get notificationsAreOff => "الإشعارات متوقفة";
+  String get notificationsAreOff => 'الإشعارات متوقفة';
 
   @override
-  String get remindersAreOff => "التذكيرات متوقفة";
+  String get remindersAreOff => 'التذكيرات متوقفة';
 
   @override
-  String notifyOnDateAtTime(String date, String time) => "سنرسل إليك إشعارًا في {date} الساعة {time}".replaceAll('{date}', date).replaceAll('{time}', time);
+  String notifyOnDateAtTime(String date, String time) {
+    return 'سنرسل إليك إشعارًا في $date الساعة $time';
+  }
 
   @override
-  String reminderTimePassed(String time) => "مرّ وقت التذكير ({time})".replaceAll('{time}', time);
+  String reminderTimePassed(String time) {
+    return 'مرّ وقت التذكير ($time)';
+  }
 
   @override
-  String get change => "تغيير";
+  String get change => 'تغيير';
 
   @override
-  String outOnDate(String date) => "صدر في {date}".replaceAll('{date}', date);
+  String outOnDate(String date) {
+    return 'صدر في $date';
+  }
 
   @override
-  String get outToday => "صدر اليوم";
+  String get outToday => 'صدر اليوم';
 
   @override
-  String get movieType => "فيلم";
+  String get movieType => 'فيلم';
 
   @override
-  String get seriesType => "مسلسل";
+  String get seriesType => 'مسلسل';
 
   @override
-  String episodeType(String season, String episode) => "مسلسل · الحلقة م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String episodeType(String season, String episode) {
+    return 'مسلسل · الحلقة م$season ح$episode';
+  }
 
   @override
-  String get following => "تتابعه";
+  String get following => 'تتابعه';
 
   @override
-  String nextEpisodeLabel(String season, String episode) => "التالي: م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String nextEpisodeLabel(String season, String episode) {
+    return 'التالي: م$season ح$episode';
+  }
+
+  @override
+  String get signInBenefitTitle => 'احفظ مفضلاتك بأمان';
+
+  @override
+  String get signInBenefitDescription =>
+      'سجّل الدخول لنسخ أفلامك ومسلسلاتك احتياطيًا واستخدامها على جميع أجهزتك.';
+
+  @override
+  String get signInBenefitBackup => 'انسخ مفضلاتك احتياطيًا';
+
+  @override
+  String get signInBenefitDevices => 'استخدمها على كل جهاز';
+
+  @override
+  String get signInBenefitReminders => 'تبقى تذكيراتك على هذا الهاتف';
+
+  @override
+  String get noKeywordsFound => 'لم يتم العثور على كلمات مفتاحية';
+
+  @override
+  String get noKeywordsMessage =>
+      'جرّب البحث عن مواضيع عامة مثل \"space\" أو \"zombie\" أو \"heist\".';
+
+  @override
+  String get noPeopleFound => 'لم يتم العثور على أشخاص';
+
+  @override
+  String get noPeopleMessage => 'تحقق من تهجئة اسم الممثل أو المخرج.';
+
+  @override
+  String get recentlyViewed => 'تمت مشاهدتها مؤخرًا';
+
+  @override
+  String get nothingViewedYet => 'لم تشاهد شيئًا بعد';
+
+  @override
+  String get nothingViewedDescription =>
+      'الأفلام والمسلسلات التي تفتحها ستظهر هنا.';
+
+  @override
+  String get view => 'عرض';
+
+  @override
+  String get signInToBackThemUp => 'سجّل الدخول لنسخها احتياطيًا';
+
+  @override
+  String get originalLanguage => 'اللغة الأصلية';
+
+  @override
+  String get popularity => 'الشعبية';
+
+  @override
+  String get totalRuntime => 'إجمالي مدة التشغيل';
+
+  @override
+  String get castAndCrew => 'طاقم التمثيل والعمل';
+
+  @override
+  String get episodeNotAvailable => 'الحلقة غير متوفرة';
+
+  @override
+  String get playTrailer => 'تشغيل الإعلان';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get lastAired => 'آخر عرض';
+
+  @override
+  String lastAiredEpisode(String code, String name) {
+    return 'آخر عرض: $code $name';
+  }
+
+  @override
+  String get allEpisodes => 'كل الحلقات';
+
+  @override
+  String get showAllEpisodes => 'عرض كل الحلقات';
+
+  @override
+  String episodeNumber(int number) {
+    return 'الحلقة $number';
+  }
+
+  @override
+  String get oldest => 'الأقدم';
+
+  @override
+  String get newest => 'الأحدث';
+
+  @override
+  String get savedOnPhone => 'محفوظة على الهاتف';
+
+  @override
+  String get synced => 'متزامنة';
+
+  @override
+  String get mediaType => 'النوع';
+
+  @override
+  String get studios => 'الاستوديوهات';
+
+  @override
+  String get networks => 'الشبكات';
+
+  @override
+  String get selected => 'محدد';
+
+  @override
+  String get moviesAndSeries => 'أفلام ومسلسلات';
+
+  @override
+  String get people => 'الأشخاص';
+
+  @override
+  String get keywords => 'كلمات مفتاحية';
 }

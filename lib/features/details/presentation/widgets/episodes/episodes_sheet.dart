@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/episode_tile.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
 
 /// Picker with every episode of the season; the current one is highlighted.
@@ -15,7 +16,7 @@ Future<EpisodeItem?> showEpisodesSheet(
   String? fallbackStillPath,
 }) => AppBottomSheet.show<EpisodeItem>(
   context,
-  title: 'All episodes',
+  title: AppLocalizations.of(context)!.allEpisodes,
   isScrollable: true,
   lazyList: true,
   child: _EpisodesList(

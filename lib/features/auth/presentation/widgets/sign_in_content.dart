@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/auth/presentation/widgets/benefit_row.dart';
 import 'package:movify/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/terms_footer.dart';
 
 /// Everything under the poster fan on Sign in (Figma "Sign in", variant A).
@@ -13,6 +14,7 @@ class SignInContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(Space.x2xl, 0, Space.x2xl, Space.x3xl),
@@ -27,22 +29,21 @@ class SignInContent extends StatelessWidget {
             spacing: Space.sm,
             children: [
               Text(
-                'Keep your favorites safe',
+                l10n.signInBenefitTitle,
                 style: text.titleLarge?.copyWith(color: colors.textPrimary),
               ),
               Text(
-                'Sign in to back up your movies and series and use them on all '
-                'your devices.',
+                l10n.signInBenefitDescription,
                 style: text.bodyLarge?.copyWith(color: colors.textContrast),
               ),
             ],
           ),
-          const Column(
+          Column(
             spacing: Space.md,
             children: [
-              BenefitRow('Back up your favorites'),
-              BenefitRow('Use them on every device'),
-              BenefitRow('Your reminders stay on this phone'),
+              BenefitRow(l10n.signInBenefitBackup),
+              BenefitRow(l10n.signInBenefitDevices),
+              BenefitRow(l10n.signInBenefitReminders),
             ],
           ),
           const GoogleSignInButton(),

@@ -7,6 +7,7 @@ import 'package:movify/features/see_all/presentation/widgets/sheets/rating_botto
 import 'package:movify/features/see_all/presentation/widgets/sheets/release_date_bottom_sheet.dart';
 import 'package:movify/features/see_all/presentation/widgets/sheets/runtime_bottom_sheet.dart';
 import 'package:movify/features/see_all/presentation/widgets/sheets/studio_bottom_sheet.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/discover_filters.dart';
 
 /// One chip of [SeeAllFilterBar]: label, active flag, sheet opener, and the
@@ -45,7 +46,7 @@ List<FilterChipSpec> buildFilterChipSpecs(
     ),
   ),
   FilterChipSpec(
-    label: ratingFilterLabel(filters.minRating),
+    label: ratingFilterLabel(context, filters.minRating),
     active: filters.minRating != null,
     cleared: filters.copyWith(minRating: () => null),
     onOpen: () => RatingBottomSheet.show(
@@ -56,7 +57,7 @@ List<FilterChipSpec> buildFilterChipSpecs(
     ),
   ),
   FilterChipSpec(
-    label: releaseDateFilterLabel(filters.fromYear, filters.toYear),
+    label: releaseDateFilterLabel(context, filters.fromYear, filters.toYear),
     active: filters.fromYear != null || filters.toYear != null,
     cleared: filters.copyWith(fromYear: () => null, toYear: () => null),
     onOpen: () => ReleaseDateBottomSheet.show(
@@ -70,7 +71,7 @@ List<FilterChipSpec> buildFilterChipSpecs(
   ),
   FilterChipSpec(
     label: filters.languageCode == null
-        ? 'Language'
+        ? AppLocalizations.of(context)!.language
         : LanguageBottomSheet.nameFor(filters.languageCode!),
     active: filters.languageCode != null,
     cleared: filters.copyWith(languageCode: () => null),
@@ -82,7 +83,7 @@ List<FilterChipSpec> buildFilterChipSpecs(
     ),
   ),
   FilterChipSpec(
-    label: runtimeFilterLabel(filters.minRuntime, filters.maxRuntime),
+    label: runtimeFilterLabel(context, filters.minRuntime, filters.maxRuntime),
     active: filters.minRuntime != null || filters.maxRuntime != null,
     cleared: filters.copyWith(minRuntime: () => null, maxRuntime: () => null),
     onOpen: () => RuntimeBottomSheet.show(
@@ -95,7 +96,7 @@ List<FilterChipSpec> buildFilterChipSpecs(
     ),
   ),
   FilterChipSpec(
-    label: studioFilterLabel(kind, filters),
+    label: studioFilterLabel(context, kind, filters),
     active: filters.studioIds.isNotEmpty,
     cleared: filters.copyWith(studioIds: const {}),
     onOpen: () => StudioBottomSheet.show(

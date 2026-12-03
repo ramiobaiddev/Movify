@@ -14,8 +14,8 @@ abstract final class ProfileThemeSheet {
       context,
       title: l10n.appearance,
       options: [
-        AppSelectionOption(l10n.darkMode, ThemeMode.dark),
-        AppSelectionOption(l10n.lightMode, ThemeMode.light),
+        AppSelectionOption(l10n.dark, ThemeMode.dark),
+        AppSelectionOption(l10n.light, ThemeMode.light),
         AppSelectionOption(l10n.systemDefault, ThemeMode.system),
       ],
       selectedValue: currentMode,

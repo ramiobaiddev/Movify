@@ -11,6 +11,7 @@ import 'package:movify/features/people/presentation/cubits/person_details_state.
 import 'package:movify/features/people/presentation/models/person_credits_args.dart';
 import 'package:movify/features/people/presentation/widgets/credits_row.dart';
 import 'package:movify/features/people/presentation/widgets/person_header.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/media_item.dart';
 import 'package:movify/shared/presentation/extensions/open_media_details.dart';
 import 'package:movify/shared/presentation/models/card_display_mappers.dart';
@@ -59,6 +60,7 @@ class _PersonContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final movies = _cards(details.movies);
     final series = _cards(details.series);
 
@@ -69,17 +71,17 @@ class _PersonContent extends StatelessWidget {
         PersonHeader(details: details),
         const SizedBox(height: Space.x2xl),
         CreditsRow(
-          title: 'Movies',
+          title: l10n.movies,
           items: movies,
           onItemTap: context.openMediaDetails,
-          onSeeAll: () => _seeAll(context, 'Movies', movies),
+          onSeeAll: () => _seeAll(context, l10n.movies, movies),
         ),
         const SizedBox(height: Space.x3xl),
         CreditsRow(
-          title: 'Series',
+          title: l10n.series,
           items: series,
           onItemTap: context.openMediaDetails,
-          onSeeAll: () => _seeAll(context, 'Series', series),
+          onSeeAll: () => _seeAll(context, l10n.series, series),
         ),
         SizedBox(height: MediaQuery.paddingOf(context).bottom + Space.xl),
       ],

@@ -13,7 +13,7 @@ Future<ContentType?> showMediaKindSheet(
 
   return AppSelectionBottomSheet.show<ContentType>(
     context,
-    title: 'Type',
+    title: l10n.mediaType,
     options: [
       AppSelectionOption(l10n.movies, ContentType.movies),
       AppSelectionOption(l10n.tvShows, ContentType.series),

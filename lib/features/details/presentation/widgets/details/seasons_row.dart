@@ -4,6 +4,7 @@ import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
 import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 
 /// One poster per season, with the season count on the left and a sort toggle
@@ -44,6 +45,7 @@ class _SeasonsRowState extends State<SeasonsRow> {
             ? b.number.compareTo(a.number)
             : a.number.compareTo(b.number),
       );
+    final local = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,7 +58,7 @@ class _SeasonsRowState extends State<SeasonsRow> {
             children: [
               Flexible(
                 child: SectionTitle(
-                  'Seasons (${sorted.length})',
+                  '${local.seasons} (${sorted.length})',
                   onTap: widget.onTitleTap,
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/see_all/presentation/widgets/filter_bar/pill_item.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Segmented pill switcher for Movies vs Series matching Figma node 785:10087.
 class SeeAllMediaSwitcher extends StatelessWidget {
@@ -17,6 +18,7 @@ class SeeAllMediaSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 126),
@@ -36,14 +38,14 @@ class SeeAllMediaSwitcher extends StatelessWidget {
               children: [
                 Expanded(
                   child: PillItem(
-                    title: 'Movies',
+                    title: l10n.movies,
                     isSelected: selectedKind == ContentType.movies,
                     onTap: () => onKindChanged(ContentType.movies),
                   ),
                 ),
                 Expanded(
                   child: PillItem(
-                    title: 'Series',
+                    title: l10n.series,
                     isSelected: selectedKind == ContentType.series,
                     onTap: () => onKindChanged(ContentType.series),
                   ),

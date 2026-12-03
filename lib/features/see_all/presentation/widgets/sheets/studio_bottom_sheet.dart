@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/chip_set_sheet.dart';
 
 /// Studios (movies) or networks (series) multi-select. Ids are TMDB company
@@ -35,11 +36,14 @@ abstract final class StudioBottomSheet {
     required ContentType kind,
     required Set<int> initialStudioIds,
     required ValueChanged<Set<int>> onApply,
-  }) => ChipSetSheet.show(
-    context,
-    title: kind == ContentType.movies ? 'Studios' : 'Networks',
-    initial: initialStudioIds,
-    onApply: onApply,
-    options: kind == ContentType.movies ? movieStudios : tvNetworks,
-  );
+  }) {
+    final local = AppLocalizations.of(context)!;
+    return ChipSetSheet.show(
+      context,
+      title: kind == ContentType.movies ? local.studios : local.networks,
+      initial: initialStudioIds,
+      onApply: onApply,
+      options: kind == ContentType.movies ? movieStudios : tvNetworks,
+    );
+  }
 }

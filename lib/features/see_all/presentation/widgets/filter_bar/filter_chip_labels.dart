@@ -3,6 +3,7 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/discover/core/enum/movie_genre.dart';
 import 'package:movify/features/discover/core/enum/tv_genre.dart';
 import 'package:movify/features/see_all/presentation/widgets/sheets/studio_bottom_sheet.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/discover_filters.dart';
 
 /// Pure label formatters for [SeeAllFilterBar] chips.
@@ -15,7 +16,7 @@ String genreFilterLabel(
   Set<int> genreIds,
 ) {
   if (genreIds.isEmpty) {
-    return 'Genres';
+    return AppLocalizations.of(context)!.genres;
   }
   final id = genreIds.first;
   final label = kind == ContentType.movies
@@ -30,12 +31,18 @@ String genreFilterLabel(
   return firstPlusMore(label ?? '', genreIds.length);
 }
 
-String ratingFilterLabel(double? minRating) =>
-    minRating == null ? 'Rating' : '★ ${minRating.toStringAsFixed(1)}+';
+String ratingFilterLabel(BuildContext context, double? minRating) =>
+    minRating == null
+        ? AppLocalizations.of(context)!.rating
+        : '★ ${minRating.toStringAsFixed(1)}+';
 
-String releaseDateFilterLabel(int? fromYear, int? toYear) {
+String releaseDateFilterLabel(
+  BuildContext context,
+  int? fromYear,
+  int? toYear,
+) {
   if (fromYear == null && toYear == null) {
-    return 'Release date';
+    return AppLocalizations.of(context)!.releaseDate;
   }
   if (fromYear != null && toYear != null) {
     return fromYear == toYear ? '$fromYear' : '$fromYear-$toYear';
@@ -43,9 +50,13 @@ String releaseDateFilterLabel(int? fromYear, int? toYear) {
   return fromYear != null ? '$fromYear+' : '≤ $toYear';
 }
 
-String runtimeFilterLabel(int? minRuntime, int? maxRuntime) {
+String runtimeFilterLabel(
+  BuildContext context,
+  int? minRuntime,
+  int? maxRuntime,
+) {
   if (minRuntime == null && maxRuntime == null) {
-    return 'Runtime';
+    return AppLocalizations.of(context)!.runtime;
   }
   if (minRuntime != null && maxRuntime != null) {
     return '$minRuntime–${maxRuntime}m';
@@ -53,15 +64,20 @@ String runtimeFilterLabel(int? minRuntime, int? maxRuntime) {
   return minRuntime != null ? '>$minRuntime m' : '<$maxRuntime m';
 }
 
-String studioFilterLabel(ContentType kind, DiscoverFilters filters) {
+String studioFilterLabel(
+  BuildContext context,
+  ContentType kind,
+  DiscoverFilters filters,
+) {
+  final l10n = AppLocalizations.of(context)!;
   final isMovie = kind == ContentType.movies;
   if (filters.studioIds.isEmpty) {
-    return isMovie ? 'Studios' : 'Networks';
+    return isMovie ? l10n.studios : l10n.networks;
   }
   final list = isMovie
       ? StudioBottomSheet.movieStudios
       : StudioBottomSheet.tvNetworks;
   final id = filters.studioIds.first;
   final name = list.where((item) => item.$2 == id).firstOrNull?.$1;
-  return firstPlusMore(name ?? 'Selected', filters.studioIds.length);
+  return firstPlusMore(name ?? l10n.selected, filters.studioIds.length);
 }

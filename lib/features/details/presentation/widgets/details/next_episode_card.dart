@@ -7,6 +7,7 @@ import 'package:movify/features/details/presentation/widgets/details/episode_ban
 import 'package:movify/features/details/presentation/widgets/details/episode_time_card_info.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// The episode that airs next, with a countdown when the date is known and a
 /// reminder button below.
@@ -33,7 +34,7 @@ class NextEpisodeCard extends StatelessWidget {
     final airDate = episode.airDate;
 
     return EpisodeBannerCard(
-      label: 'Next episode',
+      label: AppLocalizations.of(context)!.nextEpisode,
       surfaceColor: colors.surfaceBottomSheet,
       imagePath: episode.stillPath,
       fallbackPath: fallbackStillPath,

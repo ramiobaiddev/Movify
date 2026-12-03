@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 class HeaderButtonRow extends StatelessWidget {
@@ -17,7 +18,7 @@ class HeaderButtonRow extends StatelessWidget {
     children: [
       HeaderCircleAction(
         icon: Icons.arrow_back_ios_new_rounded,
-        label: 'Back',
+        label: AppLocalizations.of(context)!.back,
         onTap: onBack,
       ),
       const Spacer(),

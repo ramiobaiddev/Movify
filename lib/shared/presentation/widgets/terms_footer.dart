@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/app_logger.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// "By continuing, you agree to our Terms and Privacy Policy", both linked.
@@ -20,6 +21,7 @@ class TermsFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final style = Theme.of(
       context,
     ).textTheme.labelSmall?.copyWith(color: context.colors.textContrast);
@@ -29,18 +31,18 @@ class TermsFooter extends StatelessWidget {
       TextSpan(
         style: style,
         children: [
-          const TextSpan(text: 'By continuing, you agree to our '),
+          TextSpan(text: l10n.byContinue),
           WidgetSpan(
             child: GestureDetector(
               onTap: () => _open(_terms),
-              child: Text('Terms', style: link),
+              child: Text(l10n.terms, style: link),
             ),
           ),
-          const TextSpan(text: ' and '),
+          TextSpan(text: ' ${l10n.and.toLowerCase()} '),
           WidgetSpan(
             child: GestureDetector(
               onTap: () => _open(_privacy),
-              child: Text('Privacy Policy', style: link),
+              child: Text(l10n.privacyPolicy, style: link),
             ),
           ),
         ],

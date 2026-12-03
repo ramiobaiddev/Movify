@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/see_all/presentation/widgets/sheets/sort/sort_option_tile.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/enums/discover_sort.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/filter_action_buttons.dart';
@@ -26,7 +27,7 @@ class SortBottomSheet extends StatefulWidget {
     ContentType? kind,
   }) => AppBottomSheet.show<void>(
     context,
-    title: 'Sort by',
+    title: AppLocalizations.of(context)!.sortBy,
     child: SortBottomSheet(
       initialSort: selectedSort,
       onApply: onSelectSort,
@@ -122,12 +123,14 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
         _currentSort == DiscoverSort.revenueAsc;
     final showRevenue = widget.kind != ContentType.series;
 
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SortOptionTile(
-          title: 'Popularity',
+          title: l10n.popularity,
           directionLabel: isPop
               ? (_currentSort.isAscending
                     ? 'Lowest to Highest (Ascending)'
@@ -139,7 +142,7 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
         ),
         const SizedBox(height: Space.sm),
         SortOptionTile(
-          title: 'Rating',
+          title: l10n.rating,
           directionLabel: isRate
               ? (_currentSort.isAscending
                     ? 'Lowest to Highest (Ascending)'
@@ -151,7 +154,7 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
         ),
         const SizedBox(height: Space.sm),
         SortOptionTile(
-          title: 'Release date',
+          title: l10n.releaseDate,
           directionLabel: isDate
               ? (_currentSort.isAscending ? 'Oldest First' : 'Newest First')
               : 'Sort by release date',
@@ -162,7 +165,7 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
         if (showRevenue) ...[
           const SizedBox(height: Space.sm),
           SortOptionTile(
-            title: 'Revenue',
+            title: l10n.revenue,
             directionLabel: isRev
                 ? (_currentSort.isAscending
                       ? 'Lowest Box Office First (↑)'

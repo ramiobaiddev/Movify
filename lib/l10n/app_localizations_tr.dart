@@ -837,152 +837,287 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appearance => 'Görünüm';
 
   @override
-  String get comingUpForYou => "Yakında";
+  String get comingUpForYou => 'Yakında';
 
   @override
-  String get notificationSettings => "Bildirim ayarları";
+  String get notificationSettings => 'Bildirim ayarları';
 
   @override
-  String get reminderRemoved => "Hatırlatıcı kaldırıldı";
+  String get reminderRemoved => 'Hatırlatıcı kaldırıldı';
 
   @override
-  String get undo => "Geri al";
+  String get undo => 'Geri al';
 
   @override
-  String get announcements => "Duyurular";
+  String get announcements => 'Duyurular';
 
   @override
-  String get releases => "Yayınlar";
+  String get releases => 'Yayınlar';
 
   @override
-  String get announcementsDescription => "Yeni özellikler ve önemli haberler. Ayda en fazla birkaç kez.";
+  String get announcementsDescription =>
+      'Yeni özellikler ve önemli haberler. Ayda en fazla birkaç kez.';
 
   @override
-  String get reminders => "Hatırlatıcılar";
+  String get reminders => 'Hatırlatıcılar';
 
   @override
-  String get remindersDescription => "Hatırlatılmasını istediğin yayınlar.";
+  String get remindersDescription => 'Hatırlatılmasını istediğin yayınlar.';
 
   @override
-  String get favoritedTitles => "Favorilere eklenenler";
+  String get favoritedTitles => 'Favorilere eklenenler';
 
   @override
-  String get favoritesDescription => "Favorilerindeki yaklaşan filmler ve yeni bölümler.";
+  String get favoritesDescription =>
+      'Favorilerindeki yaklaşan filmler ve yeni bölümler.';
 
   @override
-  String get noRemindersYet => "Henüz hatırlatıcı yok";
+  String get noRemindersYet => 'Henüz hatırlatıcı yok';
 
   @override
-  String get noRemindersDescription => "Yaklaşan bir film veya bölümde Beni hatırlat'a dokun; burada görünsün.";
+  String get noRemindersDescription =>
+      'Yaklaşan bir film veya bölümde Beni hatırlat\'a dokun; burada görünsün.';
 
   @override
-  String get couldNotLoadAnnouncements => "Duyurular yüklenemedi";
+  String get couldNotLoadAnnouncements => 'Duyurular yüklenemedi';
 
   @override
-  String get noAnnouncementsYet => "Henüz duyuru yok";
+  String get noAnnouncementsYet => 'Henüz duyuru yok';
 
   @override
-  String get noReleasesYet => "Henüz yayın yok";
+  String get noReleasesYet => 'Henüz yayın yok';
 
   @override
-  String get today => "Bugün";
+  String get today => 'Bugün';
 
   @override
-  String get tomorrow => "Yarın";
+  String get tomorrow => 'Yarın';
 
   @override
-  String get thisWeek => "Bu hafta";
+  String get thisWeek => 'Bu hafta';
 
   @override
-  String get later => "Daha sonra";
+  String get later => 'Daha sonra';
 
   @override
-  String get alreadyOut => "Yayınlandı";
+  String get alreadyOut => 'Yayınlandı';
 
   @override
-  String get notificationsOff => "Bildirimler kapalı";
+  String get notificationsOff => 'Bildirimler kapalı';
 
   @override
-  String get turnOn => "Aç";
+  String get turnOn => 'Aç';
 
   @override
-  String get notificationsBlocked => "Bildirimler engellendi";
+  String get notificationsBlocked => 'Bildirimler engellendi';
 
   @override
-  String get dismiss => "Kapat";
+  String get dismiss => 'Kapat';
 
   @override
-  String get notificationsBlockedDescription => "Telefon ayarlarından izin verene kadar hatırlatıcılar sana ulaşamaz.";
+  String get notificationsBlockedDescription =>
+      'Telefon ayarlarından izin verene kadar hatırlatıcılar sana ulaşamaz.';
 
   @override
-  String get openPhoneSettings => "Telefon ayarlarını aç";
+  String get openPhoneSettings => 'Telefon ayarlarını aç';
 
   @override
-  String get getRemindedWhenReleased => "Yayınlandığında hatırlat";
+  String get getRemindedWhenReleased => 'Yayınlandığında hatırlat';
 
   @override
-  String get notificationPermissionDescription => "Yeni bölüm veya yaklaşan bir film yayınlandığında haber verebilmemiz için bildirimleri aç. Başka bir şey göndermeyiz.";
+  String get notificationPermissionDescription =>
+      'Yeni bölüm veya yaklaşan bir film yayınlandığında haber verebilmemiz için bildirimleri aç. Başka bir şey göndermeyiz.';
 
   @override
-  String get openSettings => "Ayarları aç";
+  String get openSettings => 'Ayarları aç';
 
   @override
-  String get allowNotifications => "Bildirimlere izin ver";
+  String get allowNotifications => 'Bildirimlere izin ver';
 
   @override
-  String get notNow => "Şimdi değil";
+  String get notNow => 'Şimdi değil';
 
   @override
-  String get at => "Saat";
+  String get at => 'Saat';
 
   @override
-  String get reminderTimeDescription => "Tüm hatırlatıcıların saati.";
+  String get reminderTimeDescription => 'Tüm hatırlatıcıların saati.';
 
   @override
-  String get remindMe => "Beni hatırlat";
+  String get remindMe => 'Beni hatırlat';
 
   @override
-  String get reminderTimingDescription => "Yayın öncesinde ne zaman bildirim alacağın.";
+  String get reminderTimingDescription =>
+      'Yayın öncesinde ne zaman bildirim alacağın.';
 
   @override
-  String get onTheDay => "Yayınlandığı gün";
+  String get onTheDay => 'Yayınlandığı gün';
 
   @override
-  String get oneDayBefore => "1 gün önce";
+  String get oneDayBefore => '1 gün önce';
 
   @override
-  String get notificationsAreOff => "Bildirimler kapalı";
+  String get notificationsAreOff => 'Bildirimler kapalı';
 
   @override
-  String get remindersAreOff => "Hatırlatıcılar kapalı";
+  String get remindersAreOff => 'Hatırlatıcılar kapalı';
 
   @override
-  String notifyOnDateAtTime(String date, String time) => "Sana {date} tarihinde saat {time} için bildirim göndereceğiz".replaceAll('{date}', date).replaceAll('{time}', time);
+  String notifyOnDateAtTime(String date, String time) {
+    return 'Sana $date tarihinde saat $time için bildirim göndereceğiz';
+  }
 
   @override
-  String reminderTimePassed(String time) => "Hatırlatma zamanı geçti ({time})".replaceAll('{time}', time);
+  String reminderTimePassed(String time) {
+    return 'Hatırlatma zamanı geçti ($time)';
+  }
 
   @override
-  String get change => "Değiştir";
+  String get change => 'Değiştir';
 
   @override
-  String outOnDate(String date) => "Yayınlandı: {date}".replaceAll('{date}', date);
+  String outOnDate(String date) {
+    return 'Yayınlandı: $date';
+  }
 
   @override
-  String get outToday => "Bugün yayınlandı";
+  String get outToday => 'Bugün yayınlandı';
 
   @override
-  String get movieType => "Film";
+  String get movieType => 'Film';
 
   @override
-  String get seriesType => "Dizi";
+  String get seriesType => 'Dizi';
 
   @override
-  String episodeType(String season, String episode) => "Dizi · Bölüm S{season} B{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String episodeType(String season, String episode) {
+    return 'Dizi · Bölüm S$season B$episode';
+  }
 
   @override
-  String get following => "Takip ediliyor";
+  String get following => 'Takip ediliyor';
 
   @override
-  String nextEpisodeLabel(String season, String episode) => "Sıradaki: S{season} B{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String nextEpisodeLabel(String season, String episode) {
+    return 'Sıradaki: S$season B$episode';
+  }
+
+  @override
+  String get signInBenefitTitle => 'Favorilerinizi güvende tutun';
+
+  @override
+  String get signInBenefitDescription =>
+      'Filmlerinizi ve dizilerinizi yedeklemek ve tüm cihazlarınızda kullanmak için giriş yapın.';
+
+  @override
+  String get signInBenefitBackup => 'Favorilerinizi yedekleyin';
+
+  @override
+  String get signInBenefitDevices => 'Her cihazda kullanın';
+
+  @override
+  String get signInBenefitReminders => 'Hatırlatıcılarınız bu telefonda kalır';
+
+  @override
+  String get noKeywordsFound => 'Anahtar kelime bulunamadı';
+
+  @override
+  String get noKeywordsMessage =>
+      '\"space\", \"zombie\" veya \"heist\" gibi genel konuları aramayı deneyin.';
+
+  @override
+  String get noPeopleFound => 'Kişi bulunamadı';
+
+  @override
+  String get noPeopleMessage =>
+      'Oyuncu veya yönetmen adının yazımını kontrol edin.';
+
+  @override
+  String get recentlyViewed => 'Son görüntülenenler';
+
+  @override
+  String get nothingViewedYet => 'Henüz bir şey görüntülenmedi';
+
+  @override
+  String get nothingViewedDescription =>
+      'Açtığınız filmler ve diziler burada görünecektir.';
+
+  @override
+  String get view => 'Görüntüle';
+
+  @override
+  String get signInToBackThemUp => 'Yedeklemek için giriş yapın';
+
+  @override
+  String get originalLanguage => 'Orijinal Dil';
+
+  @override
+  String get popularity => 'Popülerlik';
+
+  @override
+  String get totalRuntime => 'Toplam süre';
+
+  @override
+  String get castAndCrew => 'Oyuncular ve ekip';
+
+  @override
+  String get episodeNotAvailable => 'Bölüm mevcut değil';
+
+  @override
+  String get playTrailer => 'Fragmanı oynat';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get lastAired => 'Son yayın';
+
+  @override
+  String lastAiredEpisode(String code, String name) {
+    return 'Son yayın: $code $name';
+  }
+
+  @override
+  String get allEpisodes => 'Tüm bölümler';
+
+  @override
+  String get showAllEpisodes => 'Tüm bölümleri göster';
+
+  @override
+  String episodeNumber(int number) {
+    return 'Bölüm $number';
+  }
+
+  @override
+  String get oldest => 'En eski';
+
+  @override
+  String get newest => 'En yeni';
+
+  @override
+  String get savedOnPhone => 'Telefona kaydedildi';
+
+  @override
+  String get synced => 'Senkronize edildi';
+
+  @override
+  String get mediaType => 'Tür';
+
+  @override
+  String get studios => 'Stüdyolar';
+
+  @override
+  String get networks => 'Kanallar';
+
+  @override
+  String get selected => 'Seçili';
+
+  @override
+  String get moviesAndSeries => 'Filmler ve diziler';
+
+  @override
+  String get people => 'Kişiler';
+
+  @override
+  String get keywords => 'Anahtar kelimeler';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_selection_bottom_sheet.dart';
 
 /// Dedicated Original Language Bottom Sheet.
@@ -36,7 +37,7 @@ abstract final class LanguageBottomSheet {
   }) async {
     final picked = await AppSelectionBottomSheet.show<String?>(
       context,
-      title: 'Original Language',
+      title: AppLocalizations.of(context)!.originalLanguage,
       options: _options,
       selectedValue: selectedLanguage,
     );

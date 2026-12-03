@@ -844,152 +844,290 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appearance => 'Darstellung';
 
   @override
-  String get comingUpForYou => "Demnächst für dich";
+  String get comingUpForYou => 'Demnächst für dich';
 
   @override
-  String get notificationSettings => "Benachrichtigungseinstellungen";
+  String get notificationSettings => 'Benachrichtigungseinstellungen';
 
   @override
-  String get reminderRemoved => "Erinnerung entfernt";
+  String get reminderRemoved => 'Erinnerung entfernt';
 
   @override
-  String get undo => "Rückgängig";
+  String get undo => 'Rückgängig';
 
   @override
-  String get announcements => "Ankündigungen";
+  String get announcements => 'Ankündigungen';
 
   @override
-  String get releases => "Veröffentlichungen";
+  String get releases => 'Veröffentlichungen';
 
   @override
-  String get announcementsDescription => "Neue Funktionen und wichtige Neuigkeiten. Höchstens ein paar pro Monat.";
+  String get announcementsDescription =>
+      'Neue Funktionen und wichtige Neuigkeiten. Höchstens ein paar pro Monat.';
 
   @override
-  String get reminders => "Erinnerungen";
+  String get reminders => 'Erinnerungen';
 
   @override
-  String get remindersDescription => "Veröffentlichungen, an die du erinnert werden möchtest.";
+  String get remindersDescription =>
+      'Veröffentlichungen, an die du erinnert werden möchtest.';
 
   @override
-  String get favoritedTitles => "Favorisierte Titel";
+  String get favoritedTitles => 'Favorisierte Titel';
 
   @override
-  String get favoritesDescription => "Kommende Filme und neue Folgen deiner Favoriten.";
+  String get favoritesDescription =>
+      'Kommende Filme und neue Folgen deiner Favoriten.';
 
   @override
-  String get noRemindersYet => "Noch keine Erinnerungen";
+  String get noRemindersYet => 'Noch keine Erinnerungen';
 
   @override
-  String get noRemindersDescription => "Tippe bei einem kommenden Film oder einer Folge auf „Erinnere mich“, dann erscheint sie hier.";
+  String get noRemindersDescription =>
+      'Tippe bei einem kommenden Film oder einer Folge auf „Erinnere mich“, dann erscheint sie hier.';
 
   @override
-  String get couldNotLoadAnnouncements => "Ankündigungen konnten nicht geladen werden";
+  String get couldNotLoadAnnouncements =>
+      'Ankündigungen konnten nicht geladen werden';
 
   @override
-  String get noAnnouncementsYet => "Noch keine Ankündigungen";
+  String get noAnnouncementsYet => 'Noch keine Ankündigungen';
 
   @override
-  String get noReleasesYet => "Noch keine Veröffentlichungen";
+  String get noReleasesYet => 'Noch keine Veröffentlichungen';
 
   @override
-  String get today => "Heute";
+  String get today => 'Heute';
 
   @override
-  String get tomorrow => "Morgen";
+  String get tomorrow => 'Morgen';
 
   @override
-  String get thisWeek => "Diese Woche";
+  String get thisWeek => 'Diese Woche';
 
   @override
-  String get later => "Später";
+  String get later => 'Später';
 
   @override
-  String get alreadyOut => "Bereits erschienen";
+  String get alreadyOut => 'Bereits erschienen';
 
   @override
-  String get notificationsOff => "Benachrichtigungen sind deaktiviert";
+  String get notificationsOff => 'Benachrichtigungen sind deaktiviert';
 
   @override
-  String get turnOn => "Aktivieren";
+  String get turnOn => 'Aktivieren';
 
   @override
-  String get notificationsBlocked => "Benachrichtigungen sind blockiert";
+  String get notificationsBlocked => 'Benachrichtigungen sind blockiert';
 
   @override
-  String get dismiss => "Schließen";
+  String get dismiss => 'Schließen';
 
   @override
-  String get notificationsBlockedDescription => "Erinnerungen erreichen dich erst, wenn du sie in den Einstellungen deines Smartphones erlaubst.";
+  String get notificationsBlockedDescription =>
+      'Erinnerungen erreichen dich erst, wenn du sie in den Einstellungen deines Smartphones erlaubst.';
 
   @override
-  String get openPhoneSettings => "Telefoneinstellungen öffnen";
+  String get openPhoneSettings => 'Telefoneinstellungen öffnen';
 
   @override
-  String get getRemindedWhenReleased => "Lass dich beim Erscheinen erinnern";
+  String get getRemindedWhenReleased => 'Lass dich beim Erscheinen erinnern';
 
   @override
-  String get notificationPermissionDescription => "Aktiviere Benachrichtigungen, damit wir dich über neue Folgen oder kommende Filme informieren können. Sonst nichts.";
+  String get notificationPermissionDescription =>
+      'Aktiviere Benachrichtigungen, damit wir dich über neue Folgen oder kommende Filme informieren können. Sonst nichts.';
 
   @override
-  String get openSettings => "Einstellungen öffnen";
+  String get openSettings => 'Einstellungen öffnen';
 
   @override
-  String get allowNotifications => "Benachrichtigungen erlauben";
+  String get allowNotifications => 'Benachrichtigungen erlauben';
 
   @override
-  String get notNow => "Nicht jetzt";
+  String get notNow => 'Nicht jetzt';
 
   @override
-  String get at => "Um";
+  String get at => 'Um';
 
   @override
-  String get reminderTimeDescription => "Uhrzeit für alle Erinnerungen.";
+  String get reminderTimeDescription => 'Uhrzeit für alle Erinnerungen.';
 
   @override
-  String get remindMe => "Erinnere mich";
+  String get remindMe => 'Erinnere mich';
 
   @override
-  String get reminderTimingDescription => "Wann du vor einer Veröffentlichung benachrichtigt wirst.";
+  String get reminderTimingDescription =>
+      'Wann du vor einer Veröffentlichung benachrichtigt wirst.';
 
   @override
-  String get onTheDay => "Am Veröffentlichungstag";
+  String get onTheDay => 'Am Veröffentlichungstag';
 
   @override
-  String get oneDayBefore => "1 Tag vorher";
+  String get oneDayBefore => '1 Tag vorher';
 
   @override
-  String get notificationsAreOff => "Benachrichtigungen sind deaktiviert";
+  String get notificationsAreOff => 'Benachrichtigungen sind deaktiviert';
 
   @override
-  String get remindersAreOff => "Erinnerungen sind deaktiviert";
+  String get remindersAreOff => 'Erinnerungen sind deaktiviert';
 
   @override
-  String notifyOnDateAtTime(String date, String time) => "Wir benachrichtigen dich am {date} um {time}".replaceAll('{date}', date).replaceAll('{time}', time);
+  String notifyOnDateAtTime(String date, String time) {
+    return 'Wir benachrichtigen dich am $date um $time';
+  }
 
   @override
-  String reminderTimePassed(String time) => "Erinnerungszeit vorbei ({time})".replaceAll('{time}', time);
+  String reminderTimePassed(String time) {
+    return 'Erinnerungszeit vorbei ($time)';
+  }
 
   @override
-  String get change => "Ändern";
+  String get change => 'Ändern';
 
   @override
-  String outOnDate(String date) => "Erschienen am {date}".replaceAll('{date}', date);
+  String outOnDate(String date) {
+    return 'Erschienen am $date';
+  }
 
   @override
-  String get outToday => "Heute erschienen";
+  String get outToday => 'Heute erschienen';
 
   @override
-  String get movieType => "Film";
+  String get movieType => 'Film';
 
   @override
-  String get seriesType => "Serie";
+  String get seriesType => 'Serie';
 
   @override
-  String episodeType(String season, String episode) => "Serie · Folge S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String episodeType(String season, String episode) {
+    return 'Serie · Folge S$season E$episode';
+  }
 
   @override
-  String get following => "Gefolgt";
+  String get following => 'Gefolgt';
 
   @override
-  String nextEpisodeLabel(String season, String episode) => "Als Nächstes: S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String nextEpisodeLabel(String season, String episode) {
+    return 'Als Nächstes: S$season E$episode';
+  }
+
+  @override
+  String get signInBenefitTitle => 'Behalte deine Favoriten sicher';
+
+  @override
+  String get signInBenefitDescription =>
+      'Melde dich an, um deine Filme und Serien zu sichern und auf all deinen Geräten zu nutzen.';
+
+  @override
+  String get signInBenefitBackup => 'Sichere deine Favoriten';
+
+  @override
+  String get signInBenefitDevices => 'Auf jedem Gerät nutzen';
+
+  @override
+  String get signInBenefitReminders =>
+      'Deine Erinnerungen bleiben auf diesem Gerät';
+
+  @override
+  String get noKeywordsFound => 'Keine Stichwörter gefunden';
+
+  @override
+  String get noKeywordsMessage =>
+      'Suche nach allgemeinen Begriffen wie „space“, „zombie“ oder „heist“.';
+
+  @override
+  String get noPeopleFound => 'Keine Personen gefunden';
+
+  @override
+  String get noPeopleMessage =>
+      'Überprüfe die Schreibweise des Schauspielers oder Regisseurs.';
+
+  @override
+  String get recentlyViewed => 'Zuletzt angesehen';
+
+  @override
+  String get nothingViewedYet => 'Noch nichts angesehen';
+
+  @override
+  String get nothingViewedDescription =>
+      'Filme und Serien, die du öffnest, erscheinen hier.';
+
+  @override
+  String get view => 'Ansehen';
+
+  @override
+  String get signInToBackThemUp => 'Melde dich an, um sie zu sichern';
+
+  @override
+  String get originalLanguage => 'Originalsprache';
+
+  @override
+  String get popularity => 'Beliebtheit';
+
+  @override
+  String get totalRuntime => 'Gesamtlaufzeit';
+
+  @override
+  String get castAndCrew => 'Besetzung & Crew';
+
+  @override
+  String get episodeNotAvailable => 'Folge nicht verfügbar';
+
+  @override
+  String get playTrailer => 'Trailer abspielen';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
+  String get lastAired => 'Zuletzt ausgestrahlt';
+
+  @override
+  String lastAiredEpisode(String code, String name) {
+    return 'Zuletzt ausgestrahlt: $code $name';
+  }
+
+  @override
+  String get allEpisodes => 'Alle Folgen';
+
+  @override
+  String get showAllEpisodes => 'Alle Folgen anzeigen';
+
+  @override
+  String episodeNumber(int number) {
+    return 'Folge $number';
+  }
+
+  @override
+  String get oldest => 'Älteste';
+
+  @override
+  String get newest => 'Neueste';
+
+  @override
+  String get savedOnPhone => 'Auf dem Gerät gespeichert';
+
+  @override
+  String get synced => 'Synchronisiert';
+
+  @override
+  String get mediaType => 'Typ';
+
+  @override
+  String get studios => 'Studios';
+
+  @override
+  String get networks => 'Sender';
+
+  @override
+  String get selected => 'Ausgewählt';
+
+  @override
+  String get moviesAndSeries => 'Filme & Serien';
+
+  @override
+  String get people => 'Personen';
+
+  @override
+  String get keywords => 'Stichwörter';
 }

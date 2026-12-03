@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// One of the genre chips on Discover. TMDB numbers movie and tv genres
 /// differently, so each chip carries both ids.
@@ -11,6 +12,18 @@ class DiscoverGenre {
   final int tvId;
 
   int idFor(ContentType kind) => kind == ContentType.movies ? movieId : tvId;
+
+  String localizedName(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (movieId) {
+      28 => l10n.genreAction,
+      12 => l10n.genreAdventure,
+      16 => l10n.genreAnimation,
+      53 => l10n.genreThriller,
+      10751 => l10n.genreFamily,
+      _ => name,
+    };
+  }
 
   static const all = <DiscoverGenre>[
     DiscoverGenre('Action', 28, 10759),
@@ -27,6 +40,35 @@ class GenreOption {
 
   final String name;
   final int id;
+
+  String localizedName(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return switch (id) {
+      28 => l10n.genreAction,
+      10759 => l10n.genreActionAdventure,
+      12 => l10n.genreAdventure,
+      16 => l10n.genreAnimation,
+      35 => l10n.genreComedy,
+      80 => l10n.genreCrime,
+      99 => l10n.genreDocumentary,
+      18 => l10n.genreDrama,
+      10751 => l10n.genreFamily,
+      14 => l10n.genreFantasy,
+      36 => l10n.genreHistory,
+      27 => l10n.genreHorror,
+      10762 => l10n.genreKids,
+      10402 => l10n.genreMusic,
+      9648 => l10n.genreMystery,
+      10749 => l10n.genreRomance,
+      878 => l10n.genreSciFi,
+      10765 => l10n.genreSciFiFantasy,
+      53 => l10n.genreThriller,
+      10752 => l10n.genreWar,
+      10768 => l10n.genreWarPolitics,
+      37 => l10n.genreWestern,
+      _ => name,
+    };
+  }
 
   IconData get icon => switch (id) {
     28 || 10759 => Icons.local_fire_department_rounded,

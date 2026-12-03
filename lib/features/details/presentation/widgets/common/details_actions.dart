@@ -5,6 +5,7 @@ import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/core/mappers/favorite_mappers.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_button.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 import 'package:share_plus/share_plus.dart';
@@ -21,32 +22,36 @@ String shareUrlOf(DetailsNavigationData data) => switch (data) {
 };
 
 /// Heart, share and home as dark round buttons, for the photo header.
-List<Widget> headerActions(BuildContext context, DetailsNavigationData data) =>
-    [
-      if (data.contentType == .movies || data.contentType == .series)
-        HeaderCircle(
-          child: FavoriteButton(
-            favoriteEntity: FavoriteMapper.fromNavigationData(data),
-            size: 18,
-            shaded: false,
-          ),
+List<Widget> headerActions(BuildContext context, DetailsNavigationData data) {
+  final l10n = AppLocalizations.of(context)!;
+
+  return [
+    if (data.contentType == .movies || data.contentType == .series)
+      HeaderCircle(
+        child: FavoriteButton(
+          favoriteEntity: FavoriteMapper.fromNavigationData(data),
+          size: 18,
+          shaded: false,
         ),
-      HeaderCircleAction(
-        icon: Icons.ios_share_rounded,
-        label: 'Share',
-        onTap: () =>
-            SharePlus.instance.share(ShareParams(text: shareUrlOf(data))),
       ),
-      HeaderCircleAction(
-        icon: Icons.home_rounded,
-        label: 'Home',
-        onTap: () => context.goNamed(RouteName.home),
-      ),
-    ];
+    HeaderCircleAction(
+      icon: Icons.ios_share_rounded,
+      label: l10n.share,
+      onTap: () =>
+          SharePlus.instance.share(ShareParams(text: shareUrlOf(data))),
+    ),
+    HeaderCircleAction(
+      icon: Icons.home_rounded,
+      label: l10n.home,
+      onTap: () => context.goNamed(RouteName.home),
+    ),
+  ];
+}
 
 /// The same three actions as plain icons, for the pinned app bar.
 List<Widget> barActions(BuildContext context, DetailsNavigationData data) {
   final color = context.colors.textPrimary;
+  final l10n = AppLocalizations.of(context)!;
 
   return [
     if (data.contentType == .movies || data.contentType == .series)
@@ -61,13 +66,13 @@ List<Widget> barActions(BuildContext context, DetailsNavigationData data) {
       ),
     _BarIcon(
       icon: Icons.ios_share_rounded,
-      label: 'Share',
+      label: l10n.share,
       onTap: () =>
           SharePlus.instance.share(ShareParams(text: shareUrlOf(data))),
     ),
     _BarIcon(
       icon: Icons.home_rounded,
-      label: 'Home',
+      label: l10n.home,
       onTap: () => context.goNamed(RouteName.home),
     ),
   ];

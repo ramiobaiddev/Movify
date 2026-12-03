@@ -10,7 +10,7 @@ class CastRow extends StatelessWidget {
     super.key,
     required this.cast,
     required this.onTap,
-    this.title = 'Cast & crew',
+    this.title = '',
     this.dense = false,
     this.onTitleTap,
   });
@@ -22,13 +22,13 @@ class CastRow extends StatelessWidget {
 
   final List<CastMember> cast;
   final ValueChanged<CastMember> onTap;
-  final String title;
 
   /// Smaller 18/24 title and tighter gaps (episode screen).
   final bool dense;
 
   /// Opens the full Cast & crew list. Adds a chevron to the title.
   final VoidCallback? onTitleTap;
+  final String title;
 
   @override
   Widget build(BuildContext context) {

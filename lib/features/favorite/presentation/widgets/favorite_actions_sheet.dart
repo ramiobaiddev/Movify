@@ -6,6 +6,7 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/domain/entities/favorite_entity.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
 import 'package:movify/features/favorite/presentation/models/favorite_card_mapper.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -62,25 +63,26 @@ class FavoriteActionsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _ActionRow(
-          label: 'View',
+          label: l10n.view,
           icon: Icons.info_outline_rounded,
           color: colors.textPrimary,
           onTap: onView,
         ),
         _ActionRow(
-          label: 'Share',
+          label: l10n.share,
           icon: Icons.ios_share_rounded,
           color: colors.textPrimary,
           onTap: onShare,
         ),
         Divider(color: colors.surfaceDivider, height: Space.x2xl),
         _ActionRow(
-          label: 'Remove from favorites',
+          label: l10n.removeFromFavorites,
           icon: Icons.heart_broken_rounded,
           color: colors.surfaceError,
           onTap: onRemove,

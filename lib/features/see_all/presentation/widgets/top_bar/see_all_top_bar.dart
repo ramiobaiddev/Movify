@@ -29,7 +29,7 @@ class SeeAllTopBar extends StatelessWidget {
     padding: const EdgeInsets.only(
       bottom: Space.md,
       top: Space.md,
-      right: Space.lg,
+      left: Space.lg,
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

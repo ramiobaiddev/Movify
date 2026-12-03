@@ -9,6 +9,7 @@ import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/people/domain/use_cases/get_popular_people_use_case.dart';
 import 'package:movify/features/search/presentation/widgets/search_list_skeleton.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_list_tile.dart';
 
@@ -31,9 +32,9 @@ class PopularPeopleView extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           child: CustomScrollView(
             slivers: [
-              const SliverToBoxAdapter(
+              SliverToBoxAdapter(
                 child: SeeAllTopBar(
-                  title: 'Popular actor',
+                  title: AppLocalizations.of(context)!.popularActors,
                   showResetButton: false,
                 ),
               ),

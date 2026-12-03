@@ -5,6 +5,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/people/domain/entities/person_details.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 import 'package:movify/shared/presentation/widgets/headers/photo_header.dart';
@@ -57,7 +58,7 @@ class PersonHeader extends StatelessWidget {
           actions: [
             HeaderCircleAction(
               icon: Icons.ios_share_rounded,
-              label: 'Share',
+              label: AppLocalizations.of(context)!.share,
               onTap: () => SharePlus.instance.share(
                 ShareParams(
                   text: 'https://www.themoviedb.org/person/${details.id}',
@@ -66,7 +67,7 @@ class PersonHeader extends StatelessWidget {
             ),
             HeaderCircleAction(
               icon: Icons.home_rounded,
-              label: 'Home',
+              label: AppLocalizations.of(context)!.home,
               onTap: () => context.goNamed(RouteName.home),
             ),
           ],

@@ -5,6 +5,7 @@ import 'package:movify/core/paging/widgets/sliver_paged_grid.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/search/presentation/widgets/search_empty_state.dart';
 import 'package:movify/features/search/presentation/widgets/search_list_skeleton.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_list_tile.dart';
 
@@ -20,10 +21,14 @@ class SearchPeopleList extends StatelessWidget {
       mainAxisSpacing: Space.xsm,
     ),
     loadingBuilder: (context) => const SearchListSkeleton(),
-    emptyBuilder: (context) => const SearchEmptyState(
-      title: 'No people found',
-      message: 'Try checking your spelling for the actor or director name.',
-    ),
+    emptyBuilder: (context) {
+      final l10n = AppLocalizations.of(context)!;
+
+      return SearchEmptyState(
+        title: l10n.noPeopleFound,
+        message: l10n.noPeopleMessage,
+      );
+    },
     itemBuilder: (context, person, index) => PersonListTile(
       person: person,
       detailed: true,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Shown when the history is empty, e.g. right after clearing it.
 class RecentlyViewedEmpty extends StatelessWidget {
@@ -9,6 +10,7 @@ class RecentlyViewedEmpty extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Center(
       child: Padding(
@@ -18,10 +20,10 @@ class RecentlyViewedEmpty extends StatelessWidget {
           children: [
             Icon(Icons.history_rounded, size: 40, color: colors.iconSecondary),
             const SizedBox(height: Space.lg),
-            Text('Nothing viewed yet', style: text.titleMedium),
+            Text(l10n.nothingViewedYet, style: text.titleMedium),
             const SizedBox(height: Space.sm),
             Text(
-              'Movies and shows you open will show up here.',
+              l10n.nothingViewedDescription,
               textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(color: colors.textContrast),
             ),

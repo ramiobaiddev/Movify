@@ -7,6 +7,7 @@ import 'package:movify/features/details/presentation/widgets/episodes/episode_br
 import 'package:movify/features/details/presentation/widgets/episodes/episode_facts.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
@@ -61,7 +62,7 @@ class EpisodeContentBody extends StatelessWidget {
               if (episode.overview.isNotEmpty) ...[
                 const SizedBox(height: Space.x2xl),
                 Text(
-                  'Overview',
+                  AppLocalizations.of(context)!.overview,
                   style: text.titleMedium?.copyWith(color: colors.textPrimary),
                 ),
                 const SizedBox(height: Space.md),
@@ -73,7 +74,7 @@ class EpisodeContentBody extends StatelessWidget {
         if (episode.guestStars.isNotEmpty) ...[
           const SizedBox(height: Space.x2xl),
           CastRow(
-            title: 'Guest stars',
+            title: AppLocalizations.of(context)!.guestStars,
             dense: true,
             cast: episode.guestStars,
             onTap: (person) => context.openPerson(person.id),

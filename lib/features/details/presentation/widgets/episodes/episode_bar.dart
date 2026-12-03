@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/features/details/presentation/core/episode_position.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episodes_sheet.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/navigation/sequence_nav_bar.dart';
 
 /// Previous / All episodes / Next bar of the episode screen.
@@ -27,7 +28,7 @@ class EpisodeBar extends StatelessWidget {
     final next = position.next;
 
     return SequenceNavBar(
-      centerLabel: 'All episodes',
+      centerLabel: AppLocalizations.of(context)!.allEpisodes,
       onCenter: () async {
         final picked = await showEpisodesSheet(
           context,

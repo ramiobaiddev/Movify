@@ -7,6 +7,7 @@ import 'package:movify/features/recently_viewed/presentation/cubit/viewing_histo
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_state.dart';
 import 'package:movify/features/recently_viewed/presentation/mappers/open_viewed_title.dart';
 import 'package:movify/features/recently_viewed/presentation/mappers/viewed_title_mapper.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/cards/media_poster_card.dart';
 
 /// Home row of titles the user opened. Collapses when there are none.
@@ -28,7 +29,7 @@ class RecentlyViewedRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeRowHeader(
-                  title: 'Recently viewed',
+                  title: AppLocalizations.of(context)!.recentlyViewed,
                   onSeeAll: context.openRecentlyViewed,
                 ),
                 const SizedBox(height: Space.sm),

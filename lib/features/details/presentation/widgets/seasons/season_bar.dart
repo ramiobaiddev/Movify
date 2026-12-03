@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/features/details/presentation/core/season_neighbours.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/seasons_sheet.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/navigation/sequence_nav_bar.dart';
 
 /// Previous / Seasons / Next bar of the season screen.
@@ -23,7 +24,7 @@ class SeasonBar extends StatelessWidget {
     final next = neighbours.next;
 
     return SequenceNavBar(
-      centerLabel: 'Seasons',
+      centerLabel: AppLocalizations.of(context)!.seasons,
       onCenter: () async {
         final picked = await showSeasonsSheet(
           context,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Reusable modal confirmation bottom sheet matching Figma component `Bottom Sheet dialog`
 /// (Figma nodes `567:3646`, `567:3526`, `801:16816`).
@@ -15,7 +16,6 @@ class AppConfirmationBottomSheet extends StatelessWidget {
     required this.confirmLabel,
     required this.confirmColor,
     required this.onConfirm,
-    this.cancelLabel = 'Cancel',
   });
 
   final IconData icon;
@@ -26,7 +26,6 @@ class AppConfirmationBottomSheet extends StatelessWidget {
   final String confirmLabel;
   final Color confirmColor;
   final VoidCallback onConfirm;
-  final String cancelLabel;
 
   static Future<void> show(
     BuildContext context, {
@@ -38,7 +37,6 @@ class AppConfirmationBottomSheet extends StatelessWidget {
     required String confirmLabel,
     required Color confirmColor,
     required VoidCallback onConfirm,
-    String cancelLabel = 'Cancel',
   }) {
     final colors = context.colors;
 
@@ -58,7 +56,6 @@ class AppConfirmationBottomSheet extends StatelessWidget {
         confirmLabel: confirmLabel,
         confirmColor: confirmColor,
         onConfirm: onConfirm,
-        cancelLabel: cancelLabel,
       ),
     );
   }
@@ -67,6 +64,7 @@ class AppConfirmationBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -156,7 +154,7 @@ class AppConfirmationBottomSheet extends StatelessWidget {
                     ),
                   ),
                   child: Text(
-                    cancelLabel,
+                    local.cancel,
                     style: textTheme.labelLarge?.copyWith(
                       color: colors.textOnImage,
                     ),

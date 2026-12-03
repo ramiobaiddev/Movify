@@ -4,6 +4,7 @@ import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
 import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
 
 /// Picker with every season. Returns the chosen season, or null when nothing
@@ -15,7 +16,7 @@ Future<SeasonItem?> showSeasonsSheet(
 }) async {
   final picked = await AppBottomSheet.show<int>(
     context,
-    title: 'Seasons',
+    title: AppLocalizations.of(context)!.seasons,
     child: _SeasonsCarousel(seasons: seasons, currentNumber: currentNumber),
   );
   if (picked == null || picked == currentNumber) {

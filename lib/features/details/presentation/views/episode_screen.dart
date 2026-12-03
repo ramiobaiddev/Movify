@@ -16,6 +16,7 @@ import 'package:movify/features/details/presentation/widgets/common/pinned_detai
 import 'package:movify/features/details/presentation/widgets/episodes/episode_bar.dart';
 import 'package:movify/features/details/presentation/widgets/episodes/episode_header.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
 
 /// One episode: still, series link, title, facts, overview, guest stars, and
@@ -120,8 +121,10 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
                             data.seasonNumber,
                           ),
                         ),
-                        SeasonLoaded() => const CenteredStatus(
-                          child: Text('Episode not available'),
+                        SeasonLoaded() => CenteredStatus(
+                          child: Text(
+                            AppLocalizations.of(context)!.episodeNotAvailable,
+                          ),
                         ),
                         _ => const CenteredStatus(),
                       },

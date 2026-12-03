@@ -4,6 +4,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/collapsed_title.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 /// Collapsible hero header above a collection (Figma "Cartoons · Cinematic
@@ -46,7 +47,7 @@ class SeeAllHero extends StatelessWidget {
         child: Center(
           child: HeaderCircleAction(
             icon: Icons.arrow_back_ios_new_rounded,
-            label: 'Back',
+            label: AppLocalizations.of(context)!.back,
             onTap: onBack,
           ),
         ),

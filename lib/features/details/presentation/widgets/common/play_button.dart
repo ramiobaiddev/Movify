@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 class PlayButton extends StatelessWidget {
   const PlayButton({super.key, required this.onTap});
@@ -10,7 +11,7 @@ class PlayButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: 'Play trailer',
+    label: AppLocalizations.of(context)!.playTrailer,
     child: GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,

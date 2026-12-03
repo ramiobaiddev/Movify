@@ -15,10 +15,11 @@ class GenreCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final isLight = Theme.of(context).brightness == Brightness.light;
+    final label = genre.localizedName(context);
 
     return Semantics(
       button: true,
-      label: genre.name,
+      label: label,
       child: PressScale(
         onTap: () {
           HapticFeedback.lightImpact();
@@ -55,7 +56,7 @@ class GenreCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(Space.lg),
                   child: Text(
-                    genre.name,
+                    label,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(

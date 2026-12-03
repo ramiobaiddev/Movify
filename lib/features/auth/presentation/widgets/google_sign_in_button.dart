@@ -5,20 +5,21 @@ import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/auth/presentation/cubits/login_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/login_state.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Starts Google sign-in on the surrounding [LoginCubit] and shows a spinner
 /// while it runs.
 class GoogleSignInButton extends StatelessWidget {
-  const GoogleSignInButton({super.key, this.label = 'Continue with Google'});
+  const GoogleSignInButton({super.key, this.label});
 
-  final String label;
+  final String? label;
 
   @override
   Widget build(BuildContext context) => BlocBuilder<LoginCubit, LoginState>(
     buildWhen: (previous, current) =>
         (previous is LoginLoading) != (current is LoginLoading),
     builder: (context, state) => AppButton(
-      label: label,
+      label: label ?? AppLocalizations.of(context)!.signWithGoogle,
       tonal: true,
       loading: state is LoginLoading,
       leading: SvgPicture.asset(Assets.iconsGoogle, height: 20, width: 20),
