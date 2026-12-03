@@ -190,7 +190,7 @@
   "@more": {
     "description": "Button to show more text"
   },
-  "geners": "Geners",
+  "geners": "Genres",
   "@geners": {
     "description": "Geners of the content"
   },
@@ -621,5 +621,1333 @@
   "lightOut": "Light Out",
   "@lightOut": {},
   "dim": "Dim",
-  "@dim": {}
+  "@dim": {},
+  "commonBack": "Back",
+  "@commonBack": {
+    "description": "Tooltip/label of a back button"
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "description": "Close button label"
+  },
+  "commonDismiss": "Dismiss",
+  "@commonDismiss": {
+    "description": "Dismiss button label for a banner or card"
+  },
+  "tryAgain": "Try again",
+  "@tryAgain": {
+    "description": "Button to retry after an error"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Snackbar action that reverts the last action"
+  },
+  "reset": "Reset",
+  "@reset": {
+    "description": "Button that resets filters"
+  },
+  "clear": "Clear",
+  "@clear": {
+    "description": "Button that clears a text field"
+  },
+  "previous": "Previous",
+  "@previous": {
+    "description": "Label of a previous item button"
+  },
+  "turnOn": "Turn on",
+  "@turnOn": {
+    "description": "Action that turns a setting on"
+  },
+  "change": "Change",
+  "@change": {
+    "description": "Action that opens a setting to change it"
+  },
+  "notNow": "Not now",
+  "@notNow": {
+    "description": "Button that dismisses a prompt without acting"
+  },
+  "view": "View",
+  "@view": {
+    "description": "Action that opens an item"
+  },
+  "signIn": "Sign in",
+  "@signIn": {
+    "description": "Sign in button"
+  },
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Sign out button"
+  },
+  "browse": "Browse",
+  "@browse": {
+    "description": "Title of a generic browse screen"
+  },
+  "couldNotOpenLink": "Could not open the link",
+  "@couldNotOpenLink": {
+    "description": "Shown when a link cannot be opened"
+  },
+  "movie": "Movie",
+  "@movie": {
+    "description": "Singular content type label"
+  },
+  "season": "Season",
+  "@season": {
+    "description": "Singular label"
+  },
+  "seasonNumber": "Season {number}",
+  "@seasonNumber": {
+    "description": "Season label with its number",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "episodeNumber": "Episode {number}",
+  "@episodeNumber": {
+    "description": "Episode label with its number",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonEpisodeCode": "S{season} E{episode}",
+  "@seasonEpisodeCode": {
+    "description": "Short season and episode code, for example S2 E5",
+    "placeholders": {
+      "episode": {
+        "type": "int"
+      },
+      "season": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Show less",
+  "@showLess": {
+    "description": "Collapses an expanded text"
+  },
+  "readMore": "Read more",
+  "@readMore": {
+    "description": "Expands a truncated text"
+  },
+  "commonNothingHere": "Nothing here yet",
+  "@commonNothingHere": {
+    "description": "Empty list message"
+  },
+  "commonEndOfList": "End of list",
+  "@commonEndOfList": {
+    "description": "Shown at the bottom of a finished list"
+  },
+  "failureRequestCanceled": "The request was canceled. Please try again.",
+  "@failureRequestCanceled": {
+    "description": "Network error message"
+  },
+  "failureConnectionTimeout": "The connection timed out. Please try again.",
+  "@failureConnectionTimeout": {
+    "description": "Network error message"
+  },
+  "failureSendTimeout": "Sending timed out. Please try again.",
+  "@failureSendTimeout": {
+    "description": "Network error message"
+  },
+  "failureReceiveTimeout": "Receiving timed out. Please try again.",
+  "@failureReceiveTimeout": {
+    "description": "Network error message"
+  },
+  "failureBadCertificate": "The connection is not secure. Please try again.",
+  "@failureBadCertificate": {
+    "description": "Network error about an invalid certificate"
+  },
+  "failureConnectionError": "There is a connection error. Please try again.",
+  "@failureConnectionError": {
+    "description": "Network error message"
+  },
+  "failureUnknown": "Oops, there is an error. Please try again.",
+  "@failureUnknown": {
+    "description": "Generic error message"
+  },
+  "failureGeneric": "Oops, something went wrong. Please try again.",
+  "@failureGeneric": {
+    "description": "Generic error message"
+  },
+  "failureServer": "There is an error with the servers. Please try later.",
+  "@failureServer": {
+    "description": "Server error message"
+  },
+  "failureNotFound": "The request was not found. Please try again.",
+  "@failureNotFound": {
+    "description": "Error message when a resource does not exist"
+  },
+  "failureUnexpected": "There was an error.",
+  "@failureUnexpected": {
+    "description": "Generic short error message"
+  },
+  "authUseSignUpMethod": "Please use a method to sign up.",
+  "@authUseSignUpMethod": {
+    "description": "Auth error message"
+  },
+  "authWeakPassword": "The password is too weak.",
+  "@authWeakPassword": {
+    "description": "Auth error message"
+  },
+  "authEmailInUse": "An account already exists for that email.",
+  "@authEmailInUse": {
+    "description": "Auth error message"
+  },
+  "authUserNotFound": "No user found for that email.",
+  "@authUserNotFound": {
+    "description": "Auth error message"
+  },
+  "authWrongPassword": "Wrong password provided for that user.",
+  "@authWrongPassword": {
+    "description": "Auth error message"
+  },
+  "authReauthRequired": "Re-authentication is required to delete your account. Please try logging in again.",
+  "@authReauthRequired": {
+    "description": "Shown when deleting an account needs a fresh login"
+  },
+  "genreUnknown": "Unknown genre",
+  "@genreUnknown": {
+    "description": "Fallback genre name"
+  },
+  "titleUnknown": "Unknown title",
+  "@titleUnknown": {
+    "description": "Fallback title"
+  },
+  "reviewerAnonymous": "Anonymous",
+  "@reviewerAnonymous": {
+    "description": "Name shown for a review without an author"
+  },
+  "connectivityNoConnection": "No connection",
+  "@connectivityNoConnection": {
+    "description": "Connectivity banner"
+  },
+  "connectivityConnected": "Connected",
+  "@connectivityConnected": {
+    "description": "Connectivity banner"
+  },
+  "connectivityNoInternetAccess": "No internet access",
+  "@connectivityNoInternetAccess": {
+    "description": "Connectivity banner"
+  },
+  "connectivityRestored": "Internet restored",
+  "@connectivityRestored": {
+    "description": "Connectivity banner"
+  },
+  "connectivityLost": "Internet lost",
+  "@connectivityLost": {
+    "description": "Connectivity banner"
+  },
+  "forceUpdateTitle": "Update required",
+  "@forceUpdateTitle": {
+    "description": "Title of the screen that forces an app update"
+  },
+  "forceUpdateMessage": "A new version of the app is available. Please update to continue using the app.",
+  "@forceUpdateMessage": {
+    "description": "Body of the forced update screen"
+  },
+  "forceUpdateAction": "Update now",
+  "@forceUpdateAction": {
+    "description": "Button on the forced update screen"
+  },
+  "maintenanceTitle": "Under maintenance",
+  "@maintenanceTitle": {
+    "description": "Title of the maintenance screen"
+  },
+  "maintenanceClose": "Close app",
+  "@maintenanceClose": {
+    "description": "Button on the maintenance screen"
+  },
+  "homeUpdateDownloaded": "Update downloaded successfully!",
+  "@homeUpdateDownloaded": {
+    "description": "Snackbar after an in-app update download"
+  },
+  "homeUpdateRestart": "Restart",
+  "@homeUpdateRestart": {
+    "description": "Snackbar action to restart the app after an update"
+  },
+  "loginWelcome": "Welcome!",
+  "@loginWelcome": {
+    "description": "Greeting at the top of the login screen"
+  },
+  "signInTitle": "Keep your favorites safe",
+  "@signInTitle": {
+    "description": "Title on the sign in screen"
+  },
+  "signInBody": "Sign in to back up your movies and series and use them on all your devices.",
+  "@signInBody": {
+    "description": "Body on the sign in screen"
+  },
+  "signInBenefitBackup": "Back up your favorites",
+  "@signInBenefitBackup": {
+    "description": "Sign in benefit"
+  },
+  "signInBenefitDevices": "Use them on every device",
+  "@signInBenefitDevices": {
+    "description": "Sign in benefit"
+  },
+  "signInBenefitReminders": "Your reminders stay on this phone",
+  "@signInBenefitReminders": {
+    "description": "Sign in note: reminders are not synced"
+  },
+  "signInContinueWithGoogle": "Continue with Google",
+  "@signInContinueWithGoogle": {
+    "description": "Google sign in button"
+  },
+  "welcomeTitle": "Find what to watch and never miss a release",
+  "@welcomeTitle": {
+    "description": "Headline on the welcome screen"
+  },
+  "welcomeBody": "Trending movies and series, plus a reminder the day they come out.",
+  "@welcomeBody": {
+    "description": "Subtitle on the welcome screen"
+  },
+  "durationHoursMinutes": "{hours}hr {minutes}min",
+  "@durationHoursMinutes": {
+    "description": "Runtime, for example 2hr 15min",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonsCount": "{count, plural, =1{1 season} other{{count} seasons}}",
+  "@seasonsCount": {
+    "description": "Number of seasons",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "episodesCount": "{count, plural, =1{1 episode} other{{count} episodes}}",
+  "@episodesCount": {
+    "description": "Number of episodes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "releaseToday": "today",
+  "@releaseToday": {
+    "description": "Word used inside a sentence: release is today"
+  },
+  "releaseTomorrow": "tomorrow",
+  "@releaseTomorrow": {
+    "description": "Word used inside a sentence: release is tomorrow"
+  },
+  "releaseInDays": "{days, plural, =1{in 1 day} other{in {days} days}}",
+  "@releaseInDays": {
+    "description": "Phrase used inside a sentence: release is in N days",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "detailsSeasonsWithCount": "Seasons ({count})",
+  "@detailsSeasonsWithCount": {
+    "description": "Section title with a count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "detailsCastCrew": "Cast & crew",
+  "@detailsCastCrew": {
+    "description": "Section title"
+  },
+  "detailsInformation": "Information",
+  "@detailsInformation": {
+    "description": "Section title"
+  },
+  "detailsVideos": "Videos",
+  "@detailsVideos": {
+    "description": "Section title"
+  },
+  "detailsCollection": "Collection",
+  "@detailsCollection": {
+    "description": "Section title"
+  },
+  "detailsPlayTrailer": "Play trailer",
+  "@detailsPlayTrailer": {
+    "description": "Button label"
+  },
+  "detailsComingSoon": "Coming soon",
+  "@detailsComingSoon": {
+    "description": "Badge for an unreleased title"
+  },
+  "detailsEpisodeUnavailable": "Episode not available",
+  "@detailsEpisodeUnavailable": {
+    "description": "Shown when an episode cannot be loaded"
+  },
+  "detailsLastAired": "Last aired",
+  "@detailsLastAired": {
+    "description": "Card label"
+  },
+  "detailsLastAiredWith": "Last aired: {code} {name}",
+  "@detailsLastAiredWith": {
+    "description": "Card text, code is like S2 E5",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "detailsSeeMoreReviews": "See more reviews",
+  "@detailsSeeMoreReviews": {
+    "description": "Button label"
+  },
+  "detailsAllEpisodes": "All episodes",
+  "@detailsAllEpisodes": {
+    "description": "Title of the episodes sheet"
+  },
+  "detailsShowAllEpisodes": "Show all episodes",
+  "@detailsShowAllEpisodes": {
+    "description": "Button label"
+  },
+  "detailsNextWithCode": "Next · {code}",
+  "@detailsNextWithCode": {
+    "description": "Label of the next episode or season, code is like S2 E5",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "detailsNext": "Next",
+  "@detailsNext": {
+    "description": "Label of the next item"
+  },
+  "detailsWatchingEpisode": "Watching episode {number}",
+  "@detailsWatchingEpisode": {
+    "description": "Marker for the episode currently being watched",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "detailsWatchingSeason": "Watching Season {number}",
+  "@detailsWatchingSeason": {
+    "description": "Marker for the season currently being watched",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "detailsTotalRuntime": "Total runtime",
+  "@detailsTotalRuntime": {
+    "description": "Label"
+  },
+  "trailer": "Trailer",
+  "@trailer": {
+    "description": "Video type"
+  },
+  "teaser": "Teaser",
+  "@teaser": {
+    "description": "Video type"
+  },
+  "country": "Country",
+  "@country": {
+    "description": "Label for one country"
+  },
+  "company": "Company",
+  "@company": {
+    "description": "Label for one company"
+  },
+  "moodEscapeReality": "Escape Reality",
+  "@moodEscapeReality": {
+    "description": "Mood chip"
+  },
+  "moodLaughOutLoud": "Laugh Out Loud",
+  "@moodLaughOutLoud": {
+    "description": "Mood chip"
+  },
+  "moodSolveTheMystery": "Solve the Mystery",
+  "@moodSolveTheMystery": {
+    "description": "Mood chip"
+  },
+  "moodThoughtProvoking": "Thought Provoking",
+  "@moodThoughtProvoking": {
+    "description": "Mood chip"
+  },
+  "moodAdrenalineRush": "Adrenaline Rush",
+  "@moodAdrenalineRush": {
+    "description": "Mood chip"
+  },
+  "moodFamilyTime": "Family Time",
+  "@moodFamilyTime": {
+    "description": "Mood chip"
+  },
+  "moodSectionTitle": "Pick a mood",
+  "@moodSectionTitle": {
+    "description": "Section title"
+  },
+  "discoverCollectionsSubtitle": "Explore worlds, stories, and franchises.",
+  "@discoverCollectionsSubtitle": {
+    "description": "Section subtitle"
+  },
+  "discoverDecadesTitle": "Travel Through Time",
+  "@discoverDecadesTitle": {
+    "description": "Section title for browsing by decade"
+  },
+  "discoverSearchHint": "Search for a movie or series",
+  "@discoverSearchHint": {
+    "description": "Search field hint"
+  },
+  "favoriteSortRecentlyAdded": "Recently added",
+  "@favoriteSortRecentlyAdded": {
+    "description": "Sort option"
+  },
+  "favoriteSortTitleAz": "Title A to Z",
+  "@favoriteSortTitleAz": {
+    "description": "Sort option"
+  },
+  "favoriteSortHighestRated": "Highest rated",
+  "@favoriteSortHighestRated": {
+    "description": "Sort option"
+  },
+  "favoriteSortNewestRelease": "Newest release",
+  "@favoriteSortNewestRelease": {
+    "description": "Sort option"
+  },
+  "favoriteMoviesCount": "{count, plural, =1{1 Movie} other{{count} Movies}}",
+  "@favoriteMoviesCount": {
+    "description": "Count of favorite movies",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoriteSeriesCount": "{count} Series",
+  "@favoriteSeriesCount": {
+    "description": "Count of favorite series",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoriteEmptyTitle": "Your collection starts here",
+  "@favoriteEmptyTitle": {
+    "description": "Empty favorites title"
+  },
+  "favoriteEmptyBody": "Save the movies and series you love, and find them all in one place.",
+  "@favoriteEmptyBody": {
+    "description": "Empty favorites body"
+  },
+  "favoriteBrowseMovies": "Browse movies",
+  "@favoriteBrowseMovies": {
+    "description": "Button on the empty favorites screen"
+  },
+  "favoriteBrowseSeries": "Browse series",
+  "@favoriteBrowseSeries": {
+    "description": "Button on the empty favorites screen"
+  },
+  "favoriteShareSubject": "Share this {type}",
+  "@favoriteShareSubject": {
+    "description": "Share sheet subject, type is Movie or Series",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "favoritesOnlyOnPhone": "{count, plural, =1{1 favorite is only on this phone} other{{count} favorites are only on this phone}}",
+  "@favoritesOnlyOnPhone": {
+    "description": "Guest card headline",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoriteSignInToBackUp": "Sign in to back them up",
+  "@favoriteSignInToBackUp": {
+    "description": "Guest card action"
+  },
+  "favoriteSavedOnPhone": "Saved on phone",
+  "@favoriteSavedOnPhone": {
+    "description": "Sync status of favorites for guests"
+  },
+  "favoriteSynced": "Synced",
+  "@favoriteSynced": {
+    "description": "Sync status of favorites for signed in users"
+  },
+  "homeForYou": "For you",
+  "@homeForYou": {
+    "description": "Home row title"
+  },
+  "homeUpcomingMovies": "Upcoming movies",
+  "@homeUpcomingMovies": {
+    "description": "Home row title"
+  },
+  "homeOnTheAir": "On the air",
+  "@homeOnTheAir": {
+    "description": "Home row title for series on the air"
+  },
+  "homeAiringToday": "Airing today",
+  "@homeAiringToday": {
+    "description": "Home row title"
+  },
+  "homeInTheaters": "In theater now",
+  "@homeInTheaters": {
+    "description": "Home row title"
+  },
+  "homeAllTimeFavorites": "All-time favorites",
+  "@homeAllTimeFavorites": {
+    "description": "Home row title"
+  },
+  "homeTrendingError": "Failed to load trending titles",
+  "@homeTrendingError": {
+    "description": "Error on the home hero"
+  },
+  "personActing": "Acting",
+  "@personActing": {
+    "description": "Department name"
+  },
+  "popularActor": "Popular actor",
+  "@popularActor": {
+    "description": "Screen title, singular"
+  },
+  "popularActors": "Popular actors",
+  "@popularActors": {
+    "description": "Row title"
+  },
+  "personCredits": "{department} · {count, plural, =1{1 credit} other{{count} credits}}",
+  "@personCredits": {
+    "description": "Person header: department and number of credits",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "department": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersionBuild": "Version {version} ({build})",
+  "@aboutVersionBuild": {
+    "description": "App version with build number",
+    "placeholders": {
+      "build": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "App version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDevelopedBy": "Developed by",
+  "@aboutDevelopedBy": {
+    "description": "Label before the developer name"
+  },
+  "aboutTmdbNotice": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+  "@aboutTmdbNotice": {
+    "description": "Attribution required by TMDB"
+  },
+  "profileAccount": "Account",
+  "@profileAccount": {
+    "description": "Section title"
+  },
+  "profilePreferences": "Preferences",
+  "@profilePreferences": {
+    "description": "Section title"
+  },
+  "profileYourData": "Your data",
+  "@profileYourData": {
+    "description": "Section title"
+  },
+  "profileSupportLegal": "Support & legal",
+  "@profileSupportLegal": {
+    "description": "Section title"
+  },
+  "profileMovieFan": "Movie Fan",
+  "@profileMovieFan": {
+    "description": "Default display name for a signed in user"
+  },
+  "profileGuestMode": "Guest Mode",
+  "@profileGuestMode": {
+    "description": "Title of the guest card"
+  },
+  "profileGuestSubtitle": "Sign in to sync your favorites & data",
+  "@profileGuestSubtitle": {
+    "description": "Subtitle of the guest card"
+  },
+  "profileRateApp": "Rate Movify",
+  "@profileRateApp": {
+    "description": "List item"
+  },
+  "profileSendFeedback": "Send feedback",
+  "@profileSendFeedback": {
+    "description": "List item"
+  },
+  "profileClearRecentHistory": "Clear recent history",
+  "@profileClearRecentHistory": {
+    "description": "List item"
+  },
+  "profileHistoryCleared": "Viewing history cleared",
+  "@profileHistoryCleared": {
+    "description": "Snackbar"
+  },
+  "profileHistoryClearFailed": "Could not clear viewing history",
+  "@profileHistoryClearFailed": {
+    "description": "Snackbar"
+  },
+  "profileClearHistoryTitle": "Clear viewing history?",
+  "@profileClearHistoryTitle": {
+    "description": "Confirmation title"
+  },
+  "profileClearHistoryBody": "This removes the titles you recently viewed from this device. Your favorites and search history aren't affected.",
+  "@profileClearHistoryBody": {
+    "description": "Confirmation body"
+  },
+  "profileClearHistoryAction": "Clear history",
+  "@profileClearHistoryAction": {
+    "description": "Confirm button"
+  },
+  "profileDeleteAccountTitle": "Delete your account?",
+  "@profileDeleteAccountTitle": {
+    "description": "Confirmation title"
+  },
+  "profileDeleteAccountBody": "Your account and your synced favorites will be permanently deleted. This can't be undone.",
+  "@profileDeleteAccountBody": {
+    "description": "Confirmation body"
+  },
+  "profileSignOutTitle": "Sign out of Movify?",
+  "@profileSignOutTitle": {
+    "description": "Confirmation title"
+  },
+  "profileSignOutBody": "Your favorites stay saved in your account. Sign back in any time to see them on this or another device.",
+  "@profileSignOutBody": {
+    "description": "Confirmation body"
+  },
+  "themeAppearance": "Appearance",
+  "@themeAppearance": {
+    "description": "Title of the theme sheet"
+  },
+  "themeDarkMode": "Dark mode",
+  "@themeDarkMode": {
+    "description": "Theme option"
+  },
+  "themeLightMode": "Light mode",
+  "@themeLightMode": {
+    "description": "Theme option"
+  },
+  "themeSystemDefault": "System default",
+  "@themeSystemDefault": {
+    "description": "Theme option that follows the phone"
+  },
+  "recentlyViewed": "Recently viewed",
+  "@recentlyViewed": {
+    "description": "Title"
+  },
+  "recentlyViewedEmptyTitle": "Nothing viewed yet",
+  "@recentlyViewedEmptyTitle": {
+    "description": "Empty state title"
+  },
+  "recentlyViewedEmptyBody": "Movies and shows you open will show up here.",
+  "@recentlyViewedEmptyBody": {
+    "description": "Empty state body"
+  },
+  "reminderMetaSeriesEpisode": "Series · Episode S{season} E{episode}",
+  "@reminderMetaSeriesEpisode": {
+    "description": "Reminder subtitle for an episode",
+    "placeholders": {
+      "episode": {
+        "type": "int"
+      },
+      "season": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderOutToday": "Out today",
+  "@reminderOutToday": {
+    "description": "Reminder time label"
+  },
+  "reminderChannelName": "Release reminders",
+  "@reminderChannelName": {
+    "description": "Android notification channel name"
+  },
+  "reminderChannelDescription": "Tells you when a movie or episode you follow comes out.",
+  "@reminderChannelDescription": {
+    "description": "Android notification channel description"
+  },
+  "reminderNotifEpisodeOut": "S{season} E{episode} is out {when}",
+  "@reminderNotifEpisodeOut": {
+    "description": "Notification body, when is today, tomorrow or in N days",
+    "placeholders": {
+      "episode": {
+        "type": "int"
+      },
+      "season": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderNotifMovieOut": "Out {when}",
+  "@reminderNotifMovieOut": {
+    "description": "Notification body, when is today, tomorrow or in N days",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderNotifSummaryTitle": "{count} releases out {when}",
+  "@reminderNotifSummaryTitle": {
+    "description": "Grouped notification title",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderNotifSummaryMore": "+{count} more",
+  "@reminderNotifSummaryMore": {
+    "description": "Suffix of the grouped notification preview",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comingUpTitle": "Coming Up for You",
+  "@comingUpTitle": {
+    "description": "Screen title"
+  },
+  "comingUpRowTitle": "Coming up for you",
+  "@comingUpRowTitle": {
+    "description": "Home row title"
+  },
+  "comingUpRemindersCount": "Reminders · {count}",
+  "@comingUpRemindersCount": {
+    "description": "Home row label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comingUpAlreadyOut": "Already out · {count}",
+  "@comingUpAlreadyOut": {
+    "description": "Section title",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "comingUpToday": "Today",
+  "@comingUpToday": {
+    "description": "Date group"
+  },
+  "comingUpTomorrow": "Tomorrow",
+  "@comingUpTomorrow": {
+    "description": "Date group"
+  },
+  "comingUpThisWeek": "This week",
+  "@comingUpThisWeek": {
+    "description": "Date group"
+  },
+  "comingUpLater": "Later",
+  "@comingUpLater": {
+    "description": "Date group"
+  },
+  "comingUpEmptyTitle": "No reminders yet",
+  "@comingUpEmptyTitle": {
+    "description": "Empty state title"
+  },
+  "comingUpEmptyBody": "Tap Remind me on an upcoming movie or episode and it will show up here.",
+  "@comingUpEmptyBody": {
+    "description": "Empty state body"
+  },
+  "comingUpReminderRemoved": "Reminder removed",
+  "@comingUpReminderRemoved": {
+    "description": "Snackbar"
+  },
+  "comingUpNext": "Next: S{season} E{episode}",
+  "@comingUpNext": {
+    "description": "Series row subtitle",
+    "placeholders": {
+      "episode": {
+        "type": "int"
+      },
+      "season": {
+        "type": "int"
+      }
+    }
+  },
+  "comingUpFollowing": "Following",
+  "@comingUpFollowing": {
+    "description": "Tag on reminders created by favoriting a series"
+  },
+  "notificationSettings": "Notification settings",
+  "@notificationSettings": {
+    "description": "Link to the settings screen"
+  },
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Screen and section title"
+  },
+  "notificationsAnnouncements": "Announcements",
+  "@notificationsAnnouncements": {
+    "description": "Tab and setting title"
+  },
+  "notificationsReleases": "Releases",
+  "@notificationsReleases": {
+    "description": "Tab title"
+  },
+  "announcementsSettingBody": "New features and important news. A few per month at most.",
+  "@announcementsSettingBody": {
+    "description": "Setting description"
+  },
+  "announcementsLoadError": "Could not load announcements",
+  "@announcementsLoadError": {
+    "description": "Error message"
+  },
+  "announcementsEmpty": "No announcements yet",
+  "@announcementsEmpty": {
+    "description": "Empty state"
+  },
+  "releasesEmpty": "No releases yet",
+  "@releasesEmpty": {
+    "description": "Empty state"
+  },
+  "remindersTitle": "Reminders",
+  "@remindersTitle": {
+    "description": "Setting section title"
+  },
+  "remindersSettingBody": "Releases you asked to be reminded about.",
+  "@remindersSettingBody": {
+    "description": "Setting description"
+  },
+  "remindersFavoritedTitle": "Favorited titles",
+  "@remindersFavoritedTitle": {
+    "description": "Setting title"
+  },
+  "remindersFavoritedBody": "Upcoming movies and new episodes in your favorites.",
+  "@remindersFavoritedBody": {
+    "description": "Setting description"
+  },
+  "remindAt": "At",
+  "@remindAt": {
+    "description": "Label before the time of day setting"
+  },
+  "remindTimeBody": "Time of day for all reminders.",
+  "@remindTimeBody": {
+    "description": "Setting description"
+  },
+  "remindMe": "Remind me",
+  "@remindMe": {
+    "description": "Button and section title"
+  },
+  "remindWhenBody": "When to notify before a release.",
+  "@remindWhenBody": {
+    "description": "Setting description"
+  },
+  "remindOnTheDay": "On the day",
+  "@remindOnTheDay": {
+    "description": "Option: notify on the release day"
+  },
+  "remindDayBefore": "1 day before",
+  "@remindDayBefore": {
+    "description": "Option: notify one day earlier"
+  },
+  "reminderOn": "Reminder on",
+  "@reminderOn": {
+    "description": "Button label once a reminder is set"
+  },
+  "reminderOff": "Reminders are off",
+  "@reminderOff": {
+    "description": "Note shown when reminders are disabled"
+  },
+  "reminderTimePassed": "Reminder time passed ({time})",
+  "@reminderTimePassed": {
+    "description": "Note shown when the notify time has passed",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsOff": "Notifications are off",
+  "@notificationsOff": {
+    "description": "Note shown when the phone blocks notifications"
+  },
+  "notificationsBlocked": "Notifications are blocked",
+  "@notificationsBlocked": {
+    "description": "Banner title"
+  },
+  "notificationsBlockedBody": "Reminders can't reach you until you allow them in phone settings.",
+  "@notificationsBlockedBody": {
+    "description": "Banner body"
+  },
+  "openPhoneSettings": "Open phone settings",
+  "@openPhoneSettings": {
+    "description": "Button label"
+  },
+  "openSettings": "Open settings",
+  "@openSettings": {
+    "description": "Button label"
+  },
+  "notificationSheetTitle": "Get reminded when it's out",
+  "@notificationSheetTitle": {
+    "description": "Permission sheet title"
+  },
+  "notificationSheetBody": "Turn on notifications so we can tell you when the next episode or an upcoming movie is released. Nothing else.",
+  "@notificationSheetBody": {
+    "description": "Permission sheet body"
+  },
+  "allowNotifications": "Allow notifications",
+  "@allowNotifications": {
+    "description": "Permission sheet button"
+  },
+  "searchTabAll": "Movies & series",
+  "@searchTabAll": {
+    "description": "Search tab"
+  },
+  "searchTabPeople": "People",
+  "@searchTabPeople": {
+    "description": "Search tab"
+  },
+  "searchTabKeywords": "Keywords",
+  "@searchTabKeywords": {
+    "description": "Search tab"
+  },
+  "searchFieldHint": "Search movies, series, actors...",
+  "@searchFieldHint": {
+    "description": "Search field hint"
+  },
+  "searchEmptyBody": "We couldn't find anything matching your search. Try another title or check your spelling.",
+  "@searchEmptyBody": {
+    "description": "Empty search results body"
+  },
+  "searchHistoryEmptyTitle": "Find your next favorite",
+  "@searchHistoryEmptyTitle": {
+    "description": "Empty search history title"
+  },
+  "searchHistoryEmptyBody": "Search movies and TV shows to discover something worth watching.",
+  "@searchHistoryEmptyBody": {
+    "description": "Empty search history body"
+  },
+  "searchHistoryTitle": "History",
+  "@searchHistoryTitle": {
+    "description": "Search history header"
+  },
+  "searchClearAll": "Clear all",
+  "@searchClearAll": {
+    "description": "Button that clears the search history"
+  },
+  "searchNoKeywords": "No keywords found",
+  "@searchNoKeywords": {
+    "description": "Empty state"
+  },
+  "searchKeywordsHint": "Try searching for generic topics like \"space\", \"zombie\", or \"heist\".",
+  "@searchKeywordsHint": {
+    "description": "Empty state body"
+  },
+  "searchNoPeople": "No people found",
+  "@searchNoPeople": {
+    "description": "Empty state"
+  },
+  "searchPeopleHint": "Try checking your spelling for the actor or director name.",
+  "@searchPeopleHint": {
+    "description": "Empty state body"
+  },
+  "filterStudios": "Studios",
+  "@filterStudios": {
+    "description": "Filter name"
+  },
+  "filterNetworks": "Networks",
+  "@filterNetworks": {
+    "description": "Filter name"
+  },
+  "filterSelected": "Selected",
+  "@filterSelected": {
+    "description": "Filter chip label when several values are selected"
+  },
+  "filterAllLanguages": "All Languages",
+  "@filterAllLanguages": {
+    "description": "Language filter option"
+  },
+  "filterOriginalLanguage": "Original Language",
+  "@filterOriginalLanguage": {
+    "description": "Title of the language sheet"
+  },
+  "filterReleaseDateTitle": "Release Date",
+  "@filterReleaseDateTitle": {
+    "description": "Title of the release date sheet"
+  },
+  "filterAllTime": "All Time",
+  "@filterAllTime": {
+    "description": "Release date option"
+  },
+  "filterClassic": "Classic",
+  "@filterClassic": {
+    "description": "Release date preset"
+  },
+  "filterAny": "Any",
+  "@filterAny": {
+    "description": "Filter value meaning no restriction"
+  },
+  "filterAnyRating": "Any Rating",
+  "@filterAnyRating": {
+    "description": "Rating filter value"
+  },
+  "filterAnyRatingBody": "Showing all titles without rating restrictions",
+  "@filterAnyRatingBody": {
+    "description": "Rating filter explanation"
+  },
+  "filterRatingMasterpieces": "Masterpieces & highly celebrated",
+  "@filterRatingMasterpieces": {
+    "description": "Rating tier description"
+  },
+  "filterRatingExceptional": "Exceptional & critically acclaimed",
+  "@filterRatingExceptional": {
+    "description": "Rating tier description"
+  },
+  "filterRatingGreat": "Great & positively reviewed",
+  "@filterRatingGreat": {
+    "description": "Rating tier description"
+  },
+  "filterRatingGood": "Good & generally well received",
+  "@filterRatingGood": {
+    "description": "Rating tier description"
+  },
+  "filterRatingAtLeast": "Titles rated {rating} and higher",
+  "@filterRatingAtLeast": {
+    "description": "Rating tier description",
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAnyYearBody": "Showing movies and series from any year",
+  "@filterAnyYearBody": {
+    "description": "Release date explanation"
+  },
+  "filterReleasedIn": "Titles released specifically in {from}",
+  "@filterReleasedIn": {
+    "description": "Release date explanation",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "filterReleasedBetween": "Titles released between {from} and {to}",
+  "@filterReleasedBetween": {
+    "description": "Release date explanation",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "filterReleasedFrom": "Titles released in {from} or after",
+  "@filterReleasedFrom": {
+    "description": "Release date explanation",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "filterReleasedUntil": "Titles released before or in {to}",
+  "@filterReleasedUntil": {
+    "description": "Release date explanation",
+    "placeholders": {
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "filterYearAndLater": "{from} and later",
+  "@filterYearAndLater": {
+    "description": "Release date chip",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "filterAnyRuntime": "Any Runtime",
+  "@filterAnyRuntime": {
+    "description": "Runtime filter value"
+  },
+  "filterAnyRuntimeBody": "Showing movies and series of any duration",
+  "@filterAnyRuntimeBody": {
+    "description": "Runtime explanation"
+  },
+  "filterRuntimeMinutes": "{min} min",
+  "@filterRuntimeMinutes": {
+    "description": "Runtime chip",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRuntimeRange": "{min} – {max} min",
+  "@filterRuntimeRange": {
+    "description": "Runtime chip",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRuntimeOver": "Over {min} min",
+  "@filterRuntimeOver": {
+    "description": "Runtime chip",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRuntimeUnder": "Under {max} min",
+  "@filterRuntimeUnder": {
+    "description": "Runtime chip",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRuntimeBetweenBody": "Titles lasting between {min} and {max} minutes",
+  "@filterRuntimeBetweenBody": {
+    "description": "Runtime explanation",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRuntimeLongerBody": "Titles lasting longer than {min} minutes",
+  "@filterRuntimeLongerBody": {
+    "description": "Runtime explanation",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRuntimeShorterBody": "Titles shorter than {max} minutes",
+  "@filterRuntimeShorterBody": {
+    "description": "Runtime explanation",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAllGenresUnavailable": "Some selected genres were not available for this media type.",
+  "@seeAllGenresUnavailable": {
+    "description": "Snackbar"
+  },
+  "seeAllEmptyBody": "Try adjusting your filters or search terms to find what you are looking for.",
+  "@seeAllEmptyBody": {
+    "description": "Empty results body"
+  },
+  "sortPopularity": "Popularity",
+  "@sortPopularity": {
+    "description": "Sort field"
+  },
+  "sortHintPopularity": "Sort by popularity",
+  "@sortHintPopularity": {
+    "description": "Sort field description"
+  },
+  "sortHintRating": "Sort by user rating",
+  "@sortHintRating": {
+    "description": "Sort field description"
+  },
+  "sortHintReleaseDate": "Sort by release date",
+  "@sortHintReleaseDate": {
+    "description": "Sort field description"
+  },
+  "sortHintRevenue": "Sort by box office gross",
+  "@sortHintRevenue": {
+    "description": "Sort field description"
+  },
+  "sortRevenue": "Revenue",
+  "@sortRevenue": {
+    "description": "Sort field"
+  },
+  "sortAscending": "Lowest to Highest (Ascending)",
+  "@sortAscending": {
+    "description": "Sort direction"
+  },
+  "sortDescending": "Highest to Lowest (Descending)",
+  "@sortDescending": {
+    "description": "Sort direction"
+  },
+  "sortOldestFirst": "Oldest First",
+  "@sortOldestFirst": {
+    "description": "Sort direction for dates"
+  },
+  "sortNewestFirst": "Newest First",
+  "@sortNewestFirst": {
+    "description": "Sort direction for dates"
+  },
+  "sortLowestBoxOffice": "Lowest Box Office First (↑)",
+  "@sortLowestBoxOffice": {
+    "description": "Sort direction for revenue"
+  },
+  "sortHighestBoxOffice": "Highest Box Office First (↓)",
+  "@sortHighestBoxOffice": {
+    "description": "Sort direction for revenue"
+  },
+  "sortReleaseDateNewest": "Release date (Newest)",
+  "@sortReleaseDateNewest": {
+    "description": "Sort option"
+  },
+  "sortReleaseDateOldest": "Release date (Oldest)",
+  "@sortReleaseDateOldest": {
+    "description": "Sort option"
+  },
+  "mediaKindTitle": "Type",
+  "@mediaKindTitle": {
+    "description": "Title of the sheet that picks movies or series"
+  }
 }
