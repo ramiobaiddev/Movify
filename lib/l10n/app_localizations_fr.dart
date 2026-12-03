@@ -963,16 +963,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remindersAreOff => "Les rappels sont désactivés";
 
   @override
-  String notifyOnDateAtTime(date, time) => "Nous vous avertirons le {date} à {time}".replaceAll('{date}', date).replaceAll('{time}', time);
+  String notifyOnDateAtTime(String date, String time) => "Nous vous avertirons le {date} à {time}".replaceAll('{date}', date).replaceAll('{time}', time);
 
   @override
-  String reminderTimePassed(time) => "L’heure du rappel est passée ({time})".replaceAll('{time}', time);
+  String reminderTimePassed(String time) => "L’heure du rappel est passée ({time})".replaceAll('{time}', time);
 
   @override
   String get change => "Modifier";
 
   @override
-  String outOnDate(date) => "Sorti le {date}".replaceAll('{date}', date);
+  String outOnDate(String date) => "Sorti le {date}".replaceAll('{date}', date);
 
   @override
   String get outToday => "Sorti aujourd’hui";
@@ -984,11 +984,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get seriesType => "Série";
 
   @override
-  String episodeType(season, episode) => "Série · Épisode S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String episodeType(String season, String episode) => "Série · Épisode S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 
   @override
   String get following => "Suivi";
 
   @override
-  String nextEpisodeLabel(season, episode) => "Suivant : S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String nextEpisodeLabel(String season, String episode) => "Suivant : S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 }

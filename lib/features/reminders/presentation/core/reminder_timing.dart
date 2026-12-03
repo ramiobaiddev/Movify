@@ -4,7 +4,6 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/l10n/app_localizations.dart';
-import 'package:movify/l10n/app_localizations.dart';
 
 /// `Movie`, `Series` or `Series · Episode S2 E5`.
 String reminderMeta(BuildContext context, Reminder reminder) {

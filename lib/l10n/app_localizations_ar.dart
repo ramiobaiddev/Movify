@@ -951,16 +951,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get remindersAreOff => "التذكيرات متوقفة";
 
   @override
-  String notifyOnDateAtTime(date, time) => "سنرسل إليك إشعارًا في {date} الساعة {time}".replaceAll('{date}', date).replaceAll('{time}', time);
+  String notifyOnDateAtTime(String date, String time) => "سنرسل إليك إشعارًا في {date} الساعة {time}".replaceAll('{date}', date).replaceAll('{time}', time);
 
   @override
-  String reminderTimePassed(time) => "مرّ وقت التذكير ({time})".replaceAll('{time}', time);
+  String reminderTimePassed(String time) => "مرّ وقت التذكير ({time})".replaceAll('{time}', time);
 
   @override
   String get change => "تغيير";
 
   @override
-  String outOnDate(date) => "صدر في {date}".replaceAll('{date}', date);
+  String outOnDate(String date) => "صدر في {date}".replaceAll('{date}', date);
 
   @override
   String get outToday => "صدر اليوم";
@@ -972,11 +972,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seriesType => "مسلسل";
 
   @override
-  String episodeType(season, episode) => "مسلسل · الحلقة م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String episodeType(String season, String episode) => "مسلسل · الحلقة م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 
   @override
   String get following => "تتابعه";
 
   @override
-  String nextEpisodeLabel(season, episode) => "التالي: م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+  String nextEpisodeLabel(String season, String episode) => "التالي: م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 }
