@@ -1717,6 +1717,19 @@ abstract class AppLocalizations {
   String get reminderTimingDescription;
   String get onTheDay;
   String get oneDayBefore;
+
+  String get notificationsAreOff;
+  String get remindersAreOff;
+  String get change;
+  String get outToday;
+  String get movieType;
+  String get seriesType;
+  String get following;
+  String notifyOnDateAtTime(String date, String time);
+  String reminderTimePassed(String time);
+  String outOnDate(String date);
+  String episodeType(String season, String episode);
+  String nextEpisodeLabel(String season, String episode);
 }
 
 class _AppLocalizationsDelegate

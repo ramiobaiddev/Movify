@@ -946,4 +946,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oneDayBefore => "1 day before";
+
+  @override
+  String get notificationsAreOff => "Notifications are off";
+
+  @override
+  String get remindersAreOff => "Reminders are off";
+
+  @override
+  String notifyOnDateAtTime(date, time) => "We'll notify you on {date} at {time}".replaceAll('{date}', date).replaceAll('{time}', time);
+
+  @override
+  String reminderTimePassed(time) => "Reminder time passed ({time})".replaceAll('{time}', time);
+
+  @override
+  String get change => "Change";
+
+  @override
+  String outOnDate(date) => "Out {date}".replaceAll('{date}', date);
+
+  @override
+  String get outToday => "Out today";
+
+  @override
+  String get movieType => "Movie";
+
+  @override
+  String get seriesType => "Series";
+
+  @override
+  String episodeType(season, episode) => "Series · Episode S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+
+  @override
+  String get following => "Following";
+
+  @override
+  String nextEpisodeLabel(season, episode) => "Next: S{season} E{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 }

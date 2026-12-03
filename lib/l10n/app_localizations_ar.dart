@@ -943,4 +943,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oneDayBefore => "قبل يوم واحد";
+
+  @override
+  String get notificationsAreOff => "الإشعارات متوقفة";
+
+  @override
+  String get remindersAreOff => "التذكيرات متوقفة";
+
+  @override
+  String notifyOnDateAtTime(date, time) => "سنرسل إليك إشعارًا في {date} الساعة {time}".replaceAll('{date}', date).replaceAll('{time}', time);
+
+  @override
+  String reminderTimePassed(time) => "مرّ وقت التذكير ({time})".replaceAll('{time}', time);
+
+  @override
+  String get change => "تغيير";
+
+  @override
+  String outOnDate(date) => "صدر في {date}".replaceAll('{date}', date);
+
+  @override
+  String get outToday => "صدر اليوم";
+
+  @override
+  String get movieType => "فيلم";
+
+  @override
+  String get seriesType => "مسلسل";
+
+  @override
+  String episodeType(season, episode) => "مسلسل · الحلقة م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+
+  @override
+  String get following => "تتابعه";
+
+  @override
+  String nextEpisodeLabel(season, episode) => "التالي: م{season} ح{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 }

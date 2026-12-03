@@ -949,4 +949,40 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get oneDayBefore => "1 gün önce";
+
+  @override
+  String get notificationsAreOff => "Bildirimler kapalı";
+
+  @override
+  String get remindersAreOff => "Hatırlatıcılar kapalı";
+
+  @override
+  String notifyOnDateAtTime(date, time) => "Sana {date} tarihinde saat {time} için bildirim göndereceğiz".replaceAll('{date}', date).replaceAll('{time}', time);
+
+  @override
+  String reminderTimePassed(time) => "Hatırlatma zamanı geçti ({time})".replaceAll('{time}', time);
+
+  @override
+  String get change => "Değiştir";
+
+  @override
+  String outOnDate(date) => "Yayınlandı: {date}".replaceAll('{date}', date);
+
+  @override
+  String get outToday => "Bugün yayınlandı";
+
+  @override
+  String get movieType => "Film";
+
+  @override
+  String get seriesType => "Dizi";
+
+  @override
+  String episodeType(season, episode) => "Dizi · Bölüm S{season} B{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
+
+  @override
+  String get following => "Takip ediliyor";
+
+  @override
+  String nextEpisodeLabel(season, episode) => "Sıradaki: S{season} B{episode}".replaceAll('{season}', season).replaceAll('{episode}', episode);
 }
