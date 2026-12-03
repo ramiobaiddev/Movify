@@ -2,96 +2,94 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
+import 'package:movify/features/favorite/presentation/widgets/favorite_poster_fan.dart';
 
-/// Compact banner shown to guests who have saved favorites: signing in backs
-/// them up across devices.
+/// Shown to guests who have saved something: says how many favorites exist
+/// only on this phone and offers to back them up by signing in. The whole
+/// card opens sign in; the cross hides it for a while.
 class FavoriteSignInCard extends StatelessWidget {
-  const FavoriteSignInCard({super.key, required this.onDismiss});
+  const FavoriteSignInCard({
+    super.key,
+    required this.count,
+    required this.posterPaths,
+    required this.onDismiss,
+  });
 
+  final int count;
+
+  /// Up to three poster paths, newest first.
+  final List<String> posterPaths;
   final VoidCallback onDismiss;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final textTheme = Theme.of(context).textTheme;
+    final text = Theme.of(context).textTheme;
+    final title = count == 1
+        ? '1 favorite is only on this phone'
+        : '$count favorites are only on this phone';
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceCommentCard,
-        borderRadius: BorderRadius.circular(Radii.md),
-        border: Border.all(color: colors.surfaceDivider.withValues(alpha: 0.6)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.md,
-          vertical: Space.md,
+    return PressScale(
+      onTap: () => context.pushNamed(RouteName.login),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.surfaceBottomSheet,
+          borderRadius: BorderRadius.circular(Radii.sm),
         ),
-        child: Row(
+        child: Stack(
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: colors.primaryDefault.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(Radii.sm),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.lg,
+                vertical: Space.md,
               ),
-              child: Padding(
-                padding: const EdgeInsets.all(Space.sm),
-                child: Icon(
-                  Icons.cloud_upload_outlined,
-                  color: colors.primary300,
-                  size: 20,
-                ),
-              ),
-            ),
-            const SizedBox(width: Space.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+              child: Row(
+                spacing: Space.md,
                 children: [
-                  Text('Keep your favorites safe', style: textTheme.titleSmall),
-                  const SizedBox(height: Space.xsm),
-                  Text(
-                    'Sign in to sync across devices',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colors.textContrast,
+                  FavoritePosterFan(posterPaths: posterPaths),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: Space.lg),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: Space.xsm,
+                        children: [
+                          Text(
+                            title,
+                            style: text.titleSmall?.copyWith(
+                              color: colors.textPrimary,
+                            ),
+                          ),
+                          Text(
+                            'Sign in to back them up',
+                            style: text.bodySmall?.copyWith(
+                              color: colors.primary300,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(width: Space.sm),
-            FilledButton(
-              onPressed: () => context.pushNamed(RouteName.login),
-              style: FilledButton.styleFrom(
-                backgroundColor: colors.buttonPrimary,
-                foregroundColor: colors.textOnImage,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Space.md,
-                  vertical: Space.sm,
-                ),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Radii.full),
-                ),
-              ),
-              child: Text(
-                'Sign in',
-                style: textTheme.labelMedium?.copyWith(
-                  color: colors.textOnImage,
-                ),
-              ),
-            ),
-            const SizedBox(width: Space.xsm),
-            GestureDetector(
-              onTap: onDismiss,
-              behavior: HitTestBehavior.opaque,
-              child: Padding(
-                padding: const EdgeInsets.all(Space.xsm),
-                child: Icon(
-                  Icons.close_rounded,
-                  color: colors.iconSecondary,
-                  size: 18,
+            Positioned(
+              top: 0,
+              right: 0,
+              child: Semantics(
+                button: true,
+                label: 'Dismiss',
+                child: GestureDetector(
+                  onTap: onDismiss,
+                  behavior: HitTestBehavior.opaque,
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.md),
+                    child: Icon(
+                      Icons.close_rounded,
+                      size: 18,
+                      color: colors.iconSecondary,
+                    ),
+                  ),
                 ),
               ),
             ),

@@ -63,7 +63,11 @@ class FavoritesLoadedBody extends StatelessWidget {
                       Space.lg,
                       0,
                     ),
-                    child: FavoriteSignInCard(onDismiss: cubit.dismiss),
+                    child: FavoriteSignInCard(
+                      count: state.items.length,
+                      posterPaths: state.newestPosters(),
+                      onDismiss: cubit.dismiss,
+                    ),
                   );
                 },
               ),

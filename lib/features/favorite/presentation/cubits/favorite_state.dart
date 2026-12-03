@@ -37,6 +37,17 @@ final class FavoriteLoaded extends FavoriteState {
   bool contains(int specificId, ContentType type) =>
       _keys.contains(_key(specificId, type));
 
+  /// Poster paths of the newest favorites with a poster, up to [limit].
+  List<String> newestPosters({int limit = 3}) {
+    final withPoster = items.where((f) => f.posterImage.isNotEmpty).toList()
+      ..sort(
+        (a, b) => (b.addedAt ?? DateTime.fromMillisecondsSinceEpoch(0))
+            .compareTo(a.addedAt ?? DateTime.fromMillisecondsSinceEpoch(0)),
+      );
+
+    return withPoster.take(limit).map((f) => f.posterImage).toList();
+  }
+
   List<FavoriteEntity> ofType(ContentType type) =>
       items.where((f) => f.contentType == type).toList();
 
