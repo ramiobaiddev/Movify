@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
+import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/core/utils/extensions/nullable_string_extension.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_actions.dart';

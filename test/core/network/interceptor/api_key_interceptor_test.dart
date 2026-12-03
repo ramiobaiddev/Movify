@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:movify/core/network/interceptors/api_key_interceptor.dart';
+import 'package:movify/core/network/dio/api_key_interceptor.dart';
 
 // Import your actual interceptor file here
 

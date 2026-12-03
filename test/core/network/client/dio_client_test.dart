@@ -2,8 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:movify/core/network/client/dio_client.dart';
-import 'package:movify/core/network/client/network_info.dart';
+import 'package:movify/core/network/dio/dio_client.dart';
+import 'package:movify/core/network/connectivity/network_info.dart';
 
 class MockNetworkInfo extends Mock implements NetworkInfo {}
 

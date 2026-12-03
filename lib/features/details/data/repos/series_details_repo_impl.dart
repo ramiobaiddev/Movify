@@ -1,8 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/errors/failure.dart';
-import 'package:movify/core/network/api/services/api_service.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/network/api_service.dart';
+import 'package:movify/core/network/safe_api_calls.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/core/types/domain_types.dart';
 import 'package:movify/features/details/data/data_sources/remote/series/remote_series_details_data_source.dart';
 import 'package:movify/features/details/domain/entites/series_details_entity.dart';
@@ -41,16 +42,15 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteSeriesDetailsDataSource.fetchSeriesDetails(
         seriesId,
       );
       final entity = data.toEntity();
       _seriesCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 
   @override
@@ -63,15 +63,14 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteSeriesDetailsDataSource
           .fetchSeriesRecommendations(id, page);
       final entity = data.map((e) => e.toEntity());
       _seriesRecommendationCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 
   @override
@@ -84,17 +83,16 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteSeriesDetailsDataSource.fetchSeriesSeasonDetails(
         seriesId,
         seasonNumber,
       );
       final entity = data.toEntity();
       _seasonCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 
   @override
@@ -107,16 +105,15 @@ class SeriesDetailsRepoImpl implements SeriesDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteSeriesDetailsDataSource.fetchSeriesSimilar(
         id,
         page,
       );
       final entity = data.map((e) => e.toEntity());
       _seriesSimilarCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 }

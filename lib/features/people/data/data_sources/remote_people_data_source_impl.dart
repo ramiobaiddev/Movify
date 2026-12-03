@@ -1,5 +1,5 @@
-import 'package:movify/core/network/api/services/api_service.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/network/api_service.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/features/people/data/data_sources/remote_people_data_source.dart';
 import 'package:movify/features/people/data/models/person_details_model.dart';
 import 'package:movify/shared/data/mappers/map_paged_response.dart';

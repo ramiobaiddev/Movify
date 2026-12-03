@@ -1,4 +1,4 @@
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/core/types/repository_types.dart';
 import 'package:movify/features/auth/domain/entities/user_entity.dart';
 import 'package:movify/features/details/domain/entites/collection_entity.dart';

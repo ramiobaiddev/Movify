@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:in_app_review/in_app_review.dart';
-import 'package:movify/constant.dart';
+import 'package:movify/constants/constant.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';

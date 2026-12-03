@@ -1,5 +1,5 @@
-import 'package:movify/core/network/api/services/api_service.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/network/api_service.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/features/details/data/data_sources/remote/series/remote_series_details_data_source.dart';
 import 'package:movify/features/details/data/models/series_details_model.dart';
 import 'package:movify/features/details/data/models/series_season_details_model.dart';

@@ -1,4 +1,4 @@
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 
 PageResult<T> mapPagedResponse<T>({
   required Map<String, dynamic> data,

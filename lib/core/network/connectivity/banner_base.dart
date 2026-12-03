@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:movify/core/network/connectivity/pulsing_status_dot.dart';
-import 'package:movify/core/utils/app_styles.dart';
+import 'package:movify/core/design_system/design_system.dart';
 
+/// Compact floating status pill shown at the top when connectivity changes.
 class BannerBase extends StatelessWidget {
-  final Color color;
-  final IconData icon;
-  final String text;
-
   const BannerBase({
     super.key,
     required this.color,
@@ -14,59 +10,70 @@ class BannerBase extends StatelessWidget {
     required this.text,
   });
 
+  final Color color;
+  final IconData icon;
+  final String text;
+
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final colors = context.colors;
+    final textTheme = Theme.of(context).textTheme;
 
     return SafeArea(
+      bottom: false,
       child: Padding(
-        padding: const EdgeInsets.only(top: 12, left: 24, right: 24),
+        padding: const EdgeInsets.only(
+          top: Space.sm,
+          left: Space.lg,
+          right: Space.lg,
+        ),
         child: Align(
-          alignment: Alignment
-              .topCenter, // Constrains it from taking full screen height
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+          alignment: Alignment.topCenter,
+          child: DecoratedBox(
             decoration: BoxDecoration(
-              color: isDark
-                  ? Colors.black.withValues(alpha: 0.7)
-                  : Colors.white.withValues(alpha: 0.85),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(
-                color: color.withValues(alpha: 0.35),
-                width: 1.2,
-              ),
+              color: colors.surfaceBottomSheet,
+              borderRadius: BorderRadius.circular(Radii.full),
+              border: Border.all(color: color.withValues(alpha: 0.45)),
               boxShadow: [
                 BoxShadow(
-                  color: color.withValues(alpha: 0.12),
+                  color: colors.surfaceBottomSheet.withValues(alpha: 0.25),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
               ],
             ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                PulsingStatusDot(color: color),
-                const SizedBox(width: 8),
-                Icon(
-                  icon,
-                  color: isDark ? Colors.white : Colors.black87,
-                  size: 16,
-                ),
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    text,
-                    style: AppStyles.textStyle12(context).copyWith(
-                      color: isDark ? Colors.white : Colors.black87,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.5,
-                      decoration: TextDecoration.none,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: Space.sm,
+                horizontal: Space.md,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: color.withValues(alpha: 0.16),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.xsm),
+                      child: Icon(icon, color: color, size: 14),
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: Space.sm),
+                  Flexible(
+                    child: Text(
+                      text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.labelMedium?.copyWith(
+                        color: colors.textPrimary,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

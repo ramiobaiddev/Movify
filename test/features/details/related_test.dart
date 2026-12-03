@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/core/errors/failure.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/details/domain/use_cases/movies/fetch_movies_recommendations_use_case.dart';
 import 'package:movify/features/details/domain/use_cases/movies/fetch_similar_movies_use_case.dart';

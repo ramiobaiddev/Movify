@@ -1,4 +1,4 @@
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/features/details/data/models/series_details_model.dart';
 import 'package:movify/features/details/data/models/series_season_details_model.dart';
 import 'package:movify/features/home/data/models/series_model.dart';

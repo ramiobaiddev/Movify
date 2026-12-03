@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/utils/app_logger.dart';
@@ -19,7 +21,7 @@ class RemoteConfigService {
 
       await _remoteConfig.setConfigSettings(
         RemoteConfigSettings(
-          fetchTimeout: const Duration(minutes: 1),
+          fetchTimeout: const Duration(seconds: 15),
           minimumFetchInterval: const Duration(hours: 1),
         ),
       );
@@ -37,7 +39,15 @@ class RemoteConfigService {
         'announcement_text': '',
       });
 
-      // Fetch and activate values
+      // Fetch in the background so offline/slow launches never stall splash.
+      unawaited(_fetchInBackground());
+    } catch (e, st) {
+      AppLogger.error('❌ RemoteConfig init failed: $e', e, st);
+    }
+  }
+
+  Future<void> _fetchInBackground() async {
+    try {
       await _remoteConfig.fetchAndActivate();
       AppLogger.log('✅ RemoteConfig initialized successfully.');
     } catch (e, st) {

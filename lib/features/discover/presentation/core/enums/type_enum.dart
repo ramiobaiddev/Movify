@@ -1,1 +1,0 @@
-enum TypeEnum { movie, tv }

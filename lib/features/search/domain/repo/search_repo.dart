@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:movify/core/errors/failure.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/shared/domain/entites/keyword.dart';
 import 'package:movify/shared/domain/entites/media_item.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';

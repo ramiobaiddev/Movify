@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:movify/core/errors/failure.dart';
-import 'package:movify/core/network/api/services/safe_api_calls.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/network/safe_api_calls.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/features/search/data/data_sources/remote/remote_search_data_source.dart';
 import 'package:movify/features/search/domain/repo/search_repo.dart';
 import 'package:movify/shared/domain/entites/keyword.dart';

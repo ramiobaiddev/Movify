@@ -1,5 +1,6 @@
 // ignore_for_file: empty_catches
 
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -72,10 +73,8 @@ class NotificationService {
         },
       );
 
-      await _tokenManager.init();
-
-      // 4) get token and listen for refresh
-      await _initFCMToken();
+      // Sync FCM token in the background so offline launches don't block splash.
+      unawaited(_tokenManager.init());
     } catch (e) {}
   }
 

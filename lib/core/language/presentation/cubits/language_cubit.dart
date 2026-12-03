@@ -5,7 +5,7 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/language/presentation/cubits/language_state.dart';
-import 'package:movify/core/network/api/services/api_service.dart';
+import 'package:movify/core/network/api_service.dart';
 
 class LanguageCubit extends HydratedCubit<LanguageState>
     with WidgetsBindingObserver {

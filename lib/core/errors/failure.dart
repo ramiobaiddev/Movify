@@ -14,88 +14,98 @@ abstract class Failure extends Equatable {
 
 class ServerFailure extends Failure {
   const ServerFailure({required super.errorMessage});
+
   factory ServerFailure.fromDioError(DioException e) {
     switch (e.type) {
       case DioExceptionType.cancel:
         return const ServerFailure(
-          errorMessage: 'The connection has canceled Please Try again',
+          errorMessage: 'The request was cancelled. Please try again.',
         );
       case DioExceptionType.connectionTimeout:
         return const ServerFailure(
-          errorMessage: 'The connection has timed out Please Try again',
+          errorMessage: 'Connection timed out. Please try again.',
         );
       case DioExceptionType.sendTimeout:
         return const ServerFailure(
-          errorMessage: 'The sending has timed out Please Try again',
+          errorMessage: 'Request timed out while sending. Please try again.',
         );
       case DioExceptionType.receiveTimeout:
         return const ServerFailure(
-          errorMessage: 'The reciveing has timed out Please Try again',
+          errorMessage: 'Server took too long to respond. Please try again.',
         );
       case DioExceptionType.badCertificate:
         return const ServerFailure(
-          errorMessage: 'The connection has badCertificate Please Try again',
+          errorMessage: 'Could not verify secure connection. Please try again.',
         );
       case DioExceptionType.badResponse:
-        return ServerFailure.fromResponse(e.response!.statusCode!, e.response);
-
+        return ServerFailure.fromResponse(
+          e.response?.statusCode,
+          e.response?.data,
+        );
       case DioExceptionType.connectionError:
         return const ServerFailure(
-          errorMessage: 'There is a connection error please try again',
+          errorMessage: 'No internet connection. Please try again.',
         );
-
       case DioExceptionType.unknown:
-        return const ServerFailure(
-          errorMessage: 'Oops there is an error please try again',
-        );
       case DioExceptionType.transformTimeout:
         return const ServerFailure(
-          errorMessage: 'Oops something went wrong please try again',
+          errorMessage: 'Something went wrong. Please try again.',
         );
     }
   }
 
-  factory ServerFailure.fromResponse(int statuesCode, dynamic response) {
-    if (statuesCode == 500) {
+  factory ServerFailure.fromResponse(int? statusCode, dynamic response) {
+    if (statusCode != null && statusCode >= 500) {
       return const ServerFailure(
-        errorMessage: 'There is error with Servers Please Try later',
+        errorMessage: 'Server error. Please try again later.',
       );
     }
-    if (statuesCode == 404) {
+    if (statusCode == 404) {
       return const ServerFailure(
-        errorMessage: 'The request is not found please try again',
+        errorMessage: 'Content not found. Please try again.',
       );
     }
-    if (statuesCode == 400 || statuesCode == 401 || statuesCode == 403) {
-      return ServerFailure(errorMessage: response["status_message"] as String);
+    if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
+      final message = response is Map ? response['status_message'] : null;
+      if (message is String && message.isNotEmpty) {
+        return ServerFailure(errorMessage: message);
+      }
     }
-    return const ServerFailure(errorMessage: 'Threr was an error');
+
+    return const ServerFailure(
+      errorMessage: 'Something went wrong. Please try again.',
+    );
   }
 }
 
 class FireBaseFailure extends Failure {
   const FireBaseFailure({required super.errorMessage});
+
   factory FireBaseFailure.fromAuthException(FirebaseAuthException e) {
-    if (e.code == '') {
-      return const FireBaseFailure(
-        errorMessage: 'Please Use a Method to Sign Up',
-      );
+    switch (e.code) {
+      case '':
+        return const FireBaseFailure(
+          errorMessage: 'Please use a sign-in method to continue.',
+        );
+      case 'weak-password':
+        return const FireBaseFailure(errorMessage: 'Password is too weak.');
+      case 'email-already-in-use':
+        return const FireBaseFailure(
+          errorMessage: 'An account already exists for that email.',
+        );
+      case 'user-not-found':
+        return const FireBaseFailure(
+          errorMessage: 'No user found for that email.',
+        );
+      case 'wrong-password':
+        return const FireBaseFailure(
+          errorMessage: 'Wrong password provided for that user.',
+        );
+      default:
+        return FireBaseFailure(
+          errorMessage: e.message ?? 'Authentication failed. Please try again.',
+        );
     }
-    if (e.code == 'weak-password') {
-      return const FireBaseFailure(errorMessage: 'Too weak Passowrd');
-    } else if (e.code == 'email-already-in-use') {
-      return const FireBaseFailure(
-        errorMessage: 'The account already exists for that email.  ',
-      );
-    }
-    if (e.code == 'user-not-found') {
-      const FireBaseFailure(errorMessage: 'No user found for that email.');
-    } else if (e.code == 'wrong-password') {
-      const FireBaseFailure(
-        errorMessage: 'Wrong password provided for that user.',
-      );
-    }
-    return FireBaseFailure(errorMessage: e.toString());
   }
 }
 

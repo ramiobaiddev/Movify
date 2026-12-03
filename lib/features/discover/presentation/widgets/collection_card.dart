@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
-import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
+import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 
 class CollectionCard extends StatelessWidget {
   const CollectionCard({

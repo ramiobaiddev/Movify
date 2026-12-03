@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movify/constant.dart';
+import 'package:movify/constants/constant.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/app_logger.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';

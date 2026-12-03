@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:movify/core/errors/failure.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
 import 'package:movify/core/paging/paged_state.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 
 PageResult<int> _page(int page, {int totalPages = 3}) => PageResult<int>(
   page: page,
@@ -68,9 +68,7 @@ void main() {
 
     test('refresh after a failure recovers', () async {
       var fail = true;
-      final cubit = PagedCubit<int>(
-        (page) async => fail ? _fail() : _ok(page),
-      );
+      final cubit = PagedCubit<int>((page) async => fail ? _fail() : _ok(page));
 
       await cubit.load();
       expect(cubit.state.isFirstError, isTrue);
@@ -132,23 +130,26 @@ void main() {
       await cubit.close();
     });
 
-    test('loadMore failure keeps items and is not retried by scrolling', () async {
-      var calls = 0;
-      final cubit = PagedCubit<int>((page) async {
-        calls++;
-        return page == 2 ? _fail('page 2 failed') : _ok(page);
-      });
-      await cubit.load();
+    test(
+      'loadMore failure keeps items and is not retried by scrolling',
+      () async {
+        var calls = 0;
+        final cubit = PagedCubit<int>((page) async {
+          calls++;
+          return page == 2 ? _fail('page 2 failed') : _ok(page);
+        });
+        await cubit.load();
 
-      await cubit.loadMore();
-      await cubit.loadMore(); // scroll fires again: must be ignored
+        await cubit.loadMore();
+        await cubit.loadMore(); // scroll fires again: must be ignored
 
-      expect(calls, 2);
-      expect(cubit.state.items, [10, 11]);
-      expect(cubit.state.hasLoadMoreError, isTrue);
-      expect(cubit.state.error, 'page 2 failed');
-      await cubit.close();
-    });
+        expect(calls, 2);
+        expect(cubit.state.items, [10, 11]);
+        expect(cubit.state.hasLoadMoreError, isTrue);
+        expect(cubit.state.error, 'page 2 failed');
+        await cubit.close();
+      },
+    );
 
     test('retryLoadMore fetches the failed page again', () async {
       var failPage2 = true;
@@ -212,25 +213,28 @@ void main() {
       await cubit.close();
     });
 
-    test('loadMore: drops items that an earlier page already returned', () async {
-      final cubit = PagedCubit<int>(
-        (page) async => Right(
-          PageResult<int>(
-            page: page,
-            totalPages: 3,
-            totalResults: 6,
-            results: page == 1 ? [1, 2] : [2, 3],
+    test(
+      'loadMore: drops items that an earlier page already returned',
+      () async {
+        final cubit = PagedCubit<int>(
+          (page) async => Right(
+            PageResult<int>(
+              page: page,
+              totalPages: 3,
+              totalResults: 6,
+              results: page == 1 ? [1, 2] : [2, 3],
+            ),
           ),
-        ),
-        keyOf: (item) => item,
-      );
+          keyOf: (item) => item,
+        );
 
-      await cubit.load();
-      await cubit.loadMore();
+        await cubit.load();
+        await cubit.loadMore();
 
-      expect(cubit.state.items, [1, 2, 3]);
-      await cubit.close();
-    });
+        expect(cubit.state.items, [1, 2, 3]);
+        await cubit.close();
+      },
+    );
 
     test('loadMore: keeps every item when no keyOf is given', () async {
       final cubit = PagedCubit<int>(

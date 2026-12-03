@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
+import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/favorite/presentation/models/favorite_card_mapper.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_button.dart';
 import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';

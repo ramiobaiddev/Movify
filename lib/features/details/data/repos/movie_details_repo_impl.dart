@@ -2,8 +2,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/errors/failure.dart';
-import 'package:movify/core/network/api/services/api_service.dart';
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/network/api_service.dart';
+import 'package:movify/core/network/safe_api_calls.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/core/types/domain_types.dart';
 import 'package:movify/features/details/data/data_sources/remote/movies/remote_movie_details_data_source.dart';
 import 'package:movify/features/details/domain/entites/collection_entity.dart';
@@ -40,19 +41,17 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
   @override
   MovieDetailsResult fetchMovieDetails(int movieId) async {
     final key = '$_lang-movie-$movieId';
-    final cached = _detailsCache.get(key); // ← one line, no boilerplate
+    final cached = _detailsCache.get(key);
     if (cached != null) {
       return Right(cached);
     }
 
-    try {
+    return safeApiCall(() async {
       final data = await remoteDataSource.fetchMovieDetails(movieId);
       final entity = data.toEntity();
-      _detailsCache.set(key, entity); // ← one line
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      _detailsCache.set(key, entity);
+      return entity;
+    });
   }
 
   @override
@@ -62,14 +61,13 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteDataSource.fetchMovieCollections(collectionId);
       final entity = data.toEntity();
       _collectionCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 
   @override
@@ -82,14 +80,13 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteDataSource.fetchMoviesRecommendations(id, page);
       final entity = data.map((e) => e.toEntity());
       _recommendationsCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 
   @override
@@ -102,13 +99,12 @@ class MovieDetailsRepoImpl implements MovieDetailsRepo {
     if (cached != null) {
       return Right(cached);
     }
-    try {
+
+    return safeApiCall(() async {
       final data = await remoteDataSource.fetchMoviesSimilar(id, page);
       final entity = data.map((e) => e.toEntity());
       _similarCache.set(key, entity);
-      return Right(entity);
-    } catch (e) {
-      return Left(ServerFailure(errorMessage: e.toString()));
-    }
+      return entity;
+    });
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
 import 'package:movify/core/network/connectivity/offline_banner.dart';
 import 'package:movify/core/network/connectivity/online_banner.dart';
@@ -44,21 +45,15 @@ class _NetworkStatusBannerState extends State<NetworkStatusBanner> {
         final isOffline = connectivityState == NetworkStatus.disconnected;
 
         return AnimatedSwitcher(
-          duration: const Duration(milliseconds: 400),
-          reverseDuration: const Duration(milliseconds: 300),
-          switchInCurve: Curves.easeOutCubic,
-          switchOutCurve: Curves.easeInCubic,
+          duration: Motion.resolve(context, Motion.medium),
+          reverseDuration: Motion.resolve(context, Motion.short),
+          switchInCurve: Motion.enter,
+          switchOutCurve: Motion.exit,
           transitionBuilder: (child, animation) {
-            final slide =
-                Tween<Offset>(
-                  begin: const Offset(0, -1), // from top
-                  end: Offset.zero,
-                ).animate(
-                  CurvedAnimation(
-                    parent: animation,
-                    curve: Curves.easeOutCubic,
-                  ),
-                );
+            final slide = Tween<Offset>(
+              begin: const Offset(0, -1),
+              end: Offset.zero,
+            ).animate(animation);
 
             return SlideTransition(
               position: slide,
@@ -66,10 +61,10 @@ class _NetworkStatusBannerState extends State<NetworkStatusBanner> {
             );
           },
           child: isOffline
-              ? const OfflineBanner()
+              ? const OfflineBanner(key: ValueKey('offline'))
               : _showOnlineBanner
-              ? const OnlineBanner()
-              : const SizedBox.shrink(),
+              ? const OnlineBanner(key: ValueKey('online'))
+              : const SizedBox.shrink(key: ValueKey('none')),
         );
       },
     ),

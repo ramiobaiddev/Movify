@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
-/// Default first-page error: message and a retry button.
+/// Default first-page error: subtle icon, message and a retry pill.
 class PagedErrorView extends StatelessWidget {
   const PagedErrorView({
     super.key,
@@ -14,21 +14,51 @@ class PagedErrorView extends StatelessWidget {
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          message,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final text = Theme.of(context).textTheme;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.cloud_off_rounded,
+              size: 28,
+              color: colors.iconSecondary,
+            ),
+            const SizedBox(height: Space.sm),
+            Text(
+              message,
+              textAlign: TextAlign.center,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              style: text.bodyMedium?.copyWith(color: colors.textContrast),
+            ),
+            const SizedBox(height: Space.md),
+            FilledButton.tonalIcon(
+              onPressed: onRetry,
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: Text(AppLocalizations.of(context)!.retry),
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.surfaceContainerTonal,
+                foregroundColor: colors.primary300,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.lg,
+                  vertical: Space.sm,
+                ),
+                minimumSize: Size.zero,
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Radii.full),
+                ),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(height: Space.sm),
-        TextButton(
-          onPressed: onRetry,
-          child: Text(AppLocalizations.of(context)!.retry),
-        ),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 }

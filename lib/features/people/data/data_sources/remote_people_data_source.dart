@@ -1,4 +1,4 @@
-import 'package:movify/core/pagination/domain/entites/page_result.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/features/people/data/models/person_details_model.dart';
 import 'package:movify/shared/data/models/person_item_model.dart';
 

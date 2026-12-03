@@ -8,12 +8,11 @@ import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:movify/config/env/app_config.dart';
 import 'package:movify/core/ads/cubits/interstitial_ad_cubit.dart';
-import 'package:movify/core/ads/cubits/privacy_options_cubit.dart';
 import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
-import 'package:movify/core/network/api/services/api_service.dart';
-import 'package:movify/core/network/client/dio_client.dart';
-import 'package:movify/core/network/client/dio_factory.dart';
+import 'package:movify/core/network/api_service.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
+import 'package:movify/core/network/dio/dio_client.dart';
+import 'package:movify/core/network/dio/dio_factory.dart';
 import 'package:movify/core/notification/notification_service.dart';
 import 'package:movify/core/notification/settings/data/repos/notification_settings_repo_impl.dart';
 import 'package:movify/core/notification/settings/domain/repos/notification_settings_repo.dart';
@@ -57,20 +56,8 @@ import 'package:movify/features/details/domain/use_cases/tv/fetch_series_season_
 import 'package:movify/features/details/domain/use_cases/tv/fetch_similar_series_use_case.dart';
 import 'package:movify/features/details/domain/use_cases/tv/fetch_tv_show_details_use_case.dart';
 import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
-import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_cubit.dart';
-import 'package:movify/features/details/presentation/cubits/fetch_details_cubit/fetch_details_cubit.dart';
-import 'package:movify/features/details/presentation/cubits/fetch_series_season_details_cubit/fetch_series_season_details_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
 import 'package:movify/features/details/presentation/feeds/related_fetchers.dart';
-import 'package:movify/features/discover/data/data_sources/remote_discover_data_source.dart';
-import 'package:movify/features/discover/data/data_sources/remote_discover_data_source_impl.dart';
-import 'package:movify/features/discover/data/repos/discover_repo_impl.dart';
-import 'package:movify/features/discover/domain/repos/discover_repo.dart';
-import 'package:movify/features/discover/domain/use_cases/fetch_movie_by_genre_use_case.dart';
-import 'package:movify/features/discover/domain/use_cases/fetch_movie_by_keywords_use_case.dart';
-import 'package:movify/features/discover/domain/use_cases/fetch_series_by_genre_use_case.dart';
-import 'package:movify/features/discover/domain/use_cases/fetch_series_by_keywords_use_case.dart';
-import 'package:movify/features/discover/presentation/cubits/fetch_items_by_keywords_cubit.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source_impl.dart';
 import 'package:movify/features/favorite/data/data_sources/remote/remote_favorite_data_source.dart';
@@ -83,14 +70,6 @@ import 'package:movify/features/favorite/domain/use_cases/merge_guest_favorites_
 import 'package:movify/features/favorite/domain/use_cases/pull_cloud_favorites_use_case.dart';
 import 'package:movify/features/favorite/domain/use_cases/remove_favorite_use_case.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
-import 'package:movify/features/home/data/data_sources/remote/remote_home_data_source.dart';
-import 'package:movify/features/home/data/data_sources/remote/remote_home_data_source_impl.dart';
-import 'package:movify/features/home/data/repos/home_repo_impl.dart';
-import 'package:movify/features/home/domian/repos/home_repo.dart';
-import 'package:movify/features/home/domian/use_cases/get_movies_use_case.dart';
-import 'package:movify/features/home/domian/use_cases/get_series_use_case.dart';
-import 'package:movify/features/home/presentation/blocs/movie_bloc.dart';
-import 'package:movify/features/home/presentation/blocs/series_bloc.dart';
 import 'package:movify/features/home/presentation/feeds/feed_fetchers.dart';
 import 'package:movify/features/people/data/data_sources/remote_people_data_source.dart';
 import 'package:movify/features/people/data/data_sources/remote_people_data_source_impl.dart';
@@ -130,7 +109,6 @@ import 'package:movify/features/search/domain/use_cases/clear_search_history_use
 import 'package:movify/features/search/domain/use_cases/delete_from_search_history_use_case.dart';
 import 'package:movify/features/search/domain/use_cases/get_search_history_use_case.dart';
 import 'package:movify/features/search/presentation/cubits/search_cubit/search_cubit.dart';
-import 'package:movify/features/search/presentation/cubits/search_history_cubit.dart';
 import 'package:movify/features/settings/data/data_sources/local/settings_local_data_source.dart';
 import 'package:movify/features/settings/data/data_sources/local/settings_local_data_source_impl.dart';
 import 'package:movify/features/settings/data/repos/settings_repo_impl.dart';
@@ -189,7 +167,6 @@ Future<void> _registerCoreSync() async {
     final dioClient = await DioFactory.create(
       tmdbApiKey: getIt<AppConfig>().tmdbApiKey,
       networkInfo: getIt<ConnectivityCubit>(),
-      firebaseAuth: FirebaseAuth.instance,
     );
     getIt.registerSingleton<DioClient>(dioClient);
   }
@@ -236,9 +213,6 @@ void _registerDataSources() {
   getIt.registerLazySingleton<RemoteMediaDataSource>(
     () => RemoteMediaDataSourceImpl(apiService: getIt<ApiService>()),
   );
-  getIt.registerLazySingleton<RemoteHomeDataSource>(
-    () => RemoteHomeDataSourceImpl(apiService: getIt<ApiService>()),
-  );
   getIt.registerLazySingleton<RemoteSearchDataSource>(
     () => RemoteSearchDataSourceImpl(apiService: getIt<ApiService>()),
   );
@@ -251,9 +225,7 @@ void _registerDataSources() {
   getIt.registerLazySingleton<RemoteSeriesDetailsDataSource>(
     () => RemoteSeriesDetailsDataSourceImpl(apiService: getIt<ApiService>()),
   );
-  getIt.registerLazySingleton<DiscoverRemoteDataSource>(
-    () => DiscoverRemoteDataSourceImpl(apiService: getIt<ApiService>()),
-  );
+
   getIt.registerLazySingleton<LocalSearchHistoryDataSource>(
     () => LocalSearchDataSourceImpl(),
   );
@@ -287,9 +259,6 @@ void _registerRepositories() {
   getIt.registerLazySingleton<MediaRepo>(
     () => MediaRepoImpl(remote: getIt<RemoteMediaDataSource>()),
   );
-  getIt.registerLazySingleton<HomeRepo>(
-    () => HomeRepoImpl(remoteHomeDataSource: getIt<RemoteHomeDataSource>()),
-  );
   getIt.registerLazySingleton<SearchRepo>(
     () => SearchRepoImpl(remoteDataSource: getIt<RemoteSearchDataSource>()),
   );
@@ -307,9 +276,7 @@ void _registerRepositories() {
       localSearchDataSource: getIt<LocalSearchHistoryDataSource>(),
     ),
   );
-  getIt.registerLazySingleton<DiscoverRepo>(
-    () => DiscoverRepoImpl(remoteDataSource: getIt<DiscoverRemoteDataSource>()),
-  );
+
   final authRepoImpl = AuthRepoImpl(
     localDataSource: getIt<AuthLocalDataSource>(),
     remoteDataSource: getIt<AuthRemoteDataSource>(),
@@ -353,7 +320,6 @@ void _registerUseCases() {
   _registerHomeUseCases();
   _registerDetailsUseCases();
   _registerSearchHistoryUseCases();
-  _registerDiscoverUseCases();
   _registerFavoriteUseCases();
 }
 
@@ -400,12 +366,6 @@ void _registerHomeUseCases() {
       getTrending: getIt<GetTrendingUseCase>(),
       discoverMedia: getIt<DiscoverMediaUseCase>(),
     ),
-  );
-  getIt.registerLazySingleton<GetMoviesUseCase>(
-    () => GetMoviesUseCase(homeRepo: getIt<HomeRepo>()),
-  );
-  getIt.registerLazySingleton<GetSeriesUseCase>(
-    () => GetSeriesUseCase(homeRepo: getIt<HomeRepo>()),
   );
 }
 
@@ -476,21 +436,6 @@ void _registerSearchHistoryUseCases() {
   );
 }
 
-void _registerDiscoverUseCases() {
-  getIt.registerLazySingleton<FetchMoviesByGenreUseCase>(
-    () => FetchMoviesByGenreUseCase(getIt<DiscoverRepo>()),
-  );
-  getIt.registerLazySingleton<FetchSeriesByGenreUseCase>(
-    () => FetchSeriesByGenreUseCase(getIt<DiscoverRepo>()),
-  );
-  getIt.registerLazySingleton<FetchMoviesByKeywordsUseCase>(
-    () => FetchMoviesByKeywordsUseCase(repo: getIt<DiscoverRepo>()),
-  );
-  getIt.registerLazySingleton<FetchSeriesByKeywordsUseCase>(
-    () => FetchSeriesByKeywordsUseCase(repo: getIt<DiscoverRepo>()),
-  );
-}
-
 void _registerFavoriteUseCases() {
   getIt.registerLazySingleton(() => GetFavoritesUseCase(getIt<FavoriteRepo>()));
   getIt.registerLazySingleton(() => AddFavoriteUseCase(getIt<FavoriteRepo>()));
@@ -508,15 +453,7 @@ void _registerFavoriteUseCases() {
 // ── 7. Feature cubits ─────────────────────────────────────────────────────
 
 void _registerCubits() {
-  getIt.registerFactory<PrivacyOptionsCubit>(() => PrivacyOptionsCubit());
   getIt.registerLazySingleton<ThemeCubit>(() => ThemeCubit());
-
-  getIt.registerLazySingleton<MovieBloc>(
-    () => MovieBloc(getMoviesUseCase: getIt<GetMoviesUseCase>()),
-  );
-  getIt.registerLazySingleton<SeriesBloc>(
-    () => SeriesBloc(getSeriesUseCase: getIt<GetSeriesUseCase>()),
-  );
 
   // FavoriteCubit now subscribes to auth stream autonomously.
   // No more UI coordination needed.
@@ -533,12 +470,6 @@ void _registerCubits() {
     ),
   );
 
-  getIt.registerFactory<FetchDetailsCubit>(
-    () => FetchDetailsCubit(
-      fetchMovieDetailsUseCase: getIt<FetchMovieDetailsUseCase>(),
-      fetchTvShowDetailsUseCase: getIt<FetchTvShowDetailsUseCase>(),
-    ),
-  );
   getIt.registerFactory<DetailsCubit>(
     () => DetailsCubit(
       fetchMovie: getIt<FetchMovieDetailsUseCase>(),
@@ -557,29 +488,7 @@ void _registerCubits() {
       historyRepo: getIt<SearchHistoryRepo>(),
     ),
   );
-  getIt.registerFactory<FetchSeriesSeasonDetailsCubit>(
-    () =>
-        FetchSeriesSeasonDetailsCubit(getIt<FetchSeriesSeasonDetailsUseCase>()),
-  );
-  getIt.registerFactory<FetchCollectionCubit>(
-    () => FetchCollectionCubit(
-      fetchCollectionsUseCase: getIt<FetchCollectionsUseCase>(),
-    ),
-  );
-  getIt.registerFactory<FetchItemsByKeywordsCubit>(
-    () => FetchItemsByKeywordsCubit(
-      fetchMoviesByKeywordsUseCase: getIt<FetchMoviesByKeywordsUseCase>(),
-      fetchSeriesByKeywordsUseCase: getIt<FetchSeriesByKeywordsUseCase>(),
-    ),
-  );
-  getIt.registerFactory<SearchHistoryCubit>(
-    () => SearchHistoryCubit(
-      getIt<GetSearchHistoryUseCase>(),
-      getIt<AddSearchHistoryUseCase>(),
-      getIt<DeleteSearchHistoryUseCase>(),
-      getIt<ClearSearchHistoryUseCase>(),
-    ),
-  );
+
   getIt.registerLazySingleton<UpcomingEpisodeSource>(
     () => TmdbUpcomingEpisodeSource(
       getIt<FetchTvShowDetailsUseCase>(),
@@ -614,7 +523,8 @@ void _registerCubits() {
       getStatus: getIt<GetNotificationStatusUseCase>(),
       requestPermission: getIt<RequestNotificationPermissionUseCase>(),
       openSettings: getIt<OpenNotificationSettingsUseCase>(),
-      checkPermanentlyDenied: getIt<CheckNotificationPermanentlyDeniedUseCase>(),
+      checkPermanentlyDenied:
+          getIt<CheckNotificationPermanentlyDeniedUseCase>(),
       promptStore: getIt<NotificationPromptStore>(),
     ),
   );

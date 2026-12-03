@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/core/paging/widgets/paged_error_view.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/announcement_tile.dart';
@@ -34,26 +35,14 @@ class _AnnouncementsTabState extends State<AnnouncementsTab> {
           return const Center(child: CircularProgressIndicator.adaptive());
         }
         if (state.items.isEmpty) {
-          final failed = state.status == AnnouncementsStatus.error;
+          if (state.status == AnnouncementsStatus.error) {
+            return PagedErrorView(
+              message: 'Could not load announcements',
+              onRetry: context.read<AnnouncementsCubit>().load,
+            );
+          }
 
-          return Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  failed
-                      ? 'Could not load announcements'
-                      : 'No announcements yet',
-                  style: muted,
-                ),
-                if (failed)
-                  TextButton(
-                    onPressed: context.read<AnnouncementsCubit>().load,
-                    child: const Text('Try again'),
-                  ),
-              ],
-            ),
-          );
+          return Center(child: Text('No announcements yet', style: muted));
         }
 
         return ListView.builder(

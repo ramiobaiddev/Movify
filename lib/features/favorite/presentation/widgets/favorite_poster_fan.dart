@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:movify/core/network/api/services/tmdb/tmdb_image_size.dart';
+import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 
 /// Up to three small posters fanned out, newest in front. A cut-out edge in
 /// the card colour keeps them apart.
@@ -42,11 +42,11 @@ class FavoritePosterFan extends StatelessWidget {
                   child: DecoratedBox(
                     position: DecorationPosition.foreground,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Radii.xsm),
+                      borderRadius: BorderRadius.circular(Radii.sm),
                       border: Border.all(color: cutOut, width: 1.5),
                     ),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(Radii.xsm),
+                      borderRadius: BorderRadius.circular(Radii.sm),
                       child: PosterImage(
                         imageUrl: tmdbImageSize(
                           TmdbImageSize.w185,

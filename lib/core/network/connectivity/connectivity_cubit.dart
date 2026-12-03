@@ -3,9 +3,10 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
-import 'package:movify/core/network/client/network_info.dart';
+import 'package:movify/core/network/connectivity/network_info.dart';
 
 /// Connectivity status exposed to the rest of the app.
 enum NetworkStatus { connected, disconnected, checking }
@@ -15,7 +16,9 @@ enum NetworkStatus { connected, disconnected, checking }
 ///
 /// Also implements [NetworkInfo] so the data layer can depend on a
 /// simple `bool get isConnected` without knowing about Cubit/Bloc.
-class ConnectivityCubit extends Cubit<NetworkStatus> implements NetworkInfo {
+class ConnectivityCubit extends Cubit<NetworkStatus>
+    with WidgetsBindingObserver
+    implements NetworkInfo {
   final Connectivity _connectivity;
   final InternetConnection _internetChecker;
 
@@ -24,6 +27,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus> implements NetworkInfo {
   Timer? _offlineDebounceTimer;
 
   bool _hasConnection = true;
+  bool _isForeground = true;
   DateTime _lastStatusChange = DateTime.now();
 
   ConnectivityCubit({
@@ -39,7 +43,20 @@ class ConnectivityCubit extends Cubit<NetworkStatus> implements NetworkInfo {
              ],
            ),
        super(NetworkStatus.checking) {
+    WidgetsBinding.instance.addObserver(this);
     _initialize();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    _isForeground = state == AppLifecycleState.resumed;
+    if (_isForeground) {
+      _offlineDebounceTimer?.cancel();
+      // Re-verify silently without flashing offline on resume.
+      _checkInitialStatus();
+    } else {
+      _offlineDebounceTimer?.cancel();
+    }
   }
 
   // ── Initialization ──────────────────────────────────────────────────
@@ -94,20 +111,26 @@ class ConnectivityCubit extends Cubit<NetworkStatus> implements NetworkInfo {
 
   // ── Status management ───────────────────────────────────────────────
 
-  void _updateStatus(bool hasConnection, String reason) {
+  void _updateStatus(bool hasConnection, String _) {
+    // Ignore background probe failures caused by OS background restrictions.
+    if (!hasConnection && !_isForeground) {
+      return;
+    }
+
     if (_hasConnection != hasConnection || state == NetworkStatus.checking) {
       _hasConnection = hasConnection;
-      _lastStatusChange = DateTime.now();
 
       if (hasConnection) {
         _offlineDebounceTimer?.cancel();
+        _lastStatusChange = DateTime.now();
         emit(NetworkStatus.connected);
       } else {
         // Debounce disconnection to prevent false offline flashes
-        // during app startup.
+        // during app startup or brief network handoffs.
         _offlineDebounceTimer?.cancel();
         _offlineDebounceTimer = Timer(const Duration(seconds: 2), () {
-          if (!isClosed && !_hasConnection) {
+          if (!isClosed && !_hasConnection && _isForeground) {
+            _lastStatusChange = DateTime.now();
             emit(NetworkStatus.disconnected);
           }
         });
@@ -119,7 +142,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus> implements NetworkInfo {
 
   /// [NetworkInfo] implementation — used by the data layer.
   @override
-  bool get isConnected => state == NetworkStatus.connected;
+  bool get isConnected => state != NetworkStatus.disconnected;
 
   bool get isOnline => state == NetworkStatus.connected;
   bool get isOffline => state == NetworkStatus.disconnected;
@@ -137,6 +160,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus> implements NetworkInfo {
 
   @override
   Future<void> close() {
+    WidgetsBinding.instance.removeObserver(this);
     _connectivitySub?.cancel();
     _internetSub?.cancel();
     _offlineDebounceTimer?.cancel();

@@ -7,21 +7,17 @@ import 'package:movify/features/details/presentation/cubits/details_cubit/detail
 
 /// Loads the details of one movie or series. Call [load] again to retry.
 class DetailsCubit extends Cubit<DetailsState> {
-  DetailsCubit({
-    required FetchMovieDetailsUseCase fetchMovie,
-    required FetchTvShowDetailsUseCase fetchSeries,
-  }) : _fetchMovie = fetchMovie,
-       _fetchSeries = fetchSeries,
-       super(const DetailsLoading());
+  DetailsCubit({required this.fetchMovie, required this.fetchSeries})
+    : super(const DetailsLoading());
 
-  final FetchMovieDetailsUseCase _fetchMovie;
-  final FetchTvShowDetailsUseCase _fetchSeries;
+  final FetchMovieDetailsUseCase fetchMovie;
+  final FetchTvShowDetailsUseCase fetchSeries;
 
   Future<void> load(ContentType kind, int id) async {
     emit(const DetailsLoading());
     switch (kind) {
       case ContentType.movies:
-        final result = await _fetchMovie(DetailsParams(id: id, type: 'movie'));
+        final result = await fetchMovie(DetailsParams(id: id, type: 'movie'));
         if (isClosed) {
           return;
         }
@@ -30,7 +26,7 @@ class DetailsCubit extends Cubit<DetailsState> {
           (movie) => emit(DetailsMovieLoaded(movie)),
         );
       case ContentType.series:
-        final result = await _fetchSeries(DetailsParams(id: id, type: 'tv'));
+        final result = await fetchSeries(DetailsParams(id: id, type: 'tv'));
         if (isClosed) {
           return;
         }

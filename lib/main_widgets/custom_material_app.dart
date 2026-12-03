@@ -1,3 +1,4 @@
+import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -29,19 +30,22 @@ class CustomMaterialApp extends StatelessWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
 
-      builder: (context, child) => Stack(
-        children: [
-          child!,
-          const RepaintBoundary(child: NetworkStatusBanner()),
-        ],
-      ),
+      builder: (context, child) {
+        final previewed = DevicePreview.appBuilder(context, child);
+        return Stack(
+          children: [
+            previewed,
+            const RepaintBoundary(child: NetworkStatusBanner()),
+          ],
+        );
+      },
 
       theme: MovifyTheme.light(textScale: textScale),
       darkTheme: MovifyTheme.dark(textScale: textScale),
       themeMode: themeState.mode,
       locale: localeState.locale,
       themeAnimationCurve: Curves.easeInOut,
-      themeAnimationDuration: const Duration(milliseconds: 300),
+      themeAnimationDuration: Motion.resolve(context, Motion.medium),
     );
   }
 }

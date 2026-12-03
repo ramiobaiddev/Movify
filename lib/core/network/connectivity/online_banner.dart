@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/connectivity/banner_base.dart';
-import 'package:movify/core/utils/app_colors.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 class OnlineBanner extends StatelessWidget {
@@ -8,7 +8,7 @@ class OnlineBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BannerBase(
-    color: AppSecondryColors.green,
+    color: context.colors.surfaceSuccess,
     icon: Icons.wifi_rounded,
     text: AppLocalizations.of(context)!.backOnline,
   );
