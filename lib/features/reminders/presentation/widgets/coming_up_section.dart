@@ -53,7 +53,7 @@ class ComingUpSectionView extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  _dates(section),
+                  _dates(local, section),
                   style: text.labelSmall?.copyWith(color: colors.textContrast),
                 ),
               ],
@@ -96,7 +96,7 @@ String _label(AppLocalizations local, DateBucket bucket) => switch (bucket) {
   DateBucket.later => local.later,
 };
 
-String _dates(ComingUpSection section) {
+String _dates(AppLocalizations local, ComingUpSection section) {
   final first = section.entries.first.date;
   final last = section.entries.last.date;
 
@@ -105,10 +105,10 @@ String _dates(ComingUpSection section) {
     DateBucket.thisWeek =>
       first == last
           ? DateFormat('MMM d', local.localeName).format(first)
-          : '${DateFormat('MMM d').format(first)} – ${DateFormat('MMM d', local.localeName).format(last)}',
+          : '${DateFormat('MMM d', local.localeName).format(first)} – ${DateFormat('MMM d', local.localeName).format(last)}',
     DateBucket.later =>
       first.month == last.month && first.year == last.year
           ? DateFormat('MMMM', local.localeName).format(first)
-          : '${DateFormat('MMMM').format(first)} – ${DateFormat('MMMM', local.localeName).format(last)}',
+          : '${DateFormat('MMMM', local.localeName).format(first)} – ${DateFormat('MMMM', local.localeName).format(last)}',
   };
 }
