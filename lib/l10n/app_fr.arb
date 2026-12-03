@@ -737,5 +737,81 @@
   "information": "Informations",
   "@information": {
     "description": "Localized label used in the app"
+  },
+  "homeForYou": "Pour vous",
+  "@homeForYou": {
+    "description": "Localized text shown in the app"
+  },
+  "upcomingMovies": "Films à venir",
+  "@upcomingMovies": {
+    "description": "Localized text shown in the app"
+  },
+  "onTheAir": "En cours de diffusion",
+  "@onTheAir": {
+    "description": "Localized text shown in the app"
+  },
+  "inTheatersNow": "Actuellement au cinéma",
+  "@inTheatersNow": {
+    "description": "Localized text shown in the app"
+  },
+  "allTimeFavorites": "Favoris de tous les temps",
+  "@allTimeFavorites": {
+    "description": "Localized text shown in the app"
+  },
+  "popularActors": "Acteurs populaires",
+  "@popularActors": {
+    "description": "Localized text shown in the app"
+  },
+  "acting": "Interprétation",
+  "@acting": {
+    "description": "Localized text shown in the app"
+  },
+  "updateDownloadedSuccessfully": "Mise à jour téléchargée avec succès !",
+  "@updateDownloadedSuccessfully": {
+    "description": "Localized text shown in the app"
+  },
+  "restart": "Redémarrer",
+  "@restart": {
+    "description": "Localized text shown in the app"
+  },
+  "searchEmptyMessage": "Aucun résultat ne correspond à votre recherche. Essayez un autre titre ou vérifiez l’orthographe.",
+  "@searchEmptyMessage": {
+    "description": "Localized text shown in the app"
+  },
+  "searchHistoryEmptyTitle": "Trouvez votre prochain coup de cœur",
+  "@searchHistoryEmptyTitle": {
+    "description": "Localized text shown in the app"
+  },
+  "searchHistoryEmptyMessage": "Recherchez des films et des séries pour découvrir votre prochain programme.",
+  "@searchHistoryEmptyMessage": {
+    "description": "Localized text shown in the app"
+  },
+  "searchAllHint": "Rechercher des films, séries et acteurs...",
+  "@searchAllHint": {
+    "description": "Localized text shown in the app"
+  },
+  "history": "Historique",
+  "@history": {
+    "description": "Localized text shown in the app"
+  },
+  "clearAll": "Tout effacer",
+  "@clearAll": {
+    "description": "Localized text shown in the app"
+  },
+  "clear": "Effacer",
+  "@clear": {
+    "description": "Localized text shown in the app"
+  },
+  "back": "Retour",
+  "@back": {
+    "description": "Localized text shown in the app"
+  },
+  "welcomeTagline": "Trouvez quoi regarder et ne manquez aucune sortie",
+  "@welcomeTagline": {
+    "description": "Localized text shown in the app"
+  },
+  "welcomeDescription": "Films et séries tendance, avec un rappel le jour de leur sortie.",
+  "@welcomeDescription": {
+    "description": "Localized text shown in the app"
   }
 }

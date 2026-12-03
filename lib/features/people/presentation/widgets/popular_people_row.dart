@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,7 @@ class PopularPeopleRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           HomeRowHeader(
-            title: 'Popular actors',
+            title: AppLocalizations.of(context)!.popularActors,
             onSeeAll: () => context.pushNamed(RouteName.popularPeople),
           ),
           const SizedBox(height: Space.sm),
@@ -39,7 +40,7 @@ class PopularPeopleRow extends StatelessWidget {
             itemBuilder: (context, person, _) => PersonAvatarCard(
               name: person.name,
               profilePath: person.profilePath,
-              subtitle: person.knownForDepartment ?? 'Acting',
+              subtitle: person.knownForDepartment ?? AppLocalizations.of(context)!.acting,
               onTap: () => context.pushNamed(
                 RouteName.person,
                 pathParameters: {'id': person.id.toString()},

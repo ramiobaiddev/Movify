@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
@@ -11,13 +12,14 @@ class SearchHistoryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'History',
+          l10n.history,
           style: textTheme.titleMedium?.copyWith(color: colors.textPrimary),
         ),
         TextButton(
@@ -28,7 +30,7 @@ class SearchHistoryHeader extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: Text(
-            'clear all',
+            l10n.clearAll,
             style: textTheme.labelMedium?.copyWith(
               color: colors.primaryDefault,
             ),

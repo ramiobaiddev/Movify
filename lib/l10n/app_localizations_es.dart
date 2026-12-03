@@ -685,4 +685,61 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get information => 'Información';
+
+  @override
+  String get homeForYou => "Para ti";
+
+  @override
+  String get upcomingMovies => "Próximas películas";
+
+  @override
+  String get onTheAir => "En emisión";
+
+  @override
+  String get inTheatersNow => "Ahora en cines";
+
+  @override
+  String get allTimeFavorites => "Favoritos de todos los tiempos";
+
+  @override
+  String get popularActors => "Actores populares";
+
+  @override
+  String get acting => "Interpretación";
+
+  @override
+  String get updateDownloadedSuccessfully => "¡Actualización descargada correctamente!";
+
+  @override
+  String get restart => "Reiniciar";
+
+  @override
+  String get searchEmptyMessage => "No encontramos nada que coincida con tu búsqueda. Prueba otro título o revisa la ortografía.";
+
+  @override
+  String get searchHistoryEmptyTitle => "Encuentra tu próximo favorito";
+
+  @override
+  String get searchHistoryEmptyMessage => "Busca películas y series para descubrir algo que merezca la pena ver.";
+
+  @override
+  String get searchAllHint => "Buscar películas, series y actores...";
+
+  @override
+  String get history => "Historial";
+
+  @override
+  String get clearAll => "Borrar todo";
+
+  @override
+  String get clear => "Borrar";
+
+  @override
+  String get back => "Atrás";
+
+  @override
+  String get welcomeTagline => "Encuentra qué ver y no te pierdas ningún estreno";
+
+  @override
+  String get welcomeDescription => "Películas y series de tendencia, con un recordatorio el día del estreno.";
 }

@@ -678,4 +678,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get information => 'معلومات';
+
+  @override
+  String get homeForYou => "لك";
+
+  @override
+  String get upcomingMovies => "الأفلام القادمة";
+
+  @override
+  String get onTheAir => "يعرض حاليًا";
+
+  @override
+  String get inTheatersNow => "في دور العرض الآن";
+
+  @override
+  String get allTimeFavorites => "المفضلة على مرّ الزمن";
+
+  @override
+  String get popularActors => "ممثلون مشهورون";
+
+  @override
+  String get acting => "تمثيل";
+
+  @override
+  String get updateDownloadedSuccessfully => "تم تنزيل التحديث بنجاح!";
+
+  @override
+  String get restart => "إعادة التشغيل";
+
+  @override
+  String get searchEmptyMessage => "لم نعثر على نتائج تطابق بحثك. جرّب عنوانًا آخر أو تحقق من الإملاء.";
+
+  @override
+  String get searchHistoryEmptyTitle => "اكتشف عملك المفضل القادم";
+
+  @override
+  String get searchHistoryEmptyMessage => "ابحث عن الأفلام والمسلسلات لاكتشاف ما يستحق المشاهدة.";
+
+  @override
+  String get searchAllHint => "ابحث عن أفلام ومسلسلات وممثلين...";
+
+  @override
+  String get history => "السجل";
+
+  @override
+  String get clearAll => "مسح الكل";
+
+  @override
+  String get clear => "مسح";
+
+  @override
+  String get back => "رجوع";
+
+  @override
+  String get welcomeTagline => "اعثر على ما تشاهده ولا تفوّت أي إصدار";
+
+  @override
+  String get welcomeDescription => "أفلام ومسلسلات رائجة، مع تذكير في يوم الإصدار.";
 }

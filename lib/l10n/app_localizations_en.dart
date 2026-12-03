@@ -681,4 +681,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get information => 'Information';
+
+  @override
+  String get homeForYou => "For you";
+
+  @override
+  String get upcomingMovies => "Upcoming movies";
+
+  @override
+  String get onTheAir => "On the air";
+
+  @override
+  String get inTheatersNow => "In theaters now";
+
+  @override
+  String get allTimeFavorites => "All-time favorites";
+
+  @override
+  String get popularActors => "Popular actors";
+
+  @override
+  String get acting => "Acting";
+
+  @override
+  String get updateDownloadedSuccessfully => "Update downloaded successfully!";
+
+  @override
+  String get restart => "Restart";
+
+  @override
+  String get searchEmptyMessage => "We couldn't find anything matching your search. Try another title or check your spelling.";
+
+  @override
+  String get searchHistoryEmptyTitle => "Find your next favorite";
+
+  @override
+  String get searchHistoryEmptyMessage => "Search movies and series to discover something worth watching.";
+
+  @override
+  String get searchAllHint => "Search movies, series, actors...";
+
+  @override
+  String get history => "History";
+
+  @override
+  String get clearAll => "Clear all";
+
+  @override
+  String get clear => "Clear";
+
+  @override
+  String get back => "Back";
+
+  @override
+  String get welcomeTagline => "Find what to watch and never miss a release";
+
+  @override
+  String get welcomeDescription => "Trending movies and series, plus a reminder on release day.";
 }

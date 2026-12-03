@@ -1389,6 +1389,63 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Information'**
   String get information;
+
+  /// Localized app text.
+  String get homeForYou;
+
+  /// Localized app text.
+  String get upcomingMovies;
+
+  /// Localized app text.
+  String get onTheAir;
+
+  /// Localized app text.
+  String get inTheatersNow;
+
+  /// Localized app text.
+  String get allTimeFavorites;
+
+  /// Localized app text.
+  String get popularActors;
+
+  /// Localized app text.
+  String get acting;
+
+  /// Localized app text.
+  String get updateDownloadedSuccessfully;
+
+  /// Localized app text.
+  String get restart;
+
+  /// Localized app text.
+  String get searchEmptyMessage;
+
+  /// Localized app text.
+  String get searchHistoryEmptyTitle;
+
+  /// Localized app text.
+  String get searchHistoryEmptyMessage;
+
+  /// Localized app text.
+  String get searchAllHint;
+
+  /// Localized app text.
+  String get history;
+
+  /// Localized app text.
+  String get clearAll;
+
+  /// Localized app text.
+  String get clear;
+
+  /// Localized app text.
+  String get back;
+
+  /// Localized app text.
+  String get welcomeTagline;
+
+  /// Localized app text.
+  String get welcomeDescription;
 }
 
 class _AppLocalizationsDelegate

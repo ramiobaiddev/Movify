@@ -737,5 +737,81 @@
   "information": "Bilgiler",
   "@information": {
     "description": "Localized label used in the app"
+  },
+  "homeForYou": "Senin için",
+  "@homeForYou": {
+    "description": "Localized text shown in the app"
+  },
+  "upcomingMovies": "Yaklaşan filmler",
+  "@upcomingMovies": {
+    "description": "Localized text shown in the app"
+  },
+  "onTheAir": "Yayında",
+  "@onTheAir": {
+    "description": "Localized text shown in the app"
+  },
+  "inTheatersNow": "Şu anda sinemalarda",
+  "@inTheatersNow": {
+    "description": "Localized text shown in the app"
+  },
+  "allTimeFavorites": "Tüm zamanların favorileri",
+  "@allTimeFavorites": {
+    "description": "Localized text shown in the app"
+  },
+  "popularActors": "Popüler oyuncular",
+  "@popularActors": {
+    "description": "Localized text shown in the app"
+  },
+  "acting": "Oyunculuk",
+  "@acting": {
+    "description": "Localized text shown in the app"
+  },
+  "updateDownloadedSuccessfully": "Güncelleme başarıyla indirildi!",
+  "@updateDownloadedSuccessfully": {
+    "description": "Localized text shown in the app"
+  },
+  "restart": "Yeniden başlat",
+  "@restart": {
+    "description": "Localized text shown in the app"
+  },
+  "searchEmptyMessage": "Aramanızla eşleşen bir şey bulamadık. Başka bir başlık deneyin veya yazımı kontrol edin.",
+  "@searchEmptyMessage": {
+    "description": "Localized text shown in the app"
+  },
+  "searchHistoryEmptyTitle": "Bir sonraki favorini keşfet",
+  "@searchHistoryEmptyTitle": {
+    "description": "Localized text shown in the app"
+  },
+  "searchHistoryEmptyMessage": "İzlemeye değer bir şey bulmak için film ve dizileri ara.",
+  "@searchHistoryEmptyMessage": {
+    "description": "Localized text shown in the app"
+  },
+  "searchAllHint": "Film, dizi ve oyuncu ara...",
+  "@searchAllHint": {
+    "description": "Localized text shown in the app"
+  },
+  "history": "Geçmiş",
+  "@history": {
+    "description": "Localized text shown in the app"
+  },
+  "clearAll": "Tümünü temizle",
+  "@clearAll": {
+    "description": "Localized text shown in the app"
+  },
+  "clear": "Temizle",
+  "@clear": {
+    "description": "Localized text shown in the app"
+  },
+  "back": "Geri",
+  "@back": {
+    "description": "Localized text shown in the app"
+  },
+  "welcomeTagline": "Ne izleyeceğini bul, hiçbir yeni yayını kaçırma",
+  "@welcomeTagline": {
+    "description": "Localized text shown in the app"
+  },
+  "welcomeDescription": "Trend filmler ve diziler, yayın gününde hatırlatmayla.",
+  "@welcomeDescription": {
+    "description": "Localized text shown in the app"
   }
 }

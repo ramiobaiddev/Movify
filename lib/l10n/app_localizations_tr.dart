@@ -682,4 +682,61 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get information => 'Bilgiler';
+
+  @override
+  String get homeForYou => "Senin için";
+
+  @override
+  String get upcomingMovies => "Yaklaşan filmler";
+
+  @override
+  String get onTheAir => "Yayında";
+
+  @override
+  String get inTheatersNow => "Şu anda sinemalarda";
+
+  @override
+  String get allTimeFavorites => "Tüm zamanların favorileri";
+
+  @override
+  String get popularActors => "Popüler oyuncular";
+
+  @override
+  String get acting => "Oyunculuk";
+
+  @override
+  String get updateDownloadedSuccessfully => "Güncelleme başarıyla indirildi!";
+
+  @override
+  String get restart => "Yeniden başlat";
+
+  @override
+  String get searchEmptyMessage => "Aramanızla eşleşen bir şey bulamadık. Başka bir başlık deneyin veya yazımı kontrol edin.";
+
+  @override
+  String get searchHistoryEmptyTitle => "Bir sonraki favorini keşfet";
+
+  @override
+  String get searchHistoryEmptyMessage => "İzlemeye değer bir şey bulmak için film ve dizileri ara.";
+
+  @override
+  String get searchAllHint => "Film, dizi ve oyuncu ara...";
+
+  @override
+  String get history => "Geçmiş";
+
+  @override
+  String get clearAll => "Tümünü temizle";
+
+  @override
+  String get clear => "Temizle";
+
+  @override
+  String get back => "Geri";
+
+  @override
+  String get welcomeTagline => "Ne izleyeceğini bul, hiçbir yeni yayını kaçırma";
+
+  @override
+  String get welcomeDescription => "Trend filmler ve diziler, yayın gününde hatırlatmayla.";
 }

@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
@@ -5,17 +6,17 @@ import 'package:movify/core/design_system/design_system.dart';
 class SearchEmptyState extends StatelessWidget {
   const SearchEmptyState({
     super.key,
-    this.title = 'No results found',
-    this.message =
-        "We couldn't find anything matching your search. Try another title or check your spelling.",
+    this.title,
+    this.message,
   });
 
-  final String title;
-  final String message;
+  final String? title;
+  final String? message;
 
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return Center(
@@ -31,13 +32,13 @@ class SearchEmptyState extends StatelessWidget {
             ),
             const SizedBox(height: Space.lg),
             Text(
-              title,
+              title ?? l10n.noResultsFound,
               style: textTheme.titleMedium?.copyWith(color: colors.textPrimary),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: Space.sm),
             Text(
-              message,
+              message ?? l10n.searchEmptyMessage,
               style: textTheme.bodySmall?.copyWith(color: colors.textContrast),
               textAlign: TextAlign.center,
             ),

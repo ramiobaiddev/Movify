@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/di/service_locator.dart';
@@ -26,9 +27,9 @@ class _HomeFeedViewState extends State<HomeFeedView> {
             if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: const Text('Update downloaded successfully!'),
+                  content: Text(AppLocalizations.of(context)!.updateDownloadedSuccessfully),
                   action: SnackBarAction(
-                    label: 'Restart',
+                    label: AppLocalizations.of(context)!.restart,
                     onPressed: () =>
                         getIt<AppUpdateService>().completeFlexibleUpdate(),
                   ),

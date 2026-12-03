@@ -739,5 +739,81 @@
   "information": "معلومات",
   "@information": {
     "description": "Localized label used in the app"
+  },
+  "homeForYou": "لك",
+  "@homeForYou": {
+    "description": "Localized text shown in the app"
+  },
+  "upcomingMovies": "الأفلام القادمة",
+  "@upcomingMovies": {
+    "description": "Localized text shown in the app"
+  },
+  "onTheAir": "يعرض حاليًا",
+  "@onTheAir": {
+    "description": "Localized text shown in the app"
+  },
+  "inTheatersNow": "في دور العرض الآن",
+  "@inTheatersNow": {
+    "description": "Localized text shown in the app"
+  },
+  "allTimeFavorites": "المفضلة على مرّ الزمن",
+  "@allTimeFavorites": {
+    "description": "Localized text shown in the app"
+  },
+  "popularActors": "ممثلون مشهورون",
+  "@popularActors": {
+    "description": "Localized text shown in the app"
+  },
+  "acting": "تمثيل",
+  "@acting": {
+    "description": "Localized text shown in the app"
+  },
+  "updateDownloadedSuccessfully": "تم تنزيل التحديث بنجاح!",
+  "@updateDownloadedSuccessfully": {
+    "description": "Localized text shown in the app"
+  },
+  "restart": "إعادة التشغيل",
+  "@restart": {
+    "description": "Localized text shown in the app"
+  },
+  "searchEmptyMessage": "لم نعثر على نتائج تطابق بحثك. جرّب عنوانًا آخر أو تحقق من الإملاء.",
+  "@searchEmptyMessage": {
+    "description": "Localized text shown in the app"
+  },
+  "searchHistoryEmptyTitle": "اكتشف عملك المفضل القادم",
+  "@searchHistoryEmptyTitle": {
+    "description": "Localized text shown in the app"
+  },
+  "searchHistoryEmptyMessage": "ابحث عن الأفلام والمسلسلات لاكتشاف ما يستحق المشاهدة.",
+  "@searchHistoryEmptyMessage": {
+    "description": "Localized text shown in the app"
+  },
+  "searchAllHint": "ابحث عن أفلام ومسلسلات وممثلين...",
+  "@searchAllHint": {
+    "description": "Localized text shown in the app"
+  },
+  "history": "السجل",
+  "@history": {
+    "description": "Localized text shown in the app"
+  },
+  "clearAll": "مسح الكل",
+  "@clearAll": {
+    "description": "Localized text shown in the app"
+  },
+  "clear": "مسح",
+  "@clear": {
+    "description": "Localized text shown in the app"
+  },
+  "back": "رجوع",
+  "@back": {
+    "description": "Localized text shown in the app"
+  },
+  "welcomeTagline": "اعثر على ما تشاهده ولا تفوّت أي إصدار",
+  "@welcomeTagline": {
+    "description": "Localized text shown in the app"
+  },
+  "welcomeDescription": "أفلام ومسلسلات رائجة، مع تذكير في يوم الإصدار.",
+  "@welcomeDescription": {
+    "description": "Localized text shown in the app"
   }
 }

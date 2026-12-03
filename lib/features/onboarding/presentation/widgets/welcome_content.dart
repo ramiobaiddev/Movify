@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
@@ -26,15 +27,14 @@ class WelcomeContent extends StatelessWidget {
           Entrance(
             index: 1,
             child: Text(
-              'Find what to watch and never miss a release',
+              AppLocalizations.of(context)!.welcomeTagline,
               style: text.titleLarge?.copyWith(color: colors.textPrimary),
             ),
           ),
           Entrance(
             index: 2,
             child: Text(
-              'Trending movies and series, plus a reminder the day they come '
-              'out.',
+              AppLocalizations.of(context)!.welcomeDescription,
               style: text.bodyMedium?.copyWith(color: colors.textContrast),
             ),
           ),
@@ -42,13 +42,13 @@ class WelcomeContent extends StatelessWidget {
           Entrance(
             index: 3,
             child: AppButton(
-              label: 'Get started',
+              label: AppLocalizations.of(context)!.getStarted,
               onPressed: () => finishOnboarding(context, signedIn: false),
             ),
           ),
-          const Entrance(
+          Entrance(
             index: 4,
-            child: GoogleSignInButton(label: 'Sign in with Google'),
+            child: GoogleSignInButton(label: AppLocalizations.of(context)!.signWithGoogle),
           ),
           const Center(child: TermsFooter()),
         ],

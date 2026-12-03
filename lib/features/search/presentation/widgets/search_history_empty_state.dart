@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:movify/constants/assets.dart';
@@ -10,6 +11,7 @@ class SearchHistoryEmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return Center(
@@ -21,13 +23,13 @@ class SearchHistoryEmptyState extends StatelessWidget {
             SvgPicture.asset(Assets.manSitIcon, width: 92, height: 92),
             const SizedBox(height: Space.lg),
             Text(
-              'Find your next favorite',
+              l10n.searchHistoryEmptyTitle,
               style: textTheme.titleMedium?.copyWith(color: colors.textPrimary),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: Space.sm),
             Text(
-              'Search movies and TV shows to discover something worth watching.',
+              l10n.searchHistoryEmptyMessage,
               style: textTheme.bodySmall?.copyWith(color: colors.textContrast),
               textAlign: TextAlign.center,
             ),

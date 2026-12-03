@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
@@ -44,6 +45,7 @@ class HomeFeedViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = _fetchers;
+    final l10n = AppLocalizations.of(context)!;
 
     return CustomScrollView(
       physics: const BouncingScrollPhysics(),
@@ -70,13 +72,13 @@ class HomeFeedViewBody extends StatelessWidget {
             // "For you" (Chip row: Movies / TV shows)
             HomeChipRow(
               rowId: 'for_you',
-              title: 'For you',
+              title: l10n.homeForYou,
               fetchers: f,
               filters: const DiscoverFilters(),
               onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: (kind) => _openSeeAll(
                 context,
-                SeeAllArgs.discover(kind: kind, title: 'For you'),
+                SeeAllArgs.discover(kind: kind, title: l10n.homeForYou),
               ),
             ),
 
@@ -84,17 +86,17 @@ class HomeFeedViewBody extends StatelessWidget {
 
             // "Upcoming movies" (Fixed row)
             HomeFixedRow(
-              title: 'Upcoming movies',
+              title: l10n.upcomingMovies,
               kind: ContentType.movies,
               endPoint: FeedEndpoint.movieUpcoming,
               fetchers: f,
               onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
-                const SeeAllArgs.fixed(
+                SeeAllArgs.fixed(
                   kind: ContentType.movies,
                   endPoint: FeedEndpoint.movieUpcoming,
-                  title: 'Upcoming movies',
+                  title: l10n.upcomingMovies,
                 ),
               ),
             ),
@@ -108,7 +110,7 @@ class HomeFeedViewBody extends StatelessWidget {
 
             // "On the air" (Fixed TV row)
             HomeFixedRow(
-              title: 'On the air',
+              title: l10n.onTheAir,
               kind: ContentType.series,
               endPoint: FeedEndpoint.seriesOnTheAir,
               fetchers: f,
@@ -118,7 +120,7 @@ class HomeFeedViewBody extends StatelessWidget {
                 const SeeAllArgs.fixed(
                   kind: ContentType.series,
                   endPoint: FeedEndpoint.seriesOnTheAir,
-                  title: 'On the air',
+                  title: l10n.onTheAir,
                 ),
               ),
             ),
@@ -127,7 +129,7 @@ class HomeFeedViewBody extends StatelessWidget {
 
             // "Airing today" (Fixed TV row)
             HomeFixedRow(
-              title: 'Airing today',
+              title: l10n.airingToday,
               kind: ContentType.series,
               endPoint: FeedEndpoint.seriesAiringToday,
               fetchers: f,
@@ -137,7 +139,7 @@ class HomeFeedViewBody extends StatelessWidget {
                 const SeeAllArgs.fixed(
                   kind: ContentType.series,
                   endPoint: FeedEndpoint.seriesAiringToday,
-                  title: 'Airing today',
+                  title: l10n.airingToday,
                 ),
               ),
             ),
@@ -146,7 +148,7 @@ class HomeFeedViewBody extends StatelessWidget {
 
             // "In theater now" (Fixed Movie row)
             HomeFixedRow(
-              title: 'In theater now',
+              title: l10n.inTheatersNow,
               kind: ContentType.movies,
               endPoint: FeedEndpoint.movieNowPlaying,
               fetchers: f,
@@ -156,7 +158,7 @@ class HomeFeedViewBody extends StatelessWidget {
                 const SeeAllArgs.fixed(
                   kind: ContentType.movies,
                   endPoint: FeedEndpoint.movieNowPlaying,
-                  title: 'In theater now',
+                  title: l10n.inTheatersNow,
                 ),
               ),
             ),
@@ -166,7 +168,7 @@ class HomeFeedViewBody extends StatelessWidget {
             // "All-time favorites" (Chip row sorted by rating)
             HomeChipRow(
               rowId: 'all_time_favorites',
-              title: 'All-time favorites',
+              title: l10n.allTimeFavorites,
               fetchers: f,
               filters: const DiscoverFilters(sort: DiscoverSort.rating),
               onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
@@ -175,7 +177,7 @@ class HomeFeedViewBody extends StatelessWidget {
                 SeeAllArgs.discover(
                   kind: kind,
                   filters: const DiscoverFilters(sort: DiscoverSort.rating),
-                  title: 'All-time favorites',
+                  title: l10n.allTimeFavorites,
                 ),
               ),
             ),

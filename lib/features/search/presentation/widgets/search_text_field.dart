@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
@@ -9,7 +10,7 @@ class SearchTextField extends StatefulWidget {
     required this.onChanged,
     required this.onClear,
     this.onSubmitted,
-    this.hintText = 'Search movies, series, actors...',
+    this.hintText,
     this.autofocus = false,
   });
 
@@ -17,7 +18,7 @@ class SearchTextField extends StatefulWidget {
   final ValueChanged<String> onChanged;
   final VoidCallback onClear;
   final ValueChanged<String>? onSubmitted;
-  final String hintText;
+  final String? hintText;
   final bool autofocus;
 
   @override
@@ -36,6 +37,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return GestureDetector(
@@ -71,7 +73,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
                     ),
                     cursorColor: colors.primaryDefault,
                     decoration: InputDecoration(
-                      hintText: widget.hintText,
+                      hintText: widget.hintText ?? l10n.searchAllHint,
                       hintMaxLines: 1,
                       hintStyle: textTheme.bodyMedium?.copyWith(
                         color: colors.textContrast,
@@ -117,7 +119,7 @@ class _ClearButton extends StatelessWidget {
             return const SizedBox.shrink();
           }
           return IconButton(
-            tooltip: 'Clear',
+            tooltip: AppLocalizations.of(context)!.clear,
             icon: Icon(
               Icons.close_rounded,
               color: context.colors.iconSecondary,
