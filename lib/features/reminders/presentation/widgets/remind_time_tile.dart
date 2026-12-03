@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// "At  9:00 AM": time of day for every reminder. Tap to change it.
 class RemindTimeTile extends StatelessWidget {
@@ -19,6 +20,7 @@ class RemindTimeTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return Material(
       color: colors.surfaceProfileRow,
@@ -39,10 +41,10 @@ class RemindTimeTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('At', style: text.titleSmall),
+                    Text(local.at, style: text.titleSmall),
                     const SizedBox(height: Space.xsm),
                     Text(
-                      'Time of day for all reminders.',
+                      local.reminderTimeDescription,
                       style: text.bodySmall?.copyWith(
                         color: colors.textContrast,
                       ),

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/notification/settings/presentation/notification_settings/notification_settings_cubit.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// "Notifications are blocked" card. Shows only while the phone's permission
 /// is off, checks again when the user comes back from phone settings, and can
@@ -50,6 +51,7 @@ class _BannerState extends State<_Banner> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return BlocBuilder<NotificationSettingsCubit, NotificationSettingsState>(
       builder: (context, state) {
@@ -79,12 +81,12 @@ class _BannerState extends State<_Banner> with WidgetsBindingObserver {
                       const SizedBox(width: Space.sm),
                       Expanded(
                         child: Text(
-                          'Notifications are blocked',
+                          local.notificationsBlocked,
                           style: text.titleSmall,
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Dismiss',
+                        tooltip: local.dismiss,
                         visualDensity: VisualDensity.compact,
                         icon: Icon(
                           Icons.close_rounded,
@@ -97,7 +99,7 @@ class _BannerState extends State<_Banner> with WidgetsBindingObserver {
                   ),
                   const SizedBox(height: Space.sm),
                   Text(
-                    "Reminders can't reach you until you allow them in phone settings.",
+                    local.notificationsBlockedDescription,
                     style: text.bodySmall?.copyWith(color: colors.textContrast),
                   ),
                   const SizedBox(height: Space.lg),
@@ -107,7 +109,7 @@ class _BannerState extends State<_Banner> with WidgetsBindingObserver {
                       onPressed: () => context
                           .read<NotificationSettingsCubit>()
                           .toggleNotification(true),
-                      child: const Text('Open phone settings'),
+                      child: Text(local.openPhoneSettings),
                     ),
                   ),
                 ],

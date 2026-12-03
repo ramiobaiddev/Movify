@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Bottom sheet that explains what reminders need and asks to turn
 /// notifications on. Use [promptForNotifications] rather than showing it
@@ -30,6 +31,7 @@ class NotificationPermissionSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return SafeArea(
       child: Padding(
@@ -56,27 +58,26 @@ class NotificationPermissionSheet extends StatelessWidget {
               ),
               const SizedBox(height: Space.md),
               Text(
-                "Get reminded when it's out",
+                local.getRemindedWhenReleased,
                 style: text.titleMedium?.copyWith(color: colors.textPrimary),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: Space.xsm),
               Text(
-                'Turn on notifications so we can tell you when the next '
-                'episode or an upcoming movie is released. Nothing else.',
+                local.notificationPermissionDescription,
                 style: text.bodySmall?.copyWith(color: colors.textContrast),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: Space.xl),
               AppButton(
                 label: state.permanentlyDenied
-                    ? 'Open settings'
-                    : 'Allow notifications',
+                    ? local.openSettings
+                    : local.allowNotifications,
                 onPressed: access.allow,
               ),
               const SizedBox(height: Space.sm),
               AppButton(
-                label: 'Not now',
+                label: local.notNow,
                 tonal: true,
                 onPressed: () => Navigator.of(context).pop(),
               ),

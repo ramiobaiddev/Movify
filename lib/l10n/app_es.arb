@@ -993,5 +993,93 @@
   "noReleasesYet": "Aún no hay estrenos",
   "@noReleasesYet": {
     "description": "Localized reminders and notifications UI text"
+  },
+  "today": "Hoy",
+  "@today": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "tomorrow": "Mañana",
+  "@tomorrow": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "thisWeek": "Esta semana",
+  "@thisWeek": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "later": "Más adelante",
+  "@later": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "alreadyOut": "Ya estrenados",
+  "@alreadyOut": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsOff": "Las notificaciones están desactivadas",
+  "@notificationsOff": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "turnOn": "Activar",
+  "@turnOn": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsBlocked": "Las notificaciones están bloqueadas",
+  "@notificationsBlocked": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "dismiss": "Descartar",
+  "@dismiss": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsBlockedDescription": "No recibirás recordatorios hasta que los permitas en los ajustes del teléfono.",
+  "@notificationsBlockedDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "openPhoneSettings": "Abrir ajustes del teléfono",
+  "@openPhoneSettings": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "getRemindedWhenReleased": "Recibe un aviso cuando se estrene",
+  "@getRemindedWhenReleased": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationPermissionDescription": "Activa las notificaciones para avisarte cuando se estrene el próximo episodio o una película. Nada más.",
+  "@notificationPermissionDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "openSettings": "Abrir ajustes",
+  "@openSettings": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "allowNotifications": "Permitir notificaciones",
+  "@allowNotifications": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notNow": "Ahora no",
+  "@notNow": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "at": "A las",
+  "@at": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "reminderTimeDescription": "Hora de todos los recordatorios.",
+  "@reminderTimeDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "remindMe": "Recordármelo",
+  "@remindMe": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "reminderTimingDescription": "Cuándo avisarte antes de un estreno.",
+  "@reminderTimingDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "onTheDay": "El día del estreno",
+  "@onTheDay": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "oneDayBefore": "1 día antes",
+  "@oneDayBefore": {
+    "description": "Localized reminder and notification UI text"
   }
 }

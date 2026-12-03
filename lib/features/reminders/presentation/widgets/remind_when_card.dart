@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/see_all/presentation/widgets/filter_bar/pill_item.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// "Remind me: On the day | 1 day before" (Figma "Remind me").
 class RemindWhenCard extends StatelessWidget {
@@ -18,6 +19,7 @@ class RemindWhenCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -41,10 +43,10 @@ class RemindWhenCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Remind me', style: text.titleSmall),
+                      Text(local.remindMe, style: text.titleSmall),
                       const SizedBox(height: Space.xsm),
                       Text(
-                        'When to notify before a release.',
+                        local.reminderTimingDescription,
                         style: text.bodySmall?.copyWith(
                           color: colors.textContrast,
                         ),
@@ -69,14 +71,14 @@ class RemindWhenCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: PillItem(
-                      title: 'On the day',
+                      title: local.onTheDay,
                       isSelected: selected == RemindWhen.onTheDay,
                       onTap: () => onChanged(RemindWhen.onTheDay),
                     ),
                   ),
                   Expanded(
                     child: PillItem(
-                      title: '1 day before',
+                      title: local.oneDayBefore,
                       isSelected: selected == RemindWhen.dayBefore,
                       onTap: () => onChanged(RemindWhen.dayBefore),
                     ),

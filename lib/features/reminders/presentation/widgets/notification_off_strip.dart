@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/presentation/core/notification_prompt.dart';
 import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// "Notifications are off · Turn on" line, shown while the phone blocks
 /// notifications so reminders do not look like they work.
@@ -13,6 +14,7 @@ class NotificationOffStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return BlocBuilder<NotificationAccessCubit, NotificationAccess>(
       builder: (context, state) {
@@ -40,9 +42,9 @@ class NotificationOffStrip extends StatelessWidget {
                         color: colors.textContrast,
                       ),
                       children: [
-                        const TextSpan(text: 'Notifications are off · '),
+                        TextSpan(text: '${local.notificationsOff} · '),
                         TextSpan(
-                          text: 'Turn on',
+                          text: local.turnOn,
                           style: TextStyle(color: colors.primary300),
                         ),
                       ],

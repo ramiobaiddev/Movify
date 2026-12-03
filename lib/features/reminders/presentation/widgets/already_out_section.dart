@@ -4,6 +4,7 @@ import 'package:movify/features/reminders/domain/entities/notification_prefs.dar
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Releases that are already out, collapsed to one line until tapped (Figma
 /// "Collapsed section"). Newest first.
@@ -33,6 +34,7 @@ class _AlreadyOutSectionState extends State<AlreadyOutSection> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final local = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,11 +47,22 @@ class _AlreadyOutSectionState extends State<AlreadyOutSection> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Already out · ${widget.reminders.length}',
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                    color: colors.textContrast,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      local.alreadyOut,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: colors.textContrast,
+                      ),
+                    ),
+                    const SizedBox(width: Space.sm),
+                    Text(
+                      '${widget.reminders.length}',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: colors.textContrast,
+                      ),
+                    ),
+                  ],
                 ),
                 AnimatedRotation(
                   turns: _open ? 0.5 : 0,

@@ -7,6 +7,7 @@ import 'package:movify/features/reminders/presentation/core/coming_up_groups.dar
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_group_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// A date header (`Tomorrow · Wed, Dec 2`) and the rows under it.
 class ComingUpSectionView extends StatelessWidget {
@@ -29,6 +30,7 @@ class ComingUpSectionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
     final isToday = section.bucket == DateBucket.today;
     final dayIsKnown =
         (isToday || section.bucket == DateBucket.tomorrow) &&
@@ -45,7 +47,7 @@ class ComingUpSectionView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  _label(section.bucket),
+                  _label(local, section.bucket),
                   style: text.labelLarge?.copyWith(
                     color: isToday ? colors.primary300 : colors.textContrast,
                   ),
@@ -87,11 +89,11 @@ class ComingUpSectionView extends StatelessWidget {
   }
 }
 
-String _label(DateBucket bucket) => switch (bucket) {
-  DateBucket.today => 'Today',
-  DateBucket.tomorrow => 'Tomorrow',
-  DateBucket.thisWeek => 'This week',
-  DateBucket.later => 'Later',
+String _label(AppLocalizations local, DateBucket bucket) => switch (bucket) {
+  DateBucket.today => local.today,
+  DateBucket.tomorrow => local.tomorrow,
+  DateBucket.thisWeek => local.thisWeek,
+  DateBucket.later => local.later,
 };
 
 String _dates(ComingUpSection section) {

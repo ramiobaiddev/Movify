@@ -993,5 +993,93 @@
   "noReleasesYet": "Henüz yayın yok",
   "@noReleasesYet": {
     "description": "Localized reminders and notifications UI text"
+  },
+  "today": "Bugün",
+  "@today": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "tomorrow": "Yarın",
+  "@tomorrow": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "thisWeek": "Bu hafta",
+  "@thisWeek": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "later": "Daha sonra",
+  "@later": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "alreadyOut": "Yayınlandı",
+  "@alreadyOut": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsOff": "Bildirimler kapalı",
+  "@notificationsOff": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "turnOn": "Aç",
+  "@turnOn": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsBlocked": "Bildirimler engellendi",
+  "@notificationsBlocked": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "dismiss": "Kapat",
+  "@dismiss": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsBlockedDescription": "Telefon ayarlarından izin verene kadar hatırlatıcılar sana ulaşamaz.",
+  "@notificationsBlockedDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "openPhoneSettings": "Telefon ayarlarını aç",
+  "@openPhoneSettings": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "getRemindedWhenReleased": "Yayınlandığında hatırlat",
+  "@getRemindedWhenReleased": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationPermissionDescription": "Yeni bölüm veya yaklaşan bir film yayınlandığında haber verebilmemiz için bildirimleri aç. Başka bir şey göndermeyiz.",
+  "@notificationPermissionDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "openSettings": "Ayarları aç",
+  "@openSettings": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "allowNotifications": "Bildirimlere izin ver",
+  "@allowNotifications": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notNow": "Şimdi değil",
+  "@notNow": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "at": "Saat",
+  "@at": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "reminderTimeDescription": "Tüm hatırlatıcıların saati.",
+  "@reminderTimeDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "remindMe": "Beni hatırlat",
+  "@remindMe": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "reminderTimingDescription": "Yayın öncesinde ne zaman bildirim alacağın.",
+  "@reminderTimingDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "onTheDay": "Yayınlandığı gün",
+  "@onTheDay": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "oneDayBefore": "1 gün önce",
+  "@oneDayBefore": {
+    "description": "Localized reminder and notification UI text"
   }
 }

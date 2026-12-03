@@ -995,5 +995,93 @@
   "noReleasesYet": "لا توجد إصدارات بعد",
   "@noReleasesYet": {
     "description": "Localized reminders and notifications UI text"
+  },
+  "today": "اليوم",
+  "@today": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "tomorrow": "غدًا",
+  "@tomorrow": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "thisWeek": "هذا الأسبوع",
+  "@thisWeek": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "later": "لاحقًا",
+  "@later": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "alreadyOut": "متاح بالفعل",
+  "@alreadyOut": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsOff": "الإشعارات متوقفة",
+  "@notificationsOff": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "turnOn": "تشغيل",
+  "@turnOn": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsBlocked": "تم حظر الإشعارات",
+  "@notificationsBlocked": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "dismiss": "إغلاق",
+  "@dismiss": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationsBlockedDescription": "لن تصلك التذكيرات حتى تسمح بالإشعارات من إعدادات الهاتف.",
+  "@notificationsBlockedDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "openPhoneSettings": "فتح إعدادات الهاتف",
+  "@openPhoneSettings": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "getRemindedWhenReleased": "ذكّرني عند صدوره",
+  "@getRemindedWhenReleased": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notificationPermissionDescription": "فعّل الإشعارات لنخبرك بصدور الحلقة التالية أو الفيلم القادم فقط.",
+  "@notificationPermissionDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "openSettings": "فتح الإعدادات",
+  "@openSettings": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "allowNotifications": "السماح بالإشعارات",
+  "@allowNotifications": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "notNow": "ليس الآن",
+  "@notNow": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "at": "في",
+  "@at": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "reminderTimeDescription": "وقت إرسال جميع التذكيرات.",
+  "@reminderTimeDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "remindMe": "ذكّرني",
+  "@remindMe": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "reminderTimingDescription": "متى يتم الإشعار قبل الإصدار.",
+  "@reminderTimingDescription": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "onTheDay": "في يوم الإصدار",
+  "@onTheDay": {
+    "description": "Localized reminder and notification UI text"
+  },
+  "oneDayBefore": "قبل يوم واحد",
+  "@oneDayBefore": {
+    "description": "Localized reminder and notification UI text"
   }
 }
