@@ -842,4 +842,52 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get appearance => 'Darstellung';
+
+  @override
+  String get comingUpForYou => "Demnächst für dich";
+
+  @override
+  String get notificationSettings => "Benachrichtigungseinstellungen";
+
+  @override
+  String get reminderRemoved => "Erinnerung entfernt";
+
+  @override
+  String get undo => "Rückgängig";
+
+  @override
+  String get announcements => "Ankündigungen";
+
+  @override
+  String get releases => "Veröffentlichungen";
+
+  @override
+  String get announcementsDescription => "Neue Funktionen und wichtige Neuigkeiten. Höchstens ein paar pro Monat.";
+
+  @override
+  String get reminders => "Erinnerungen";
+
+  @override
+  String get remindersDescription => "Veröffentlichungen, an die du erinnert werden möchtest.";
+
+  @override
+  String get favoritedTitles => "Favorisierte Titel";
+
+  @override
+  String get favoritesDescription => "Kommende Filme und neue Folgen deiner Favoriten.";
+
+  @override
+  String get noRemindersYet => "Noch keine Erinnerungen";
+
+  @override
+  String get noRemindersDescription => "Tippe bei einem kommenden Film oder einer Folge auf „Erinnere mich“, dann erscheint sie hier.";
+
+  @override
+  String get couldNotLoadAnnouncements => "Ankündigungen konnten nicht geladen werden";
+
+  @override
+  String get noAnnouncementsYet => "Noch keine Ankündigungen";
+
+  @override
+  String get noReleasesYet => "Noch keine Veröffentlichungen";
 }

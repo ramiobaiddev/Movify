@@ -1677,6 +1677,23 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appearance'**
   String get appearance;
+
+  String get comingUpForYou;
+  String get notificationSettings;
+  String get reminderRemoved;
+  String get undo;
+  String get announcements;
+  String get releases;
+  String get announcementsDescription;
+  String get reminders;
+  String get remindersDescription;
+  String get favoritedTitles;
+  String get favoritesDescription;
+  String get noRemindersYet;
+  String get noRemindersDescription;
+  String get couldNotLoadAnnouncements;
+  String get noAnnouncementsYet;
+  String get noReleasesYet;
 }
 
 class _AppLocalizationsDelegate

@@ -829,4 +829,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearance => 'المظهر';
+
+  @override
+  String get comingUpForYou => "قريبًا لك";
+
+  @override
+  String get notificationSettings => "إعدادات الإشعارات";
+
+  @override
+  String get reminderRemoved => "تمت إزالة التذكير";
+
+  @override
+  String get undo => "تراجع";
+
+  @override
+  String get announcements => "الإعلانات";
+
+  @override
+  String get releases => "الإصدارات";
+
+  @override
+  String get announcementsDescription => "ميزات جديدة وأخبار مهمة. بضع مرات شهريًا على الأكثر.";
+
+  @override
+  String get reminders => "التذكيرات";
+
+  @override
+  String get remindersDescription => "الإصدارات التي طلبت تذكيرك بها.";
+
+  @override
+  String get favoritedTitles => "العناوين المفضلة";
+
+  @override
+  String get favoritesDescription => "الأفلام القادمة والحلقات الجديدة ضمن مفضلاتك.";
+
+  @override
+  String get noRemindersYet => "لا توجد تذكيرات بعد";
+
+  @override
+  String get noRemindersDescription => "اضغط على «ذكّرني» في فيلم أو حلقة قادمة وستظهر هنا.";
+
+  @override
+  String get couldNotLoadAnnouncements => "تعذّر تحميل الإعلانات";
+
+  @override
+  String get noAnnouncementsYet => "لا توجد إعلانات بعد";
+
+  @override
+  String get noReleasesYet => "لا توجد إصدارات بعد";
 }

@@ -835,4 +835,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get appearance => 'Görünüm';
+
+  @override
+  String get comingUpForYou => "Yakında";
+
+  @override
+  String get notificationSettings => "Bildirim ayarları";
+
+  @override
+  String get reminderRemoved => "Hatırlatıcı kaldırıldı";
+
+  @override
+  String get undo => "Geri al";
+
+  @override
+  String get announcements => "Duyurular";
+
+  @override
+  String get releases => "Yayınlar";
+
+  @override
+  String get announcementsDescription => "Yeni özellikler ve önemli haberler. Ayda en fazla birkaç kez.";
+
+  @override
+  String get reminders => "Hatırlatıcılar";
+
+  @override
+  String get remindersDescription => "Hatırlatılmasını istediğin yayınlar.";
+
+  @override
+  String get favoritedTitles => "Favorilere eklenenler";
+
+  @override
+  String get favoritesDescription => "Favorilerindeki yaklaşan filmler ve yeni bölümler.";
+
+  @override
+  String get noRemindersYet => "Henüz hatırlatıcı yok";
+
+  @override
+  String get noRemindersDescription => "Yaklaşan bir film veya bölümde Beni hatırlat'a dokun; burada görünsün.";
+
+  @override
+  String get couldNotLoadAnnouncements => "Duyurular yüklenemedi";
+
+  @override
+  String get noAnnouncementsYet => "Henüz duyuru yok";
+
+  @override
+  String get noReleasesYet => "Henüz yayın yok";
 }

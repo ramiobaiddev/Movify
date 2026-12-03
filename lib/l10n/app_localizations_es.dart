@@ -841,4 +841,52 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get appearance => 'Apariencia';
+
+  @override
+  String get comingUpForYou => "Próximamente para ti";
+
+  @override
+  String get notificationSettings => "Ajustes de notificaciones";
+
+  @override
+  String get reminderRemoved => "Recordatorio eliminado";
+
+  @override
+  String get undo => "Deshacer";
+
+  @override
+  String get announcements => "Anuncios";
+
+  @override
+  String get releases => "Estrenos";
+
+  @override
+  String get announcementsDescription => "Novedades y noticias importantes. Como mucho, unas pocas al mes.";
+
+  @override
+  String get reminders => "Recordatorios";
+
+  @override
+  String get remindersDescription => "Estrenos sobre los que quieres recibir un recordatorio.";
+
+  @override
+  String get favoritedTitles => "Títulos favoritos";
+
+  @override
+  String get favoritesDescription => "Próximas películas y nuevos episodios de tus favoritos.";
+
+  @override
+  String get noRemindersYet => "Aún no hay recordatorios";
+
+  @override
+  String get noRemindersDescription => "Pulsa «Recordármelo» en una próxima película o episodio y aparecerá aquí.";
+
+  @override
+  String get couldNotLoadAnnouncements => "No se pudieron cargar los anuncios";
+
+  @override
+  String get noAnnouncementsYet => "Aún no hay anuncios";
+
+  @override
+  String get noReleasesYet => "Aún no hay estrenos";
 }
