@@ -2,37 +2,46 @@ import 'package:flutter/material.dart';
 import 'package:movify/constants/welcome_assets.dart';
 import 'package:movify/features/onboarding/presentation/widgets/infinite_scrolling_list_view.dart';
 
-/// Three columns of posters drifting upward at different speeds.
+/// Columns of posters drifting upward at different speeds. Scales column count
+/// and poster height with available width so tiles stay portrait on tablets.
 class PosterWaterfall extends StatelessWidget {
   const PosterWaterfall({super.key});
 
-  static const _itemExtent = 166.0;
+  static const _targetColumnWidth = 140.0;
+  static const _posterAspectRatio = 1.35;
   static const _baseOffset = 5000.0;
 
+  static const _posterColumns = [
+    WelcomeAssets.column1Posters,
+    WelcomeAssets.column2Posters,
+    WelcomeAssets.column3Posters,
+  ];
+  static const _speeds = [25, 20, 16, 22, 18, 24];
+  static const _offsetMultipliers = [0.0, 3.5, 6.8, 1.7, 5.1, 8.2];
+
   @override
-  Widget build(BuildContext context) => const Row(
-    children: [
-      Expanded(
-        child: InfiniteScrollingListView(
-          posters: WelcomeAssets.column1Posters,
-          speed: 25,
-          initialScrollOffset: _baseOffset,
-        ),
-      ),
-      Expanded(
-        child: InfiniteScrollingListView(
-          posters: WelcomeAssets.column2Posters,
-          speed: 20,
-          initialScrollOffset: _baseOffset + _itemExtent * 3.5,
-        ),
-      ),
-      Expanded(
-        child: InfiniteScrollingListView(
-          posters: WelcomeAssets.column3Posters,
-          speed: 16,
-          initialScrollOffset: _baseOffset + _itemExtent * 6.8,
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columnCount = (constraints.maxWidth / _targetColumnWidth)
+          .floor()
+          .clamp(3, _speeds.length);
+      final itemExtent =
+          (constraints.maxWidth / columnCount) * _posterAspectRatio;
+
+      return Row(
+        children: [
+          for (var i = 0; i < columnCount; i++)
+            Expanded(
+              child: InfiniteScrollingListView(
+                posters: _posterColumns[i % _posterColumns.length],
+                speed: _speeds[i],
+                itemExtent: itemExtent,
+                initialScrollOffset:
+                    _baseOffset + itemExtent * _offsetMultipliers[i],
+              ),
+            ),
+        ],
+      );
+    },
   );
 }

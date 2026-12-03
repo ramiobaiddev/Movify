@@ -63,7 +63,7 @@ class FavoriteSignInCard extends StatelessWidget {
                           Text(
                             'Sign in to back them up',
                             style: text.bodySmall?.copyWith(
-                              color: colors.primary300,
+                              color: colors.textSecondary,
                             ),
                           ),
                         ],

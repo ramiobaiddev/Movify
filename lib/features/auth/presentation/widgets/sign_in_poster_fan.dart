@@ -14,6 +14,11 @@ class SignInPosterFan extends StatelessWidget {
   static const _designWidth = 390.0;
   static const _designHeight = 230.0;
 
+  /// Expected height for a given available [width], matching the fan's aspect
+  /// ratio so surrounding slivers do not clip its bottom fade.
+  static double heightForWidth(double width) =>
+      _designHeight * (width / _designWidth);
+
   /// Back to front; `order` is when it enters.
   static const _slots = [
     _Slot(96, 144, -14, 48, 14, 0.55, 2),
@@ -29,7 +34,7 @@ class SignInPosterFan extends StatelessWidget {
       final scale = constraints.maxWidth / _designWidth;
 
       return SizedBox(
-        height: _designHeight * scale,
+        height: heightForWidth(constraints.maxWidth),
         width: constraints.maxWidth,
         child: Stack(
           children: [

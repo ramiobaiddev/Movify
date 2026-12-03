@@ -56,6 +56,7 @@ import 'package:movify/features/details/domain/use_cases/tv/fetch_series_season_
 import 'package:movify/features/details/domain/use_cases/tv/fetch_similar_series_use_case.dart';
 import 'package:movify/features/details/domain/use_cases/tv/fetch_tv_show_details_use_case.dart';
 import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
+import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/season_cubit/season_cubit.dart';
 import 'package:movify/features/details/presentation/feeds/related_fetchers.dart';
 import 'package:movify/features/favorite/data/data_sources/local/local_favorite_data_source.dart';
@@ -486,6 +487,11 @@ void _registerCubits() {
     () => SearchCubit(
       searchRepo: getIt<SearchRepo>(),
       historyRepo: getIt<SearchHistoryRepo>(),
+    ),
+  );
+  getIt.registerFactory<FetchCollectionCubit>(
+    () => FetchCollectionCubit(
+      fetchCollectionsUseCase: getIt<FetchCollectionsUseCase>(),
     ),
   );
 

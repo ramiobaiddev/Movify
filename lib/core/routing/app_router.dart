@@ -116,7 +116,7 @@ class AppRouters {
     RoutePaths.notifications,
   };
 
-  static const _blockedWhenGuest = {RoutePaths.root, RoutePaths.welcome};
+  static const _blockedWhenGuest = {RoutePaths.root};
 
   List<RouteBase> routes = [
     ...AuthRoutes.routes,

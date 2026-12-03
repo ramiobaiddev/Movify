@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:movify/constants/assets.dart';
+import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:movify/features/onboarding/presentation/core/finish_onboarding.dart';
@@ -16,23 +16,18 @@ class WelcomeContent extends StatelessWidget {
     final colors = context.colors;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        Space.x2xl,
-        0,
-        Space.x2xl,
-        Space.x3xl,
-      ),
+      padding: const EdgeInsets.fromLTRB(Space.x2xl, 0, Space.x2xl, Space.x3xl),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+
         spacing: Space.md,
         children: [
-          Entrance(child: Image.asset(Assets.iconsAppIconForeground, height: 96)),
+          const Entrance(child: AppIcon(size: 96)),
           Entrance(
             index: 1,
             child: Text(
               'Find what to watch and never miss a release',
-              style: text.headlineLarge?.copyWith(color: colors.textPrimary),
+              style: text.titleLarge?.copyWith(color: colors.textPrimary),
             ),
           ),
           Entrance(
@@ -40,7 +35,7 @@ class WelcomeContent extends StatelessWidget {
             child: Text(
               'Trending movies and series, plus a reminder the day they come '
               'out.',
-              style: text.bodyLarge?.copyWith(color: colors.textContrast),
+              style: text.bodyMedium?.copyWith(color: colors.textContrast),
             ),
           ),
           const SizedBox.shrink(),

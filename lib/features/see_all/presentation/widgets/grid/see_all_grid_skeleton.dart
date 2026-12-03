@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movify/config/animations/widgets/shimmer_loading.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// Skeleton loader for responsive poster grid on first page load.
@@ -15,17 +16,19 @@ class SeeAllGridSkeleton extends StatelessWidget {
   final int itemCount;
 
   @override
-  Widget build(BuildContext context) => GridView.builder(
-    padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-    shrinkWrap: true,
-    physics: const NeverScrollableScrollPhysics(),
-    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-      crossAxisCount: columns,
-      crossAxisSpacing: Space.md,
-      mainAxisSpacing: Space.lg,
-      childAspectRatio: childAspectRatio,
+  Widget build(BuildContext context) => ShimmerLoading(
+    child: GridView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
+        crossAxisSpacing: Space.md,
+        mainAxisSpacing: Space.lg,
+        childAspectRatio: childAspectRatio,
+      ),
+      itemCount: itemCount,
+      itemBuilder: (_, _) => const PosterCardSkeleton(),
     ),
-    itemCount: itemCount,
-    itemBuilder: (_, _) => const PosterCardSkeleton(),
   );
 }
