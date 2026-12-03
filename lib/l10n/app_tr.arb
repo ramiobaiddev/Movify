@@ -897,5 +897,37 @@
   "signOutDescription": "Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.",
   "@signOutDescription": {
     "description": "Localized profile and account UI text"
+  },
+  "version": "Sürüm",
+  "@version": {
+    "description": "Localized About and appearance settings text"
+  },
+  "developedBy": "Geliştiren",
+  "@developedBy": {
+    "description": "Localized About and appearance settings text"
+  },
+  "legal": "YASAL BİLGİLER",
+  "@legal": {
+    "description": "Localized About and appearance settings text"
+  },
+  "credits": "KATKIDA BULUNANLAR",
+  "@credits": {
+    "description": "Localized About and appearance settings text"
+  },
+  "tmdbAttribution": "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.",
+  "@tmdbAttribution": {
+    "description": "Localized About and appearance settings text"
+  },
+  "darkMode": "Koyu mod",
+  "@darkMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "lightMode": "Açık mod",
+  "@lightMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "appearance": "Görünüm",
+  "@appearance": {
+    "description": "Localized About and appearance settings text"
   }
 }

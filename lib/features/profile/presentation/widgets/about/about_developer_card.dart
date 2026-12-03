@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/constants/constant.dart';
 import 'package:movify/constants/assets.dart';
@@ -14,6 +15,7 @@ class AboutDeveloperCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return CardContainerDecorator(
@@ -27,7 +29,7 @@ class AboutDeveloperCard extends StatelessWidget {
           ),
           const SizedBox(height: Space.md),
           Text(
-            'Developed by',
+            l10n.developedBy,
             style: textTheme.bodySmall?.copyWith(color: colors.textContrast),
           ),
           const SizedBox(height: Space.xsm),

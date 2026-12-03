@@ -22,14 +22,14 @@ class AboutLegalSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final l10n = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return ProfileSection(
-      title: 'LEGAL',
+      title: l10n.legal,
       children: [
         ProfileSettingTile(
           icon: Icons.privacy_tip_outlined,
-          title: l10n?.privacyPolicy ?? 'Privacy policy',
+          title: l10n.privacyPolicy,
           trailing: Icon(
             Icons.open_in_new_rounded,
             size: 20,
@@ -39,7 +39,7 @@ class AboutLegalSection extends StatelessWidget {
         ),
         ProfileSettingTile(
           icon: Icons.description_outlined,
-          title: l10n?.terms ?? 'Terms of use',
+          title: l10n.terms,
           trailing: Icon(
             Icons.open_in_new_rounded,
             size: 20,

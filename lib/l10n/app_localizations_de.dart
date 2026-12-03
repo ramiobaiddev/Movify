@@ -806,4 +806,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get signOutDescription => "Deine Favoriten bleiben in deinem Konto gespeichert. Melde dich jederzeit wieder an, um sie auf diesem oder einem anderen Gerät zu sehen.";
+
+  @override
+  String get version => "Version";
+
+  @override
+  String get developedBy => "Entwickelt von";
+
+  @override
+  String get legal => "RECHTLICHES";
+
+  @override
+  String get credits => "CREDITS";
+
+  @override
+  String get tmdbAttribution => "Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.";
+
+  @override
+  String get darkMode => "Dunkler Modus";
+
+  @override
+  String get lightMode => "Heller Modus";
+
+  @override
+  String get appearance => "Darstellung";
 }

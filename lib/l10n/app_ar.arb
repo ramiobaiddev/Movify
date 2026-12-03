@@ -899,5 +899,37 @@
   "signOutDescription": "ستظل مفضلاتك محفوظة في حسابك. يمكنك تسجيل الدخول مجددًا في أي وقت لعرضها على هذا الجهاز أو جهاز آخر.",
   "@signOutDescription": {
     "description": "Localized profile and account UI text"
+  },
+  "version": "الإصدار",
+  "@version": {
+    "description": "Localized About and appearance settings text"
+  },
+  "developedBy": "تم التطوير بواسطة",
+  "@developedBy": {
+    "description": "Localized About and appearance settings text"
+  },
+  "legal": "الشؤون القانونية",
+  "@legal": {
+    "description": "Localized About and appearance settings text"
+  },
+  "credits": "اعتمادات",
+  "@credits": {
+    "description": "Localized About and appearance settings text"
+  },
+  "tmdbAttribution": "يستخدم هذا المنتج واجهة TMDB البرمجية، لكنه غير معتمد أو مصدّق من TMDB.",
+  "@tmdbAttribution": {
+    "description": "Localized About and appearance settings text"
+  },
+  "darkMode": "الوضع الداكن",
+  "@darkMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "lightMode": "الوضع الفاتح",
+  "@lightMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "appearance": "المظهر",
+  "@appearance": {
+    "description": "Localized About and appearance settings text"
   }
 }

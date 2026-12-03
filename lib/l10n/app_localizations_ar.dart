@@ -798,4 +798,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signOutDescription => "ستظل مفضلاتك محفوظة في حسابك. يمكنك تسجيل الدخول مجددًا في أي وقت لعرضها على هذا الجهاز أو جهاز آخر.";
+
+  @override
+  String get version => "الإصدار";
+
+  @override
+  String get developedBy => "تم التطوير بواسطة";
+
+  @override
+  String get legal => "الشؤون القانونية";
+
+  @override
+  String get credits => "اعتمادات";
+
+  @override
+  String get tmdbAttribution => "يستخدم هذا المنتج واجهة TMDB البرمجية، لكنه غير معتمد أو مصدّق من TMDB.";
+
+  @override
+  String get darkMode => "الوضع الداكن";
+
+  @override
+  String get lightMode => "الوضع الفاتح";
+
+  @override
+  String get appearance => "المظهر";
 }

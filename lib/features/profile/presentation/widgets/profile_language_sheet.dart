@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
@@ -16,10 +17,11 @@ abstract final class ProfileLanguageSheet {
 
   static Future<void> show(BuildContext context) async {
     final currentCode = context.read<LanguageCubit>().state.locale.languageCode;
+    final l10n = AppLocalizations.of(context)!;
 
     final picked = await AppSelectionBottomSheet.show<String>(
       context,
-      title: 'Language',
+      title: l10n.language,
       options: _supportedLanguages,
       selectedValue: currentCode,
     );

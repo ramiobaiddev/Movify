@@ -802,4 +802,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get signOutDescription => "Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.";
+
+  @override
+  String get version => "Sürüm";
+
+  @override
+  String get developedBy => "Geliştiren";
+
+  @override
+  String get legal => "YASAL BİLGİLER";
+
+  @override
+  String get credits => "KATKIDA BULUNANLAR";
+
+  @override
+  String get tmdbAttribution => "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.";
+
+  @override
+  String get darkMode => "Koyu mod";
+
+  @override
+  String get lightMode => "Açık mod";
+
+  @override
+  String get appearance => "Görünüm";
 }

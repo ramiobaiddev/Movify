@@ -806,4 +806,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get signOutDescription => "Vos favoris resteront enregistrés dans votre compte. Reconnectez-vous à tout moment pour les retrouver sur cet appareil ou un autre.";
+
+  @override
+  String get version => "Version";
+
+  @override
+  String get developedBy => "Développé par";
+
+  @override
+  String get legal => "MENTIONS LÉGALES";
+
+  @override
+  String get credits => "CRÉDITS";
+
+  @override
+  String get tmdbAttribution => "Ce produit utilise l’API TMDB, mais n’est ni approuvé ni certifié par TMDB.";
+
+  @override
+  String get darkMode => "Mode sombre";
+
+  @override
+  String get lightMode => "Mode clair";
+
+  @override
+  String get appearance => "Apparence";
 }

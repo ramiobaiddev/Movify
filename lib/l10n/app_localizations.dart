@@ -1509,6 +1509,30 @@ abstract class AppLocalizations {
 
   /// Localized profile and account text.
   String get signOutDescription;
+
+  /// Localized About and appearance text.
+  String get version;
+
+  /// Localized About and appearance text.
+  String get developedBy;
+
+  /// Localized About and appearance text.
+  String get legal;
+
+  /// Localized About and appearance text.
+  String get credits;
+
+  /// Localized About and appearance text.
+  String get tmdbAttribution;
+
+  /// Localized About and appearance text.
+  String get darkMode;
+
+  /// Localized About and appearance text.
+  String get lightMode;
+
+  /// Localized About and appearance text.
+  String get appearance;
 }
 
 class _AppLocalizationsDelegate

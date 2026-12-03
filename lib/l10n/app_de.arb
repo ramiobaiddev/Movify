@@ -899,5 +899,37 @@
   "signOutDescription": "Deine Favoriten bleiben in deinem Konto gespeichert. Melde dich jederzeit wieder an, um sie auf diesem oder einem anderen Gerät zu sehen.",
   "@signOutDescription": {
     "description": "Localized profile and account UI text"
+  },
+  "version": "Version",
+  "@version": {
+    "description": "Localized About and appearance settings text"
+  },
+  "developedBy": "Entwickelt von",
+  "@developedBy": {
+    "description": "Localized About and appearance settings text"
+  },
+  "legal": "RECHTLICHES",
+  "@legal": {
+    "description": "Localized About and appearance settings text"
+  },
+  "credits": "CREDITS",
+  "@credits": {
+    "description": "Localized About and appearance settings text"
+  },
+  "tmdbAttribution": "Dieses Produkt verwendet die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.",
+  "@tmdbAttribution": {
+    "description": "Localized About and appearance settings text"
+  },
+  "darkMode": "Dunkler Modus",
+  "@darkMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "lightMode": "Heller Modus",
+  "@lightMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "appearance": "Darstellung",
+  "@appearance": {
+    "description": "Localized About and appearance settings text"
   }
 }

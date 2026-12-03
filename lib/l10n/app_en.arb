@@ -897,5 +897,37 @@
   "signOutDescription": "Your favorites stay saved in your account. Sign back in any time to see them on this or another device.",
   "@signOutDescription": {
     "description": "Localized profile and account UI text"
+  },
+  "version": "Version",
+  "@version": {
+    "description": "Localized About and appearance settings text"
+  },
+  "developedBy": "Developed by",
+  "@developedBy": {
+    "description": "Localized About and appearance settings text"
+  },
+  "legal": "LEGAL",
+  "@legal": {
+    "description": "Localized About and appearance settings text"
+  },
+  "credits": "CREDITS",
+  "@credits": {
+    "description": "Localized About and appearance settings text"
+  },
+  "tmdbAttribution": "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+  "@tmdbAttribution": {
+    "description": "Localized About and appearance settings text"
+  },
+  "darkMode": "Dark mode",
+  "@darkMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "lightMode": "Light mode",
+  "@lightMode": {
+    "description": "Localized About and appearance settings text"
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "Localized About and appearance settings text"
   }
 }

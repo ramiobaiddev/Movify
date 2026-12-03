@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
@@ -12,6 +13,7 @@ class AboutAppIdentity extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     final packageInfo = getIt.isRegistered<PackageInfo>()
@@ -20,8 +22,8 @@ class AboutAppIdentity extends StatelessWidget {
     final version = packageInfo?.version ?? '1.0.1';
     final build = packageInfo?.buildNumber;
     final label = build != null && build.isNotEmpty
-        ? 'Version $version ($build)'
-        : 'Version $version';
+        ? '${l10n.version} $version ($build)'
+        : '${l10n.version} $version';
 
     return Column(
       mainAxisSize: MainAxisSize.min,

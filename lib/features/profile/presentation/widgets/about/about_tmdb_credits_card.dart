@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:movify/constants/assets.dart';
@@ -11,6 +12,7 @@ class AboutTmdbCreditsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return Column(
@@ -20,7 +22,7 @@ class AboutTmdbCreditsCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: Space.xsm, bottom: Space.sm),
           child: Text(
-            'CREDITS',
+            l10n.credits,
             style: textTheme.labelSmall?.copyWith(
               color: colors.textContrast,
               letterSpacing: 0.8,
@@ -51,7 +53,7 @@ class AboutTmdbCreditsCard extends StatelessWidget {
               const SizedBox(width: Space.md),
               Expanded(
                 child: Text(
-                  'This product uses the TMDB API but is not endorsed or certified by TMDB.',
+                  l10n.tmdbAttribution,
                   style: textTheme.bodySmall?.copyWith(
                     color: colors.textContrast,
                   ),
