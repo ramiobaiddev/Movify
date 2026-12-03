@@ -590,4 +590,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dim => 'Dim';
+
+  @override
+  String get genres => "Genres";
+
+  @override
+  String get discoverSearchHint => "Search for a movie or series";
+
+  @override
+  String get exploreCollections => "Explore worlds, stories, and franchises.";
+
+  @override
+  String get pickAMood => "Pick a mood";
+
+  @override
+  String get moodEscapeReality => "Escape Reality";
+
+  @override
+  String get moodLaughOutLoud => "Laugh Out Loud";
+
+  @override
+  String get moodSolveTheMystery => "Solve the Mystery";
+
+  @override
+  String get moodThoughtProvoking => "Thought Provoking";
+
+  @override
+  String get moodAdrenalineRush => "Adrenaline Rush";
+
+  @override
+  String get moodFamilyTime => "Family Time";
+
+  @override
+  String get collectionCartoons => "Cartoons";
+
+  @override
+  String get collectionMafia => "Mafia";
+
+  @override
+  String get collectionAnime => "Anime";
+
+  @override
+  String get collectionMarvel => "Marvel";
+
+  @override
+  String get collectionCartoonsDescription => "Colorful fun, cozy laughs, and pure good vibes";
+
+  @override
+  String get collectionMafiaDescription => "Power, loyalty, betrayal: the underworld stories.";
+
+  @override
+  String get collectionAnimeDescription => "Epic worlds, deep emotions, unforgettable battles.";
+
+  @override
+  String get collectionMarvelDescription => "Heroes, villains, and multiverse madness, all in one place.";
+
+  @override
+  String get country => "Country";
+
+  @override
+  String get company => "Company";
+
+  @override
+  String get anonymous => "Anonymous";
+
+  @override
+  String get video => "Video";
+
+  @override
+  String get movie => "Movie";
+
+  @override
+  String get series => "Series";
+
+  @override
+  String get sortRecentlyAdded => "Recently added";
+
+  @override
+  String get sortTitleAZ => "Title A to Z";
+
+  @override
+  String get sortHighestRated => "Highest rated";
+
+  @override
+  String get sortNewestRelease => "Newest release";
+
+  @override
+  String get information => "Information";
 }

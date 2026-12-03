@@ -1215,6 +1215,93 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dim'**
   String get dim;
+
+  /// Localized UI label.
+  String get genres;
+
+  /// Localized UI label.
+  String get discoverSearchHint;
+
+  /// Localized UI label.
+  String get exploreCollections;
+
+  /// Localized UI label.
+  String get pickAMood;
+
+  /// Localized UI label.
+  String get moodEscapeReality;
+
+  /// Localized UI label.
+  String get moodLaughOutLoud;
+
+  /// Localized UI label.
+  String get moodSolveTheMystery;
+
+  /// Localized UI label.
+  String get moodThoughtProvoking;
+
+  /// Localized UI label.
+  String get moodAdrenalineRush;
+
+  /// Localized UI label.
+  String get moodFamilyTime;
+
+  /// Localized UI label.
+  String get collectionCartoons;
+
+  /// Localized UI label.
+  String get collectionMafia;
+
+  /// Localized UI label.
+  String get collectionAnime;
+
+  /// Localized UI label.
+  String get collectionMarvel;
+
+  /// Localized UI label.
+  String get collectionCartoonsDescription;
+
+  /// Localized UI label.
+  String get collectionMafiaDescription;
+
+  /// Localized UI label.
+  String get collectionAnimeDescription;
+
+  /// Localized UI label.
+  String get collectionMarvelDescription;
+
+  /// Localized UI label.
+  String get country;
+
+  /// Localized UI label.
+  String get company;
+
+  /// Localized UI label.
+  String get anonymous;
+
+  /// Localized UI label.
+  String get video;
+
+  /// Localized UI label.
+  String get movie;
+
+  /// Localized UI label.
+  String get series;
+
+  /// Localized UI label.
+  String get sortRecentlyAdded;
+
+  /// Localized UI label.
+  String get sortTitleAZ;
+
+  /// Localized UI label.
+  String get sortHighestRated;
+
+  /// Localized UI label.
+  String get sortNewestRelease;
+
+  /// Localized UI label.
+  String get information;
 }
 
 class _AppLocalizationsDelegate

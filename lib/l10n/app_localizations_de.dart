@@ -594,4 +594,91 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dim => 'Abdunkeln';
+
+  @override
+  String get genres => "Genres";
+
+  @override
+  String get discoverSearchHint => "Nach einem Film oder einer Serie suchen";
+
+  @override
+  String get exploreCollections => "Entdecke Welten, Geschichten und Filmreihen.";
+
+  @override
+  String get pickAMood => "Wähle eine Stimmung";
+
+  @override
+  String get moodEscapeReality => "Der Realität entfliehen";
+
+  @override
+  String get moodLaughOutLoud => "Laut loslachen";
+
+  @override
+  String get moodSolveTheMystery => "Das Rätsel lösen";
+
+  @override
+  String get moodThoughtProvoking => "Zum Nachdenken";
+
+  @override
+  String get moodAdrenalineRush => "Adrenalinkick";
+
+  @override
+  String get moodFamilyTime => "Familienzeit";
+
+  @override
+  String get collectionCartoons => "Zeichentrick";
+
+  @override
+  String get collectionMafia => "Mafia";
+
+  @override
+  String get collectionAnime => "Anime";
+
+  @override
+  String get collectionMarvel => "Marvel";
+
+  @override
+  String get collectionCartoonsDescription => "Bunter Spaß, gemütliches Lachen und gute Laune";
+
+  @override
+  String get collectionMafiaDescription => "Macht, Loyalität und Verrat: Geschichten aus der Unterwelt.";
+
+  @override
+  String get collectionAnimeDescription => "Epische Welten, tiefe Gefühle und unvergessliche Kämpfe.";
+
+  @override
+  String get collectionMarvelDescription => "Helden, Schurken und Multiversums-Chaos an einem Ort.";
+
+  @override
+  String get country => "Land";
+
+  @override
+  String get company => "Unternehmen";
+
+  @override
+  String get anonymous => "Anonym";
+
+  @override
+  String get video => "Video";
+
+  @override
+  String get movie => "Film";
+
+  @override
+  String get series => "Serie";
+
+  @override
+  String get sortRecentlyAdded => "Kürzlich hinzugefügt";
+
+  @override
+  String get sortTitleAZ => "Titel A bis Z";
+
+  @override
+  String get sortHighestRated => "Am besten bewertet";
+
+  @override
+  String get sortNewestRelease => "Neueste Veröffentlichung";
+
+  @override
+  String get information => "Informationen";
 }

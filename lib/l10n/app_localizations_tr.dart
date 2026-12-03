@@ -591,4 +591,91 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dim => 'Loş';
+
+  @override
+  String get genres => "Türler";
+
+  @override
+  String get discoverSearchHint => "Film veya dizi ara";
+
+  @override
+  String get exploreCollections => "Dünyaları, hikâyeleri ve serileri keşfet.";
+
+  @override
+  String get pickAMood => "Bir ruh hâli seç";
+
+  @override
+  String get moodEscapeReality => "Gerçeklikten Kaç";
+
+  @override
+  String get moodLaughOutLoud => "Kahkahalara Boğul";
+
+  @override
+  String get moodSolveTheMystery => "Gizemi Çöz";
+
+  @override
+  String get moodThoughtProvoking => "Düşündüren";
+
+  @override
+  String get moodAdrenalineRush => "Adrenalin Patlaması";
+
+  @override
+  String get moodFamilyTime => "Aile Zamanı";
+
+  @override
+  String get collectionCartoons => "Çizgi Filmler";
+
+  @override
+  String get collectionMafia => "Mafya";
+
+  @override
+  String get collectionAnime => "Anime";
+
+  @override
+  String get collectionMarvel => "Marvel";
+
+  @override
+  String get collectionCartoonsDescription => "Renkli eğlence, samimi kahkahalar ve güzel hisler";
+
+  @override
+  String get collectionMafiaDescription => "Güç, sadakat ve ihanet: yeraltı dünyasının hikâyeleri.";
+
+  @override
+  String get collectionAnimeDescription => "Destansı dünyalar, derin duygular ve unutulmaz savaşlar.";
+
+  @override
+  String get collectionMarvelDescription => "Kahramanlar, kötü karakterler ve çoklu evren karmaşası bir arada.";
+
+  @override
+  String get country => "Ülke";
+
+  @override
+  String get company => "Şirket";
+
+  @override
+  String get anonymous => "Anonim";
+
+  @override
+  String get video => "Video";
+
+  @override
+  String get movie => "Film";
+
+  @override
+  String get series => "Dizi";
+
+  @override
+  String get sortRecentlyAdded => "Son eklenenler";
+
+  @override
+  String get sortTitleAZ => "A'dan Z'ye başlık";
+
+  @override
+  String get sortHighestRated => "En yüksek puanlı";
+
+  @override
+  String get sortNewestRelease => "En yeni yayın";
+
+  @override
+  String get information => "Bilgiler";
 }
