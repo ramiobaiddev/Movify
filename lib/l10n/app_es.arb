@@ -929,5 +929,69 @@
   "appearance": "Apariencia",
   "@appearance": {
     "description": "Localized About and appearance settings text"
+  },
+  "comingUpForYou": "Próximamente para ti",
+  "@comingUpForYou": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "notificationSettings": "Ajustes de notificaciones",
+  "@notificationSettings": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminderRemoved": "Recordatorio eliminado",
+  "@reminderRemoved": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "undo": "Deshacer",
+  "@undo": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcements": "Anuncios",
+  "@announcements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "releases": "Estrenos",
+  "@releases": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcementsDescription": "Novedades y noticias importantes. Como mucho, unas pocas al mes.",
+  "@announcementsDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminders": "Recordatorios",
+  "@reminders": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "remindersDescription": "Estrenos sobre los que quieres recibir un recordatorio.",
+  "@remindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritedTitles": "Títulos favoritos",
+  "@favoritedTitles": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritesDescription": "Próximas películas y nuevos episodios de tus favoritos.",
+  "@favoritesDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersYet": "Aún no hay recordatorios",
+  "@noRemindersYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersDescription": "Pulsa «Recordármelo» en una próxima película o episodio y aparecerá aquí.",
+  "@noRemindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "couldNotLoadAnnouncements": "No se pudieron cargar los anuncios",
+  "@couldNotLoadAnnouncements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noAnnouncementsYet": "Aún no hay anuncios",
+  "@noAnnouncementsYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noReleasesYet": "Aún no hay estrenos",
+  "@noReleasesYet": {
+    "description": "Localized reminders and notifications UI text"
   }
 }

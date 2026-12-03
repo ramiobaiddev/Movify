@@ -929,5 +929,69 @@
   "appearance": "Görünüm",
   "@appearance": {
     "description": "Localized About and appearance settings text"
+  },
+  "comingUpForYou": "Yakında",
+  "@comingUpForYou": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "notificationSettings": "Bildirim ayarları",
+  "@notificationSettings": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminderRemoved": "Hatırlatıcı kaldırıldı",
+  "@reminderRemoved": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "undo": "Geri al",
+  "@undo": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcements": "Duyurular",
+  "@announcements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "releases": "Yayınlar",
+  "@releases": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcementsDescription": "Yeni özellikler ve önemli haberler. Ayda en fazla birkaç kez.",
+  "@announcementsDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminders": "Hatırlatıcılar",
+  "@reminders": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "remindersDescription": "Hatırlatılmasını istediğin yayınlar.",
+  "@remindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritedTitles": "Favorilere eklenenler",
+  "@favoritedTitles": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritesDescription": "Favorilerindeki yaklaşan filmler ve yeni bölümler.",
+  "@favoritesDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersYet": "Henüz hatırlatıcı yok",
+  "@noRemindersYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersDescription": "Yaklaşan bir film veya bölümde Beni hatırlat'a dokun; burada görünsün.",
+  "@noRemindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "couldNotLoadAnnouncements": "Duyurular yüklenemedi",
+  "@couldNotLoadAnnouncements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noAnnouncementsYet": "Henüz duyuru yok",
+  "@noAnnouncementsYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noReleasesYet": "Henüz yayın yok",
+  "@noReleasesYet": {
+    "description": "Localized reminders and notifications UI text"
   }
 }

@@ -6,6 +6,7 @@ import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Releases the user asked about that are now out, newest first.
 class ReleasesTab extends StatelessWidget {
@@ -14,6 +15,7 @@ class ReleasesTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
+    final local = AppLocalizations.of(context)!;
 
     return BlocBuilder<ReminderCubit, ReminderState>(
       builder: (context, state) {
@@ -23,7 +25,7 @@ class ReleasesTab extends StatelessWidget {
         if (out.isEmpty) {
           return Center(
             child: Text(
-              'No releases yet',
+              local.noReleasesYet,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: context.colors.textContrast,
               ),

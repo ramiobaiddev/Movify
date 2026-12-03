@@ -929,5 +929,69 @@
   "appearance": "Appearance",
   "@appearance": {
     "description": "Localized About and appearance settings text"
+  },
+  "comingUpForYou": "Coming Up for You",
+  "@comingUpForYou": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "notificationSettings": "Notification settings",
+  "@notificationSettings": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminderRemoved": "Reminder removed",
+  "@reminderRemoved": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcements": "Announcements",
+  "@announcements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "releases": "Releases",
+  "@releases": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcementsDescription": "New features and important news. A few per month at most.",
+  "@announcementsDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminders": "Reminders",
+  "@reminders": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "remindersDescription": "Releases you asked to be reminded about.",
+  "@remindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritedTitles": "Favorited titles",
+  "@favoritedTitles": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritesDescription": "Upcoming movies and new episodes in your favorites.",
+  "@favoritesDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersYet": "No reminders yet",
+  "@noRemindersYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersDescription": "Tap Remind me on an upcoming movie or episode and it will show up here.",
+  "@noRemindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "couldNotLoadAnnouncements": "Could not load announcements",
+  "@couldNotLoadAnnouncements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noAnnouncementsYet": "No announcements yet",
+  "@noAnnouncementsYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noReleasesYet": "No releases yet",
+  "@noReleasesYet": {
+    "description": "Localized reminders and notifications UI text"
   }
 }

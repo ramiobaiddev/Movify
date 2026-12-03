@@ -13,6 +13,7 @@ import 'package:movify/features/reminders/presentation/widgets/coming_up_empty.d
 import 'package:movify/features/reminders/presentation/widgets/coming_up_section.dart';
 import 'package:movify/features/reminders/presentation/widgets/notification_off_strip.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Coming up for you (Figma "Coming up v2"): upcoming reminders under date
 /// headers, episodes of one series folded together, and what is already out
@@ -28,9 +29,9 @@ class ComingUpScreen extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text('Reminder removed'),
+          content: Text(AppLocalizations.of(context)!.reminderRemoved),
           action: SnackBarAction(
-            label: 'Undo',
+            label: AppLocalizations.of(context)!.undo,
             onPressed: () => cubit.save(reminder),
           ),
         ),
@@ -62,10 +63,10 @@ class ComingUpScreen extends StatelessWidget {
                 slivers: [
                   SliverToBoxAdapter(
                     child: SeeAllTopBar(
-                      title: 'Coming Up for You',
+                      title: AppLocalizations.of(context)!.comingUpForYou,
                       showResetButton: false,
                       trailing: IconButton(
-                        tooltip: 'Notification settings',
+                        tooltip: AppLocalizations.of(context)!.notificationSettings,
                         onPressed: () =>
                             context.pushNamed(RouteName.notificationsSettings),
                         icon: Icon(

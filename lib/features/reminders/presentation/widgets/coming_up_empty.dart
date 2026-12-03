@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Shown when no release is being followed.
 class ComingUpEmpty extends StatelessWidget {
@@ -9,6 +10,7 @@ class ComingUpEmpty extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return Center(
       child: Padding(
@@ -22,10 +24,10 @@ class ComingUpEmpty extends StatelessWidget {
               color: colors.iconSecondary,
             ),
             const SizedBox(height: Space.lg),
-            Text('No reminders yet', style: text.titleMedium),
+            Text(local.noRemindersYet, style: text.titleMedium),
             const SizedBox(height: Space.sm),
             Text(
-              'Tap Remind me on an upcoming movie or episode and it will show up here.',
+              local.noRemindersDescription,
               textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(color: colors.textContrast),
             ),

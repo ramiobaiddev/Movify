@@ -8,6 +8,7 @@ import 'package:movify/features/reminders/presentation/widgets/notification_togg
 import 'package:movify/features/reminders/presentation/widgets/remind_time_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/remind_when_card.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Notification settings (Figma "Notifications settings"). Needs the app-wide
 /// [ReminderCubit].
@@ -24,20 +25,20 @@ class NotificationsSettingsScreen extends StatelessWidget {
           builder: (context, state) {
             final cubit = context.read<ReminderCubit>();
             final prefs = state.prefs;
+            final local = AppLocalizations.of(context)!;
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const SeeAllTopBar(
-                  title: 'Notifications',
+                SeeAllTopBar(
+                  title: AppLocalizations.of(context)!.notifications,
                   showResetButton: false,
                 ),
                 const NotificationPermissionBanner(),
                 NotificationToggleTile(
                   icon: Icons.campaign_outlined,
-                  title: 'Announcements',
-                  subtitle:
-                      'New features and important news. A few per month at most.',
+                  title: local.announcements,
+                  subtitle: local.announcementsDescription,
                   value: prefs.announcementsEnabled,
                   onChanged: (value) => cubit.savePrefs(
                     prefs.copyWith(announcementsEnabled: value),
@@ -46,8 +47,8 @@ class NotificationsSettingsScreen extends StatelessWidget {
                 const SizedBox(height: Space.lg),
                 NotificationToggleTile(
                   icon: Icons.notifications_none_rounded,
-                  title: 'Reminders',
-                  subtitle: 'Releases you asked to be reminded about.',
+                  title: local.reminders,
+                  subtitle: local.remindersDescription,
                   value: prefs.remindersEnabled,
                   onChanged: (value) =>
                       cubit.savePrefs(prefs.copyWith(remindersEnabled: value)),
@@ -55,9 +56,8 @@ class NotificationsSettingsScreen extends StatelessWidget {
                 const SizedBox(height: Space.lg),
                 NotificationToggleTile(
                   icon: Icons.favorite_border_rounded,
-                  title: 'Favorited titles',
-                  subtitle:
-                      'Upcoming movies and new episodes in your favorites.',
+                  title: local.favoritedTitles,
+                  subtitle: local.favoritesDescription,
                   value: prefs.favoritesEnabled,
                   onChanged: (value) =>
                       cubit.savePrefs(prefs.copyWith(favoritesEnabled: value)),

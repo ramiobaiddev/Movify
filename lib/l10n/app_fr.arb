@@ -929,5 +929,69 @@
   "appearance": "Apparence",
   "@appearance": {
     "description": "Localized About and appearance settings text"
+  },
+  "comingUpForYou": "À venir pour vous",
+  "@comingUpForYou": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "notificationSettings": "Paramètres des notifications",
+  "@notificationSettings": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminderRemoved": "Rappel supprimé",
+  "@reminderRemoved": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "undo": "Annuler",
+  "@undo": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcements": "Annonces",
+  "@announcements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "releases": "Sorties",
+  "@releases": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcementsDescription": "Nouvelles fonctionnalités et actualités importantes. Quelques-unes par mois au maximum.",
+  "@announcementsDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminders": "Rappels",
+  "@reminders": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "remindersDescription": "Sorties pour lesquelles vous souhaitez un rappel.",
+  "@remindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritedTitles": "Titres favoris",
+  "@favoritedTitles": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritesDescription": "Films à venir et nouveaux épisodes de vos favoris.",
+  "@favoritesDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersYet": "Aucun rappel pour le moment",
+  "@noRemindersYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersDescription": "Appuyez sur « Me rappeler » sur un film ou un épisode à venir pour le retrouver ici.",
+  "@noRemindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "couldNotLoadAnnouncements": "Impossible de charger les annonces",
+  "@couldNotLoadAnnouncements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noAnnouncementsYet": "Aucune annonce pour le moment",
+  "@noAnnouncementsYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noReleasesYet": "Aucune sortie pour le moment",
+  "@noReleasesYet": {
+    "description": "Localized reminders and notifications UI text"
   }
 }

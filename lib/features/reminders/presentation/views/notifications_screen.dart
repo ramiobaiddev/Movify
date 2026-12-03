@@ -4,6 +4,7 @@ import 'package:movify/features/reminders/presentation/widgets/announcements_tab
 import 'package:movify/features/reminders/presentation/widgets/releases_tab.dart';
 import 'package:movify/features/see_all/presentation/widgets/filter_bar/pill_item.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Notifications (Figma 769:5220): Announcements from the team and Releases
 /// the user asked about. Needs the app-wide cubits for both.
@@ -26,10 +27,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: Space.lg),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
               child: SeeAllTopBar(
-                title: 'Notifications',
+                title: AppLocalizations.of(context)!.notifications,
                 showResetButton: false,
               ),
             ),
@@ -52,14 +53,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   children: [
                     Expanded(
                       child: PillItem(
-                        title: 'Announcements',
+                        title: AppLocalizations.of(context)!.announcements,
                         isSelected: _announcements,
                         onTap: () => setState(() => _announcements = true),
                       ),
                     ),
                     Expanded(
                       child: PillItem(
-                        title: 'Releases',
+                        title: AppLocalizations.of(context)!.releases,
                         isSelected: !_announcements,
                         onTap: () => setState(() => _announcements = false),
                       ),

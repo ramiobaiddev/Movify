@@ -931,5 +931,69 @@
   "appearance": "المظهر",
   "@appearance": {
     "description": "Localized About and appearance settings text"
+  },
+  "comingUpForYou": "قريبًا لك",
+  "@comingUpForYou": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "notificationSettings": "إعدادات الإشعارات",
+  "@notificationSettings": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminderRemoved": "تمت إزالة التذكير",
+  "@reminderRemoved": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "undo": "تراجع",
+  "@undo": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcements": "الإعلانات",
+  "@announcements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "releases": "الإصدارات",
+  "@releases": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcementsDescription": "ميزات جديدة وأخبار مهمة. بضع مرات شهريًا على الأكثر.",
+  "@announcementsDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminders": "التذكيرات",
+  "@reminders": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "remindersDescription": "الإصدارات التي طلبت تذكيرك بها.",
+  "@remindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritedTitles": "العناوين المفضلة",
+  "@favoritedTitles": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritesDescription": "الأفلام القادمة والحلقات الجديدة ضمن مفضلاتك.",
+  "@favoritesDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersYet": "لا توجد تذكيرات بعد",
+  "@noRemindersYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersDescription": "اضغط على «ذكّرني» في فيلم أو حلقة قادمة وستظهر هنا.",
+  "@noRemindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "couldNotLoadAnnouncements": "تعذّر تحميل الإعلانات",
+  "@couldNotLoadAnnouncements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noAnnouncementsYet": "لا توجد إعلانات بعد",
+  "@noAnnouncementsYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noReleasesYet": "لا توجد إصدارات بعد",
+  "@noReleasesYet": {
+    "description": "Localized reminders and notifications UI text"
   }
 }

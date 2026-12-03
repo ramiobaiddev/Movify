@@ -931,5 +931,69 @@
   "appearance": "Darstellung",
   "@appearance": {
     "description": "Localized About and appearance settings text"
+  },
+  "comingUpForYou": "Demnächst für dich",
+  "@comingUpForYou": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "notificationSettings": "Benachrichtigungseinstellungen",
+  "@notificationSettings": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminderRemoved": "Erinnerung entfernt",
+  "@reminderRemoved": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "undo": "Rückgängig",
+  "@undo": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcements": "Ankündigungen",
+  "@announcements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "releases": "Veröffentlichungen",
+  "@releases": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "announcementsDescription": "Neue Funktionen und wichtige Neuigkeiten. Höchstens ein paar pro Monat.",
+  "@announcementsDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "reminders": "Erinnerungen",
+  "@reminders": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "remindersDescription": "Veröffentlichungen, an die du erinnert werden möchtest.",
+  "@remindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritedTitles": "Favorisierte Titel",
+  "@favoritedTitles": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "favoritesDescription": "Kommende Filme und neue Folgen deiner Favoriten.",
+  "@favoritesDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersYet": "Noch keine Erinnerungen",
+  "@noRemindersYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noRemindersDescription": "Tippe bei einem kommenden Film oder einer Folge auf „Erinnere mich“, dann erscheint sie hier.",
+  "@noRemindersDescription": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "couldNotLoadAnnouncements": "Ankündigungen konnten nicht geladen werden",
+  "@couldNotLoadAnnouncements": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noAnnouncementsYet": "Noch keine Ankündigungen",
+  "@noAnnouncementsYet": {
+    "description": "Localized reminders and notifications UI text"
+  },
+  "noReleasesYet": "Noch keine Veröffentlichungen",
+  "@noReleasesYet": {
+    "description": "Localized reminders and notifications UI text"
   }
 }

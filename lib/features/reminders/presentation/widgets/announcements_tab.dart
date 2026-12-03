@@ -5,6 +5,7 @@ import 'package:movify/core/paging/widgets/paged_error_view.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/announcement_tile.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// The Announcements list. Opening it marks everything as seen.
 class AnnouncementsTab extends StatefulWidget {
@@ -24,6 +25,7 @@ class _AnnouncementsTabState extends State<AnnouncementsTab> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
     final muted = text.bodyMedium?.copyWith(color: context.colors.textContrast);
 
     return BlocConsumer<AnnouncementsCubit, AnnouncementsState>(
@@ -37,12 +39,12 @@ class _AnnouncementsTabState extends State<AnnouncementsTab> {
         if (state.items.isEmpty) {
           if (state.status == AnnouncementsStatus.error) {
             return PagedErrorView(
-              message: 'Could not load announcements',
+              message: local.couldNotLoadAnnouncements,
               onRetry: context.read<AnnouncementsCubit>().load,
             );
           }
 
-          return Center(child: Text('No announcements yet', style: muted));
+          return Center(child: Text(local.noAnnouncementsYet, style: muted));
         }
 
         return ListView.builder(
