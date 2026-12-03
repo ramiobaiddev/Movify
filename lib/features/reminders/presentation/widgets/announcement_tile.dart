@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/domain/entities/announcement.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// One announcement: icon, title, text and the day it was posted.
 class AnnouncementTile extends StatelessWidget {
@@ -14,6 +15,7 @@ class AnnouncementTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -44,7 +46,7 @@ class AnnouncementTile extends StatelessWidget {
             ),
             const SizedBox(width: Space.md),
             Text(
-              DateFormat('d MMM').format(announcement.createdAt),
+              DateFormat('d MMM', local.localeName).format(announcement.createdAt),
               style: text.labelSmall?.copyWith(color: colors.textContrast),
             ),
           ],

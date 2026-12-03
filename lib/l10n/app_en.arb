@@ -1081,5 +1081,87 @@
   "oneDayBefore": "1 day before",
   "@oneDayBefore": {
     "description": "Localized reminder and notification UI text"
+  },
+  "notificationsAreOff": "Notifications are off",
+  "remindersAreOff": "Reminders are off",
+  "notifyOnDateAtTime": "We'll notify you on {date} at {time}",
+  "reminderTimePassed": "Reminder time passed ({time})",
+  "change": "Change",
+  "outOnDate": "Out {date}",
+  "outToday": "Out today",
+  "movieType": "Movie",
+  "seriesType": "Series",
+  "episodeType": "Series · Episode S{season} E{episode}",
+  "following": "Following",
+  "nextEpisodeLabel": "Next: S{season} E{episode}",
+  "@notifyOnDateAtTime": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@reminderTimePassed": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@outOnDate": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@episodeType": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "@nextEpisodeLabel": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "@notificationsAreOff": {
+    "description": "Localized reminder details"
+  },
+  "@remindersAreOff": {
+    "description": "Localized reminder details"
+  },
+  "@change": {
+    "description": "Localized reminder details"
+  },
+  "@outToday": {
+    "description": "Localized reminder details"
+  },
+  "@movieType": {
+    "description": "Localized reminder details"
+  },
+  "@seriesType": {
+    "description": "Localized reminder details"
+  },
+  "@following": {
+    "description": "Localized reminder details"
   }
 }

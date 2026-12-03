@@ -5,6 +5,7 @@ import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/core/reminder_timing.dart';
 import 'package:movify/features/reminders/presentation/widgets/following_tage.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_poster.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// One reminder row (Figma "Reminder row"): poster, title, what it is, a
 /// Following tag for automatic reminders, and when it fires.
@@ -60,7 +61,7 @@ class ReminderTile extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            reminderMeta(reminder),
+                            reminderMeta(context, reminder),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: text.labelSmall?.copyWith(

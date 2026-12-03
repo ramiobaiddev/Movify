@@ -101,14 +101,14 @@ String _dates(ComingUpSection section) {
   final last = section.entries.last.date;
 
   return switch (section.bucket) {
-    DateBucket.today || DateBucket.tomorrow => DateFormat('EEE, MMM d').format(first),
+    DateBucket.today || DateBucket.tomorrow => DateFormat('EEE, MMM d', local.localeName).format(first),
     DateBucket.thisWeek =>
       first == last
-          ? DateFormat('MMM d').format(first)
-          : '${DateFormat('MMM d').format(first)} – ${DateFormat('MMM d').format(last)}',
+          ? DateFormat('MMM d', local.localeName).format(first)
+          : '${DateFormat('MMM d').format(first)} – ${DateFormat('MMM d', local.localeName).format(last)}',
     DateBucket.later =>
       first.month == last.month && first.year == last.year
-          ? DateFormat('MMMM').format(first)
-          : '${DateFormat('MMMM').format(first)} – ${DateFormat('MMMM').format(last)}',
+          ? DateFormat('MMMM', local.localeName).format(first)
+          : '${DateFormat('MMMM').format(first)} – ${DateFormat('MMMM', local.localeName).format(last)}',
   };
 }

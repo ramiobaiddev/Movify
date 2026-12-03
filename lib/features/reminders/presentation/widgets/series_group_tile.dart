@@ -8,6 +8,7 @@ import 'package:movify/features/reminders/presentation/widgets/reminder_poster.d
 import 'package:movify/features/reminders/presentation/widgets/series_count_pill.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_episode_row.dart';
 import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Upcoming episodes of one series folded into a row (Figma "Series row"). The
 /// "+N" pill opens the episode list.
@@ -42,6 +43,7 @@ class _SeriesGroupTileState extends State<SeriesGroupTile> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
     final next = widget.episodes.first;
     final following = widget.episodes.any((r) => r.auto);
     final nextTime = reminderTimeLabel(
@@ -86,7 +88,7 @@ class _SeriesGroupTileState extends State<SeriesGroupTile> {
                           Row(
                             children: [
                               Text(
-                                'Series',
+                                local.seriesType,
                                 style: text.labelSmall?.copyWith(
                                   color: colors.textContrast,
                                 ),
@@ -108,7 +110,7 @@ class _SeriesGroupTileState extends State<SeriesGroupTile> {
                               const SizedBox(width: Space.xsm),
                               Flexible(
                                 child: Text(
-                                  'Next: S${next.seasonNumber} E${next.episodeNumber}'
+                                  '${local.nextEpisodeLabel(next.seasonNumber.toString(), next.episodeNumber.toString())}'
                                   ' · $nextTime',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,

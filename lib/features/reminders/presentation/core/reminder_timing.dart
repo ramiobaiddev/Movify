@@ -3,14 +3,22 @@ import 'package:intl/intl.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
+import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// `Movie`, `Series` or `Series · Episode S2 E5`.
-String reminderMeta(Reminder reminder) {
+String reminderMeta(BuildContext context, Reminder reminder) {
+  final local = AppLocalizations.of(context)!;
   if (reminder.isEpisode) {
-    return 'Series · Episode S${reminder.seasonNumber} E${reminder.episodeNumber}';
+    return local.episodeType(
+      reminder.seasonNumber.toString(),
+      reminder.episodeNumber.toString(),
+    );
   }
 
-  return reminder.contentType == ContentType.movies ? 'Movie' : 'Series';
+  return reminder.contentType == ContentType.movies
+      ? local.movieType
+      : local.seriesType;
 }
 
 /// When the reminder fires: `9:00 AM` when the section header already gives
@@ -23,17 +31,20 @@ String reminderTimeLabel(
   DateTime now, {
   bool timeOnly = false,
 }) {
+  final local = AppLocalizations.of(context)!;
   if (reminder.isOut(now)) {
-    return 'Out ${DateFormat('MMM d').format(reminder.releaseDate)}';
+    return local.outOnDate(
+      DateFormat('MMM d', local.localeName).format(reminder.releaseDate),
+    );
   }
   final fireAt = prefs.fireTimeFor(reminder.releaseDate);
   final releasesToday = !reminder.releaseDate.isAfter(
     DateTime(now.year, now.month, now.day),
   );
   if (releasesToday && !fireAt.isAfter(now)) {
-    return 'Out today';
+    return local.outToday;
   }
   final time = TimeOfDay.fromDateTime(fireAt).format(context);
 
-  return timeOnly ? time : '${DateFormat('MMM d').format(fireAt)}, $time';
+  return timeOnly ? time : '${DateFormat('MMM d', local.localeName).format(fireAt)}, $time';
 }

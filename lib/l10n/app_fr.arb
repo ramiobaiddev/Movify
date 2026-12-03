@@ -1081,5 +1081,87 @@
   "oneDayBefore": "1 jour avant",
   "@oneDayBefore": {
     "description": "Localized reminder and notification UI text"
+  },
+  "notificationsAreOff": "Les notifications sont désactivées",
+  "remindersAreOff": "Les rappels sont désactivés",
+  "notifyOnDateAtTime": "Nous vous avertirons le {date} à {time}",
+  "reminderTimePassed": "L’heure du rappel est passée ({time})",
+  "change": "Modifier",
+  "outOnDate": "Sorti le {date}",
+  "outToday": "Sorti aujourd’hui",
+  "movieType": "Film",
+  "seriesType": "Série",
+  "episodeType": "Série · Épisode S{season} E{episode}",
+  "following": "Suivi",
+  "nextEpisodeLabel": "Suivant : S{season} E{episode}",
+  "@notifyOnDateAtTime": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@reminderTimePassed": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@outOnDate": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@episodeType": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "@nextEpisodeLabel": {
+    "description": "Localized reminder details",
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "episode": {
+        "type": "String"
+      }
+    }
+  },
+  "@notificationsAreOff": {
+    "description": "Localized reminder details"
+  },
+  "@remindersAreOff": {
+    "description": "Localized reminder details"
+  },
+  "@change": {
+    "description": "Localized reminder details"
+  },
+  "@outToday": {
+    "description": "Localized reminder details"
+  },
+  "@movieType": {
+    "description": "Localized reminder details"
+  },
+  "@seriesType": {
+    "description": "Localized reminder details"
+  },
+  "@following": {
+    "description": "Localized reminder details"
   }
 }
