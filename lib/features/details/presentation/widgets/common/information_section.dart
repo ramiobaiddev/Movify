@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
-import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 
 /// Label and value rows with a divider under each.
 class InformationSection extends StatelessWidget {
@@ -53,7 +53,11 @@ class InformationSection extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: Space.sm),
-                  Divider(height: 1, thickness: 1, color: colors.surfaceDivider),
+                  Divider(
+                    height: 1,
+                    thickness: 1,
+                    color: colors.surfaceDivider,
+                  ),
                 ],
               ),
             ),

@@ -656,7 +656,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get anonymous => 'مجهول';
 
   @override
-  String get video => 'فيديو';
+  String get video => 'فيديوهات';
 
   @override
   String get movie => 'فيلم';
@@ -677,149 +677,156 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sortNewestRelease => 'أحدث إصدار';
 
   @override
-  String get information => 'معلومات';
+  String get information => 'المعلومات';
 
   @override
-  String get homeForYou => "لك";
+  String get homeForYou => 'لك';
 
   @override
-  String get upcomingMovies => "الأفلام القادمة";
+  String get upcomingMovies => 'الأفلام القادمة';
 
   @override
-  String get onTheAir => "يعرض حاليًا";
+  String get onTheAir => 'يعرض حاليًا';
 
   @override
-  String get inTheatersNow => "في دور العرض الآن";
+  String get inTheatersNow => 'في دور العرض الآن';
 
   @override
-  String get allTimeFavorites => "المفضلة على مرّ الزمن";
+  String get allTimeFavorites => 'المفضلة على مرّ الزمن';
 
   @override
-  String get popularActors => "ممثلون مشهورون";
+  String get popularActors => 'ممثلون مشهورون';
 
   @override
-  String get acting => "تمثيل";
+  String get acting => 'تمثيل';
 
   @override
-  String get updateDownloadedSuccessfully => "تم تنزيل التحديث بنجاح!";
+  String get updateDownloadedSuccessfully => 'تم تنزيل التحديث بنجاح!';
 
   @override
-  String get restart => "إعادة التشغيل";
+  String get restart => 'إعادة التشغيل';
 
   @override
-  String get searchEmptyMessage => "لم نعثر على نتائج تطابق بحثك. جرّب عنوانًا آخر أو تحقق من الإملاء.";
+  String get searchEmptyMessage =>
+      'لم نعثر على نتائج تطابق بحثك. جرّب عنوانًا آخر أو تحقق من الإملاء.';
 
   @override
-  String get searchHistoryEmptyTitle => "اكتشف عملك المفضل القادم";
+  String get searchHistoryEmptyTitle => 'اكتشف عملك المفضل القادم';
 
   @override
-  String get searchHistoryEmptyMessage => "ابحث عن الأفلام والمسلسلات لاكتشاف ما يستحق المشاهدة.";
+  String get searchHistoryEmptyMessage =>
+      'ابحث عن الأفلام والمسلسلات لاكتشاف ما يستحق المشاهدة.';
 
   @override
-  String get searchAllHint => "ابحث عن أفلام ومسلسلات وممثلين...";
+  String get searchAllHint => 'ابحث عن أفلام ومسلسلات وممثلين...';
 
   @override
-  String get history => "السجل";
+  String get history => 'السجل';
 
   @override
-  String get clearAll => "مسح الكل";
+  String get clearAll => 'مسح الكل';
 
   @override
-  String get clear => "مسح";
+  String get clear => 'مسح';
 
   @override
-  String get back => "رجوع";
+  String get back => 'رجوع';
 
   @override
-  String get welcomeTagline => "اعثر على ما تشاهده ولا تفوّت أي إصدار";
+  String get welcomeTagline => 'اعثر على ما تشاهده ولا تفوّت أي إصدار';
 
   @override
-  String get welcomeDescription => "أفلام ومسلسلات رائجة، مع تذكير في يوم الإصدار.";
+  String get welcomeDescription =>
+      'أفلام ومسلسلات رائجة، مع تذكير في يوم الإصدار.';
 
   @override
-  String get profileAccount => "الحساب";
+  String get profileAccount => 'الحساب';
 
   @override
-  String get yourData => "بياناتك";
+  String get yourData => 'بياناتك';
 
   @override
-  String get preferences => "التفضيلات";
+  String get preferences => 'التفضيلات';
 
   @override
-  String get supportLegal => "الدعم والشؤون القانونية";
+  String get supportLegal => 'الدعم والشؤون القانونية';
 
   @override
-  String get clearRecentHistory => "مسح سجل المشاهدة";
+  String get clearRecentHistory => 'مسح سجل المشاهدة';
 
   @override
-  String get notifications => "الإشعارات";
+  String get notifications => 'الإشعارات';
 
   @override
-  String get rateMovify => "قيّم Movify";
+  String get rateMovify => 'قيّم Movify';
 
   @override
-  String get sendFeedback => "إرسال ملاحظات";
+  String get sendFeedback => 'إرسال ملاحظات';
 
   @override
-  String get systemDefault => "إعدادات النظام الافتراضية";
+  String get systemDefault => 'إعدادات النظام الافتراضية';
 
   @override
-  String get guestMode => "وضع الزائر";
+  String get guestMode => 'وضع الزائر';
 
   @override
-  String get guestSyncDescription => "سجّل الدخول لمزامنة المفضلة والبيانات";
+  String get guestSyncDescription => 'سجّل الدخول لمزامنة المفضلة والبيانات';
 
   @override
-  String get signIn => "تسجيل الدخول";
+  String get signIn => 'تسجيل الدخول';
 
   @override
-  String get movieFan => "محب للأفلام";
+  String get movieFan => 'محب للأفلام';
 
   @override
-  String get clearViewingHistoryTitle => "هل تريد مسح سجل المشاهدة؟";
+  String get clearViewingHistoryTitle => 'هل تريد مسح سجل المشاهدة؟';
 
   @override
-  String get clearViewingHistoryDescription => "سيؤدي هذا إلى إزالة العناوين التي شاهدتها مؤخرًا من هذا الجهاز. لن تتأثر المفضلة أو سجل البحث.";
+  String get clearViewingHistoryDescription =>
+      'سيؤدي هذا إلى إزالة العناوين التي شاهدتها مؤخرًا من هذا الجهاز. لن تتأثر المفضلة أو سجل البحث.';
 
   @override
-  String get viewingHistoryCleared => "تم مسح سجل المشاهدة";
+  String get viewingHistoryCleared => 'تم مسح سجل المشاهدة';
 
   @override
-  String get clearViewingHistoryFailed => "تعذّر مسح سجل المشاهدة";
+  String get clearViewingHistoryFailed => 'تعذّر مسح سجل المشاهدة';
 
   @override
-  String get deleteAccountTitle => "هل تريد حذف حسابك؟";
+  String get deleteAccountTitle => 'هل تريد حذف حسابك؟';
 
   @override
-  String get deleteAccountDescription => "سيتم حذف حسابك ومفضلاتك المتزامنة نهائيًا. لا يمكن التراجع عن هذا الإجراء.";
+  String get deleteAccountDescription =>
+      'سيتم حذف حسابك ومفضلاتك المتزامنة نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
 
   @override
-  String get signOutTitle => "هل تريد تسجيل الخروج من Movify؟";
+  String get signOutTitle => 'هل تريد تسجيل الخروج من Movify؟';
 
   @override
-  String get signOutDescription => "ستظل مفضلاتك محفوظة في حسابك. يمكنك تسجيل الدخول مجددًا في أي وقت لعرضها على هذا الجهاز أو جهاز آخر.";
+  String get signOutDescription =>
+      'ستظل مفضلاتك محفوظة في حسابك. يمكنك تسجيل الدخول مجددًا في أي وقت لعرضها على هذا الجهاز أو جهاز آخر.';
 
   @override
-  String get version => "الإصدار";
+  String get version => 'الإصدار';
 
   @override
-  String get developedBy => "تم التطوير بواسطة";
+  String get developedBy => 'تم التطوير بواسطة';
 
   @override
-  String get legal => "الشؤون القانونية";
+  String get legal => 'الشؤون القانونية';
 
   @override
-  String get credits => "اعتمادات";
+  String get credits => 'اعتمادات';
 
   @override
-  String get tmdbAttribution => "يستخدم هذا المنتج واجهة TMDB البرمجية، لكنه غير معتمد أو مصدّق من TMDB.";
+  String get tmdbAttribution =>
+      'يستخدم هذا المنتج واجهة TMDB البرمجية، لكنه غير معتمد أو مصدّق من TMDB.';
 
   @override
-  String get darkMode => "الوضع الداكن";
+  String get darkMode => 'الوضع الداكن';
 
   @override
-  String get lightMode => "الوضع الفاتح";
+  String get lightMode => 'الوضع الفاتح';
 
   @override
-  String get appearance => "المظهر";
+  String get appearance => 'المظهر';
 }

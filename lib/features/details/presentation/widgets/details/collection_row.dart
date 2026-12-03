@@ -6,6 +6,7 @@ import 'package:movify/features/details/presentation/cubits/fetch_collection_cub
 import 'package:movify/features/details/presentation/cubits/fetch_collection_cubit/fetch_collection_states.dart';
 import 'package:movify/features/details/presentation/extensions/part_extension.dart';
 import 'package:movify/features/home/presentation/widgets/rows/poster_row_metrics.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/extensions/open_media_details.dart';
 import 'package:movify/shared/presentation/widgets/cards/media_poster_card.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
@@ -37,13 +38,14 @@ class CollectionRow extends StatelessWidget {
             return const SizedBox.shrink();
           }
           final parts = state.collection.parts;
+          final local = AppLocalizations.of(context)!;
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: Space.lg),
-                child: SectionTitle('Collection'),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                child: SectionTitle(local.collections),
               ),
               const SizedBox(height: Space.lg),
               SizedBox(

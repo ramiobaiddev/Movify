@@ -683,146 +683,153 @@ class AppLocalizationsEn extends AppLocalizations {
   String get information => 'Information';
 
   @override
-  String get homeForYou => "For you";
+  String get homeForYou => 'For you';
 
   @override
-  String get upcomingMovies => "Upcoming movies";
+  String get upcomingMovies => 'Upcoming movies';
 
   @override
-  String get onTheAir => "On the air";
+  String get onTheAir => 'On the air';
 
   @override
-  String get inTheatersNow => "In theaters now";
+  String get inTheatersNow => 'In theaters now';
 
   @override
-  String get allTimeFavorites => "All-time favorites";
+  String get allTimeFavorites => 'All-time favorites';
 
   @override
-  String get popularActors => "Popular actors";
+  String get popularActors => 'Popular actors';
 
   @override
-  String get acting => "Acting";
+  String get acting => 'Acting';
 
   @override
-  String get updateDownloadedSuccessfully => "Update downloaded successfully!";
+  String get updateDownloadedSuccessfully => 'Update downloaded successfully!';
 
   @override
-  String get restart => "Restart";
+  String get restart => 'Restart';
 
   @override
-  String get searchEmptyMessage => "We couldn't find anything matching your search. Try another title or check your spelling.";
+  String get searchEmptyMessage =>
+      'We couldn\'t find anything matching your search. Try another title or check your spelling.';
 
   @override
-  String get searchHistoryEmptyTitle => "Find your next favorite";
+  String get searchHistoryEmptyTitle => 'Find your next favorite';
 
   @override
-  String get searchHistoryEmptyMessage => "Search movies and series to discover something worth watching.";
+  String get searchHistoryEmptyMessage =>
+      'Search movies and series to discover something worth watching.';
 
   @override
-  String get searchAllHint => "Search movies, series, actors...";
+  String get searchAllHint => 'Search movies, series, actors...';
 
   @override
-  String get history => "History";
+  String get history => 'History';
 
   @override
-  String get clearAll => "Clear all";
+  String get clearAll => 'Clear all';
 
   @override
-  String get clear => "Clear";
+  String get clear => 'Clear';
 
   @override
-  String get back => "Back";
+  String get back => 'Back';
 
   @override
-  String get welcomeTagline => "Find what to watch and never miss a release";
+  String get welcomeTagline => 'Find what to watch and never miss a release';
 
   @override
-  String get welcomeDescription => "Trending movies and series, plus a reminder on release day.";
+  String get welcomeDescription =>
+      'Trending movies and series, plus a reminder on release day.';
 
   @override
-  String get profileAccount => "Account";
+  String get profileAccount => 'Account';
 
   @override
-  String get yourData => "Your data";
+  String get yourData => 'Your data';
 
   @override
-  String get preferences => "Preferences";
+  String get preferences => 'Preferences';
 
   @override
-  String get supportLegal => "Support & legal";
+  String get supportLegal => 'Support & legal';
 
   @override
-  String get clearRecentHistory => "Clear recent history";
+  String get clearRecentHistory => 'Clear recent history';
 
   @override
-  String get notifications => "Notifications";
+  String get notifications => 'Notifications';
 
   @override
-  String get rateMovify => "Rate Movify";
+  String get rateMovify => 'Rate Movify';
 
   @override
-  String get sendFeedback => "Send feedback";
+  String get sendFeedback => 'Send feedback';
 
   @override
-  String get systemDefault => "System default";
+  String get systemDefault => 'System default';
 
   @override
-  String get guestMode => "Guest Mode";
+  String get guestMode => 'Guest Mode';
 
   @override
-  String get guestSyncDescription => "Sign in to sync your favorites and data";
+  String get guestSyncDescription => 'Sign in to sync your favorites and data';
 
   @override
-  String get signIn => "Sign in";
+  String get signIn => 'Sign in';
 
   @override
-  String get movieFan => "Movie Fan";
+  String get movieFan => 'Movie Fan';
 
   @override
-  String get clearViewingHistoryTitle => "Clear viewing history?";
+  String get clearViewingHistoryTitle => 'Clear viewing history?';
 
   @override
-  String get clearViewingHistoryDescription => "This removes the titles you recently viewed from this device. Your favorites and search history aren't affected.";
+  String get clearViewingHistoryDescription =>
+      'This removes the titles you recently viewed from this device. Your favorites and search history aren\'t affected.';
 
   @override
-  String get viewingHistoryCleared => "Viewing history cleared";
+  String get viewingHistoryCleared => 'Viewing history cleared';
 
   @override
-  String get clearViewingHistoryFailed => "Could not clear viewing history";
+  String get clearViewingHistoryFailed => 'Could not clear viewing history';
 
   @override
-  String get deleteAccountTitle => "Delete your account?";
+  String get deleteAccountTitle => 'Delete your account?';
 
   @override
-  String get deleteAccountDescription => "Your account and your synced favorites will be permanently deleted. This can't be undone.";
+  String get deleteAccountDescription =>
+      'Your account and your synced favorites will be permanently deleted. This can\'t be undone.';
 
   @override
-  String get signOutTitle => "Sign out of Movify?";
+  String get signOutTitle => 'Sign out of Movify?';
 
   @override
-  String get signOutDescription => "Your favorites stay saved in your account. Sign back in any time to see them on this or another device.";
+  String get signOutDescription =>
+      'Your favorites stay saved in your account. Sign back in any time to see them on this or another device.';
 
   @override
-  String get version => "Version";
+  String get version => 'Version';
 
   @override
-  String get developedBy => "Developed by";
+  String get developedBy => 'Developed by';
 
   @override
-  String get legal => "LEGAL";
+  String get legal => 'LEGAL';
 
   @override
-  String get credits => "CREDITS";
+  String get credits => 'CREDITS';
 
   @override
-  String get tmdbAttribution => "This product uses the TMDB API but is not endorsed or certified by TMDB.";
+  String get tmdbAttribution =>
+      'This product uses the TMDB API but is not endorsed or certified by TMDB.';
 
   @override
-  String get darkMode => "Dark mode";
+  String get darkMode => 'Dark mode';
 
   @override
-  String get lightMode => "Light mode";
+  String get lightMode => 'Light mode';
 
   @override
-  String get appearance => "Appearance";
+  String get appearance => 'Appearance';
 }

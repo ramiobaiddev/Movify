@@ -1390,148 +1390,292 @@ abstract class AppLocalizations {
   /// **'Information'**
   String get information;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
   String get homeForYou;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming movies'**
   String get upcomingMovies;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'On the air'**
   String get onTheAir;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'In theaters now'**
   String get inTheatersNow;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'All-time favorites'**
   String get allTimeFavorites;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Popular actors'**
   String get popularActors;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Acting'**
   String get acting;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Update downloaded successfully!'**
   String get updateDownloadedSuccessfully;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Restart'**
   String get restart;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find anything matching your search. Try another title or check your spelling.'**
   String get searchEmptyMessage;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Find your next favorite'**
   String get searchHistoryEmptyTitle;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Search movies and series to discover something worth watching.'**
   String get searchHistoryEmptyMessage;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Search movies, series, actors...'**
   String get searchAllHint;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
   String get history;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
   String get clearAll;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
   String get clear;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
   String get back;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Find what to watch and never miss a release'**
   String get welcomeTagline;
 
-  /// Localized app text.
+  /// Localized text shown in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Trending movies and series, plus a reminder on release day.'**
   String get welcomeDescription;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
   String get profileAccount;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
   String get yourData;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
   String get preferences;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Support & legal'**
   String get supportLegal;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent history'**
   String get clearRecentHistory;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
   String get notifications;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Movify'**
   String get rateMovify;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
   String get sendFeedback;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
   String get systemDefault;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Guest Mode'**
   String get guestMode;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync your favorites and data'**
   String get guestSyncDescription;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
   String get signIn;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Movie Fan'**
   String get movieFan;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Clear viewing history?'**
   String get clearViewingHistoryTitle;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the titles you recently viewed from this device. Your favorites and search history aren\'t affected.'**
   String get clearViewingHistoryDescription;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Viewing history cleared'**
   String get viewingHistoryCleared;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Could not clear viewing history'**
   String get clearViewingHistoryFailed;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
   String get deleteAccountTitle;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and your synced favorites will be permanently deleted. This can\'t be undone.'**
   String get deleteAccountDescription;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of Movify?'**
   String get signOutTitle;
 
-  /// Localized profile and account text.
+  /// Localized profile and account UI text
+  ///
+  /// In en, this message translates to:
+  /// **'Your favorites stay saved in your account. Sign back in any time to see them on this or another device.'**
   String get signOutDescription;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
   String get version;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'Developed by'**
   String get developedBy;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'LEGAL'**
   String get legal;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'CREDITS'**
   String get credits;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'This product uses the TMDB API but is not endorsed or certified by TMDB.'**
   String get tmdbAttribution;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'Dark mode'**
   String get darkMode;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'Light mode'**
   String get lightMode;
 
-  /// Localized About and appearance text.
+  /// Localized About and appearance settings text
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
   String get appearance;
 }
 

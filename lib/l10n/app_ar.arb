@@ -708,7 +708,7 @@
   "@anonymous": {
     "description": "Localized label used in the app"
   },
-  "video": "فيديو",
+  "video": "فيديوهات",
   "@video": {
     "description": "Localized label used in the app"
   },
@@ -736,7 +736,7 @@
   "@sortNewestRelease": {
     "description": "Localized label used in the app"
   },
-  "information": "معلومات",
+  "information": "المعلومات",
   "@information": {
     "description": "Localized label used in the app"
   },

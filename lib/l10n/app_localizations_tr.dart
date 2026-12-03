@@ -684,146 +684,155 @@ class AppLocalizationsTr extends AppLocalizations {
   String get information => 'Bilgiler';
 
   @override
-  String get homeForYou => "Senin için";
+  String get homeForYou => 'Senin için';
 
   @override
-  String get upcomingMovies => "Yaklaşan filmler";
+  String get upcomingMovies => 'Yaklaşan filmler';
 
   @override
-  String get onTheAir => "Yayında";
+  String get onTheAir => 'Yayında';
 
   @override
-  String get inTheatersNow => "Şu anda sinemalarda";
+  String get inTheatersNow => 'Şu anda sinemalarda';
 
   @override
-  String get allTimeFavorites => "Tüm zamanların favorileri";
+  String get allTimeFavorites => 'Tüm zamanların favorileri';
 
   @override
-  String get popularActors => "Popüler oyuncular";
+  String get popularActors => 'Popüler oyuncular';
 
   @override
-  String get acting => "Oyunculuk";
+  String get acting => 'Oyunculuk';
 
   @override
-  String get updateDownloadedSuccessfully => "Güncelleme başarıyla indirildi!";
+  String get updateDownloadedSuccessfully => 'Güncelleme başarıyla indirildi!';
 
   @override
-  String get restart => "Yeniden başlat";
+  String get restart => 'Yeniden başlat';
 
   @override
-  String get searchEmptyMessage => "Aramanızla eşleşen bir şey bulamadık. Başka bir başlık deneyin veya yazımı kontrol edin.";
+  String get searchEmptyMessage =>
+      'Aramanızla eşleşen bir şey bulamadık. Başka bir başlık deneyin veya yazımı kontrol edin.';
 
   @override
-  String get searchHistoryEmptyTitle => "Bir sonraki favorini keşfet";
+  String get searchHistoryEmptyTitle => 'Bir sonraki favorini keşfet';
 
   @override
-  String get searchHistoryEmptyMessage => "İzlemeye değer bir şey bulmak için film ve dizileri ara.";
+  String get searchHistoryEmptyMessage =>
+      'İzlemeye değer bir şey bulmak için film ve dizileri ara.';
 
   @override
-  String get searchAllHint => "Film, dizi ve oyuncu ara...";
+  String get searchAllHint => 'Film, dizi ve oyuncu ara...';
 
   @override
-  String get history => "Geçmiş";
+  String get history => 'Geçmiş';
 
   @override
-  String get clearAll => "Tümünü temizle";
+  String get clearAll => 'Tümünü temizle';
 
   @override
-  String get clear => "Temizle";
+  String get clear => 'Temizle';
 
   @override
-  String get back => "Geri";
+  String get back => 'Geri';
 
   @override
-  String get welcomeTagline => "Ne izleyeceğini bul, hiçbir yeni yayını kaçırma";
+  String get welcomeTagline =>
+      'Ne izleyeceğini bul, hiçbir yeni yayını kaçırma';
 
   @override
-  String get welcomeDescription => "Trend filmler ve diziler, yayın gününde hatırlatmayla.";
+  String get welcomeDescription =>
+      'Trend filmler ve diziler, yayın gününde hatırlatmayla.';
 
   @override
-  String get profileAccount => "Hesap";
+  String get profileAccount => 'Hesap';
 
   @override
-  String get yourData => "Verilerin";
+  String get yourData => 'Verilerin';
 
   @override
-  String get preferences => "Tercihler";
+  String get preferences => 'Tercihler';
 
   @override
-  String get supportLegal => "Destek ve yasal bilgiler";
+  String get supportLegal => 'Destek ve yasal bilgiler';
 
   @override
-  String get clearRecentHistory => "Son görüntüleme geçmişini temizle";
+  String get clearRecentHistory => 'Son görüntüleme geçmişini temizle';
 
   @override
-  String get notifications => "Bildirimler";
+  String get notifications => 'Bildirimler';
 
   @override
-  String get rateMovify => "Movify'ı değerlendir";
+  String get rateMovify => 'Movify\'ı değerlendir';
 
   @override
-  String get sendFeedback => "Geri bildirim gönder";
+  String get sendFeedback => 'Geri bildirim gönder';
 
   @override
-  String get systemDefault => "Sistem varsayılanı";
+  String get systemDefault => 'Sistem varsayılanı';
 
   @override
-  String get guestMode => "Misafir modu";
+  String get guestMode => 'Misafir modu';
 
   @override
-  String get guestSyncDescription => "Favorilerini ve verilerini eşitlemek için giriş yap";
+  String get guestSyncDescription =>
+      'Favorilerini ve verilerini eşitlemek için giriş yap';
 
   @override
-  String get signIn => "Giriş yap";
+  String get signIn => 'Giriş yap';
 
   @override
-  String get movieFan => "Film tutkunu";
+  String get movieFan => 'Film tutkunu';
 
   @override
-  String get clearViewingHistoryTitle => "İzleme geçmişi temizlensin mi?";
+  String get clearViewingHistoryTitle => 'İzleme geçmişi temizlensin mi?';
 
   @override
-  String get clearViewingHistoryDescription => "Bu işlem, yakın zamanda izlediğin içerikleri bu cihazdan kaldırır. Favorilerin ve arama geçmişin etkilenmez.";
+  String get clearViewingHistoryDescription =>
+      'Bu işlem, yakın zamanda izlediğin içerikleri bu cihazdan kaldırır. Favorilerin ve arama geçmişin etkilenmez.';
 
   @override
-  String get viewingHistoryCleared => "İzleme geçmişi temizlendi";
+  String get viewingHistoryCleared => 'İzleme geçmişi temizlendi';
 
   @override
-  String get clearViewingHistoryFailed => "İzleme geçmişi temizlenemedi";
+  String get clearViewingHistoryFailed => 'İzleme geçmişi temizlenemedi';
 
   @override
-  String get deleteAccountTitle => "Hesabını silmek istiyor musun?";
+  String get deleteAccountTitle => 'Hesabını silmek istiyor musun?';
 
   @override
-  String get deleteAccountDescription => "Hesabın ve eşitlenen favorilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.";
+  String get deleteAccountDescription =>
+      'Hesabın ve eşitlenen favorilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.';
 
   @override
-  String get signOutTitle => "Movify oturumunu kapat?";
+  String get signOutTitle => 'Movify oturumunu kapat?';
 
   @override
-  String get signOutDescription => "Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.";
+  String get signOutDescription =>
+      'Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.';
 
   @override
-  String get version => "Sürüm";
+  String get version => 'Sürüm';
 
   @override
-  String get developedBy => "Geliştiren";
+  String get developedBy => 'Geliştiren';
 
   @override
-  String get legal => "YASAL BİLGİLER";
+  String get legal => 'YASAL BİLGİLER';
 
   @override
-  String get credits => "KATKIDA BULUNANLAR";
+  String get credits => 'KATKIDA BULUNANLAR';
 
   @override
-  String get tmdbAttribution => "Bu ürün TMDB API'sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.";
+  String get tmdbAttribution =>
+      'Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.';
 
   @override
-  String get darkMode => "Koyu mod";
+  String get darkMode => 'Koyu mod';
 
   @override
-  String get lightMode => "Açık mod";
+  String get lightMode => 'Açık mod';
 
   @override
-  String get appearance => "Görünüm";
+  String get appearance => 'Görünüm';
 }

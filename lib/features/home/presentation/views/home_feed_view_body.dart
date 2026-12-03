@@ -26,7 +26,11 @@ class HomeFeedViewBody extends StatelessWidget {
 
   FeedFetchers get _fetchers => fetchers ?? getIt<FeedFetchers>();
 
-  void _openDetails(BuildContext context, CardDisplayModel item, String heroTag) {
+  void _openDetails(
+    BuildContext context,
+    CardDisplayModel item,
+    String heroTag,
+  ) {
     final routeName = item.contentType == ContentType.movies
         ? RouteName.movieDetail
         : RouteName.tvDetail;
@@ -75,7 +79,8 @@ class HomeFeedViewBody extends StatelessWidget {
               title: l10n.homeForYou,
               fetchers: f,
               filters: const DiscoverFilters(),
-              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
+              onItemTap: (item, heroTag) =>
+                  _openDetails(context, item, heroTag),
               onSeeAll: (kind) => _openSeeAll(
                 context,
                 SeeAllArgs.discover(kind: kind, title: l10n.homeForYou),
@@ -90,7 +95,8 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.movies,
               endPoint: FeedEndpoint.movieUpcoming,
               fetchers: f,
-              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
+              onItemTap: (item, heroTag) =>
+                  _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
                 SeeAllArgs.fixed(
@@ -114,10 +120,11 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.series,
               endPoint: FeedEndpoint.seriesOnTheAir,
               fetchers: f,
-              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
+              onItemTap: (item, heroTag) =>
+                  _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
-                const SeeAllArgs.fixed(
+                SeeAllArgs.fixed(
                   kind: ContentType.series,
                   endPoint: FeedEndpoint.seriesOnTheAir,
                   title: l10n.onTheAir,
@@ -133,10 +140,11 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.series,
               endPoint: FeedEndpoint.seriesAiringToday,
               fetchers: f,
-              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
+              onItemTap: (item, heroTag) =>
+                  _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
-                const SeeAllArgs.fixed(
+                SeeAllArgs.fixed(
                   kind: ContentType.series,
                   endPoint: FeedEndpoint.seriesAiringToday,
                   title: l10n.airingToday,
@@ -152,10 +160,11 @@ class HomeFeedViewBody extends StatelessWidget {
               kind: ContentType.movies,
               endPoint: FeedEndpoint.movieNowPlaying,
               fetchers: f,
-              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
+              onItemTap: (item, heroTag) =>
+                  _openDetails(context, item, heroTag),
               onSeeAll: () => _openSeeAll(
                 context,
-                const SeeAllArgs.fixed(
+                SeeAllArgs.fixed(
                   kind: ContentType.movies,
                   endPoint: FeedEndpoint.movieNowPlaying,
                   title: l10n.inTheatersNow,
@@ -171,7 +180,8 @@ class HomeFeedViewBody extends StatelessWidget {
               title: l10n.allTimeFavorites,
               fetchers: f,
               filters: const DiscoverFilters(sort: DiscoverSort.rating),
-              onItemTap: (item, heroTag) => _openDetails(context, item, heroTag),
+              onItemTap: (item, heroTag) =>
+                  _openDetails(context, item, heroTag),
               onSeeAll: (kind) => _openSeeAll(
                 context,
                 SeeAllArgs.discover(

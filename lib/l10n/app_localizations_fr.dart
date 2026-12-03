@@ -688,146 +688,157 @@ class AppLocalizationsFr extends AppLocalizations {
   String get information => 'Informations';
 
   @override
-  String get homeForYou => "Pour vous";
+  String get homeForYou => 'Pour vous';
 
   @override
-  String get upcomingMovies => "Films à venir";
+  String get upcomingMovies => 'Films à venir';
 
   @override
-  String get onTheAir => "En cours de diffusion";
+  String get onTheAir => 'En cours de diffusion';
 
   @override
-  String get inTheatersNow => "Actuellement au cinéma";
+  String get inTheatersNow => 'Actuellement au cinéma';
 
   @override
-  String get allTimeFavorites => "Favoris de tous les temps";
+  String get allTimeFavorites => 'Favoris de tous les temps';
 
   @override
-  String get popularActors => "Acteurs populaires";
+  String get popularActors => 'Acteurs populaires';
 
   @override
-  String get acting => "Interprétation";
+  String get acting => 'Interprétation';
 
   @override
-  String get updateDownloadedSuccessfully => "Mise à jour téléchargée avec succès !";
+  String get updateDownloadedSuccessfully =>
+      'Mise à jour téléchargée avec succès !';
 
   @override
-  String get restart => "Redémarrer";
+  String get restart => 'Redémarrer';
 
   @override
-  String get searchEmptyMessage => "Aucun résultat ne correspond à votre recherche. Essayez un autre titre ou vérifiez l’orthographe.";
+  String get searchEmptyMessage =>
+      'Aucun résultat ne correspond à votre recherche. Essayez un autre titre ou vérifiez l’orthographe.';
 
   @override
-  String get searchHistoryEmptyTitle => "Trouvez votre prochain coup de cœur";
+  String get searchHistoryEmptyTitle => 'Trouvez votre prochain coup de cœur';
 
   @override
-  String get searchHistoryEmptyMessage => "Recherchez des films et des séries pour découvrir votre prochain programme.";
+  String get searchHistoryEmptyMessage =>
+      'Recherchez des films et des séries pour découvrir votre prochain programme.';
 
   @override
-  String get searchAllHint => "Rechercher des films, séries et acteurs...";
+  String get searchAllHint => 'Rechercher des films, séries et acteurs...';
 
   @override
-  String get history => "Historique";
+  String get history => 'Historique';
 
   @override
-  String get clearAll => "Tout effacer";
+  String get clearAll => 'Tout effacer';
 
   @override
-  String get clear => "Effacer";
+  String get clear => 'Effacer';
 
   @override
-  String get back => "Retour";
+  String get back => 'Retour';
 
   @override
-  String get welcomeTagline => "Trouvez quoi regarder et ne manquez aucune sortie";
+  String get welcomeTagline =>
+      'Trouvez quoi regarder et ne manquez aucune sortie';
 
   @override
-  String get welcomeDescription => "Films et séries tendance, avec un rappel le jour de leur sortie.";
+  String get welcomeDescription =>
+      'Films et séries tendance, avec un rappel le jour de leur sortie.';
 
   @override
-  String get profileAccount => "Compte";
+  String get profileAccount => 'Compte';
 
   @override
-  String get yourData => "Vos données";
+  String get yourData => 'Vos données';
 
   @override
-  String get preferences => "Préférences";
+  String get preferences => 'Préférences';
 
   @override
-  String get supportLegal => "Assistance et mentions légales";
+  String get supportLegal => 'Assistance et mentions légales';
 
   @override
-  String get clearRecentHistory => "Effacer l’historique récent";
+  String get clearRecentHistory => 'Effacer l’historique récent';
 
   @override
-  String get notifications => "Notifications";
+  String get notifications => 'Notifications';
 
   @override
-  String get rateMovify => "Noter Movify";
+  String get rateMovify => 'Noter Movify';
 
   @override
-  String get sendFeedback => "Envoyer un commentaire";
+  String get sendFeedback => 'Envoyer un commentaire';
 
   @override
-  String get systemDefault => "Par défaut du système";
+  String get systemDefault => 'Par défaut du système';
 
   @override
-  String get guestMode => "Mode invité";
+  String get guestMode => 'Mode invité';
 
   @override
-  String get guestSyncDescription => "Connectez-vous pour synchroniser vos favoris et vos données";
+  String get guestSyncDescription =>
+      'Connectez-vous pour synchroniser vos favoris et vos données';
 
   @override
-  String get signIn => "Se connecter";
+  String get signIn => 'Se connecter';
 
   @override
-  String get movieFan => "Cinéphile";
+  String get movieFan => 'Cinéphile';
 
   @override
-  String get clearViewingHistoryTitle => "Effacer l’historique de visionnage ?";
+  String get clearViewingHistoryTitle => 'Effacer l’historique de visionnage ?';
 
   @override
-  String get clearViewingHistoryDescription => "Cela supprimera de cet appareil les titres consultés récemment. Vos favoris et votre historique de recherche ne seront pas affectés.";
+  String get clearViewingHistoryDescription =>
+      'Cela supprimera de cet appareil les titres consultés récemment. Vos favoris et votre historique de recherche ne seront pas affectés.';
 
   @override
-  String get viewingHistoryCleared => "Historique de visionnage effacé";
+  String get viewingHistoryCleared => 'Historique de visionnage effacé';
 
   @override
-  String get clearViewingHistoryFailed => "Impossible d’effacer l’historique de visionnage";
+  String get clearViewingHistoryFailed =>
+      'Impossible d’effacer l’historique de visionnage';
 
   @override
-  String get deleteAccountTitle => "Supprimer votre compte ?";
+  String get deleteAccountTitle => 'Supprimer votre compte ?';
 
   @override
-  String get deleteAccountDescription => "Votre compte et vos favoris synchronisés seront définitivement supprimés. Cette action est irréversible.";
+  String get deleteAccountDescription =>
+      'Votre compte et vos favoris synchronisés seront définitivement supprimés. Cette action est irréversible.';
 
   @override
-  String get signOutTitle => "Se déconnecter de Movify ?";
+  String get signOutTitle => 'Se déconnecter de Movify ?';
 
   @override
-  String get signOutDescription => "Vos favoris resteront enregistrés dans votre compte. Reconnectez-vous à tout moment pour les retrouver sur cet appareil ou un autre.";
+  String get signOutDescription =>
+      'Vos favoris resteront enregistrés dans votre compte. Reconnectez-vous à tout moment pour les retrouver sur cet appareil ou un autre.';
 
   @override
-  String get version => "Version";
+  String get version => 'Version';
 
   @override
-  String get developedBy => "Développé par";
+  String get developedBy => 'Développé par';
 
   @override
-  String get legal => "MENTIONS LÉGALES";
+  String get legal => 'MENTIONS LÉGALES';
 
   @override
-  String get credits => "CRÉDITS";
+  String get credits => 'CRÉDITS';
 
   @override
-  String get tmdbAttribution => "Ce produit utilise l’API TMDB, mais n’est ni approuvé ni certifié par TMDB.";
+  String get tmdbAttribution =>
+      'Ce produit utilise l’API TMDB, mais n’est ni approuvé ni certifié par TMDB.';
 
   @override
-  String get darkMode => "Mode sombre";
+  String get darkMode => 'Mode sombre';
 
   @override
-  String get lightMode => "Mode clair";
+  String get lightMode => 'Mode clair';
 
   @override
-  String get appearance => "Apparence";
+  String get appearance => 'Apparence';
 }
