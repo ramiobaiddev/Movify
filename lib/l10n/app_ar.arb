@@ -716,7 +716,7 @@
   "@movie": {
     "description": "Localized label used in the app"
   },
-  "series": "مسلسل",
+  "series": "مسلسلات",
   "@series": {
     "description": "Localized label used in the app"
   },
@@ -724,7 +724,7 @@
   "@sortRecentlyAdded": {
     "description": "Localized label used in the app"
   },
-  "sortTitleAZ": "العنوان من أ إلى ي",
+  "sortTitleAZ": "ترتيب من ا الى ي",
   "@sortTitleAZ": {
     "description": "Localized label used in the app"
   },

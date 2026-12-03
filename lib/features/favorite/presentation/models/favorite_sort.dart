@@ -2,10 +2,10 @@ import 'package:movify/features/favorite/domain/entities/favorite_entity.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 enum FavoriteSort {
-  recentlyAdded('Recently added'),
-  title('Title A to Z'),
-  rating('Highest rated'),
-  releaseDate('Newest release');
+  recentlyAdded(),
+  title(),
+  rating(),
+  releaseDate();
 
   String localizedLabel(AppLocalizations l10n) => switch (this) {
     FavoriteSort.recentlyAdded => l10n.sortRecentlyAdded,

@@ -596,89 +596,93 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dim => 'Dim';
 
   @override
-  String get genres => "Géneros";
+  String get genres => 'Géneros';
 
   @override
-  String get discoverSearchHint => "Buscar una película o serie";
+  String get discoverSearchHint => 'Buscar una película o serie';
 
   @override
-  String get exploreCollections => "Explora mundos, historias y franquicias.";
+  String get exploreCollections => 'Explora mundos, historias y franquicias.';
 
   @override
-  String get pickAMood => "Elige un estado de ánimo";
+  String get pickAMood => 'Elige un estado de ánimo';
 
   @override
-  String get moodEscapeReality => "Escapar de la realidad";
+  String get moodEscapeReality => 'Escapar de la realidad';
 
   @override
-  String get moodLaughOutLoud => "Reír a carcajadas";
+  String get moodLaughOutLoud => 'Reír a carcajadas';
 
   @override
-  String get moodSolveTheMystery => "Resolver el misterio";
+  String get moodSolveTheMystery => 'Resolver el misterio';
 
   @override
-  String get moodThoughtProvoking => "Para reflexionar";
+  String get moodThoughtProvoking => 'Para reflexionar';
 
   @override
-  String get moodAdrenalineRush => "Subidón de adrenalina";
+  String get moodAdrenalineRush => 'Subidón de adrenalina';
 
   @override
-  String get moodFamilyTime => "Tiempo en familia";
+  String get moodFamilyTime => 'Tiempo en familia';
 
   @override
-  String get collectionCartoons => "Dibujos animados";
+  String get collectionCartoons => 'Dibujos animados';
 
   @override
-  String get collectionMafia => "Mafia";
+  String get collectionMafia => 'Mafia';
 
   @override
-  String get collectionAnime => "Anime";
+  String get collectionAnime => 'Anime';
 
   @override
-  String get collectionMarvel => "Marvel";
+  String get collectionMarvel => 'Marvel';
 
   @override
-  String get collectionCartoonsDescription => "Diversión colorida, risas acogedoras y buen ambiente";
+  String get collectionCartoonsDescription =>
+      'Diversión colorida, risas acogedoras y buen ambiente';
 
   @override
-  String get collectionMafiaDescription => "Poder, lealtad y traición: historias del mundo criminal.";
+  String get collectionMafiaDescription =>
+      'Poder, lealtad y traición: historias del mundo criminal.';
 
   @override
-  String get collectionAnimeDescription => "Mundos épicos, emociones profundas y batallas inolvidables.";
+  String get collectionAnimeDescription =>
+      'Mundos épicos, emociones profundas y batallas inolvidables.';
 
   @override
-  String get collectionMarvelDescription => "Héroes, villanos y caos multiversal en un solo lugar.";
+  String get collectionMarvelDescription =>
+      'Héroes, villanos y caos multiversal en un solo lugar.';
 
   @override
-  String get country => "País";
+  String get country => 'País';
 
   @override
-  String get company => "Compañía";
+  String get company => 'Compañía';
 
   @override
-  String get anonymous => "Anónimo";
+  String get anonymous => 'Anónimo';
 
   @override
-  String get video => "Vídeo";
+  String get video => 'Vídeo';
 
   @override
-  String get movie => "Película";
+  String get movie => 'Película';
 
   @override
-  String get series => "Serie";
+  String get series => 'Serie';
 
   @override
-  String get sortRecentlyAdded => "Añadido recientemente";
+  String get sortRecentlyAdded => 'Añadido recientemente';
 
   @override
-  String get sortTitleAZ => "Título de A a Z";
+  String get sortTitleAZ => 'Título de A a Z';
 
   @override
-  String get sortHighestRated => "Mejor valorados";
+  String get sortHighestRated => 'Mejor valorados';
 
   @override
-  String get sortNewestRelease => "Estreno más reciente";
+  String get sortNewestRelease => 'Estreno más reciente';
 
   @override
-  String get information => "Información";
+  String get information => 'Información';
 }

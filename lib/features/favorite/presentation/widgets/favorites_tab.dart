@@ -7,6 +7,7 @@ import 'package:movify/features/favorite/presentation/cubits/favorite_state.dart
 import 'package:movify/features/favorite/presentation/models/favorite_sort.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_tab_skeleton.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorites_loaded_body.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_selection_bottom_sheet.dart';
 import 'package:movify/shared/presentation/widgets/layout/keep_alive_wrapper.dart';
 
@@ -25,11 +26,13 @@ class _FavoritesTabState extends State<FavoritesTab> {
   FavoriteSort _sort = FavoriteSort.recentlyAdded;
 
   Future<void> _pickSort() async {
+    final local = AppLocalizations.of(context)!;
     final picked = await AppSelectionBottomSheet.show<FavoriteSort>(
       context,
-      title: 'Sort by',
+      title: local.sortBy,
       options: [
-        for (final s in FavoriteSort.values) AppSelectionOption(s.label, s),
+        for (final s in FavoriteSort.values)
+          AppSelectionOption(s.localizedLabel(local), s),
       ],
       selectedValue: _sort,
     );

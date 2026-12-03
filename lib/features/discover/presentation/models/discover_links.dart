@@ -5,13 +5,13 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/discover/presentation/models/discover_collection.dart';
 import 'package:movify/features/discover/presentation/models/mood.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/discover_filters.dart';
 
 /// Every Discover tile ends in the same place: a See all list with a starting
 /// query. These build that query.
 extension DiscoverLinks on BuildContext {
-  void _openSeeAll(SeeAllArgs args) =>
-      pushNamed(RouteName.seeAll, extra: args);
+  void _openSeeAll(SeeAllArgs args) => pushNamed(RouteName.seeAll, extra: args);
 
   void openGenre(ContentType kind, int id, String name) => _openSeeAll(
     SeeAllArgs.discover(
@@ -35,18 +35,24 @@ extension DiscoverLinks on BuildContext {
     ),
   );
 
-  void openCollection(ContentType kind, DiscoverCollection collection) =>
-      _openSeeAll(
-        SeeAllArgs.discover(
-          kind: kind,
-          filters: DiscoverFilters(keywords: {collection.keyword}),
-          title: collection.name,
-          hero: SeeAllHeroData(
-            imagePath: collection.pictureFor(kind),
-            description: collection.description,
-          ),
+  void openCollection(
+    ContentType kind,
+    DiscoverCollection collection,
+    BuildContext context,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    _openSeeAll(
+      SeeAllArgs.discover(
+        kind: kind,
+        filters: DiscoverFilters(keywords: {collection.keyword}),
+        title: collection.localizedName(l10n),
+        hero: SeeAllHeroData(
+          imagePath: collection.pictureFor(kind),
+          description: collection.description,
         ),
-      );
+      ),
+    );
+  }
 
   /// [decade] is the first year, e.g. 1990 for the 1990s.
   void openDecade(ContentType kind, int decade) => _openSeeAll(

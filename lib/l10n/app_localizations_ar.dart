@@ -589,89 +589,93 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dim => 'تعتيم';
 
   @override
-  String get genres => "الأنواع";
+  String get genres => 'الأنواع';
 
   @override
-  String get discoverSearchHint => "ابحث عن فيلم أو مسلسل";
+  String get discoverSearchHint => 'ابحث عن فيلم أو مسلسل';
 
   @override
-  String get exploreCollections => "استكشف عوالم وحكايات وسلاسل مميزة.";
+  String get exploreCollections => 'استكشف عوالم وحكايات وسلاسل مميزة.';
 
   @override
-  String get pickAMood => "اختر مزاجك";
+  String get pickAMood => 'اختر مزاجك';
 
   @override
-  String get moodEscapeReality => "اهرب من الواقع";
+  String get moodEscapeReality => 'اهرب من الواقع';
 
   @override
-  String get moodLaughOutLoud => "اضحك من قلبك";
+  String get moodLaughOutLoud => 'اضحك من قلبك';
 
   @override
-  String get moodSolveTheMystery => "حل اللغز";
+  String get moodSolveTheMystery => 'حل اللغز';
 
   @override
-  String get moodThoughtProvoking => "أعمال تثير التفكير";
+  String get moodThoughtProvoking => 'أعمال تثير التفكير';
 
   @override
-  String get moodAdrenalineRush => "جرعة أدرينالين";
+  String get moodAdrenalineRush => 'جرعة أدرينالين';
 
   @override
-  String get moodFamilyTime => "وقت العائلة";
+  String get moodFamilyTime => 'وقت العائلة';
 
   @override
-  String get collectionCartoons => "رسوم متحركة";
+  String get collectionCartoons => 'رسوم متحركة';
 
   @override
-  String get collectionMafia => "المافيا";
+  String get collectionMafia => 'المافيا';
 
   @override
-  String get collectionAnime => "أنمي";
+  String get collectionAnime => 'أنمي';
 
   @override
-  String get collectionMarvel => "مارفل";
+  String get collectionMarvel => 'مارفل';
 
   @override
-  String get collectionCartoonsDescription => "مرح ملوّن وضحكات دافئة وأجواء مبهجة";
+  String get collectionCartoonsDescription =>
+      'مرح ملوّن وضحكات دافئة وأجواء مبهجة';
 
   @override
-  String get collectionMafiaDescription => "القوة والولاء والخيانة: حكايات العالم السفلي.";
+  String get collectionMafiaDescription =>
+      'القوة والولاء والخيانة: حكايات العالم السفلي.';
 
   @override
-  String get collectionAnimeDescription => "عوالم ملحمية ومشاعر عميقة ومعارك لا تُنسى.";
+  String get collectionAnimeDescription =>
+      'عوالم ملحمية ومشاعر عميقة ومعارك لا تُنسى.';
 
   @override
-  String get collectionMarvelDescription => "أبطال وأشرار وفوضى الأكوان المتعددة في مكان واحد.";
+  String get collectionMarvelDescription =>
+      'أبطال وأشرار وفوضى الأكوان المتعددة في مكان واحد.';
 
   @override
-  String get country => "الدولة";
+  String get country => 'الدولة';
 
   @override
-  String get company => "الشركة";
+  String get company => 'الشركة';
 
   @override
-  String get anonymous => "مجهول";
+  String get anonymous => 'مجهول';
 
   @override
-  String get video => "فيديو";
+  String get video => 'فيديو';
 
   @override
-  String get movie => "فيلم";
+  String get movie => 'فيلم';
 
   @override
-  String get series => "مسلسل";
+  String get series => 'مسلسلات';
 
   @override
-  String get sortRecentlyAdded => "أُضيفت مؤخرًا";
+  String get sortRecentlyAdded => 'أُضيفت مؤخرًا';
 
   @override
-  String get sortTitleAZ => "العنوان من أ إلى ي";
+  String get sortTitleAZ => 'ترتيب من ا الى ي';
 
   @override
-  String get sortHighestRated => "الأعلى تقييمًا";
+  String get sortHighestRated => 'الأعلى تقييمًا';
 
   @override
-  String get sortNewestRelease => "أحدث إصدار";
+  String get sortNewestRelease => 'أحدث إصدار';
 
   @override
-  String get information => "معلومات";
+  String get information => 'معلومات';
 }

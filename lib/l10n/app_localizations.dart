@@ -1216,91 +1216,178 @@ abstract class AppLocalizations {
   /// **'Dim'**
   String get dim;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Genres'**
   String get genres;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a movie or series'**
   String get discoverSearchHint;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Explore worlds, stories, and franchises.'**
   String get exploreCollections;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a mood'**
   String get pickAMood;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Escape Reality'**
   String get moodEscapeReality;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Laugh Out Loud'**
   String get moodLaughOutLoud;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the Mystery'**
   String get moodSolveTheMystery;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Thought Provoking'**
   String get moodThoughtProvoking;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Adrenaline Rush'**
   String get moodAdrenalineRush;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Family Time'**
   String get moodFamilyTime;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Cartoons'**
   String get collectionCartoons;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Mafia'**
   String get collectionMafia;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Anime'**
   String get collectionAnime;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Marvel'**
   String get collectionMarvel;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Colorful fun, cozy laughs, and pure good vibes'**
   String get collectionCartoonsDescription;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Power, loyalty, betrayal: the underworld stories.'**
   String get collectionMafiaDescription;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Epic worlds, deep emotions, unforgettable battles.'**
   String get collectionAnimeDescription;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Heroes, villains, and multiverse madness, all in one place.'**
   String get collectionMarvelDescription;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
   String get country;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
   String get company;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
   String get anonymous;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
   String get video;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Movie'**
   String get movie;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Series'**
   String get series;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added'**
   String get sortRecentlyAdded;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Title A to Z'**
   String get sortTitleAZ;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rated'**
   String get sortHighestRated;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Newest release'**
   String get sortNewestRelease;
 
-  /// Localized UI label.
+  /// Localized label used in the app
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
   String get information;
 }
 

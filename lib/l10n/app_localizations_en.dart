@@ -592,89 +592,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dim => 'Dim';
 
   @override
-  String get genres => "Genres";
+  String get genres => 'Genres';
 
   @override
-  String get discoverSearchHint => "Search for a movie or series";
+  String get discoverSearchHint => 'Search for a movie or series';
 
   @override
-  String get exploreCollections => "Explore worlds, stories, and franchises.";
+  String get exploreCollections => 'Explore worlds, stories, and franchises.';
 
   @override
-  String get pickAMood => "Pick a mood";
+  String get pickAMood => 'Pick a mood';
 
   @override
-  String get moodEscapeReality => "Escape Reality";
+  String get moodEscapeReality => 'Escape Reality';
 
   @override
-  String get moodLaughOutLoud => "Laugh Out Loud";
+  String get moodLaughOutLoud => 'Laugh Out Loud';
 
   @override
-  String get moodSolveTheMystery => "Solve the Mystery";
+  String get moodSolveTheMystery => 'Solve the Mystery';
 
   @override
-  String get moodThoughtProvoking => "Thought Provoking";
+  String get moodThoughtProvoking => 'Thought Provoking';
 
   @override
-  String get moodAdrenalineRush => "Adrenaline Rush";
+  String get moodAdrenalineRush => 'Adrenaline Rush';
 
   @override
-  String get moodFamilyTime => "Family Time";
+  String get moodFamilyTime => 'Family Time';
 
   @override
-  String get collectionCartoons => "Cartoons";
+  String get collectionCartoons => 'Cartoons';
 
   @override
-  String get collectionMafia => "Mafia";
+  String get collectionMafia => 'Mafia';
 
   @override
-  String get collectionAnime => "Anime";
+  String get collectionAnime => 'Anime';
 
   @override
-  String get collectionMarvel => "Marvel";
+  String get collectionMarvel => 'Marvel';
 
   @override
-  String get collectionCartoonsDescription => "Colorful fun, cozy laughs, and pure good vibes";
+  String get collectionCartoonsDescription =>
+      'Colorful fun, cozy laughs, and pure good vibes';
 
   @override
-  String get collectionMafiaDescription => "Power, loyalty, betrayal: the underworld stories.";
+  String get collectionMafiaDescription =>
+      'Power, loyalty, betrayal: the underworld stories.';
 
   @override
-  String get collectionAnimeDescription => "Epic worlds, deep emotions, unforgettable battles.";
+  String get collectionAnimeDescription =>
+      'Epic worlds, deep emotions, unforgettable battles.';
 
   @override
-  String get collectionMarvelDescription => "Heroes, villains, and multiverse madness, all in one place.";
+  String get collectionMarvelDescription =>
+      'Heroes, villains, and multiverse madness, all in one place.';
 
   @override
-  String get country => "Country";
+  String get country => 'Country';
 
   @override
-  String get company => "Company";
+  String get company => 'Company';
 
   @override
-  String get anonymous => "Anonymous";
+  String get anonymous => 'Anonymous';
 
   @override
-  String get video => "Video";
+  String get video => 'Video';
 
   @override
-  String get movie => "Movie";
+  String get movie => 'Movie';
 
   @override
-  String get series => "Series";
+  String get series => 'Series';
 
   @override
-  String get sortRecentlyAdded => "Recently added";
+  String get sortRecentlyAdded => 'Recently added';
 
   @override
-  String get sortTitleAZ => "Title A to Z";
+  String get sortTitleAZ => 'Title A to Z';
 
   @override
-  String get sortHighestRated => "Highest rated";
+  String get sortHighestRated => 'Highest rated';
 
   @override
-  String get sortNewestRelease => "Newest release";
+  String get sortNewestRelease => 'Newest release';
 
   @override
-  String get information => "Information";
+  String get information => 'Information';
 }

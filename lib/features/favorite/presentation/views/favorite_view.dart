@@ -5,6 +5,7 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/presentation/cubits/sign_in_prompt_cubit.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_status_badge.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorites_tab.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 class FavoriteView extends StatelessWidget {
   const FavoriteView({super.key});
@@ -13,6 +14,7 @@ class FavoriteView extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return BlocProvider(
       create: (_) => SignInPromptCubit(),
@@ -31,7 +33,7 @@ class FavoriteView extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Favorites', style: textTheme.titleLarge),
+                      Text(local.favorites, style: textTheme.titleLarge),
                       const FavoriteStatusBadge(),
                     ],
                   ),
@@ -42,9 +44,9 @@ class FavoriteView extends StatelessWidget {
                   labelStyle: textTheme.titleSmall,
                   indicatorColor: colors.primaryDefault,
                   dividerColor: colors.surfaceDivider,
-                  tabs: const [
-                    Tab(text: 'Movies'),
-                    Tab(text: 'Series'),
+                  tabs: [
+                    Tab(text: local.movies),
+                    Tab(text: local.series),
                   ],
                 ),
                 const Expanded(

@@ -43,7 +43,10 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           child: ListView(
             children: [
               const SizedBox(height: Space.xl),
-              Text(l10n.discover, style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                l10n.discover,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: Space.lg),
               DiscoverSearchField(
                 onTap: () => context.pushNamed(RouteName.search),
@@ -71,7 +74,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               CollectionsSection(
                 kind: _kind,
                 collections: DiscoverCollection.all,
-                onTap: (c) => context.openCollection(_kind, c),
+                onTap: (c) => context.openCollection(_kind, c, context),
               ),
               const SizedBox(height: Space.x2xl),
               DecadesSection(

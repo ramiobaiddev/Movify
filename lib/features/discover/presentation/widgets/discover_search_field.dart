@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Looks like a search input but is a button: a tap opens the search screen.
 class DiscoverSearchField extends StatelessWidget {
@@ -10,6 +11,7 @@ class DiscoverSearchField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final local = AppLocalizations.of(context)!;
 
     return Semantics(
       button: true,
@@ -28,10 +30,10 @@ class DiscoverSearchField extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Search for a movie or series',
+                  local.searchHint,
                   style: Theme.of(
                     context,
-                  ).textTheme.bodyLarge?.copyWith(color: colors.textPrimary),
+                  ).textTheme.bodyLarge?.copyWith(color: colors.textContrast),
                 ),
                 Icon(Icons.search_rounded, size: 24, color: colors.iconPrimary),
               ],
