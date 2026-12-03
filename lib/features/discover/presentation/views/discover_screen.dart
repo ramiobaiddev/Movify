@@ -74,7 +74,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               CollectionsSection(
                 kind: _kind,
                 collections: DiscoverCollection.all,
-                onTap: (c) => context.openCollection(_kind, c, context),
+                onTap: (c) => context.openCollection(_kind, c),
               ),
               const SizedBox(height: Space.x2xl),
               DecadesSection(

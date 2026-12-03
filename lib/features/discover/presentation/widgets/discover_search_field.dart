@@ -15,7 +15,7 @@ class DiscoverSearchField extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Search for a movie or series',
+      label: local.discoverSearchHint,
       child: GestureDetector(
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
@@ -30,7 +30,7 @@ class DiscoverSearchField extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  local.searchHint,
+                  local.discoverSearchHint,
                   style: Theme.of(
                     context,
                   ).textTheme.bodyLarge?.copyWith(color: colors.textContrast),

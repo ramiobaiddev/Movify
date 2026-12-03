@@ -31,16 +31,15 @@ extension DiscoverLinks on BuildContext {
         maxRuntime: kind == ContentType.movies ? mood.maxRuntime : null,
         sort: mood.sort,
       ),
-      title: mood.label,
+      title: mood.localizedLabel(AppLocalizations.of(this)!),
     ),
   );
 
   void openCollection(
     ContentType kind,
     DiscoverCollection collection,
-    BuildContext context,
   ) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(this)!;
     _openSeeAll(
       SeeAllArgs.discover(
         kind: kind,
@@ -48,7 +47,7 @@ extension DiscoverLinks on BuildContext {
         title: collection.localizedName(l10n),
         hero: SeeAllHeroData(
           imagePath: collection.pictureFor(kind),
-          description: collection.description,
+          description: collection.localizedDescription(l10n),
         ),
       ),
     );

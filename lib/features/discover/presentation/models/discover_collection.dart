@@ -26,6 +26,14 @@ class DiscoverCollection {
     _ => keyword.name,
   };
 
+  String localizedDescription(AppLocalizations l10n) => switch (keyword.id) {
+    6513 => l10n.collectionCartoonsDescription,
+    10391 => l10n.collectionMafiaDescription,
+    210024 => l10n.collectionAnimeDescription,
+    180547 => l10n.collectionMarvelDescription,
+    _ => description,
+  };
+
   String pictureFor(ContentType kind) =>
       kind == ContentType.movies ? moviePicture : tvPicture;
 
