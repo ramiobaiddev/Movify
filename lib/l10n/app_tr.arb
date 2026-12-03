@@ -621,5 +621,121 @@
   "lightOut": "Karanlık",
   "@lightOut": {},
   "dim": "Loş",
-  "@dim": {}
+  "@dim": {},
+  "genres": "Türler",
+  "@genres": {
+    "description": "Localized label used in the app"
+  },
+  "discoverSearchHint": "Film veya dizi ara",
+  "@discoverSearchHint": {
+    "description": "Localized label used in the app"
+  },
+  "exploreCollections": "Dünyaları, hikâyeleri ve serileri keşfet.",
+  "@exploreCollections": {
+    "description": "Localized label used in the app"
+  },
+  "pickAMood": "Bir ruh hâli seç",
+  "@pickAMood": {
+    "description": "Localized label used in the app"
+  },
+  "moodEscapeReality": "Gerçeklikten Kaç",
+  "@moodEscapeReality": {
+    "description": "Localized label used in the app"
+  },
+  "moodLaughOutLoud": "Kahkahalara Boğul",
+  "@moodLaughOutLoud": {
+    "description": "Localized label used in the app"
+  },
+  "moodSolveTheMystery": "Gizemi Çöz",
+  "@moodSolveTheMystery": {
+    "description": "Localized label used in the app"
+  },
+  "moodThoughtProvoking": "Düşündüren",
+  "@moodThoughtProvoking": {
+    "description": "Localized label used in the app"
+  },
+  "moodAdrenalineRush": "Adrenalin Patlaması",
+  "@moodAdrenalineRush": {
+    "description": "Localized label used in the app"
+  },
+  "moodFamilyTime": "Aile Zamanı",
+  "@moodFamilyTime": {
+    "description": "Localized label used in the app"
+  },
+  "collectionCartoons": "Çizgi Filmler",
+  "@collectionCartoons": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMafia": "Mafya",
+  "@collectionMafia": {
+    "description": "Localized label used in the app"
+  },
+  "collectionAnime": "Anime",
+  "@collectionAnime": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMarvel": "Marvel",
+  "@collectionMarvel": {
+    "description": "Localized label used in the app"
+  },
+  "collectionCartoonsDescription": "Renkli eğlence, samimi kahkahalar ve güzel hisler",
+  "@collectionCartoonsDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMafiaDescription": "Güç, sadakat ve ihanet: yeraltı dünyasının hikâyeleri.",
+  "@collectionMafiaDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionAnimeDescription": "Destansı dünyalar, derin duygular ve unutulmaz savaşlar.",
+  "@collectionAnimeDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMarvelDescription": "Kahramanlar, kötü karakterler ve çoklu evren karmaşası bir arada.",
+  "@collectionMarvelDescription": {
+    "description": "Localized label used in the app"
+  },
+  "country": "Ülke",
+  "@country": {
+    "description": "Localized label used in the app"
+  },
+  "company": "Şirket",
+  "@company": {
+    "description": "Localized label used in the app"
+  },
+  "anonymous": "Anonim",
+  "@anonymous": {
+    "description": "Localized label used in the app"
+  },
+  "video": "Video",
+  "@video": {
+    "description": "Localized label used in the app"
+  },
+  "movie": "Film",
+  "@movie": {
+    "description": "Localized label used in the app"
+  },
+  "series": "Dizi",
+  "@series": {
+    "description": "Localized label used in the app"
+  },
+  "sortRecentlyAdded": "Son eklenenler",
+  "@sortRecentlyAdded": {
+    "description": "Localized label used in the app"
+  },
+  "sortTitleAZ": "A'dan Z'ye başlık",
+  "@sortTitleAZ": {
+    "description": "Localized label used in the app"
+  },
+  "sortHighestRated": "En yüksek puanlı",
+  "@sortHighestRated": {
+    "description": "Localized label used in the app"
+  },
+  "sortNewestRelease": "En yeni yayın",
+  "@sortNewestRelease": {
+    "description": "Localized label used in the app"
+  },
+  "information": "Bilgiler",
+  "@information": {
+    "description": "Localized label used in the app"
+  }
 }

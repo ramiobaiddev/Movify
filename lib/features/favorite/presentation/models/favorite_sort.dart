@@ -1,4 +1,5 @@
 import 'package:movify/features/favorite/domain/entities/favorite_entity.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 enum FavoriteSort {
   recentlyAdded('Recently added'),
@@ -6,9 +7,12 @@ enum FavoriteSort {
   rating('Highest rated'),
   releaseDate('Newest release');
 
-  const FavoriteSort(this.label);
-
-  final String label;
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+    FavoriteSort.recentlyAdded => l10n.sortRecentlyAdded,
+    FavoriteSort.title => l10n.sortTitleAZ,
+    FavoriteSort.rating => l10n.sortHighestRated,
+    FavoriteSort.releaseDate => l10n.sortNewestRelease,
+  };
 
   /// A sorted copy. Items without the sorted value go last, and ties fall back
   /// to the title so the order never jumps between rebuilds.

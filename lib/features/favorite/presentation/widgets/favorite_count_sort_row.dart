@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/presentation/models/favorite_sort.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Item count and sort selector at the top of a favorites tab.
 class FavoriteCountSortRow extends StatelessWidget {
@@ -22,9 +23,10 @@ class FavoriteCountSortRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
     final noun = kind == ContentType.movies
-        ? (count == 1 ? 'Movie' : 'Movies')
-        : 'Series';
+        ? (count == 1 ? l10n.movie : l10n.movies)
+        : l10n.series;
 
     return Padding(
       padding: const EdgeInsets.all(Space.lg),
@@ -42,7 +44,7 @@ class FavoriteCountSortRow extends StatelessWidget {
               spacing: Space.sm,
               children: [
                 Text(
-                  sort.label,
+                  sort.localizedLabel(l10n),
                   style: textTheme.labelMedium?.copyWith(
                     color: colors.textSecondary,
                   ),

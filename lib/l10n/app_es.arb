@@ -621,5 +621,121 @@
   "lightOut": "Light Out",
   "@lightOut": {},
   "dim": "Dim",
-  "@dim": {}
+  "@dim": {},
+  "genres": "Géneros",
+  "@genres": {
+    "description": "Localized label used in the app"
+  },
+  "discoverSearchHint": "Buscar una película o serie",
+  "@discoverSearchHint": {
+    "description": "Localized label used in the app"
+  },
+  "exploreCollections": "Explora mundos, historias y franquicias.",
+  "@exploreCollections": {
+    "description": "Localized label used in the app"
+  },
+  "pickAMood": "Elige un estado de ánimo",
+  "@pickAMood": {
+    "description": "Localized label used in the app"
+  },
+  "moodEscapeReality": "Escapar de la realidad",
+  "@moodEscapeReality": {
+    "description": "Localized label used in the app"
+  },
+  "moodLaughOutLoud": "Reír a carcajadas",
+  "@moodLaughOutLoud": {
+    "description": "Localized label used in the app"
+  },
+  "moodSolveTheMystery": "Resolver el misterio",
+  "@moodSolveTheMystery": {
+    "description": "Localized label used in the app"
+  },
+  "moodThoughtProvoking": "Para reflexionar",
+  "@moodThoughtProvoking": {
+    "description": "Localized label used in the app"
+  },
+  "moodAdrenalineRush": "Subidón de adrenalina",
+  "@moodAdrenalineRush": {
+    "description": "Localized label used in the app"
+  },
+  "moodFamilyTime": "Tiempo en familia",
+  "@moodFamilyTime": {
+    "description": "Localized label used in the app"
+  },
+  "collectionCartoons": "Dibujos animados",
+  "@collectionCartoons": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMafia": "Mafia",
+  "@collectionMafia": {
+    "description": "Localized label used in the app"
+  },
+  "collectionAnime": "Anime",
+  "@collectionAnime": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMarvel": "Marvel",
+  "@collectionMarvel": {
+    "description": "Localized label used in the app"
+  },
+  "collectionCartoonsDescription": "Diversión colorida, risas acogedoras y buen ambiente",
+  "@collectionCartoonsDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMafiaDescription": "Poder, lealtad y traición: historias del mundo criminal.",
+  "@collectionMafiaDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionAnimeDescription": "Mundos épicos, emociones profundas y batallas inolvidables.",
+  "@collectionAnimeDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMarvelDescription": "Héroes, villanos y caos multiversal en un solo lugar.",
+  "@collectionMarvelDescription": {
+    "description": "Localized label used in the app"
+  },
+  "country": "País",
+  "@country": {
+    "description": "Localized label used in the app"
+  },
+  "company": "Compañía",
+  "@company": {
+    "description": "Localized label used in the app"
+  },
+  "anonymous": "Anónimo",
+  "@anonymous": {
+    "description": "Localized label used in the app"
+  },
+  "video": "Vídeo",
+  "@video": {
+    "description": "Localized label used in the app"
+  },
+  "movie": "Película",
+  "@movie": {
+    "description": "Localized label used in the app"
+  },
+  "series": "Serie",
+  "@series": {
+    "description": "Localized label used in the app"
+  },
+  "sortRecentlyAdded": "Añadido recientemente",
+  "@sortRecentlyAdded": {
+    "description": "Localized label used in the app"
+  },
+  "sortTitleAZ": "Título de A a Z",
+  "@sortTitleAZ": {
+    "description": "Localized label used in the app"
+  },
+  "sortHighestRated": "Mejor valorados",
+  "@sortHighestRated": {
+    "description": "Localized label used in the app"
+  },
+  "sortNewestRelease": "Estreno más reciente",
+  "@sortNewestRelease": {
+    "description": "Localized label used in the app"
+  },
+  "information": "Información",
+  "@information": {
+    "description": "Localized label used in the app"
+  }
 }

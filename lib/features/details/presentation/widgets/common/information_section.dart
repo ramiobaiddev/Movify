@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Label and value rows with a divider under each.
 class InformationSection extends StatelessWidget {
@@ -16,13 +17,14 @@ class InformationSection extends StatelessWidget {
     }
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SectionTitle('Information'),
+          SectionTitle(l10n.information),
           const SizedBox(height: Space.lg),
           for (final row in rows)
             Padding(

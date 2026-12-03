@@ -623,5 +623,121 @@
   "lightOut": "تفتيح",
   "@lightOut": {},
   "dim": "تعتيم",
-  "@dim": {}
+  "@dim": {},
+  "genres": "الأنواع",
+  "@genres": {
+    "description": "Localized label used in the app"
+  },
+  "discoverSearchHint": "ابحث عن فيلم أو مسلسل",
+  "@discoverSearchHint": {
+    "description": "Localized label used in the app"
+  },
+  "exploreCollections": "استكشف عوالم وحكايات وسلاسل مميزة.",
+  "@exploreCollections": {
+    "description": "Localized label used in the app"
+  },
+  "pickAMood": "اختر مزاجك",
+  "@pickAMood": {
+    "description": "Localized label used in the app"
+  },
+  "moodEscapeReality": "اهرب من الواقع",
+  "@moodEscapeReality": {
+    "description": "Localized label used in the app"
+  },
+  "moodLaughOutLoud": "اضحك من قلبك",
+  "@moodLaughOutLoud": {
+    "description": "Localized label used in the app"
+  },
+  "moodSolveTheMystery": "حل اللغز",
+  "@moodSolveTheMystery": {
+    "description": "Localized label used in the app"
+  },
+  "moodThoughtProvoking": "أعمال تثير التفكير",
+  "@moodThoughtProvoking": {
+    "description": "Localized label used in the app"
+  },
+  "moodAdrenalineRush": "جرعة أدرينالين",
+  "@moodAdrenalineRush": {
+    "description": "Localized label used in the app"
+  },
+  "moodFamilyTime": "وقت العائلة",
+  "@moodFamilyTime": {
+    "description": "Localized label used in the app"
+  },
+  "collectionCartoons": "رسوم متحركة",
+  "@collectionCartoons": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMafia": "المافيا",
+  "@collectionMafia": {
+    "description": "Localized label used in the app"
+  },
+  "collectionAnime": "أنمي",
+  "@collectionAnime": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMarvel": "مارفل",
+  "@collectionMarvel": {
+    "description": "Localized label used in the app"
+  },
+  "collectionCartoonsDescription": "مرح ملوّن وضحكات دافئة وأجواء مبهجة",
+  "@collectionCartoonsDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMafiaDescription": "القوة والولاء والخيانة: حكايات العالم السفلي.",
+  "@collectionMafiaDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionAnimeDescription": "عوالم ملحمية ومشاعر عميقة ومعارك لا تُنسى.",
+  "@collectionAnimeDescription": {
+    "description": "Localized label used in the app"
+  },
+  "collectionMarvelDescription": "أبطال وأشرار وفوضى الأكوان المتعددة في مكان واحد.",
+  "@collectionMarvelDescription": {
+    "description": "Localized label used in the app"
+  },
+  "country": "الدولة",
+  "@country": {
+    "description": "Localized label used in the app"
+  },
+  "company": "الشركة",
+  "@company": {
+    "description": "Localized label used in the app"
+  },
+  "anonymous": "مجهول",
+  "@anonymous": {
+    "description": "Localized label used in the app"
+  },
+  "video": "فيديو",
+  "@video": {
+    "description": "Localized label used in the app"
+  },
+  "movie": "فيلم",
+  "@movie": {
+    "description": "Localized label used in the app"
+  },
+  "series": "مسلسل",
+  "@series": {
+    "description": "Localized label used in the app"
+  },
+  "sortRecentlyAdded": "أُضيفت مؤخرًا",
+  "@sortRecentlyAdded": {
+    "description": "Localized label used in the app"
+  },
+  "sortTitleAZ": "العنوان من أ إلى ي",
+  "@sortTitleAZ": {
+    "description": "Localized label used in the app"
+  },
+  "sortHighestRated": "الأعلى تقييمًا",
+  "@sortHighestRated": {
+    "description": "Localized label used in the app"
+  },
+  "sortNewestRelease": "أحدث إصدار",
+  "@sortNewestRelease": {
+    "description": "Localized label used in the app"
+  },
+  "information": "معلومات",
+  "@information": {
+    "description": "Localized label used in the app"
+  }
 }

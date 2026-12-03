@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/discover/presentation/models/mood.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/features/discover/presentation/widgets/mode_tile.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
@@ -14,11 +15,12 @@ class MoodSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTablet = MediaQuery.widthOf(context) >= SizeConfig.tablet;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionTitle('Pick a mood'),
+        SectionTitle(l10n.pickAMood),
         const SizedBox(height: Space.lg),
         if (isTablet)
           GridView.count(

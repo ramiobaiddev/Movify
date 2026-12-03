@@ -5,6 +5,7 @@ import 'package:movify/features/discover/presentation/models/discover_collection
 import 'package:movify/features/discover/presentation/widgets/collection_card.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Two-column grid of picture cards, one per hand-picked collection.
 class CollectionsSection extends StatelessWidget {
@@ -23,14 +24,15 @@ class CollectionsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final columns = MediaQuery.widthOf(context) >= SizeConfig.tablet ? 4 : 2;
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SectionTitle('Collections'),
+        SectionTitle(l10n.collections),
         const SizedBox(height: Space.sm),
         Text(
-          'Explore worlds, stories, and franchises.',
+          l10n.exploreCollections,
           style: Theme.of(
             context,
           ).textTheme.bodyMedium?.copyWith(color: colors.textContrast),
@@ -47,7 +49,7 @@ class CollectionsSection extends StatelessWidget {
           children: [
             for (final collection in collections)
               CollectionCard(
-                name: collection.name,
+                name: collection.localizedName(l10n),
                 picture: collection.pictureFor(kind),
                 onTap: () => onTap(collection),
               ),

@@ -12,6 +12,7 @@ import 'package:movify/features/discover/presentation/widgets/discover_chips_sec
 import 'package:movify/features/discover/presentation/widgets/discover_search_field.dart';
 import 'package:movify/features/discover/presentation/widgets/kind_tabs.dart';
 import 'package:movify/features/discover/presentation/widgets/mood_section.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Discover tab: every tile opens See all with a starting query. The only
 /// state is the Movies / Series choice, so it lives here and is not persisted.
@@ -31,6 +32,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
   @override
   Widget build(BuildContext context) {
     const genres = DiscoverGenre.all;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: SafeArea(
@@ -41,7 +43,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
           child: ListView(
             children: [
               const SizedBox(height: Space.xl),
-              Text('Discover', style: Theme.of(context).textTheme.titleLarge),
+              Text(l10n.discover, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: Space.lg),
               DiscoverSearchField(
                 onTap: () => context.pushNamed(RouteName.search),
@@ -53,7 +55,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
               const SizedBox(height: Space.x2xl),
               DiscoverChipsSection(
-                title: 'Genres',
+                title: l10n.genres,
                 onTitleTap: () =>
                     context.pushNamed(RouteName.genres, extra: _kind),
                 labels: [for (final g in genres) g.name],

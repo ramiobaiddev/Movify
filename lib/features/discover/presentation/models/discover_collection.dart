@@ -1,5 +1,6 @@
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/shared/domain/entites/keyword.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// A hand-picked list, backed by a TMDB keyword.
 class DiscoverCollection {
@@ -17,7 +18,13 @@ class DiscoverCollection {
   final String moviePicture;
   final String tvPicture;
 
-  String get name => keyword.name;
+  String localizedName(AppLocalizations l10n) => switch (keyword.id) {
+    6513 => l10n.collectionCartoons,
+    10391 => l10n.collectionMafia,
+    210024 => l10n.collectionAnime,
+    180547 => l10n.collectionMarvel,
+    _ => keyword.name,
+  };
 
   String pictureFor(ContentType kind) =>
       kind == ContentType.movies ? moviePicture : tvPicture;

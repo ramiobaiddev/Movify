@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/constants/assets.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/shared/domain/enums/discover_sort.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// A feeling to pick a watch by. Each one stands for a few genres.
 ///
@@ -100,6 +101,15 @@ enum Mood {
   final double? minRating;
   final int? maxRuntime;
   final DiscoverSort sort;
+
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+    Mood.escapeReality => l10n.moodEscapeReality,
+    Mood.laughOutLoud => l10n.moodLaughOutLoud,
+    Mood.solveTheMystery => l10n.moodSolveTheMystery,
+    Mood.thoughtProvoking => l10n.moodThoughtProvoking,
+    Mood.adrenalineRush => l10n.moodAdrenalineRush,
+    Mood.familyTime => l10n.moodFamilyTime,
+  };
 
   /// TMDB genre ids for [kind] (movie and tv ids differ).
   Set<int> genresFor(ContentType kind) =>
