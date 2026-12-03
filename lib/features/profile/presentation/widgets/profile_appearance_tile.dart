@@ -17,9 +17,9 @@ class ProfileAppearanceTile extends StatelessWidget {
     return BlocBuilder<ThemeCubit, ThemeState>(
       builder: (context, themeState) {
         final themeLabel = switch (themeState.mode) {
-          ThemeMode.dark => 'Dark',
-          ThemeMode.light => 'Light',
-          ThemeMode.system => 'System default',
+          ThemeMode.dark => l10n.dark,
+          ThemeMode.light => l10n.light,
+          ThemeMode.system => l10n.systemDefault,
         };
 
         return ProfileSettingTile(

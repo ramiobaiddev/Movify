@@ -739,4 +739,67 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get welcomeDescription => "Trend filmler ve diziler, yayın gününde hatırlatmayla.";
+
+  @override
+  String get profileAccount => "Hesap";
+
+  @override
+  String get yourData => "Verilerin";
+
+  @override
+  String get preferences => "Tercihler";
+
+  @override
+  String get supportLegal => "Destek ve yasal bilgiler";
+
+  @override
+  String get clearRecentHistory => "Son görüntüleme geçmişini temizle";
+
+  @override
+  String get notifications => "Bildirimler";
+
+  @override
+  String get rateMovify => "Movify'ı değerlendir";
+
+  @override
+  String get sendFeedback => "Geri bildirim gönder";
+
+  @override
+  String get systemDefault => "Sistem varsayılanı";
+
+  @override
+  String get guestMode => "Misafir modu";
+
+  @override
+  String get guestSyncDescription => "Favorilerini ve verilerini eşitlemek için giriş yap";
+
+  @override
+  String get signIn => "Giriş yap";
+
+  @override
+  String get movieFan => "Film tutkunu";
+
+  @override
+  String get clearViewingHistoryTitle => "İzleme geçmişi temizlensin mi?";
+
+  @override
+  String get clearViewingHistoryDescription => "Bu işlem, yakın zamanda izlediğin içerikleri bu cihazdan kaldırır. Favorilerin ve arama geçmişin etkilenmez.";
+
+  @override
+  String get viewingHistoryCleared => "İzleme geçmişi temizlendi";
+
+  @override
+  String get clearViewingHistoryFailed => "İzleme geçmişi temizlenemedi";
+
+  @override
+  String get deleteAccountTitle => "Hesabını silmek istiyor musun?";
+
+  @override
+  String get deleteAccountDescription => "Hesabın ve eşitlenen favorilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.";
+
+  @override
+  String get signOutTitle => "Movify oturumunu kapat?";
+
+  @override
+  String get signOutDescription => "Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.";
 }

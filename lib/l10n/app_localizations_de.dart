@@ -743,4 +743,67 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get welcomeDescription => "Trendfilme und Serien – mit einer Erinnerung am Veröffentlichungstag.";
+
+  @override
+  String get profileAccount => "Konto";
+
+  @override
+  String get yourData => "Deine Daten";
+
+  @override
+  String get preferences => "Einstellungen";
+
+  @override
+  String get supportLegal => "Support & Rechtliches";
+
+  @override
+  String get clearRecentHistory => "Zuletzt angesehen löschen";
+
+  @override
+  String get notifications => "Benachrichtigungen";
+
+  @override
+  String get rateMovify => "Movify bewerten";
+
+  @override
+  String get sendFeedback => "Feedback senden";
+
+  @override
+  String get systemDefault => "Systemstandard";
+
+  @override
+  String get guestMode => "Gastmodus";
+
+  @override
+  String get guestSyncDescription => "Melde dich an, um Favoriten und Daten zu synchronisieren";
+
+  @override
+  String get signIn => "Anmelden";
+
+  @override
+  String get movieFan => "Filmfan";
+
+  @override
+  String get clearViewingHistoryTitle => "Verlauf der angesehenen Titel löschen?";
+
+  @override
+  String get clearViewingHistoryDescription => "Dadurch werden die zuletzt angesehenen Titel von diesem Gerät entfernt. Deine Favoriten und dein Suchverlauf bleiben erhalten.";
+
+  @override
+  String get viewingHistoryCleared => "Wiedergabeverlauf gelöscht";
+
+  @override
+  String get clearViewingHistoryFailed => "Wiedergabeverlauf konnte nicht gelöscht werden";
+
+  @override
+  String get deleteAccountTitle => "Möchtest du dein Konto löschen?";
+
+  @override
+  String get deleteAccountDescription => "Dein Konto und deine synchronisierten Favoriten werden dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.";
+
+  @override
+  String get signOutTitle => "Von Movify abmelden?";
+
+  @override
+  String get signOutDescription => "Deine Favoriten bleiben in deinem Konto gespeichert. Melde dich jederzeit wieder an, um sie auf diesem oder einem anderen Gerät zu sehen.";
 }

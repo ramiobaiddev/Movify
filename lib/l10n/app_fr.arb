@@ -813,5 +813,89 @@
   "welcomeDescription": "Films et séries tendance, avec un rappel le jour de leur sortie.",
   "@welcomeDescription": {
     "description": "Localized text shown in the app"
+  },
+  "profileAccount": "Compte",
+  "@profileAccount": {
+    "description": "Localized profile and account UI text"
+  },
+  "yourData": "Vos données",
+  "@yourData": {
+    "description": "Localized profile and account UI text"
+  },
+  "preferences": "Préférences",
+  "@preferences": {
+    "description": "Localized profile and account UI text"
+  },
+  "supportLegal": "Assistance et mentions légales",
+  "@supportLegal": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearRecentHistory": "Effacer l’historique récent",
+  "@clearRecentHistory": {
+    "description": "Localized profile and account UI text"
+  },
+  "notifications": "Notifications",
+  "@notifications": {
+    "description": "Localized profile and account UI text"
+  },
+  "rateMovify": "Noter Movify",
+  "@rateMovify": {
+    "description": "Localized profile and account UI text"
+  },
+  "sendFeedback": "Envoyer un commentaire",
+  "@sendFeedback": {
+    "description": "Localized profile and account UI text"
+  },
+  "systemDefault": "Par défaut du système",
+  "@systemDefault": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestMode": "Mode invité",
+  "@guestMode": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestSyncDescription": "Connectez-vous pour synchroniser vos favoris et vos données",
+  "@guestSyncDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signIn": "Se connecter",
+  "@signIn": {
+    "description": "Localized profile and account UI text"
+  },
+  "movieFan": "Cinéphile",
+  "@movieFan": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryTitle": "Effacer l’historique de visionnage ?",
+  "@clearViewingHistoryTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryDescription": "Cela supprimera de cet appareil les titres consultés récemment. Vos favoris et votre historique de recherche ne seront pas affectés.",
+  "@clearViewingHistoryDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "viewingHistoryCleared": "Historique de visionnage effacé",
+  "@viewingHistoryCleared": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryFailed": "Impossible d’effacer l’historique de visionnage",
+  "@clearViewingHistoryFailed": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountTitle": "Supprimer votre compte ?",
+  "@deleteAccountTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountDescription": "Votre compte et vos favoris synchronisés seront définitivement supprimés. Cette action est irréversible.",
+  "@deleteAccountDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutTitle": "Se déconnecter de Movify ?",
+  "@signOutTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutDescription": "Vos favoris resteront enregistrés dans votre compte. Reconnectez-vous à tout moment pour les retrouver sur cet appareil ou un autre.",
+  "@signOutDescription": {
+    "description": "Localized profile and account UI text"
   }
 }

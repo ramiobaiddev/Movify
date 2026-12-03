@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_confirmation_bottom_sheet.dart';
@@ -11,16 +12,17 @@ class DeleteAccountSheet {
     required VoidCallback onConfirmDelete,
   }) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return AppConfirmationBottomSheet.show(
       context,
       icon: Icons.delete_forever_rounded,
       iconColor: colors.surfaceError,
       iconBackgroundColor: colors.surfaceError.withValues(alpha: 0.15),
-      title: 'Delete your account?',
+      title: l10n.deleteAccountTitle,
       description:
-          'Your account and your synced favorites will be permanently deleted. This can\'t be undone.',
-      confirmLabel: 'Delete account',
+          l10n.deleteAccountDescription,
+      confirmLabel: l10n.deleteAccount,
       confirmColor: colors.surfaceError,
       onConfirm: onConfirmDelete,
     );

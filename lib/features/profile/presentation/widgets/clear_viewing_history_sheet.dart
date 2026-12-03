@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_confirmation_bottom_sheet.dart';
@@ -16,16 +17,17 @@ class ClearViewingHistorySheet extends StatelessWidget {
     required VoidCallback onConfirmClear,
   }) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
 
     return AppConfirmationBottomSheet.show(
       context,
       icon: Icons.history_rounded,
       iconColor: colors.surfaceError,
       iconBackgroundColor: colors.surfaceError.withValues(alpha: 0.15),
-      title: 'Clear viewing history?',
+      title: l10n.clearViewingHistoryTitle,
       description:
-          'This removes the titles you recently viewed from this device. Your favorites and search history aren\'t affected.',
-      confirmLabel: 'Clear history',
+          l10n.clearViewingHistoryDescription,
+      confirmLabel: l10n.clearHistory,
       confirmColor: colors.surfaceError,
       onConfirm: onConfirmClear,
     );

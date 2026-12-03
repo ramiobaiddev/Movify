@@ -19,7 +19,7 @@ class ProfileDataSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return ProfileSection(
-      title: 'Your data',
+      title: l10n.yourData,
       children: [
         ProfileSettingTile(
           icon: Icons.history,
@@ -35,7 +35,7 @@ class ProfileDataSection extends StatelessWidget {
         ),
         ProfileSettingTile(
           icon: Icons.delete_outline_rounded,
-          title: 'Clear recent history',
+          title: l10n.clearRecentHistory,
           onTap: () {
             ClearViewingHistorySheet.show(
               context,
@@ -51,8 +51,8 @@ class ProfileDataSection extends StatelessWidget {
                         : colors.surfaceError,
                     content: Text(
                       cleared
-                          ? 'Viewing history cleared'
-                          : 'Could not clear viewing history',
+                          ? l10n.viewingHistoryCleared
+                          : l10n.clearViewingHistoryFailed,
                     ),
                   ),
                 );

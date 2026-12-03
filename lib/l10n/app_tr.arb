@@ -813,5 +813,89 @@
   "welcomeDescription": "Trend filmler ve diziler, yayın gününde hatırlatmayla.",
   "@welcomeDescription": {
     "description": "Localized text shown in the app"
+  },
+  "profileAccount": "Hesap",
+  "@profileAccount": {
+    "description": "Localized profile and account UI text"
+  },
+  "yourData": "Verilerin",
+  "@yourData": {
+    "description": "Localized profile and account UI text"
+  },
+  "preferences": "Tercihler",
+  "@preferences": {
+    "description": "Localized profile and account UI text"
+  },
+  "supportLegal": "Destek ve yasal bilgiler",
+  "@supportLegal": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearRecentHistory": "Son görüntüleme geçmişini temizle",
+  "@clearRecentHistory": {
+    "description": "Localized profile and account UI text"
+  },
+  "notifications": "Bildirimler",
+  "@notifications": {
+    "description": "Localized profile and account UI text"
+  },
+  "rateMovify": "Movify'ı değerlendir",
+  "@rateMovify": {
+    "description": "Localized profile and account UI text"
+  },
+  "sendFeedback": "Geri bildirim gönder",
+  "@sendFeedback": {
+    "description": "Localized profile and account UI text"
+  },
+  "systemDefault": "Sistem varsayılanı",
+  "@systemDefault": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestMode": "Misafir modu",
+  "@guestMode": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestSyncDescription": "Favorilerini ve verilerini eşitlemek için giriş yap",
+  "@guestSyncDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signIn": "Giriş yap",
+  "@signIn": {
+    "description": "Localized profile and account UI text"
+  },
+  "movieFan": "Film tutkunu",
+  "@movieFan": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryTitle": "İzleme geçmişi temizlensin mi?",
+  "@clearViewingHistoryTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryDescription": "Bu işlem, yakın zamanda izlediğin içerikleri bu cihazdan kaldırır. Favorilerin ve arama geçmişin etkilenmez.",
+  "@clearViewingHistoryDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "viewingHistoryCleared": "İzleme geçmişi temizlendi",
+  "@viewingHistoryCleared": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryFailed": "İzleme geçmişi temizlenemedi",
+  "@clearViewingHistoryFailed": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountTitle": "Hesabını silmek istiyor musun?",
+  "@deleteAccountTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountDescription": "Hesabın ve eşitlenen favorilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+  "@deleteAccountDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutTitle": "Movify oturumunu kapat?",
+  "@signOutTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutDescription": "Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.",
+  "@signOutDescription": {
+    "description": "Localized profile and account UI text"
   }
 }

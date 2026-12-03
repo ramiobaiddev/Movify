@@ -25,7 +25,7 @@ class ProfileAccountSection extends StatelessWidget {
         final isGuest = sessionState is! SessionAuthenticated;
 
         return ProfileSection(
-          title: 'Account',
+          title: l10n.profileAccount,
           children: [
             if (!isGuest) ...[
               ProfileSettingTile(

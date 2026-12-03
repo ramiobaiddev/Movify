@@ -815,5 +815,89 @@
   "welcomeDescription": "Trendfilme und Serien – mit einer Erinnerung am Veröffentlichungstag.",
   "@welcomeDescription": {
     "description": "Localized text shown in the app"
+  },
+  "profileAccount": "Konto",
+  "@profileAccount": {
+    "description": "Localized profile and account UI text"
+  },
+  "yourData": "Deine Daten",
+  "@yourData": {
+    "description": "Localized profile and account UI text"
+  },
+  "preferences": "Einstellungen",
+  "@preferences": {
+    "description": "Localized profile and account UI text"
+  },
+  "supportLegal": "Support & Rechtliches",
+  "@supportLegal": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearRecentHistory": "Zuletzt angesehen löschen",
+  "@clearRecentHistory": {
+    "description": "Localized profile and account UI text"
+  },
+  "notifications": "Benachrichtigungen",
+  "@notifications": {
+    "description": "Localized profile and account UI text"
+  },
+  "rateMovify": "Movify bewerten",
+  "@rateMovify": {
+    "description": "Localized profile and account UI text"
+  },
+  "sendFeedback": "Feedback senden",
+  "@sendFeedback": {
+    "description": "Localized profile and account UI text"
+  },
+  "systemDefault": "Systemstandard",
+  "@systemDefault": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestMode": "Gastmodus",
+  "@guestMode": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestSyncDescription": "Melde dich an, um Favoriten und Daten zu synchronisieren",
+  "@guestSyncDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signIn": "Anmelden",
+  "@signIn": {
+    "description": "Localized profile and account UI text"
+  },
+  "movieFan": "Filmfan",
+  "@movieFan": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryTitle": "Verlauf der angesehenen Titel löschen?",
+  "@clearViewingHistoryTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryDescription": "Dadurch werden die zuletzt angesehenen Titel von diesem Gerät entfernt. Deine Favoriten und dein Suchverlauf bleiben erhalten.",
+  "@clearViewingHistoryDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "viewingHistoryCleared": "Wiedergabeverlauf gelöscht",
+  "@viewingHistoryCleared": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryFailed": "Wiedergabeverlauf konnte nicht gelöscht werden",
+  "@clearViewingHistoryFailed": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountTitle": "Möchtest du dein Konto löschen?",
+  "@deleteAccountTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountDescription": "Dein Konto und deine synchronisierten Favoriten werden dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
+  "@deleteAccountDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutTitle": "Von Movify abmelden?",
+  "@signOutTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutDescription": "Deine Favoriten bleiben in deinem Konto gespeichert. Melde dich jederzeit wieder an, um sie auf diesem oder einem anderen Gerät zu sehen.",
+  "@signOutDescription": {
+    "description": "Localized profile and account UI text"
   }
 }

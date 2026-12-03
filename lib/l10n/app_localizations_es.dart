@@ -742,4 +742,67 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get welcomeDescription => "Películas y series de tendencia, con un recordatorio el día del estreno.";
+
+  @override
+  String get profileAccount => "Cuenta";
+
+  @override
+  String get yourData => "Tus datos";
+
+  @override
+  String get preferences => "Preferencias";
+
+  @override
+  String get supportLegal => "Ayuda y legal";
+
+  @override
+  String get clearRecentHistory => "Borrar historial reciente";
+
+  @override
+  String get notifications => "Notificaciones";
+
+  @override
+  String get rateMovify => "Valorar Movify";
+
+  @override
+  String get sendFeedback => "Enviar comentarios";
+
+  @override
+  String get systemDefault => "Predeterminado del sistema";
+
+  @override
+  String get guestMode => "Modo invitado";
+
+  @override
+  String get guestSyncDescription => "Inicia sesión para sincronizar tus favoritos y datos";
+
+  @override
+  String get signIn => "Iniciar sesión";
+
+  @override
+  String get movieFan => "Amante del cine";
+
+  @override
+  String get clearViewingHistoryTitle => "¿Borrar el historial de visualización?";
+
+  @override
+  String get clearViewingHistoryDescription => "Esto eliminará de este dispositivo los títulos que has visto recientemente. Tus favoritos y el historial de búsqueda no se verán afectados.";
+
+  @override
+  String get viewingHistoryCleared => "Historial de visualización borrado";
+
+  @override
+  String get clearViewingHistoryFailed => "No se pudo borrar el historial de visualización";
+
+  @override
+  String get deleteAccountTitle => "¿Eliminar tu cuenta?";
+
+  @override
+  String get deleteAccountDescription => "Tu cuenta y tus favoritos sincronizados se eliminarán permanentemente. Esta acción no se puede deshacer.";
+
+  @override
+  String get signOutTitle => "¿Cerrar sesión en Movify?";
+
+  @override
+  String get signOutDescription => "Tus favoritos seguirán guardados en tu cuenta. Vuelve a iniciar sesión cuando quieras para verlos en este dispositivo o en otro.";
 }

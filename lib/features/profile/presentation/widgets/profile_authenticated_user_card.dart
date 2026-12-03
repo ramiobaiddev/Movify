@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/auth/domain/entities/user_entity.dart';
@@ -15,11 +16,12 @@ class ProfileAuthenticatedUserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     final name = (user.displayName != null && user.displayName!.trim().isNotEmpty)
         ? user.displayName!
-        : 'Movie Fan';
+        : l10n.movieFan;
     final email = user.email ?? '';
 
     return Container(

@@ -735,4 +735,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get welcomeDescription => "أفلام ومسلسلات رائجة، مع تذكير في يوم الإصدار.";
+
+  @override
+  String get profileAccount => "الحساب";
+
+  @override
+  String get yourData => "بياناتك";
+
+  @override
+  String get preferences => "التفضيلات";
+
+  @override
+  String get supportLegal => "الدعم والشؤون القانونية";
+
+  @override
+  String get clearRecentHistory => "مسح سجل المشاهدة";
+
+  @override
+  String get notifications => "الإشعارات";
+
+  @override
+  String get rateMovify => "قيّم Movify";
+
+  @override
+  String get sendFeedback => "إرسال ملاحظات";
+
+  @override
+  String get systemDefault => "إعدادات النظام الافتراضية";
+
+  @override
+  String get guestMode => "وضع الزائر";
+
+  @override
+  String get guestSyncDescription => "سجّل الدخول لمزامنة المفضلة والبيانات";
+
+  @override
+  String get signIn => "تسجيل الدخول";
+
+  @override
+  String get movieFan => "محب للأفلام";
+
+  @override
+  String get clearViewingHistoryTitle => "هل تريد مسح سجل المشاهدة؟";
+
+  @override
+  String get clearViewingHistoryDescription => "سيؤدي هذا إلى إزالة العناوين التي شاهدتها مؤخرًا من هذا الجهاز. لن تتأثر المفضلة أو سجل البحث.";
+
+  @override
+  String get viewingHistoryCleared => "تم مسح سجل المشاهدة";
+
+  @override
+  String get clearViewingHistoryFailed => "تعذّر مسح سجل المشاهدة";
+
+  @override
+  String get deleteAccountTitle => "هل تريد حذف حسابك؟";
+
+  @override
+  String get deleteAccountDescription => "سيتم حذف حسابك ومفضلاتك المتزامنة نهائيًا. لا يمكن التراجع عن هذا الإجراء.";
+
+  @override
+  String get signOutTitle => "هل تريد تسجيل الخروج من Movify؟";
+
+  @override
+  String get signOutDescription => "ستظل مفضلاتك محفوظة في حسابك. يمكنك تسجيل الدخول مجددًا في أي وقت لعرضها على هذا الجهاز أو جهاز آخر.";
 }

@@ -738,4 +738,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeDescription => "Trending movies and series, plus a reminder on release day.";
+
+  @override
+  String get profileAccount => "Account";
+
+  @override
+  String get yourData => "Your data";
+
+  @override
+  String get preferences => "Preferences";
+
+  @override
+  String get supportLegal => "Support & legal";
+
+  @override
+  String get clearRecentHistory => "Clear recent history";
+
+  @override
+  String get notifications => "Notifications";
+
+  @override
+  String get rateMovify => "Rate Movify";
+
+  @override
+  String get sendFeedback => "Send feedback";
+
+  @override
+  String get systemDefault => "System default";
+
+  @override
+  String get guestMode => "Guest Mode";
+
+  @override
+  String get guestSyncDescription => "Sign in to sync your favorites and data";
+
+  @override
+  String get signIn => "Sign in";
+
+  @override
+  String get movieFan => "Movie Fan";
+
+  @override
+  String get clearViewingHistoryTitle => "Clear viewing history?";
+
+  @override
+  String get clearViewingHistoryDescription => "This removes the titles you recently viewed from this device. Your favorites and search history aren't affected.";
+
+  @override
+  String get viewingHistoryCleared => "Viewing history cleared";
+
+  @override
+  String get clearViewingHistoryFailed => "Could not clear viewing history";
+
+  @override
+  String get deleteAccountTitle => "Delete your account?";
+
+  @override
+  String get deleteAccountDescription => "Your account and your synced favorites will be permanently deleted. This can't be undone.";
+
+  @override
+  String get signOutTitle => "Sign out of Movify?";
+
+  @override
+  String get signOutDescription => "Your favorites stay saved in your account. Sign back in any time to see them on this or another device.";
 }

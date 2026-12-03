@@ -815,5 +815,89 @@
   "welcomeDescription": "أفلام ومسلسلات رائجة، مع تذكير في يوم الإصدار.",
   "@welcomeDescription": {
     "description": "Localized text shown in the app"
+  },
+  "profileAccount": "الحساب",
+  "@profileAccount": {
+    "description": "Localized profile and account UI text"
+  },
+  "yourData": "بياناتك",
+  "@yourData": {
+    "description": "Localized profile and account UI text"
+  },
+  "preferences": "التفضيلات",
+  "@preferences": {
+    "description": "Localized profile and account UI text"
+  },
+  "supportLegal": "الدعم والشؤون القانونية",
+  "@supportLegal": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearRecentHistory": "مسح سجل المشاهدة",
+  "@clearRecentHistory": {
+    "description": "Localized profile and account UI text"
+  },
+  "notifications": "الإشعارات",
+  "@notifications": {
+    "description": "Localized profile and account UI text"
+  },
+  "rateMovify": "قيّم Movify",
+  "@rateMovify": {
+    "description": "Localized profile and account UI text"
+  },
+  "sendFeedback": "إرسال ملاحظات",
+  "@sendFeedback": {
+    "description": "Localized profile and account UI text"
+  },
+  "systemDefault": "إعدادات النظام الافتراضية",
+  "@systemDefault": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestMode": "وضع الزائر",
+  "@guestMode": {
+    "description": "Localized profile and account UI text"
+  },
+  "guestSyncDescription": "سجّل الدخول لمزامنة المفضلة والبيانات",
+  "@guestSyncDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signIn": "تسجيل الدخول",
+  "@signIn": {
+    "description": "Localized profile and account UI text"
+  },
+  "movieFan": "محب للأفلام",
+  "@movieFan": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryTitle": "هل تريد مسح سجل المشاهدة؟",
+  "@clearViewingHistoryTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryDescription": "سيؤدي هذا إلى إزالة العناوين التي شاهدتها مؤخرًا من هذا الجهاز. لن تتأثر المفضلة أو سجل البحث.",
+  "@clearViewingHistoryDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "viewingHistoryCleared": "تم مسح سجل المشاهدة",
+  "@viewingHistoryCleared": {
+    "description": "Localized profile and account UI text"
+  },
+  "clearViewingHistoryFailed": "تعذّر مسح سجل المشاهدة",
+  "@clearViewingHistoryFailed": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountTitle": "هل تريد حذف حسابك؟",
+  "@deleteAccountTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "deleteAccountDescription": "سيتم حذف حسابك ومفضلاتك المتزامنة نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+  "@deleteAccountDescription": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutTitle": "هل تريد تسجيل الخروج من Movify؟",
+  "@signOutTitle": {
+    "description": "Localized profile and account UI text"
+  },
+  "signOutDescription": "ستظل مفضلاتك محفوظة في حسابك. يمكنك تسجيل الدخول مجددًا في أي وقت لعرضها على هذا الجهاز أو جهاز آخر.",
+  "@signOutDescription": {
+    "description": "Localized profile and account UI text"
   }
 }

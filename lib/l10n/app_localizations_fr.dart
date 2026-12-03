@@ -743,4 +743,67 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get welcomeDescription => "Films et séries tendance, avec un rappel le jour de leur sortie.";
+
+  @override
+  String get profileAccount => "Compte";
+
+  @override
+  String get yourData => "Vos données";
+
+  @override
+  String get preferences => "Préférences";
+
+  @override
+  String get supportLegal => "Assistance et mentions légales";
+
+  @override
+  String get clearRecentHistory => "Effacer l’historique récent";
+
+  @override
+  String get notifications => "Notifications";
+
+  @override
+  String get rateMovify => "Noter Movify";
+
+  @override
+  String get sendFeedback => "Envoyer un commentaire";
+
+  @override
+  String get systemDefault => "Par défaut du système";
+
+  @override
+  String get guestMode => "Mode invité";
+
+  @override
+  String get guestSyncDescription => "Connectez-vous pour synchroniser vos favoris et vos données";
+
+  @override
+  String get signIn => "Se connecter";
+
+  @override
+  String get movieFan => "Cinéphile";
+
+  @override
+  String get clearViewingHistoryTitle => "Effacer l’historique de visionnage ?";
+
+  @override
+  String get clearViewingHistoryDescription => "Cela supprimera de cet appareil les titres consultés récemment. Vos favoris et votre historique de recherche ne seront pas affectés.";
+
+  @override
+  String get viewingHistoryCleared => "Historique de visionnage effacé";
+
+  @override
+  String get clearViewingHistoryFailed => "Impossible d’effacer l’historique de visionnage";
+
+  @override
+  String get deleteAccountTitle => "Supprimer votre compte ?";
+
+  @override
+  String get deleteAccountDescription => "Votre compte et vos favoris synchronisés seront définitivement supprimés. Cette action est irréversible.";
+
+  @override
+  String get signOutTitle => "Se déconnecter de Movify ?";
+
+  @override
+  String get signOutDescription => "Vos favoris resteront enregistrés dans votre compte. Reconnectez-vous à tout moment pour les retrouver sur cet appareil ou un autre.";
 }

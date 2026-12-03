@@ -1,3 +1,4 @@
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
@@ -11,6 +12,7 @@ class ProfileGuestUserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
     return Container(
@@ -32,7 +34,7 @@ class ProfileGuestUserCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Guest Mode',
+                  l10n.guestMode,
                   style: textTheme.titleSmall?.copyWith(
                     color: colors.textPrimary,
                   ),
@@ -41,7 +43,7 @@ class ProfileGuestUserCard extends StatelessWidget {
                 ),
                 const SizedBox(height: Space.xsm),
                 Text(
-                  'Sign in to sync your favorites & data',
+                  l10n.guestSyncDescription,
                   style: textTheme.bodySmall?.copyWith(
                     color: colors.textContrast,
                   ),
@@ -51,7 +53,7 @@ class ProfileGuestUserCard extends StatelessWidget {
           ),
           const SizedBox(width: Space.sm),
           AppChip(
-            label: 'Sign in',
+            label: l10n.signIn,
             selected: true,
             pill: true,
             onTap: () => context.pushNamed(RouteName.login),

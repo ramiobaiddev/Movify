@@ -20,11 +20,11 @@ class ProfileSupportSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = context.colors;
     return ProfileSection(
-      title: 'Support & legal',
+      title: l10n.supportLegal,
       children: [
         ProfileSettingTile(
           icon: Icons.star_outline_rounded,
-          title: 'Rate Movify',
+          title: l10n.rateMovify,
           onTap: () => getIt<AppReviewService>().openStoreListing(),
         ),
         ProfileSettingTile(
@@ -36,7 +36,7 @@ class ProfileSupportSection extends StatelessWidget {
         ),
         ProfileSettingTile(
           icon: Icons.chat_bubble_outline_rounded,
-          title: 'Send feedback',
+          title: l10n.sendFeedback,
           onTap: () async {
             final uri = Uri.parse('mailto:${Constants.supportEmail}');
             if (await canLaunchUrl(uri)) {

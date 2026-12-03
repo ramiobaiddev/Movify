@@ -1446,6 +1446,69 @@ abstract class AppLocalizations {
 
   /// Localized app text.
   String get welcomeDescription;
+
+  /// Localized profile and account text.
+  String get profileAccount;
+
+  /// Localized profile and account text.
+  String get yourData;
+
+  /// Localized profile and account text.
+  String get preferences;
+
+  /// Localized profile and account text.
+  String get supportLegal;
+
+  /// Localized profile and account text.
+  String get clearRecentHistory;
+
+  /// Localized profile and account text.
+  String get notifications;
+
+  /// Localized profile and account text.
+  String get rateMovify;
+
+  /// Localized profile and account text.
+  String get sendFeedback;
+
+  /// Localized profile and account text.
+  String get systemDefault;
+
+  /// Localized profile and account text.
+  String get guestMode;
+
+  /// Localized profile and account text.
+  String get guestSyncDescription;
+
+  /// Localized profile and account text.
+  String get signIn;
+
+  /// Localized profile and account text.
+  String get movieFan;
+
+  /// Localized profile and account text.
+  String get clearViewingHistoryTitle;
+
+  /// Localized profile and account text.
+  String get clearViewingHistoryDescription;
+
+  /// Localized profile and account text.
+  String get viewingHistoryCleared;
+
+  /// Localized profile and account text.
+  String get clearViewingHistoryFailed;
+
+  /// Localized profile and account text.
+  String get deleteAccountTitle;
+
+  /// Localized profile and account text.
+  String get deleteAccountDescription;
+
+  /// Localized profile and account text.
+  String get signOutTitle;
+
+  /// Localized profile and account text.
+  String get signOutDescription;
 }
 
 class _AppLocalizationsDelegate
