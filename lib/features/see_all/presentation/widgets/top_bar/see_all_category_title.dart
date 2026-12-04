@@ -16,10 +16,7 @@ class SeeAllCategoryTitle extends StatelessWidget {
       title,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: textTheme.headlineSmall?.copyWith(
-        fontWeight: FontWeight.w700,
-        color: colors.textPrimary,
-      ),
+      style: textTheme.labelLarge?.copyWith(color: colors.textPrimary),
     );
   }
 }

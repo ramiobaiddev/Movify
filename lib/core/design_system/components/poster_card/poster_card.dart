@@ -27,9 +27,8 @@ class PosterCard extends StatelessWidget {
     this.onLongPress,
     this.width,
     this.aspectRatio = 2 / 3,
-    this.enableHero = false,
     this.heroTag,
-  }) : assert(!enableHero || heroTag != null, 'enableHero needs a heroTag');
+  });
 
   final String imageUrl;
   final String title;
@@ -43,7 +42,6 @@ class PosterCard extends StatelessWidget {
   final VoidCallback? onLongPress;
   final double? width;
   final double aspectRatio;
-  final bool enableHero;
   final Object? heroTag;
 
   @override
@@ -59,7 +57,6 @@ class PosterCard extends StatelessWidget {
             children: [
               PosterImage(
                 imageUrl: imageUrl,
-                enableHero: enableHero,
                 heroTag: heroTag,
               ),
               if (rating != null && rating! > 0)

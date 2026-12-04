@@ -1192,4 +1192,49 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorRequestCancelled => 'İstek iptal edildi. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorConnectionTimeout => 'Bağlantı zaman aşımına uğradı. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorSendTimeout => 'İstek gönderilirken zaman aşımına uğradı. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorReceiveTimeout => 'Sunucu yanıt vermekte çok gecikti. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorBadCertificate => 'Güvenli bağlantı doğrulanamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorNoInternet => 'İnternet bağlantısı yok. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorSomethingWentWrong => 'Bir şeyler ters gitti. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorServer => 'Sunucu hatası. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String get errorContentNotFound => 'İçerik bulunamadı. Lütfen tekrar deneyin.';
+
+  @override
+  String get errorAuthMethodRequired => 'Devam etmek için lütfen bir giriş yöntemi kullanın.';
+
+  @override
+  String get errorWeakPassword => 'Şifre çok zayıf.';
+
+  @override
+  String get errorEmailInUse => 'Bu e-posta adresi için zaten bir hesap var.';
+
+  @override
+  String get errorUserNotFound => 'Bu e-posta adresiyle eşleşen kullanıcı bulunamadı.';
+
+  @override
+  String get errorWrongPassword => 'Bu kullanıcı için yanlış şifre girildi.';
+
+  @override
+  String get errorAuthFailed => 'Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin.';
 }

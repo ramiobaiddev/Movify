@@ -1432,5 +1432,35 @@
         "type": "int"
       }
     }
-  }
+  },
+  "errorRequestCancelled": "The request was cancelled. Please try again.",
+  "@errorRequestCancelled": {},
+  "errorConnectionTimeout": "Connection timed out. Please try again.",
+  "@errorConnectionTimeout": {},
+  "errorSendTimeout": "Request timed out while sending. Please try again.",
+  "@errorSendTimeout": {},
+  "errorReceiveTimeout": "Server took too long to respond. Please try again.",
+  "@errorReceiveTimeout": {},
+  "errorBadCertificate": "Could not verify secure connection. Please try again.",
+  "@errorBadCertificate": {},
+  "errorNoInternet": "No internet connection. Please try again.",
+  "@errorNoInternet": {},
+  "errorSomethingWentWrong": "Something went wrong. Please try again.",
+  "@errorSomethingWentWrong": {},
+  "errorServer": "Server error. Please try again later.",
+  "@errorServer": {},
+  "errorContentNotFound": "Content not found. Please try again.",
+  "@errorContentNotFound": {},
+  "errorAuthMethodRequired": "Please use a sign-in method to continue.",
+  "@errorAuthMethodRequired": {},
+  "errorWeakPassword": "Password is too weak.",
+  "@errorWeakPassword": {},
+  "errorEmailInUse": "An account already exists for that email.",
+  "@errorEmailInUse": {},
+  "errorUserNotFound": "No user found for that email.",
+  "@errorUserNotFound": {},
+  "errorWrongPassword": "Wrong password provided for that user.",
+  "@errorWrongPassword": {},
+  "errorAuthFailed": "Authentication failed. Please try again.",
+  "@errorAuthFailed": {}
 }

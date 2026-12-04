@@ -1224,5 +1224,20 @@
   "releasesCountdown": "Sortie le {date} · {countdown}",
   "seasonNumber": "Saison {number}",
   "seasonsCount": "{count, plural, =1{1 Saison} other{{count} Saisons}}",
-  "episodesCount": "{count, plural, =1{1 Épisode} other{{count} Épisodes}}"
+  "episodesCount": "{count, plural, =1{1 Épisode} other{{count} Épisodes}}",
+  "errorRequestCancelled": "La requête a été annulée. Veuillez réessayer.",
+  "errorConnectionTimeout": "Délai de connexion dépassé. Veuillez réessayer.",
+  "errorSendTimeout": "Délai d'envoi dépassé. Veuillez réessayer.",
+  "errorReceiveTimeout": "Le serveur a mis trop de temps à répondre. Veuillez réessayer.",
+  "errorBadCertificate": "Impossible de vérifier la connexion sécurisée. Veuillez réessayer.",
+  "errorNoInternet": "Aucune connexion Internet. Veuillez réessayer.",
+  "errorSomethingWentWrong": "Une erreur s'est produite. Veuillez réessayer.",
+  "errorServer": "Erreur du serveur. Veuillez réessayer plus tard.",
+  "errorContentNotFound": "Contenu introuvable. Veuillez réessayer.",
+  "errorAuthMethodRequired": "Veuillez utiliser une méthode de connexion pour continuer.",
+  "errorWeakPassword": "Le mot de passe est trop faible.",
+  "errorEmailInUse": "Un compte existe déjà pour cet e-mail.",
+  "errorUserNotFound": "Aucun utilisateur trouvé pour cet e-mail.",
+  "errorWrongPassword": "Mot de passe incorrect pour cet utilisateur.",
+  "errorAuthFailed": "Échec de l'authentification. Veuillez réessayer."
 }

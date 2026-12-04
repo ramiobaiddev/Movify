@@ -1192,4 +1192,49 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorRequestCancelled => 'The request was cancelled. Please try again.';
+
+  @override
+  String get errorConnectionTimeout => 'Connection timed out. Please try again.';
+
+  @override
+  String get errorSendTimeout => 'Request timed out while sending. Please try again.';
+
+  @override
+  String get errorReceiveTimeout => 'Server took too long to respond. Please try again.';
+
+  @override
+  String get errorBadCertificate => 'Could not verify secure connection. Please try again.';
+
+  @override
+  String get errorNoInternet => 'No internet connection. Please try again.';
+
+  @override
+  String get errorSomethingWentWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorServer => 'Server error. Please try again later.';
+
+  @override
+  String get errorContentNotFound => 'Content not found. Please try again.';
+
+  @override
+  String get errorAuthMethodRequired => 'Please use a sign-in method to continue.';
+
+  @override
+  String get errorWeakPassword => 'Password is too weak.';
+
+  @override
+  String get errorEmailInUse => 'An account already exists for that email.';
+
+  @override
+  String get errorUserNotFound => 'No user found for that email.';
+
+  @override
+  String get errorWrongPassword => 'Wrong password provided for that user.';
+
+  @override
+  String get errorAuthFailed => 'Authentication failed. Please try again.';
 }

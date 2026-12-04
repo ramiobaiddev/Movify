@@ -1192,4 +1192,49 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorRequestCancelled => 'Die Anfrage wurde abgebrochen. Bitte versuche es erneut.';
+
+  @override
+  String get errorConnectionTimeout => 'Zeitüberschreitung der Verbindung. Bitte versuche es erneut.';
+
+  @override
+  String get errorSendTimeout => 'Zeitüberschreitung beim Senden. Bitte versuche es erneut.';
+
+  @override
+  String get errorReceiveTimeout => 'Der Server hat zu lange nicht geantwortet. Bitte versuche es erneut.';
+
+  @override
+  String get errorBadCertificate => 'Sichere Verbindung konnte nicht überprüft werden. Bitte versuche es erneut.';
+
+  @override
+  String get errorNoInternet => 'Keine Internetverbindung. Bitte versuche es erneut.';
+
+  @override
+  String get errorSomethingWentWrong => 'Etwas ist schiefgelaufen. Bitte versuche es erneut.';
+
+  @override
+  String get errorServer => 'Serverfehler. Bitte versuche es später erneut.';
+
+  @override
+  String get errorContentNotFound => 'Inhalt nicht gefunden. Bitte versuche es erneut.';
+
+  @override
+  String get errorAuthMethodRequired => 'Bitte verwende eine Anmeldemethode, um fortzufahren.';
+
+  @override
+  String get errorWeakPassword => 'Das Passwort ist zu schwach.';
+
+  @override
+  String get errorEmailInUse => 'Für diese E-Mail-Adresse existiert bereits ein Konto.';
+
+  @override
+  String get errorUserNotFound => 'Kein Benutzer für diese E-Mail-Adresse gefunden.';
+
+  @override
+  String get errorWrongPassword => 'Falsches Passwort für diesen Benutzer.';
+
+  @override
+  String get errorAuthFailed => 'Authentifizierung fehlgeschlagen. Bitte versuche es erneut.';
 }

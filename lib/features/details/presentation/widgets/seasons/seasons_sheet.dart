@@ -120,7 +120,7 @@ class _SeasonCarouselCard extends StatelessWidget {
             ? ''
             : tmdbImageSize(TmdbImageSize.w500, poster),
         title: season.name,
-        subtitle: season.episodesLabel,
+        subtitle: season.localizedEpisodesLabel(context),
         rating: season.rating,
         actionButton: selected ? const _SelectedSeasonBadge() : null,
         onTap: onTap,

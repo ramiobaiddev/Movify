@@ -33,7 +33,7 @@ class DiscoverSearchField extends StatelessWidget {
                   local.discoverSearchHint,
                   style: Theme.of(
                     context,
-                  ).textTheme.bodyLarge?.copyWith(color: colors.textContrast),
+                  ).textTheme.bodySmall?.copyWith(color: colors.textContrast),
                 ),
                 Icon(Icons.search_rounded, size: 24, color: colors.iconPrimary),
               ],

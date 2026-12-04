@@ -1192,4 +1192,49 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorRequestCancelled => 'La requête a été annulée. Veuillez réessayer.';
+
+  @override
+  String get errorConnectionTimeout => 'Délai de connexion dépassé. Veuillez réessayer.';
+
+  @override
+  String get errorSendTimeout => 'Délai d\'envoi dépassé. Veuillez réessayer.';
+
+  @override
+  String get errorReceiveTimeout => 'Le serveur a mis trop de temps à répondre. Veuillez réessayer.';
+
+  @override
+  String get errorBadCertificate => 'Impossible de vérifier la connexion sécurisée. Veuillez réessayer.';
+
+  @override
+  String get errorNoInternet => 'Aucune connexion Internet. Veuillez réessayer.';
+
+  @override
+  String get errorSomethingWentWrong => 'Une erreur s\'est produite. Veuillez réessayer.';
+
+  @override
+  String get errorServer => 'Erreur du serveur. Veuillez réessayer plus tard.';
+
+  @override
+  String get errorContentNotFound => 'Contenu introuvable. Veuillez réessayer.';
+
+  @override
+  String get errorAuthMethodRequired => 'Veuillez utiliser une méthode de connexion pour continuer.';
+
+  @override
+  String get errorWeakPassword => 'Le mot de passe est trop faible.';
+
+  @override
+  String get errorEmailInUse => 'Un compte existe déjà pour cet e-mail.';
+
+  @override
+  String get errorUserNotFound => 'Aucun utilisateur trouvé pour cet e-mail.';
+
+  @override
+  String get errorWrongPassword => 'Mot de passe incorrect pour cet utilisateur.';
+
+  @override
+  String get errorAuthFailed => 'Échec de l\'authentification. Veuillez réessayer.';
 }

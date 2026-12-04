@@ -39,7 +39,6 @@ class MediaPosterCard extends StatelessWidget {
       size: PosterRowMetrics.heartSize,
     ),
     onTap: onTap,
-    enableHero: heroTag != null,
     heroTag: heroTag,
   );
 }

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/components/poster_card/poster_card_placeholder.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// Rounded foreground portrait frame for [PhotoHeader], with an optional
@@ -33,16 +34,13 @@ class PhotoHeaderPortrait extends StatelessWidget {
 
     final frame = ClipRRect(
       borderRadius: BorderRadius.circular(Radii.lg),
-      child: ColoredBox(
-        color: context.colors.surfacePlaceholderImage,
-        child: url == null
-            ? Center(child: fallback)
-            : CachedNetworkImage(
-                imageUrl: url,
-                fit: BoxFit.cover,
-                errorWidget: (_, _, _) => Center(child: fallback),
-              ),
-      ),
+      child: url == null
+          ? const PosterCardPlaceholder()
+          : CachedNetworkImage(
+              imageUrl: url,
+              fit: BoxFit.cover,
+              errorWidget: (_, _, _) => const PosterCardPlaceholder(),
+            ),
     );
 
     return SizedBox(
@@ -53,11 +51,7 @@ class PhotoHeaderPortrait extends StatelessWidget {
         children: [
           if (tag == null) frame else Hero(tag: tag, child: frame),
           if (overlayWidget != null)
-            Positioned(
-              right: Space.sm,
-              bottom: Space.sm,
-              child: overlayWidget,
-            ),
+            Positioned(right: Space.sm, bottom: Space.sm, child: overlayWidget),
         ],
       ),
     );

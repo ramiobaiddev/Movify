@@ -56,7 +56,7 @@ class _SearchViewState extends State<SearchView> {
         children: [
           const SizedBox(height: Space.lg),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+            padding: const .directional(end: Space.lg),
             child: Row(
               children: [
                 if (Navigator.of(context).canPop()) ...[

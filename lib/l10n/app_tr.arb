@@ -1224,5 +1224,20 @@
   "releasesCountdown": "Yayın: {date} · {countdown}",
   "seasonNumber": "Sezon {number}",
   "seasonsCount": "{count, plural, =1{1 Sezon} other{{count} Sezon}}",
-  "episodesCount": "{count, plural, =1{1 Bölüm} other{{count} Bölüm}}"
+  "episodesCount": "{count, plural, =1{1 Bölüm} other{{count} Bölüm}}",
+  "errorRequestCancelled": "İstek iptal edildi. Lütfen tekrar deneyin.",
+  "errorConnectionTimeout": "Bağlantı zaman aşımına uğradı. Lütfen tekrar deneyin.",
+  "errorSendTimeout": "İstek gönderilirken zaman aşımına uğradı. Lütfen tekrar deneyin.",
+  "errorReceiveTimeout": "Sunucu yanıt vermekte çok gecikti. Lütfen tekrar deneyin.",
+  "errorBadCertificate": "Güvenli bağlantı doğrulanamadı. Lütfen tekrar deneyin.",
+  "errorNoInternet": "İnternet bağlantısı yok. Lütfen tekrar deneyin.",
+  "errorSomethingWentWrong": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+  "errorServer": "Sunucu hatası. Lütfen daha sonra tekrar deneyin.",
+  "errorContentNotFound": "İçerik bulunamadı. Lütfen tekrar deneyin.",
+  "errorAuthMethodRequired": "Devam etmek için lütfen bir giriş yöntemi kullanın.",
+  "errorWeakPassword": "Şifre çok zayıf.",
+  "errorEmailInUse": "Bu e-posta adresi için zaten bir hesap var.",
+  "errorUserNotFound": "Bu e-posta adresiyle eşleşen kullanıcı bulunamadı.",
+  "errorWrongPassword": "Bu kullanıcı için yanlış şifre girildi.",
+  "errorAuthFailed": "Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin."
 }

@@ -1,9 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/components/poster_card/poster_card_placeholder.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
-import 'package:movify/features/home/presentation/widgets/empty_image.dart';
 
 /// Single carousel poster card matching Figma node `4:671` (196 x 295 px).
 class StackedCarouselCard extends StatelessWidget {
@@ -38,7 +38,7 @@ class StackedCarouselCard extends StatelessWidget {
               ),
             ),
           ),
-          errorWidget: (context, url, error) => const EmptyImage(),
+          errorWidget: (context, url, error) => const PosterCardPlaceholder(),
         ),
       ),
     ),

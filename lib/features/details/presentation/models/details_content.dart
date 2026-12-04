@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
+import 'package:flutter/material.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Everything the details page shows, in the shape the widgets want.
 ///
@@ -215,6 +217,16 @@ class SeasonItem extends Equatable {
     return count == null || count <= 0
         ? null
         : '$count ${count == 1 ? 'episode' : 'episodes'}';
+  }
+
+  /// Localized episode count label, or null when TMDB has no count.
+  String? localizedEpisodesLabel(BuildContext context) {
+    final count = episodeCount;
+    if (count == null || count <= 0) {
+      return null;
+    }
+
+    return AppLocalizations.of(context)!.episodesCount(count);
   }
 
   @override

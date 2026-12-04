@@ -23,12 +23,13 @@ class SortToggle extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: .spaceBetween,
         children: [
           Text(
             newestFirst ? local.newest : local.oldest,
             style: Theme.of(
               context,
-            ).textTheme.titleSmall?.copyWith(color: colors.textSecondary),
+            ).textTheme.labelSmall?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(width: Space.xsm),
           Icon(Icons.swap_vert_rounded, size: 16, color: colors.textSecondary),

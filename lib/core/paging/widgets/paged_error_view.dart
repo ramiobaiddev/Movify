@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/core/errors/localized_error_message.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 /// Default first-page error: subtle icon, message and a retry pill.
@@ -31,7 +32,7 @@ class PagedErrorView extends StatelessWidget {
             ),
             const SizedBox(height: Space.sm),
             Text(
-              message,
+              localizedErrorMessage(context, message),
               textAlign: TextAlign.center,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,

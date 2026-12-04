@@ -1198,4 +1198,49 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorRequestCancelled => 'تم إلغاء الطلب. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorConnectionTimeout => 'انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorSendTimeout => 'انتهت مهلة إرسال الطلب. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorReceiveTimeout => 'استغرق الخادم وقتًا طويلاً للرد. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorBadCertificate => 'تعذر التحقق من الاتصال الآمن. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorNoInternet => 'لا يوجد اتصال بالإنترنت. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorSomethingWentWrong => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorServer => 'خطأ في الخادم. يرجى المحاولة لاحقًا.';
+
+  @override
+  String get errorContentNotFound => 'لم يتم العثور على المحتوى. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errorAuthMethodRequired => 'يرجى استخدام طريقة تسجيل دخول للمتابعة.';
+
+  @override
+  String get errorWeakPassword => 'كلمة المرور ضعيفة جدًا.';
+
+  @override
+  String get errorEmailInUse => 'يوجد حساب بالفعل لهذا البريد الإلكتروني.';
+
+  @override
+  String get errorUserNotFound => 'لا يوجد مستخدم مسجل بهذا البريد الإلكتروني.';
+
+  @override
+  String get errorWrongPassword => 'كلمة المرور غير صحيحة.';
+
+  @override
+  String get errorAuthFailed => 'فشلت المصادقة. يرجى المحاولة مرة أخرى.';
 }

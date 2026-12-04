@@ -1,6 +1,6 @@
-import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Header row for [SearchHistoryList] with the "History" title and
 /// "clear all" action.

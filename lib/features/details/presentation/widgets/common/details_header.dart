@@ -31,7 +31,6 @@ class DetailsHeader extends StatelessWidget {
           : tmdbImageSize(TmdbImageSize.w500, data.posterImage),
       isPortraitBackdrop: !hasBackdrop,
       portraitHeroTag: data.heroTag,
-      portraitFallback: const Icon(Icons.movie_outlined, size: 48),
       portraitOverlay: onPlayTrailer == null
           ? null
           : HeaderCircle(child: PlayButton(onTap: onPlayTrailer!)),

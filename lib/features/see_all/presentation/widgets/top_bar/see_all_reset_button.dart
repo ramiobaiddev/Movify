@@ -25,7 +25,7 @@ class SeeAllResetButton extends StatelessWidget {
       ),
       child: Text(
         local.reset,
-        style: textTheme.labelLarge?.copyWith(color: colors.primary300),
+        style: textTheme.labelSmall?.copyWith(color: colors.primary300),
       ),
     );
   }

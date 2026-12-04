@@ -91,7 +91,7 @@ class _SeasonsRowState extends State<SeasonsRow> {
                   season.posterPath ?? widget.fallbackPosterPath ?? '',
                 ),
                 title: season.name,
-                subtitle: season.episodesLabel,
+                subtitle: season.localizedEpisodesLabel(context),
                 rating: season.rating,
                 onTap: () => widget.onTap(season),
               );

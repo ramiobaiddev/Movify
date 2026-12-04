@@ -26,21 +26,23 @@ class SeeAllTopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(
+    padding: const EdgeInsetsDirectional.only(
       bottom: Space.md,
       top: Space.md,
-      left: Space.lg,
+      end: Space.lg,
     ),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SeeAllBackButton(onTap: onBackTap),
+        Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SeeAllBackButton(onTap: onBackTap),
 
-            SeeAllCategoryTitle(title: title),
-          ],
+              Expanded(child: SeeAllCategoryTitle(title: title)),
+            ],
+          ),
         ),
         if (trailing != null)
           trailing!

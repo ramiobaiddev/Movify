@@ -1224,5 +1224,20 @@
   "releasesCountdown": "Estreno {date} · {countdown}",
   "seasonNumber": "Temporada {number}",
   "seasonsCount": "{count, plural, =1{1 Temporada} other{{count} Temporadas}}",
-  "episodesCount": "{count, plural, =1{1 Episodio} other{{count} Episodios}}"
+  "episodesCount": "{count, plural, =1{1 Episodio} other{{count} Episodios}}",
+  "errorRequestCancelled": "La solicitud fue cancelada. Por favor, inténtalo de nuevo.",
+  "errorConnectionTimeout": "Se agotó el tiempo de conexión. Por favor, inténtalo de nuevo.",
+  "errorSendTimeout": "Se agotó el tiempo al enviar la solicitud. Por favor, inténtalo de nuevo.",
+  "errorReceiveTimeout": "El servidor tardó demasiado en responder. Por favor, inténtalo de nuevo.",
+  "errorBadCertificate": "No se pudo verificar la conexión segura. Por favor, inténtalo de nuevo.",
+  "errorNoInternet": "Sin conexión a internet. Por favor, inténtalo de nuevo.",
+  "errorSomethingWentWrong": "Algo salió mal. Por favor, inténtalo de nuevo.",
+  "errorServer": "Error del servidor. Por favor, inténtalo más tarde.",
+  "errorContentNotFound": "Contenido no encontrado. Por favor, inténtalo de nuevo.",
+  "errorAuthMethodRequired": "Por favor, usa un método de inicio de sesión para continuar.",
+  "errorWeakPassword": "La contraseña es demasiado débil.",
+  "errorEmailInUse": "Ya existe una cuenta con ese correo electrónico.",
+  "errorUserNotFound": "No se encontró ningún usuario con ese correo electrónico.",
+  "errorWrongPassword": "Contraseña incorrecta para ese usuario.",
+  "errorAuthFailed": "Error de autenticación. Por favor, inténtalo de nuevo."
 }

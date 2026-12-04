@@ -1279,5 +1279,20 @@
   "releasesCountdown": "Erscheint am {date} · {countdown}",
   "seasonNumber": "Staffel {number}",
   "seasonsCount": "{count, plural, =1{1 Staffel} other{{count} Staffeln}}",
-  "episodesCount": "{count, plural, =1{1 Folge} other{{count} Folgen}}"
+  "episodesCount": "{count, plural, =1{1 Folge} other{{count} Folgen}}",
+  "errorRequestCancelled": "Die Anfrage wurde abgebrochen. Bitte versuche es erneut.",
+  "errorConnectionTimeout": "Zeitüberschreitung der Verbindung. Bitte versuche es erneut.",
+  "errorSendTimeout": "Zeitüberschreitung beim Senden. Bitte versuche es erneut.",
+  "errorReceiveTimeout": "Der Server hat zu lange nicht geantwortet. Bitte versuche es erneut.",
+  "errorBadCertificate": "Sichere Verbindung konnte nicht überprüft werden. Bitte versuche es erneut.",
+  "errorNoInternet": "Keine Internetverbindung. Bitte versuche es erneut.",
+  "errorSomethingWentWrong": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "errorServer": "Serverfehler. Bitte versuche es später erneut.",
+  "errorContentNotFound": "Inhalt nicht gefunden. Bitte versuche es erneut.",
+  "errorAuthMethodRequired": "Bitte verwende eine Anmeldemethode, um fortzufahren.",
+  "errorWeakPassword": "Das Passwort ist zu schwach.",
+  "errorEmailInUse": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
+  "errorUserNotFound": "Kein Benutzer für diese E-Mail-Adresse gefunden.",
+  "errorWrongPassword": "Falsches Passwort für diesen Benutzer.",
+  "errorAuthFailed": "Authentifizierung fehlgeschlagen. Bitte versuche es erneut."
 }

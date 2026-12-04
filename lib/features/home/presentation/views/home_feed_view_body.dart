@@ -1,4 +1,3 @@
-import 'package:movify/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
@@ -15,6 +14,7 @@ import 'package:movify/features/recently_viewed/presentation/widgets/recently_vi
 import 'package:movify/features/reminders/presentation/widgets/coming_up_row.dart';
 import 'package:movify/features/reminders/presentation/widgets/notifications_home_top_bar.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/discover_filters.dart';
 import 'package:movify/shared/domain/enums/discover_sort.dart';
 import 'package:movify/shared/presentation/models/card_display_model.dart';

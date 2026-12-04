@@ -76,7 +76,7 @@ class _AllSeasonsViewState extends State<AllSeasonsView> {
                       season.posterPath ?? series.posterPath ?? '',
                     ),
                     title: season.name,
-                    subtitle: season.episodesLabel,
+                    subtitle: season.localizedEpisodesLabel(context),
                     rating: season.rating,
                     onTap: () => context.openSeason(series, season),
                   );

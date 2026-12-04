@@ -2334,6 +2334,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 Episode} other{{count} Episodes}}'**
   String episodesCount(int count);
+
+  /// No description provided for @errorRequestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled. Please try again.'**
+  String get errorRequestCancelled;
+
+  /// No description provided for @errorConnectionTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out. Please try again.'**
+  String get errorConnectionTimeout;
+
+  /// No description provided for @errorSendTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out while sending. Please try again.'**
+  String get errorSendTimeout;
+
+  /// No description provided for @errorReceiveTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Server took too long to respond. Please try again.'**
+  String get errorReceiveTimeout;
+
+  /// No description provided for @errorBadCertificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not verify secure connection. Please try again.'**
+  String get errorBadCertificate;
+
+  /// No description provided for @errorNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please try again.'**
+  String get errorNoInternet;
+
+  /// No description provided for @errorSomethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorSomethingWentWrong;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later.'**
+  String get errorServer;
+
+  /// No description provided for @errorContentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Content not found. Please try again.'**
+  String get errorContentNotFound;
+
+  /// No description provided for @errorAuthMethodRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please use a sign-in method to continue.'**
+  String get errorAuthMethodRequired;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is too weak.'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already exists for that email.'**
+  String get errorEmailInUse;
+
+  /// No description provided for @errorUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No user found for that email.'**
+  String get errorUserNotFound;
+
+  /// No description provided for @errorWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password provided for that user.'**
+  String get errorWrongPassword;
+
+  /// No description provided for @errorAuthFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication failed. Please try again.'**
+  String get errorAuthFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

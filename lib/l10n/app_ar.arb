@@ -1276,5 +1276,20 @@
   "releasesCountdown": "يُعرض {date} · {countdown}",
   "seasonNumber": "الموسم {number}",
   "seasonsCount": "{count, plural, =1{موسم واحد} =2{موسمان} few{{count} مواسم} other{{count} موسم}}",
-  "episodesCount": "{count, plural, =1{حلقة واحدة} =2{حلقتان} few{{count} حلقات} other{{count} حلقة}}"
+  "episodesCount": "{count, plural, =1{حلقة واحدة} =2{حلقتان} few{{count} حلقات} other{{count} حلقة}}",
+  "errorRequestCancelled": "تم إلغاء الطلب. يرجى المحاولة مرة أخرى.",
+  "errorConnectionTimeout": "انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى.",
+  "errorSendTimeout": "انتهت مهلة إرسال الطلب. يرجى المحاولة مرة أخرى.",
+  "errorReceiveTimeout": "استغرق الخادم وقتًا طويلاً للرد. يرجى المحاولة مرة أخرى.",
+  "errorBadCertificate": "تعذر التحقق من الاتصال الآمن. يرجى المحاولة مرة أخرى.",
+  "errorNoInternet": "لا يوجد اتصال بالإنترنت. يرجى المحاولة مرة أخرى.",
+  "errorSomethingWentWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+  "errorServer": "خطأ في الخادم. يرجى المحاولة لاحقًا.",
+  "errorContentNotFound": "لم يتم العثور على المحتوى. يرجى المحاولة مرة أخرى.",
+  "errorAuthMethodRequired": "يرجى استخدام طريقة تسجيل دخول للمتابعة.",
+  "errorWeakPassword": "كلمة المرور ضعيفة جدًا.",
+  "errorEmailInUse": "يوجد حساب بالفعل لهذا البريد الإلكتروني.",
+  "errorUserNotFound": "لا يوجد مستخدم مسجل بهذا البريد الإلكتروني.",
+  "errorWrongPassword": "كلمة المرور غير صحيحة.",
+  "errorAuthFailed": "فشلت المصادقة. يرجى المحاولة مرة أخرى."
 }

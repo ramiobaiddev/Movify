@@ -45,11 +45,15 @@ class FavoriteCountSortRow extends StatelessWidget {
               children: [
                 Text(
                   sort.localizedLabel(l10n),
-                  style: textTheme.labelMedium?.copyWith(
+                  style: textTheme.labelSmall?.copyWith(
                     color: colors.textSecondary,
                   ),
                 ),
-                Icon(Icons.swap_vert_rounded, color: colors.primary300),
+                Icon(
+                  Icons.swap_vert_rounded,
+                  color: colors.primary300,
+                  size: 24,
+                ),
               ],
             ),
           ),

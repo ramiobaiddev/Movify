@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/core/errors/localized_error_message.dart';
 import 'package:movify/core/utils/app_logger.dart';
 import 'package:movify/features/auth/presentation/cubits/login_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/login_state.dart';
@@ -30,7 +31,7 @@ class LoginListener extends StatelessWidget {
         showSnackBar(
           context,
           color: context.colors.surfaceError,
-          text: state.message,
+          text: localizedErrorMessage(context, state.message),
         );
       }
     },

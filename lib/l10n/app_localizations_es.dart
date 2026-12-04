@@ -1192,4 +1192,49 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorRequestCancelled => 'La solicitud fue cancelada. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorConnectionTimeout => 'Se agotó el tiempo de conexión. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorSendTimeout => 'Se agotó el tiempo al enviar la solicitud. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorReceiveTimeout => 'El servidor tardó demasiado en responder. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorBadCertificate => 'No se pudo verificar la conexión segura. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorNoInternet => 'Sin conexión a internet. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorSomethingWentWrong => 'Algo salió mal. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorServer => 'Error del servidor. Por favor, inténtalo más tarde.';
+
+  @override
+  String get errorContentNotFound => 'Contenido no encontrado. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get errorAuthMethodRequired => 'Por favor, usa un método de inicio de sesión para continuar.';
+
+  @override
+  String get errorWeakPassword => 'La contraseña es demasiado débil.';
+
+  @override
+  String get errorEmailInUse => 'Ya existe una cuenta con ese correo electrónico.';
+
+  @override
+  String get errorUserNotFound => 'No se encontró ningún usuario con ese correo electrónico.';
+
+  @override
+  String get errorWrongPassword => 'Contraseña incorrecta para ese usuario.';
+
+  @override
+  String get errorAuthFailed => 'Error de autenticación. Por favor, inténtalo de nuevo.';
 }

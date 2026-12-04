@@ -1,6 +1,6 @@
 import 'package:movify/core/utils/enums/content_type.dart';
-import 'package:movify/shared/domain/entites/keyword.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/domain/entites/keyword.dart';
 
 /// A hand-picked list, backed by a TMDB keyword.
 class DiscoverCollection {
@@ -58,7 +58,8 @@ class DiscoverCollection {
     ),
     DiscoverCollection(
       keyword: Keyword(id: 180547, name: 'Marvel'),
-      description: 'Heroes, villains, and multiverse madness, all in one place.',
+      description:
+          'Heroes, villains, and multiverse madness, all in one place.',
       moviePicture: '/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg',
       tvPicture: '/gHUCCMy1vvj58tzE3dZqeC9SXus.jpg',
     ),
