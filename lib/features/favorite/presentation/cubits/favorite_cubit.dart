@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/auth/presentation/cubits/session_state.dart';
@@ -26,7 +27,9 @@ class FavoriteCubit extends Cubit<FavoriteState> {
     required this.sessionStream,
     required SessionState initialSessionState,
     AppReviewService? appReviewService,
+    AppAnalytics? analytics,
   }) : _appReviewService = appReviewService,
+       _analytics = analytics,
        super(const FavoriteInitial()) {
     _sessionSub = sessionStream.listen(_onSessionChanged);
     _onSessionChanged(initialSessionState);
@@ -39,6 +42,7 @@ class FavoriteCubit extends Cubit<FavoriteState> {
   final RemoveFavoriteUseCase removeFavoriteUseCase;
   final Stream<SessionState> sessionStream;
   final AppReviewService? _appReviewService;
+  final AppAnalytics? _analytics;
 
   late final StreamSubscription<SessionState> _sessionSub;
   String _currentUserId = 'guest';
@@ -162,6 +166,11 @@ class FavoriteCubit extends Cubit<FavoriteState> {
         }
       },
       (_) {
+        _analytics?.logFavoriteToggled(
+          contentId: favorite.specificId,
+          contentType: favorite.contentType.text,
+          isFavorite: !wasFavorite,
+        );
         if (!wasFavorite) {
           _appReviewService?.recordFavoriteMilestone();
         }

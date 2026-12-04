@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/constants/constant.dart';
+import 'package:movify/core/analytics/share_link.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/routing/route_name.dart';
@@ -8,7 +9,6 @@ import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';
 import 'package:movify/l10n/app_localizations.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Support and legal section containing rate, share, feedback, and privacy tiles.
@@ -30,9 +30,11 @@ class ProfileSupportSection extends StatelessWidget {
         ProfileSettingTile(
           icon: Icons.share_outlined,
           title: l10n.share,
-          onTap: () {
-            SharePlus.instance.share(ShareParams(text: Constants.appLinlk));
-          },
+          onTap: () => shareLink(
+            text: Constants.appLinlk,
+            contentType: 'app',
+            itemId: 'movify',
+          ),
         ),
         ProfileSettingTile(
           icon: Icons.chat_bubble_outline_rounded,

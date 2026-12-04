@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:movify/core/analytics/share_link.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/core/routing/route_name.dart';
@@ -9,7 +10,6 @@ import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/common/expandable_text.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 import 'package:movify/shared/presentation/widgets/headers/photo_header.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// Actor header (Figma "Actor View"): the shared photo header, then name,
 /// facts and biography.
@@ -59,10 +59,10 @@ class PersonHeader extends StatelessWidget {
             HeaderCircleAction(
               icon: Icons.ios_share_rounded,
               label: AppLocalizations.of(context)!.share,
-              onTap: () => SharePlus.instance.share(
-                ShareParams(
-                  text: 'https://www.themoviedb.org/person/${details.id}',
-                ),
+              onTap: () => shareLink(
+                text: 'https://www.themoviedb.org/person/${details.id}',
+                contentType: 'person',
+                itemId: details.id.toString(),
               ),
             ),
             HeaderCircleAction(

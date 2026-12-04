@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:movify/core/analytics/share_link.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/domain/entities/favorite_entity.dart';
@@ -8,7 +9,6 @@ import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart
 import 'package:movify/features/favorite/presentation/models/favorite_card_mapper.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/app_bottom_sheet.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// Long-press actions for one favorite: view, share, remove.
 class FavoriteActionsSheet extends StatelessWidget {
@@ -42,14 +42,14 @@ class FavoriteActionsSheet extends StatelessWidget {
         },
         onShare: () {
           root.pop();
-          SharePlus.instance.share(
-            ShareParams(
-              subject: 'Share this ${item.contentType.text}',
-              text:
-                  'https://www.themoviedb.org/'
-                  '${item.contentType == ContentType.movies ? 'movie' : 'tv'}'
-                  '/${item.specificId}',
-            ),
+          shareLink(
+            subject: 'Share this ${item.contentType.text}',
+            text:
+                'https://www.themoviedb.org/'
+                '${item.contentType == ContentType.movies ? 'movie' : 'tv'}'
+                '/${item.specificId}',
+            contentType: item.contentType.text,
+            itemId: item.specificId.toString(),
           );
         },
         onRemove: () {

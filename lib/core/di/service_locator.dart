@@ -8,6 +8,8 @@ import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:movify/config/env/app_config.dart';
 import 'package:movify/core/ads/cubits/interstitial_ad_cubit.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
+import 'package:movify/core/analytics/firebase_analytics_service.dart';
 import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
 import 'package:movify/core/network/api_service.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
@@ -200,6 +202,11 @@ void _registerExternalDependencies() {
   }
   if (!getIt.isRegistered<AppReviewService>()) {
     getIt.registerLazySingleton<AppReviewService>(() => AppReviewServiceImpl());
+  }
+  if (!getIt.isRegistered<AppAnalytics>()) {
+    getIt.registerLazySingleton<AppAnalytics>(
+      () => FirebaseAnalyticsService.instance,
+    );
   }
   if (!getIt.isRegistered<AppUpdateService>()) {
     getIt.registerLazySingleton<AppUpdateService>(
@@ -468,6 +475,7 @@ void _registerCubits() {
       sessionStream: getIt<SessionCubit>().stream,
       initialSessionState: getIt<SessionCubit>().state,
       appReviewService: getIt<AppReviewService>(),
+      analytics: getIt<AppAnalytics>(),
     ),
   );
 
@@ -475,6 +483,7 @@ void _registerCubits() {
     () => DetailsCubit(
       fetchMovie: getIt<FetchMovieDetailsUseCase>(),
       fetchSeries: getIt<FetchTvShowDetailsUseCase>(),
+      analytics: getIt<AppAnalytics>(),
     ),
   );
   getIt.registerFactory<SeasonCubit>(
@@ -487,6 +496,7 @@ void _registerCubits() {
     () => SearchCubit(
       searchRepo: getIt<SearchRepo>(),
       historyRepo: getIt<SearchHistoryRepo>(),
+      analytics: getIt<AppAnalytics>(),
     ),
   );
   getIt.registerFactory<FetchCollectionCubit>(
@@ -519,6 +529,7 @@ void _registerCubits() {
       getIt<ReminderNotifier>(),
       getIt<AnnouncementTopic>(),
       getIt<FavoriteReminderSync>(),
+      analytics: getIt<AppAnalytics>(),
     ),
   );
   getIt.registerLazySingleton<NotificationPromptStore>(
@@ -532,12 +543,15 @@ void _registerCubits() {
       checkPermanentlyDenied:
           getIt<CheckNotificationPermanentlyDeniedUseCase>(),
       promptStore: getIt<NotificationPromptStore>(),
+      analytics: getIt<AppAnalytics>(),
     ),
   );
   getIt.registerFactory<ViewingHistoryCubit>(
     () => ViewingHistoryCubit(getIt<ViewingHistoryRepo>()),
   );
-  getIt.registerLazySingleton<InterstitialAdCubit>(() => InterstitialAdCubit());
+  getIt.registerLazySingleton<InterstitialAdCubit>(
+    () => InterstitialAdCubit(analytics: getIt<AppAnalytics>()),
+  );
 }
 
 // ── 8. Auth cubits ────────────────────────────────────────────────────────
@@ -555,7 +569,10 @@ void _registerAuthCubits() {
     ),
   );
   getIt.registerFactory<LoginCubit>(
-    () => LoginCubit(signInWithGoogleUseCase: getIt<SignInWithGoogleUseCase>()),
+    () => LoginCubit(
+      signInWithGoogleUseCase: getIt<SignInWithGoogleUseCase>(),
+      analytics: getIt<AppAnalytics>(),
+    ),
   );
 }
 

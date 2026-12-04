@@ -1,10 +1,15 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:flutter/foundation.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 
-class FirebaseAnalyticsService {
+class FirebaseAnalyticsService implements AppAnalytics {
   static final FirebaseAnalyticsService instance = FirebaseAnalyticsService._();
   FirebaseAnalyticsService._();
 
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
+
+  /// Firebase rejects parameter values longer than 100 characters.
+  static const int _maxValueLength = 100;
 
   FirebaseAnalytics get analytics => _analytics;
 
@@ -16,45 +21,86 @@ class FirebaseAnalyticsService {
     await _analytics.setUserProperty(name: name, value: value);
   }
 
-  Future<void> logMovieView({required int movieId, required String title}) async {
-    await _analytics.logEvent(
-      name: 'movie_viewed',
-      parameters: {
-        'movie_id': movieId,
-        'title': title,
-      },
-    );
+  /// Analytics must never break a screen, so a failed log is dropped.
+  Future<void> _log(String name, Map<String, Object> parameters) async {
+    try {
+      await _analytics.logEvent(name: name, parameters: parameters);
+    } on Object catch (error) {
+      debugPrint('Analytics "$name" failed: $error');
+    }
   }
 
   /// First launch is over; [method] is `guest` or `google`.
-  Future<void> logOnboardingComplete({required String method}) async {
-    await _analytics.logEvent(
-      name: 'onboarding_complete',
-      parameters: {'method': method},
-    );
-  }
+  Future<void> logOnboardingComplete({required String method}) =>
+      _log('onboarding_complete', {'method': method});
 
-  Future<void> logSearchQuery(String query) async {
-    await _analytics.logSearch(searchTerm: query);
-  }
+  @override
+  Future<void> logContentViewed({
+    required int contentId,
+    required String contentType,
+  }) => _log('content_viewed', {
+    'content_id': contentId,
+    'content_type': contentType,
+  });
 
-  Future<void> logFavoriteToggle({required int movieId, required bool isFavorite}) async {
-    await _analytics.logEvent(
-      name: 'favorite_toggled',
-      parameters: {
-        'movie_id': movieId,
-        'is_favorite': isFavorite.toString(),
-      },
-    );
-  }
+  @override
+  Future<void> logSearch({required String term, required String tab}) =>
+      _log('search', {
+        'search_term': term.length > _maxValueLength
+            ? term.substring(0, _maxValueLength)
+            : term,
+        'tab': tab,
+      });
 
-  Future<void> logAdInteraction({required String adUnitId, required String action}) async {
-    await _analytics.logEvent(
-      name: 'ad_interaction',
-      parameters: {
-        'ad_unit_id': adUnitId,
-        'action': action, // e.g., 'loaded', 'clicked', 'failed'
-      },
-    );
-  }
+  @override
+  Future<void> logFavoriteToggled({
+    required int contentId,
+    required String contentType,
+    required bool isFavorite,
+  }) => _log('favorite_toggled', {
+    'content_id': contentId,
+    'content_type': contentType,
+    'is_favorite': isFavorite.toString(),
+  });
+
+  @override
+  Future<void> logAdInteraction({
+    required String adUnitId,
+    required String format,
+    required String action,
+  }) => _log('ad_interaction', {
+    'ad_unit_id': adUnitId,
+    'ad_format': format,
+    'action': action,
+  });
+
+  @override
+  Future<void> logLogin({required String method}) =>
+      _log('login', {'method': method});
+
+  @override
+  Future<void> logReminderSet({
+    required String contentType,
+    required bool isEpisode,
+  }) => _log('reminder_set', {
+    'content_type': contentType,
+    'is_episode': isEpisode.toString(),
+  });
+
+  @override
+  Future<void> logNotificationPromptResult({
+    required String result,
+    required bool forced,
+  }) => _log('notification_prompt_result', {
+    'result': result,
+    'forced': forced.toString(),
+  });
+
+  @override
+  Future<void> logShare({required String contentType, required String itemId}) =>
+      _log('share', {
+        'content_type': contentType,
+        'item_id': itemId,
+        'method': 'share_sheet',
+      });
 }

@@ -1,3 +1,4 @@
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/core/notification/settings/domain/repos/notification_settings_repo.dart';
 import 'package:movify/core/notification/settings/domain/usecases/check_notification_permanently_denied_usecase.dart';
 import 'package:movify/core/notification/settings/domain/usecases/get_notification_status_usecase.dart';
@@ -46,6 +47,7 @@ NotificationAccessCubit accessCubit({
   FakeSettingsRepo? repo,
   MemoryPromptStore? store,
   DateTime Function()? clock,
+  AppAnalytics? analytics,
 }) {
   final settings = repo ?? FakeSettingsRepo(granted: granted);
 
@@ -56,5 +58,6 @@ NotificationAccessCubit accessCubit({
     checkPermanentlyDenied: CheckNotificationPermanentlyDeniedUseCase(settings),
     promptStore: store ?? MemoryPromptStore(),
     clock: clock,
+    analytics: analytics,
   );
 }

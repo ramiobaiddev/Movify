@@ -57,7 +57,7 @@ class _ReminderSectionState extends State<ReminderSection> {
       return;
     }
 
-    await cubit.save(widget.reminder);
+    await cubit.setReminder(widget.reminder);
     if (mounted) {
       await promptForNotifications(context, force: true);
     }

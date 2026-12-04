@@ -7,6 +7,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:movify/core/ads/ad_helper.dart';
 import 'package:movify/core/ads/ads_gate.dart';
 import 'package:movify/core/ads/consent_manager.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
 
 part 'interstitial_ad_state.dart';
@@ -17,8 +18,11 @@ class InterstitialAdCubit extends Cubit<InterstitialAdState> {
   static const int maxFailedLoadAttempts = 5;
 
   late final StreamSubscription<void> _configSub;
+  final AppAnalytics? _analytics;
 
-  InterstitialAdCubit() : super(InterstitialAdInitial()) {
+  InterstitialAdCubit({AppAnalytics? analytics})
+    : _analytics = analytics,
+      super(InterstitialAdInitial()) {
     _configSub = RemoteConfigService.instance.changes.listen((_) {
       if (AdsGate.enabled) {
         loadAd();
@@ -35,6 +39,12 @@ class InterstitialAdCubit extends Cubit<InterstitialAdState> {
     }
     emit(InterstitialAdInitial());
   }
+
+  void _report(String action) => _analytics?.logAdInteraction(
+    adUnitId: AdHelper.interstitialAdUnitId,
+    format: 'interstitial',
+    action: action,
+  );
 
   void loadAd() async {
     if (!AdsGate.enabled) {
@@ -61,6 +71,7 @@ class InterstitialAdCubit extends Cubit<InterstitialAdState> {
         },
         onAdFailedToLoad: (error) {
           debugPrint('InterstitialAd failed to load: $error');
+          _report('failed_to_load');
           emit(InterstitialAdFailed(error.message));
 
           _numLoadAttempts++;
@@ -94,6 +105,8 @@ class InterstitialAdCubit extends Cubit<InterstitialAdState> {
       final ad = (state as InterstitialAdLoaded).ad;
 
       ad.fullScreenContentCallback = FullScreenContentCallback(
+        onAdImpression: (_) => _report('impression'),
+        onAdClicked: (_) => _report('clicked'),
         onAdDismissedFullScreenContent: (ad) {
           ad.dispose();
           emit(InterstitialAdInitial());

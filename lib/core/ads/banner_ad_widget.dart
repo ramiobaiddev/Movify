@@ -4,6 +4,8 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:movify/core/ads/ad_helper.dart';
 import 'package:movify/core/ads/ads_gate.dart';
 import 'package:movify/core/ads/consent_manager.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
+import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
 
 class BannerAdWidget extends StatefulWidget {
@@ -27,6 +29,12 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
       _loadAd();
     }
   }
+
+  void _report(String action) => getIt<AppAnalytics>().logAdInteraction(
+    adUnitId: AdHelper.bannerAdUnitId,
+    format: 'banner',
+    action: action,
+  );
 
   Future<void> _loadAd() async {
     if (!AdsGate.enabled) {
@@ -58,8 +66,11 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
             });
           }
         },
+        onAdImpression: (_) => _report('impression'),
+        onAdClicked: (_) => _report('clicked'),
         onAdFailedToLoad: (ad, err) {
           debugPrint('BannerAd failed to load: $err');
+          _report('failed_to_load');
           ad.dispose();
           if (mounted) {
             setState(() {
