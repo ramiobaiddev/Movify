@@ -7,7 +7,7 @@ import 'package:movify/features/reminders/presentation/widgets/following_tage.da
 import 'package:movify/features/reminders/presentation/widgets/reminder_poster.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_count_pill.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_episode_row.dart';
-import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 /// Upcoming episodes of one series folded into a row (Figma "Series row"). The

@@ -930,7 +930,7 @@
   "@appearance": {
     "description": "Localized About and appearance settings text"
   },
-  "comingUpForYou": "Yakında",
+  "comingUpForYou": "Yaklaşan hatırlatmaların",
   "@comingUpForYou": {
     "description": "Localized reminders and notifications UI text"
   },
@@ -1200,5 +1200,29 @@
   "selected": "Seçili",
   "moviesAndSeries": "Filmler ve diziler",
   "people": "Kişiler",
-  "keywords": "Anahtar kelimeler"
+  "keywords": "Anahtar kelimeler",
+  "reset": "Sıfırla",
+  "favoritesEmptyTitle": "Koleksiyonun burada başlıyor",
+  "favoritesEmptyDescription": "Sevdiğin film ve dizileri kaydet, hepsini tek bir yerde bul",
+  "browseMovies": "Filmleri keşfet",
+  "browseSeries": "Keşfet Serisi",
+  "sortAscending": "Düşükten Yükseğe (Artan)",
+  "sortDescending": "Yüksekten Düşüğe (Azalan)",
+  "sortByPopularity": "Popülerliğe göre sırala",
+  "sortByUserRating": "Kullanıcı puanına göre sırala",
+  "oldestFirst": "Önce En Eski",
+  "newestFirst": "Önce En Yeni",
+  "sortByReleaseDate": "Yayın tarihine göre sırala",
+  "lowestBoxOfficeFirst": "Önce En Düşük Gişe (↑)",
+  "highestBoxOfficeFirst": "Önce En Yüksek Gişe (↓)",
+  "sortByBoxOffice": "Gişe hasılatına göre sırala",
+  "favoritesOnlyOnPhone": "{count, plural, =1{1 favori yalnızca bu telefonda} other{{count} favori yalnızca bu telefonda}}",
+  "reminderOn": "Hatırlatıcı etkinleştirildi",
+  "@reminderOn": {},
+  "comingSoon": "Yakında",
+  "inDays": "{count, plural, =1{1 gün içinde} other{{count} gün içinde}}",
+  "releasesCountdown": "Yayın: {date} · {countdown}",
+  "seasonNumber": "Sezon {number}",
+  "seasonsCount": "{count, plural, =1{1 Sezon} other{{count} Sezon}}",
+  "episodesCount": "{count, plural, =1{1 Bölüm} other{{count} Bölüm}}"
 }

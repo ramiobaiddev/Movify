@@ -66,8 +66,7 @@ import 'app_localizations_tr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -75,8 +74,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -88,13 +86,12 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -103,7 +100,7 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('es'),
     Locale('fr'),
-    Locale('tr'),
+    Locale('tr')
   ];
 
   /// Welcome message shown to the user after login
@@ -2199,10 +2196,147 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keywords'**
   String get keywords;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @favoritesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your collection starts here'**
+  String get favoritesEmptyTitle;
+
+  /// No description provided for @favoritesEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the movies and series you love, and find them all in one place'**
+  String get favoritesEmptyDescription;
+
+  /// No description provided for @browseMovies.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse movies'**
+  String get browseMovies;
+
+  /// No description provided for @browseSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse series'**
+  String get browseSeries;
+
+  /// Sort direction label for ascending order
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest to Highest (Ascending)'**
+  String get sortAscending;
+
+  /// Sort direction label for descending order
+  ///
+  /// In en, this message translates to:
+  /// **'Highest to Lowest (Descending)'**
+  String get sortDescending;
+
+  /// Subtitle for popularity sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by popularity'**
+  String get sortByPopularity;
+
+  /// Subtitle for rating sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by user rating'**
+  String get sortByUserRating;
+
+  /// Sort direction label for oldest first
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest First'**
+  String get oldestFirst;
+
+  /// Sort direction label for newest first
+  ///
+  /// In en, this message translates to:
+  /// **'Newest First'**
+  String get newestFirst;
+
+  /// Subtitle for release date sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by release date'**
+  String get sortByReleaseDate;
+
+  /// Sort direction label for ascending revenue
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest Box Office First (↑)'**
+  String get lowestBoxOfficeFirst;
+
+  /// Sort direction label for descending revenue
+  ///
+  /// In en, this message translates to:
+  /// **'Highest Box Office First (↓)'**
+  String get highestBoxOfficeFirst;
+
+  /// Subtitle for revenue sort option
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by box office gross'**
+  String get sortByBoxOffice;
+
+  /// Title on the guest favorites sign-in card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 favorite is only on this phone} other{{count} favorites are only on this phone}}'**
+  String favoritesOnlyOnPhone(int count);
+
+  /// No description provided for @reminderOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder on'**
+  String get reminderOn;
+
+  /// Badge shown for upcoming titles
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// Relative countdown in days
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in 1 day} other{in {count} days}}'**
+  String inDays(int count);
+
+  /// Release date and countdown line
+  ///
+  /// In en, this message translates to:
+  /// **'Releases {date} · {countdown}'**
+  String releasesCountdown(String date, String countdown);
+
+  /// Season title with number
+  ///
+  /// In en, this message translates to:
+  /// **'Season {number}'**
+  String seasonNumber(int number);
+
+  /// Number of seasons label
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Season} other{{count} Seasons}}'**
+  String seasonsCount(int count);
+
+  /// Number of episodes label
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Episode} other{{count} Episodes}}'**
+  String episodesCount(int count);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -2211,40 +2345,29 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) => <String>[
-    'ar',
-    'de',
-    'en',
-    'es',
-    'fr',
-    'tr',
-  ].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['ar', 'de', 'en', 'es', 'fr', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'ar':
-      return AppLocalizationsAr();
-    case 'de':
-      return AppLocalizationsDe();
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
-    case 'tr':
-      return AppLocalizationsTr();
+    case 'ar': return AppLocalizationsAr();
+    case 'de': return AppLocalizationsDe();
+    case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
+    case 'fr': return AppLocalizationsFr();
+    case 'tr': return AppLocalizationsTr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

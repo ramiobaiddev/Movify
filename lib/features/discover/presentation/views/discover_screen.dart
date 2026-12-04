@@ -7,7 +7,6 @@ import 'package:movify/features/discover/presentation/models/discover_collection
 import 'package:movify/features/discover/presentation/models/discover_genre.dart';
 import 'package:movify/features/discover/presentation/models/discover_links.dart';
 import 'package:movify/features/discover/presentation/widgets/collections_section.dart';
-import 'package:movify/features/discover/presentation/widgets/decades_section.dart';
 import 'package:movify/features/discover/presentation/widgets/discover_chips_section.dart';
 import 'package:movify/features/discover/presentation/widgets/discover_search_field.dart';
 import 'package:movify/features/discover/presentation/widgets/kind_tabs.dart';
@@ -69,19 +68,14 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
                 ),
               ),
               const SizedBox(height: Space.x2xl),
-              MoodSection(onTap: (mood) => context.openMood(_kind, mood)),
-              const SizedBox(height: Space.x2xl),
               CollectionsSection(
                 kind: _kind,
                 collections: DiscoverCollection.all,
                 onTap: (c) => context.openCollection(_kind, c),
               ),
               const SizedBox(height: Space.x2xl),
-              DecadesSection(
-                decades: DiscoverScreen.decades,
-                onTap: (i) =>
-                    context.openDecade(_kind, DiscoverScreen.decades[i]),
-              ),
+              MoodSection(onTap: (mood) => context.openMood(_kind, mood)),
+
               SizedBox(height: MediaQuery.paddingOf(context).bottom + 96),
             ],
           ),

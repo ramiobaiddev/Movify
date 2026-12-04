@@ -6,8 +6,8 @@ import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/core/coming_up_groups.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/series_group_tile.dart';
-import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 
 /// A date header (`Tomorrow · Wed, Dec 2`) and the rows under it.
 class ComingUpSectionView extends StatelessWidget {
@@ -101,7 +101,10 @@ String _dates(AppLocalizations local, ComingUpSection section) {
   final last = section.entries.last.date;
 
   return switch (section.bucket) {
-    DateBucket.today || DateBucket.tomorrow => DateFormat('EEE, MMM d', local.localeName).format(first),
+    DateBucket.today || DateBucket.tomorrow => DateFormat(
+      'EEE, MMM d',
+      local.localeName,
+    ).format(first),
     DateBucket.thisWeek =>
       first == last
           ? DateFormat('MMM d', local.localeName).format(first)

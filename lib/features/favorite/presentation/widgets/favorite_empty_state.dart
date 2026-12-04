@@ -5,6 +5,7 @@ import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 class FavoriteEmptyState extends StatelessWidget {
   const FavoriteEmptyState({super.key, required this.kind});
@@ -15,10 +16,11 @@ class FavoriteEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     final browseLabel = kind == ContentType.movies
-        ? 'Browse movies'
-        : 'Browse series';
+        ? local.browseMovies
+        : local.browseSeries;
 
     return Center(
       child: Padding(
@@ -29,15 +31,14 @@ class FavoriteEmptyState extends StatelessWidget {
             SvgPicture.asset(Assets.popcornIcon, width: 92, height: 92),
             const SizedBox(height: Space.lg),
             Text(
-              'Your collection starts here',
+              local.favoritesEmptyTitle,
               style: textTheme.titleMedium?.copyWith(color: colors.textPrimary),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: Space.sm),
             Text(
-              'Save the movies and series you love, and find them all in one '
-              'place.',
-              style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
+              local.favoritesEmptyDescription,
+              style: textTheme.bodySmall?.copyWith(color: colors.textContrast),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: Space.x2xl),

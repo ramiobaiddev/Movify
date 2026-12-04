@@ -930,7 +930,7 @@
   "@appearance": {
     "description": "Localized About and appearance settings text"
   },
-  "comingUpForYou": "Próximamente para ti",
+  "comingUpForYou": "Tus próximos recordatorios",
   "@comingUpForYou": {
     "description": "Localized reminders and notifications UI text"
   },
@@ -1200,5 +1200,29 @@
   "selected": "Seleccionado",
   "moviesAndSeries": "Películas y series",
   "people": "Personas",
-  "keywords": "Palabras clave"
+  "keywords": "Palabras clave",
+  "reset": "Restablecer",
+  "favoritesEmptyTitle": "Tu colección empieza aquí",
+  "favoritesEmptyDescription": "Guarda tus películas y series favoritas y encuéntralas todas en un solo lugar",
+  "browseMovies": "Explorar películas",
+  "browseSeries": "Explorar series",
+  "sortAscending": "De menor a mayor (Ascendente)",
+  "sortDescending": "De mayor a menor (Descendente)",
+  "sortByPopularity": "Ordenar por popularidad",
+  "sortByUserRating": "Ordenar por calificación",
+  "oldestFirst": "Más antiguos primero",
+  "newestFirst": "Más recientes primero",
+  "sortByReleaseDate": "Ordenar por fecha de estreno",
+  "lowestBoxOfficeFirst": "Menor recaudación primero (↑)",
+  "highestBoxOfficeFirst": "Mayor recaudación primero (↓)",
+  "sortByBoxOffice": "Ordenar por taquilla",
+  "favoritesOnlyOnPhone": "{count, plural, =1{1 favorito está solo en este teléfono} other{{count} favoritos están solo en este teléfono}}",
+  "reminderOn": "Recordatorio activado",
+  "@reminderOn": {},
+  "comingSoon": "Próximamente",
+  "inDays": "{count, plural, =1{en 1 día} other{en {count} días}}",
+  "releasesCountdown": "Estreno {date} · {countdown}",
+  "seasonNumber": "Temporada {number}",
+  "seasonsCount": "{count, plural, =1{1 Temporada} other{{count} Temporadas}}",
+  "episodesCount": "{count, plural, =1{1 Episodio} other{{count} Episodios}}"
 }

@@ -3,9 +3,10 @@ import 'package:movify/features/details/presentation/mappers/content_parts.dart'
 import 'package:movify/features/details/presentation/mappers/formatters.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 extension SeasonDetailsContent on SeriesSeasonDetailsEntity {
-  SeasonContent toSeasonContent() {
+  SeasonContent toSeasonContent([AppLocalizations? l10n]) {
     final first = parseDate(seasonDate);
     final episodes = [
       for (final episode in seasonEpisodes)
@@ -14,7 +15,10 @@ extension SeasonDetailsContent on SeriesSeasonDetailsEntity {
             id: episode.id!,
             seasonNumber: episode.seasonNumber ?? seasonNum,
             number: episode.episodeNumber!,
-            name: nonEmpty(episode.name) ?? 'Episode ${episode.episodeNumber}',
+            name:
+                nonEmpty(episode.name) ??
+                l10n?.episodeNumber(episode.episodeNumber!) ??
+                'Episode ${episode.episodeNumber}',
             airDate: parseDate(episode.airDate),
             runtime: (episode.runtime ?? 0) > 0 ? episode.runtime : null,
             stillPath: nonEmpty(episode.stillPath),
@@ -31,13 +35,17 @@ extension SeasonDetailsContent on SeriesSeasonDetailsEntity {
     return SeasonContent(
       id: seasonId,
       number: seasonNum,
-      title: nonEmpty(seasonName) ?? 'Season $seasonNum',
+      title:
+          nonEmpty(seasonName) ??
+          l10n?.seasonNumber(seasonNum) ??
+          'Season $seasonNum',
       posterPath: nonEmpty(seasonPosterPath),
       rating: ratingOrNull(seasonRating),
       meta: [
         if (first != null) '${first.year}',
         if (episodes.isNotEmpty)
-          '${episodes.length} ${episodes.length == 1 ? 'Episode' : 'Episodes'}',
+          l10n?.episodesCount(episodes.length) ??
+              '${episodes.length} ${episodes.length == 1 ? 'Episode' : 'Episodes'}',
       ],
       overview: seasonOverView,
       cast: castOf(seasonCredits?.cast ?? const []),

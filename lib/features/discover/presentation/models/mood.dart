@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movify/constants/assets.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
-import 'package:movify/shared/domain/enums/discover_sort.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/domain/enums/discover_sort.dart';
 
 /// A feeling to pick a watch by. Each one stands for a few genres.
 ///
@@ -23,8 +23,8 @@ enum Mood {
     label: 'Laugh Out Loud',
     emoji: Assets.smileIcons,
     icon: Icons.sentiment_very_satisfied_rounded,
-    from: Color(0xFFF7971E),
-    to: Color(0xFFFFD200),
+    to: Color(0xFFF7971E),
+    from: Color(0xFFFFD200),
     dark: true,
     movieGenres: {35, 10749, 16},
     tvGenres: {35, 16, 10751},

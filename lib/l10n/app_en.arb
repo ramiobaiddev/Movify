@@ -1324,5 +1324,113 @@
   "keywords": "Keywords",
   "@keywords": {
     "description": "Search tab label for keywords"
+  },
+  "reset": "Reset",
+  "favoritesEmptyTitle": "Your collection starts here",
+  "favoritesEmptyDescription": "Save the movies and series you love, and find them all in one place",
+  "browseMovies": "Browse movies",
+  "browseSeries": "Browse series",
+  "sortAscending": "Lowest to Highest (Ascending)",
+  "@sortAscending": {
+    "description": "Sort direction label for ascending order"
+  },
+  "sortDescending": "Highest to Lowest (Descending)",
+  "@sortDescending": {
+    "description": "Sort direction label for descending order"
+  },
+  "sortByPopularity": "Sort by popularity",
+  "@sortByPopularity": {
+    "description": "Subtitle for popularity sort option"
+  },
+  "sortByUserRating": "Sort by user rating",
+  "@sortByUserRating": {
+    "description": "Subtitle for rating sort option"
+  },
+  "oldestFirst": "Oldest First",
+  "@oldestFirst": {
+    "description": "Sort direction label for oldest first"
+  },
+  "newestFirst": "Newest First",
+  "@newestFirst": {
+    "description": "Sort direction label for newest first"
+  },
+  "sortByReleaseDate": "Sort by release date",
+  "@sortByReleaseDate": {
+    "description": "Subtitle for release date sort option"
+  },
+  "lowestBoxOfficeFirst": "Lowest Box Office First (↑)",
+  "@lowestBoxOfficeFirst": {
+    "description": "Sort direction label for ascending revenue"
+  },
+  "highestBoxOfficeFirst": "Highest Box Office First (↓)",
+  "@highestBoxOfficeFirst": {
+    "description": "Sort direction label for descending revenue"
+  },
+  "sortByBoxOffice": "Sort by box office gross",
+  "@sortByBoxOffice": {
+    "description": "Subtitle for revenue sort option"
+  },
+  "favoritesOnlyOnPhone": "{count, plural, =1{1 favorite is only on this phone} other{{count} favorites are only on this phone}}",
+  "@favoritesOnlyOnPhone": {
+    "description": "Title on the guest favorites sign-in card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reminderOn": "Reminder on",
+  "@reminderOn": {},
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Badge shown for upcoming titles"
+  },
+  "inDays": "{count, plural, =1{in 1 day} other{in {count} days}}",
+  "@inDays": {
+    "description": "Relative countdown in days",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "releasesCountdown": "Releases {date} · {countdown}",
+  "@releasesCountdown": {
+    "description": "Release date and countdown line",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "countdown": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonNumber": "Season {number}",
+  "@seasonNumber": {
+    "description": "Season title with number",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonsCount": "{count, plural, =1{1 Season} other{{count} Seasons}}",
+  "@seasonsCount": {
+    "description": "Number of seasons label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "episodesCount": "{count, plural, =1{1 Episode} other{{count} Episodes}}",
+  "@episodesCount": {
+    "description": "Number of episodes label",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -26,9 +26,7 @@ class FavoriteSignInCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
-    final title = count == 1
-        ? '1 favorite is only on this phone'
-        : '$count favorites are only on this phone';
+    final title = AppLocalizations.of(context)!.favoritesOnlyOnPhone(count);
 
     return PressScale(
       onTap: () => context.pushNamed(RouteName.login),
@@ -50,7 +48,7 @@ class FavoriteSignInCard extends StatelessWidget {
                   FavoritePosterFan(posterPaths: posterPaths),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(right: Space.lg),
+                      padding: const EdgeInsetsDirectional.only(end: Space.lg),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: Space.xsm,
@@ -74,9 +72,9 @@ class FavoriteSignInCard extends StatelessWidget {
                 ],
               ),
             ),
-            Positioned(
+            PositionedDirectional(
               top: 0,
-              right: 0,
+              end: 0,
               child: Semantics(
                 button: true,
                 label: AppLocalizations.of(context)!.dismiss,

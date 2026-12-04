@@ -5,7 +5,7 @@ import 'package:movify/features/reminders/presentation/core/reminder_links.dart'
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
-import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 /// Releases the user asked about that are now out, newest first.

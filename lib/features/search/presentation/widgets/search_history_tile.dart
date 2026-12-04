@@ -7,9 +7,9 @@ import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/home/presentation/extensions/main_vertical_card_extention.dart';
 import 'package:movify/features/search/domain/entities/search_history_entity.dart';
 import 'package:movify/features/search/presentation/extensions/search_tile_extention.dart';
-import 'package:movify/features/search/presentation/widgets/dismissable.dart';
 import 'package:movify/features/search/presentation/widgets/search_history_list_tile_metadata.dart';
 import 'package:movify/features/search/presentation/widgets/thumbnail_preview.dart';
+import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 
 /// Single item tile in the recent searches list matching Figma node `163:3019` & `577:4515`.
 class SearchHistoryTile extends StatelessWidget {
@@ -44,9 +44,10 @@ class SearchHistoryTile extends StatelessWidget {
         ? tmdbImageSize(TmdbImageSize.w185, item.backdropPath)
         : null;
 
-    return CustomDismisable(
-      item: item,
-      onDelete: onDelete,
+    return SwipeToRemove(
+      id: 'history_${item.id}_${item.searchedAt.millisecondsSinceEpoch}${item.historyContentType.text}',
+      gap: 0,
+      onRemove: onDelete,
       child: Material(
         color: Colors.transparent,
         child: InkWell(

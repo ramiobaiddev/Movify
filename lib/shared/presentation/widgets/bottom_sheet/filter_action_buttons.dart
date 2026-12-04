@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Bottom action buttons (Reset and Apply) for the Filter Bottom Sheet.
 class FilterActionButtons extends StatelessWidget {
@@ -16,6 +17,7 @@ class FilterActionButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
 
     return Column(
       mainAxisAlignment: .center,
@@ -35,7 +37,7 @@ class FilterActionButtons extends StatelessWidget {
               elevation: 0,
             ),
             child: Text(
-              'Apply Filters',
+              local.applyFilters,
               style: textTheme.labelLarge?.copyWith(color: colors.textOnImage),
             ),
           ),
@@ -51,10 +53,7 @@ class FilterActionButtons extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Radii.lg),
               ),
             ),
-            child: Text(
-              'Reset',
-              style: textTheme.labelLarge?.copyWith(color: colors.textPrimary),
-            ),
+            child: Text(local.reset, style: textTheme.labelLarge),
           ),
         ),
       ],

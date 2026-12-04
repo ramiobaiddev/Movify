@@ -3,7 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/preset_chips.dart';
-import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
+// import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/sheet_sliders.dart';
 
 typedef _Range = (int? min, int? max);
@@ -56,12 +56,12 @@ abstract final class RuntimeBottomSheet {
     builder: (context, range, set) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ReadoutBadge(
-          icon: Icons.schedule_rounded,
-          title: _title(range),
-          subtitle: _subtitle(range),
-          active: range != (null, null),
-        ),
+        // ReadoutBadge(
+        //   icon: Icons.schedule_rounded,
+        //   title: _title(range),
+        //   subtitle: _subtitle(range),
+        //   active: range != (null, null),
+        // ),
         const SizedBox(height: Space.md),
         PresetChips<_Range>(presets: _presets, selected: range, onSelect: set),
         const SizedBox(height: Space.sm),

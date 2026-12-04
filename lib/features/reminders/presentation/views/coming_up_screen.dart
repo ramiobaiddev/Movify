@@ -24,14 +24,17 @@ class ComingUpScreen extends StatelessWidget {
 
   void _remove(BuildContext context, Reminder reminder) {
     final cubit = context.read<ReminderCubit>();
+    final local = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
     cubit.remove(reminder.key);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.reminderRemoved),
+          backgroundColor: context.colors.surfaceBottomSheet,
+          content: Text(local.reminderRemoved, style: textTheme.labelLarge),
           action: SnackBarAction(
-            label: AppLocalizations.of(context)!.undo,
+            label: local.undo,
             onPressed: () => cubit.save(reminder),
           ),
         ),
@@ -66,7 +69,9 @@ class ComingUpScreen extends StatelessWidget {
                       title: AppLocalizations.of(context)!.comingUpForYou,
                       showResetButton: false,
                       trailing: IconButton(
-                        tooltip: AppLocalizations.of(context)!.notificationSettings,
+                        tooltip: AppLocalizations.of(
+                          context,
+                        )!.notificationSettings,
                         onPressed: () =>
                             context.pushNamed(RouteName.notificationsSettings),
                         icon: Icon(

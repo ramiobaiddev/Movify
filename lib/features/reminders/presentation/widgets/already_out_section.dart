@@ -3,7 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
-import 'package:movify/features/reminders/presentation/widgets/swipe_to_remove.dart';
+import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 /// Releases that are already out, collapsed to one line until tapped (Figma

@@ -50,7 +50,7 @@ class NextEpisodeCard extends StatelessWidget {
                 ),
                 const SizedBox(width: Space.xsm),
                 Text(
-                  daysUntil(airDate, today),
+                  daysUntil(context, airDate, today),
                   style: text.labelSmall?.copyWith(color: colors.textOnImage),
                 ),
               ],
@@ -62,7 +62,10 @@ class NextEpisodeCard extends StatelessWidget {
             episode: episode,
             dateLabel: airDate == null
                 ? null
-                : DateFormat('EEE, d MMM').format(airDate),
+                : DateFormat(
+                    'EEE, d MMM',
+                    Localizations.localeOf(context).languageCode,
+                  ).format(airDate),
           ),
           if (reminder != null) ...[
             const SizedBox(height: Space.lg),

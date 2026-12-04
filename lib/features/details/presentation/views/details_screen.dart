@@ -9,6 +9,7 @@ import 'package:movify/features/details/presentation/mappers/series_content_mapp
 import 'package:movify/features/details/presentation/widgets/common/content_error.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_header.dart';
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
 import 'package:movify/features/details/presentation/widgets/details/details_body.dart';
 import 'package:movify/features/details/presentation/widgets/details/details_loading.dart';
@@ -47,9 +48,10 @@ class _DetailsScreenState extends State<DetailsScreen> {
       backgroundColor: context.colors.surfacePrimary,
       body: BlocBuilder<DetailsCubit, DetailsState>(
         builder: (context, state) {
+          final l10n = AppLocalizations.of(context)!;
           final content = switch (state) {
             DetailsMovieLoaded(:final movie) => movie.toContent(),
-            DetailsSeriesLoaded(:final series) => series.toContent(),
+            DetailsSeriesLoaded(:final series) => series.toContent(l10n),
             _ => null,
           };
           final trailer = content?.trailer;

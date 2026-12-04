@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Empty state displayed when no items match the See All query or filters.
 class SeeAllEmptyState extends StatelessWidget {
@@ -9,7 +10,7 @@ class SeeAllEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
-
+    final local = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -20,36 +21,14 @@ class SeeAllEmptyState extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: colors.surfaceContainerTonal,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.movie_filter_outlined,
-                size: 40,
-                color: colors.iconSecondary,
-              ),
-            ),
+            Icon(Icons.search_off, size: 96, color: colors.iconPrimary),
             const SizedBox(height: Space.xl),
             Text(
-              'No results found',
+              local.noResultsFound,
               textAlign: TextAlign.center,
-              style: textTheme.titleMedium?.copyWith(
-                color: colors.textPrimary,
-                fontWeight: FontWeight.w700,
-              ),
+              style: textTheme.titleMedium,
             ),
             const SizedBox(height: Space.sm),
-            Text(
-              'Try adjusting your filters or search terms to find what you are looking for.',
-              textAlign: TextAlign.center,
-              style: textTheme.bodyMedium?.copyWith(
-                color: colors.textContrast,
-              ),
-            ),
           ],
         ),
       ),

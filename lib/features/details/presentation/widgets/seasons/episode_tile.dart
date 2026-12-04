@@ -152,7 +152,7 @@ class EpisodeTile extends StatelessWidget {
                     ),
                     const SizedBox(width: Space.sm),
                     Text(
-                      daysUntil(date, today),
+                      daysUntil(context, date, today),
                       style: text.labelMedium?.copyWith(
                         color: colors.primaryDefault,
                       ),

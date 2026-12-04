@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Reset button on top-right of See All top bar matching Figma node 785:10103.
 class SeeAllResetButton extends StatelessWidget {
@@ -11,7 +12,7 @@ class SeeAllResetButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
-
+    final local = AppLocalizations.of(context)!;
     return TextButton(
       onPressed: onReset,
       style: TextButton.styleFrom(
@@ -23,7 +24,7 @@ class SeeAllResetButton extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
       child: Text(
-        'Reset',
+        local.reset,
         style: textTheme.labelLarge?.copyWith(color: colors.primary300),
       ),
     );

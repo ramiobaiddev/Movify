@@ -6,9 +6,10 @@ import 'package:movify/features/details/domain/value_objects/season.dart';
 import 'package:movify/features/details/presentation/mappers/content_parts.dart';
 import 'package:movify/features/details/presentation/mappers/formatters.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 extension SeriesDetailsContent on SeriesDetailsEntity {
-  DetailsContent toContent() {
+  DetailsContent toContent([AppLocalizations? l10n]) {
     final first = parseDate(firstDate);
     final last = parseDate(kLastAirDate);
 
@@ -23,22 +24,22 @@ extension SeriesDetailsContent on SeriesDetailsEntity {
       meta: [
         if (first != null) '${first.year}',
         if (numOfSeason > 0)
-          '$numOfSeason ${numOfSeason == 1 ? 'Season' : 'Seasons'}',
+          l10n?.seasonsCount(numOfSeason as int) ??
+              '$numOfSeason ${numOfSeason == 1 ? 'Season' : 'Seasons'}',
       ],
       overview: overView ?? '',
       genres: genresOf(geners ?? const []),
       cast: castOf(actorDetails ?? const []),
       reviews: reviewsOf(kReviews?.results),
       videos: videosOf(videoKey ?? kVideos?.results),
-      nextEpisode: _nextEpisode(nextEpisodeAir),
-      lastEpisode: _lastEpisode(lastEpisodeAir),
-      seasons: _seasons(season),
+      nextEpisode: _nextEpisode(nextEpisodeAir, l10n),
+      lastEpisode: _lastEpisode(lastEpisodeAir, l10n),
+      seasons: _seasons(season, l10n),
       info: [
         if (nonEmpty(seriesStatus) case final status?)
           InfoRow(label: 'Status', value: status),
         ...originInfoRows(countries, companies, kLanguages),
-        if (numOfSeason > 0)
-          InfoRow(label: 'Seasons', value: '$numOfSeason'),
+        if (numOfSeason > 0) InfoRow(label: 'Seasons', value: '$numOfSeason'),
         if (numOfEpisoide > 0)
           InfoRow(label: 'Episodes', value: '$numOfEpisoide'),
         if (first != null)
@@ -50,7 +51,8 @@ extension SeriesDetailsContent on SeriesDetailsEntity {
   }
 }
 
-EpisodeSummary? _nextEpisode(NextEpisodeToAir? e) => e == null
+EpisodeSummary? _nextEpisode(NextEpisodeToAir? e, AppLocalizations? l10n) =>
+    e == null
     ? null
     : _episode(
         id: e.id,
@@ -60,9 +62,11 @@ EpisodeSummary? _nextEpisode(NextEpisodeToAir? e) => e == null
         airDate: e.airDate,
         still: e.stillPath,
         vote: e.voteAverage,
+        l10n: l10n,
       );
 
-EpisodeSummary? _lastEpisode(LastEpisodeToAir? e) => e == null
+EpisodeSummary? _lastEpisode(LastEpisodeToAir? e, AppLocalizations? l10n) =>
+    e == null
     ? null
     : _episode(
         id: e.id,
@@ -72,6 +76,7 @@ EpisodeSummary? _lastEpisode(LastEpisodeToAir? e) => e == null
         airDate: e.airDate,
         still: e.stillPath,
         vote: e.voteAverage,
+        l10n: l10n,
       );
 
 EpisodeSummary? _episode({
@@ -82,6 +87,7 @@ EpisodeSummary? _episode({
   required String? airDate,
   required String? still,
   required double? vote,
+  AppLocalizations? l10n,
 }) {
   if (id == null || season == null || number == null) {
     return null;
@@ -89,7 +95,7 @@ EpisodeSummary? _episode({
 
   return EpisodeSummary(
     id: id,
-    name: nonEmpty(name) ?? 'Episode $number',
+    name: nonEmpty(name) ?? l10n?.episodeNumber(number) ?? 'Episode $number',
     seasonNumber: season,
     episodeNumber: number,
     airDate: parseDate(airDate),
@@ -99,13 +105,16 @@ EpisodeSummary? _episode({
 }
 
 /// Real seasons only; TMDB lists "Specials" as season 0.
-List<SeasonItem> _seasons(List<Season> seasons) => [
+List<SeasonItem> _seasons(List<Season> seasons, AppLocalizations? l10n) => [
   for (final season in seasons)
     if (season.id != null && (season.seasonNumber ?? 0) > 0)
       SeasonItem(
         id: season.id!,
         number: season.seasonNumber!,
-        name: nonEmpty(season.name) ?? 'Season ${season.seasonNumber}',
+        name:
+            nonEmpty(season.name) ??
+            l10n?.seasonNumber(season.seasonNumber!) ??
+            'Season ${season.seasonNumber}',
         posterPath: nonEmpty(season.posterPath),
         rating: ratingOrNull(season.voteAverage),
         airDate: season.airDate,

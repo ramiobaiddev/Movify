@@ -213,8 +213,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noReviewsAvailable => 'No reviews available';
 
   @override
-  String get signInHint =>
-      'Log In To Synchornize Your Favorite Movies And Tv Shows And To Use More Features';
+  String get signInHint => 'Log In To Synchornize Your Favorite Movies And Tv Shows And To Use More Features';
 
   @override
   String get airingToday => 'AIRING TODAY';
@@ -388,20 +387,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get min => 'min';
 
   @override
-  String get cartoonDescreption =>
-      'Colorful fun, cozy laughs, and pure good vibes';
+  String get cartoonDescreption => 'Colorful fun, cozy laughs, and pure good vibes';
 
   @override
-  String get mafiaDescreption =>
-      'Power, loyalty, betrayal — the underworld stories.';
+  String get mafiaDescreption => 'Power, loyalty, betrayal — the underworld stories.';
 
   @override
-  String get animeDescreption =>
-      'Epic worlds, deep emotions, unforgettable battles.';
+  String get animeDescreption => 'Epic worlds, deep emotions, unforgettable battles.';
 
   @override
-  String get marvelDescreption =>
-      'Heroes, villains, and multiverse madness — all in one place.';
+  String get marvelDescreption => 'Heroes, villains, and multiverse madness — all in one place.';
 
   @override
   String get logoutSuccessfully => 'Logout successfully';
@@ -445,7 +440,7 @@ class AppLocalizationsEn extends AppLocalizations {
     final intl.NumberFormat numberNumberFormat = intl.NumberFormat.currency(
       locale: localeName,
       decimalDigits: 0,
-      symbol: '\$',
+      symbol: '\$'
     );
     final String numberString = numberNumberFormat.format(number);
 
@@ -456,22 +451,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingTitle1 => 'Discover Your Next Obsession';
 
   @override
-  String get onboardingDesc1 =>
-      'Find trending movies and must-watch series in seconds.';
+  String get onboardingDesc1 => 'Find trending movies and must-watch series in seconds.';
 
   @override
   String get onboardingTitle2 => 'Keep Favorites Close';
 
   @override
-  String get onboardingDesc2 =>
-      'Save movies and shows you love into your personal watchlist.';
+  String get onboardingDesc2 => 'Save movies and shows you love into your personal watchlist.';
 
   @override
   String get onboardingTitle3 => 'Watch Before You Commit';
 
   @override
-  String get onboardingDesc3 =>
-      'Check trailers, ratings, and reviews before hitting play.';
+  String get onboardingDesc3 => 'Check trailers, ratings, and reviews before hitting play.';
 
   @override
   String get onboardingTitle0 => 'Your Next Cinematic Obsession Starts Here';
@@ -555,8 +547,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get areYouSureYouWantToDelete => 'Delete Your Account ?';
 
   @override
-  String get thisActionCannotBeUndone =>
-      'Your Favorites Will Be Deleted Permanently';
+  String get thisActionCannotBeUndone => 'Your Favorites Will Be Deleted Permanently';
 
   @override
   String get loginAgainToContinue => 'Please login again to continue';
@@ -634,20 +625,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collectionMarvel => 'Marvel';
 
   @override
-  String get collectionCartoonsDescription =>
-      'Colorful fun, cozy laughs, and pure good vibes';
+  String get collectionCartoonsDescription => 'Colorful fun, cozy laughs, and pure good vibes';
 
   @override
-  String get collectionMafiaDescription =>
-      'Power, loyalty, betrayal: the underworld stories.';
+  String get collectionMafiaDescription => 'Power, loyalty, betrayal: the underworld stories.';
 
   @override
-  String get collectionAnimeDescription =>
-      'Epic worlds, deep emotions, unforgettable battles.';
+  String get collectionAnimeDescription => 'Epic worlds, deep emotions, unforgettable battles.';
 
   @override
-  String get collectionMarvelDescription =>
-      'Heroes, villains, and multiverse madness, all in one place.';
+  String get collectionMarvelDescription => 'Heroes, villains, and multiverse madness, all in one place.';
 
   @override
   String get country => 'Country';
@@ -710,15 +697,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restart => 'Restart';
 
   @override
-  String get searchEmptyMessage =>
-      'We couldn\'t find anything matching your search. Try another title or check your spelling.';
+  String get searchEmptyMessage => 'We couldn\'t find anything matching your search. Try another title or check your spelling.';
 
   @override
   String get searchHistoryEmptyTitle => 'Find your next favorite';
 
   @override
-  String get searchHistoryEmptyMessage =>
-      'Search movies and series to discover something worth watching.';
+  String get searchHistoryEmptyMessage => 'Search movies and series to discover something worth watching.';
 
   @override
   String get searchAllHint => 'Search movies, series, actors...';
@@ -739,8 +724,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeTagline => 'Find what to watch and never miss a release';
 
   @override
-  String get welcomeDescription =>
-      'Trending movies and series, plus a reminder on release day.';
+  String get welcomeDescription => 'Trending movies and series, plus a reminder on release day.';
 
   @override
   String get profileAccount => 'Account';
@@ -785,8 +769,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clearViewingHistoryTitle => 'Clear viewing history?';
 
   @override
-  String get clearViewingHistoryDescription =>
-      'This removes the titles you recently viewed from this device. Your favorites and search history aren\'t affected.';
+  String get clearViewingHistoryDescription => 'This removes the titles you recently viewed from this device. Your favorites and search history aren\'t affected.';
 
   @override
   String get viewingHistoryCleared => 'Viewing history cleared';
@@ -798,15 +781,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountTitle => 'Delete your account?';
 
   @override
-  String get deleteAccountDescription =>
-      'Your account and your synced favorites will be permanently deleted. This can\'t be undone.';
+  String get deleteAccountDescription => 'Your account and your synced favorites will be permanently deleted. This can\'t be undone.';
 
   @override
   String get signOutTitle => 'Sign out of Movify?';
 
   @override
-  String get signOutDescription =>
-      'Your favorites stay saved in your account. Sign back in any time to see them on this or another device.';
+  String get signOutDescription => 'Your favorites stay saved in your account. Sign back in any time to see them on this or another device.';
 
   @override
   String get version => 'Version';
@@ -821,8 +802,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get credits => 'CREDITS';
 
   @override
-  String get tmdbAttribution =>
-      'This product uses the TMDB API but is not endorsed or certified by TMDB.';
+  String get tmdbAttribution => 'This product uses the TMDB API but is not endorsed or certified by TMDB.';
 
   @override
   String get darkMode => 'Dark mode';
@@ -852,8 +832,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get releases => 'Releases';
 
   @override
-  String get announcementsDescription =>
-      'New features and important news. A few per month at most.';
+  String get announcementsDescription => 'New features and important news. A few per month at most.';
 
   @override
   String get reminders => 'Reminders';
@@ -865,15 +844,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get favoritedTitles => 'Favorited titles';
 
   @override
-  String get favoritesDescription =>
-      'Upcoming movies and new episodes in your favorites.';
+  String get favoritesDescription => 'Upcoming movies and new episodes in your favorites.';
 
   @override
   String get noRemindersYet => 'No reminders yet';
 
   @override
-  String get noRemindersDescription =>
-      'Tap Remind me on an upcoming movie or episode and it will show up here.';
+  String get noRemindersDescription => 'Tap Remind me on an upcoming movie or episode and it will show up here.';
 
   @override
   String get couldNotLoadAnnouncements => 'Could not load announcements';
@@ -912,8 +889,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dismiss => 'Dismiss';
 
   @override
-  String get notificationsBlockedDescription =>
-      'Reminders can\'t reach you until you allow them in phone settings.';
+  String get notificationsBlockedDescription => 'Reminders can\'t reach you until you allow them in phone settings.';
 
   @override
   String get openPhoneSettings => 'Open phone settings';
@@ -922,8 +898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getRemindedWhenReleased => 'Get reminded when it\'s out';
 
   @override
-  String get notificationPermissionDescription =>
-      'Turn on notifications so we can tell you when the next episode or an upcoming movie is released. Nothing else.';
+  String get notificationPermissionDescription => 'Turn on notifications so we can tell you when the next episode or an upcoming movie is released. Nothing else.';
 
   @override
   String get openSettings => 'Open settings';
@@ -1002,8 +977,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInBenefitTitle => 'Keep your favorites safe';
 
   @override
-  String get signInBenefitDescription =>
-      'Sign in to back up your movies and series and use them on all your devices.';
+  String get signInBenefitDescription => 'Sign in to back up your movies and series and use them on all your devices.';
 
   @override
   String get signInBenefitBackup => 'Back up your favorites';
@@ -1018,15 +992,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noKeywordsFound => 'No keywords found';
 
   @override
-  String get noKeywordsMessage =>
-      'Try searching for generic topics like \"space\", \"zombie\", or \"heist\".';
+  String get noKeywordsMessage => 'Try searching for generic topics like \"space\", \"zombie\", or \"heist\".';
 
   @override
   String get noPeopleFound => 'No people found';
 
   @override
-  String get noPeopleMessage =>
-      'Try checking your spelling for the actor or director name.';
+  String get noPeopleMessage => 'Try checking your spelling for the actor or director name.';
 
   @override
   String get recentlyViewed => 'Recently viewed';
@@ -1035,8 +1007,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nothingViewedYet => 'Nothing viewed yet';
 
   @override
-  String get nothingViewedDescription =>
-      'Movies and shows you open will show up here.';
+  String get nothingViewedDescription => 'Movies and shows you open will show up here.';
 
   @override
   String get view => 'View';
@@ -1116,4 +1087,109 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keywords => 'Keywords';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get favoritesEmptyTitle => 'Your collection starts here';
+
+  @override
+  String get favoritesEmptyDescription => 'Save the movies and series you love, and find them all in one place';
+
+  @override
+  String get browseMovies => 'Browse movies';
+
+  @override
+  String get browseSeries => 'Browse series';
+
+  @override
+  String get sortAscending => 'Lowest to Highest (Ascending)';
+
+  @override
+  String get sortDescending => 'Highest to Lowest (Descending)';
+
+  @override
+  String get sortByPopularity => 'Sort by popularity';
+
+  @override
+  String get sortByUserRating => 'Sort by user rating';
+
+  @override
+  String get oldestFirst => 'Oldest First';
+
+  @override
+  String get newestFirst => 'Newest First';
+
+  @override
+  String get sortByReleaseDate => 'Sort by release date';
+
+  @override
+  String get lowestBoxOfficeFirst => 'Lowest Box Office First (↑)';
+
+  @override
+  String get highestBoxOfficeFirst => 'Highest Box Office First (↓)';
+
+  @override
+  String get sortByBoxOffice => 'Sort by box office gross';
+
+  @override
+  String favoritesOnlyOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count favorites are only on this phone',
+      one: '1 favorite is only on this phone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderOn => 'Reminder on';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'in $count days',
+      one: 'in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String releasesCountdown(String date, String countdown) {
+    return 'Releases $date · $countdown';
+  }
+
+  @override
+  String seasonNumber(int number) {
+    return 'Season $number';
+  }
+
+  @override
+  String seasonsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Seasons',
+      one: '1 Season',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String episodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Episodes',
+      one: '1 Episode',
+    );
+    return '$_temp0';
+  }
 }

@@ -133,9 +133,9 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
           title: l10n.popularity,
           directionLabel: isPop
               ? (_currentSort.isAscending
-                    ? 'Lowest to Highest (Ascending)'
-                    : 'Highest to Lowest (Descending)')
-              : 'Sort by popularity',
+                    ? l10n.sortAscending
+                    : l10n.sortDescending)
+              : l10n.sortByPopularity,
           isSelected: isPop,
           isAscending: isPop && _currentSort.isAscending,
           onTap: _onSelectPopularity,
@@ -145,9 +145,9 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
           title: l10n.rating,
           directionLabel: isRate
               ? (_currentSort.isAscending
-                    ? 'Lowest to Highest (Ascending)'
-                    : 'Highest to Lowest (Descending)')
-              : 'Sort by user rating',
+                    ? l10n.sortAscending
+                    : l10n.sortDescending)
+              : l10n.sortByUserRating,
           isSelected: isRate,
           isAscending: isRate && _currentSort.isAscending,
           onTap: _onSelectRating,
@@ -156,8 +156,8 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
         SortOptionTile(
           title: l10n.releaseDate,
           directionLabel: isDate
-              ? (_currentSort.isAscending ? 'Oldest First' : 'Newest First')
-              : 'Sort by release date',
+              ? (_currentSort.isAscending ? l10n.oldestFirst : l10n.newestFirst)
+              : l10n.sortByReleaseDate,
           isSelected: isDate,
           isAscending: isDate && _currentSort.isAscending,
           onTap: _onSelectReleaseDate,
@@ -168,9 +168,9 @@ class _SortBottomSheetState extends State<SortBottomSheet> {
             title: l10n.revenue,
             directionLabel: isRev
                 ? (_currentSort.isAscending
-                      ? 'Lowest Box Office First (↑)'
-                      : 'Highest Box Office First (↓)')
-                : 'Sort by box office gross',
+                      ? l10n.lowestBoxOfficeFirst
+                      : l10n.highestBoxOfficeFirst)
+                : l10n.sortByBoxOffice,
             isSelected: isRev,
             isAscending: isRev && _currentSort.isAscending,
             onTap: _onSelectRevenue,

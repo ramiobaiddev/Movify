@@ -9,6 +9,7 @@ import 'package:movify/features/details/presentation/widgets/common/storyline_se
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
 import 'package:movify/features/details/presentation/widgets/common/videos_section.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/episodes_sliver.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Everything under the header once the season has loaded, as slivers so the
@@ -30,61 +31,76 @@ class SeasonViewBody extends StatelessWidget {
   final String? fallbackStillPath;
 
   @override
-  Widget build(BuildContext context) => SliverMainAxisGroup(
-    slivers: [
-      SliverToBoxAdapter(
-        child: Column(
-          children: [
-            ScreenGutter(
-              child: Column(
-                children: [
-                  DetailsTitleBlock(
-                    title: content.title,
-                    meta: content.meta,
-                    rating: content.rating,
-                  ),
-                  if (content.overview.isNotEmpty) ...[
-                    const SizedBox(height: Space.x2xl),
-                    StorylineSection(overview: content.overview),
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final title = content.title == 'Season ${content.number}'
+        ? l10n.seasonNumber(content.number)
+        : content.title;
+    final meta = [
+      for (final item in content.meta)
+        item.endsWith('Episode') || item.endsWith('Episodes')
+            ? l10n.episodesCount(content.episodes.length)
+            : item,
+    ];
+
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            children: [
+              ScreenGutter(
+                child: Column(
+                  children: [
+                    DetailsTitleBlock(
+                      title: title,
+                      meta: meta,
+                      rating: content.rating,
+                    ),
+                    if (content.overview.isNotEmpty) ...[
+                      const SizedBox(height: Space.x2xl),
+                      StorylineSection(overview: content.overview),
+                    ],
                   ],
-                ],
+                ),
               ),
-            ),
-            const SizedBox(height: Space.x2xl),
-            CastRow(
-              cast: content.cast,
-              onTap: (person) => context.openPerson(person.id),
-            ),
-            const SizedBox(height: Space.x3xl),
-            InformationSection(rows: content.info),
-            const SizedBox(height: Space.x3xl),
-          ],
-        ),
-      ),
-      EpisodesSliver(
-        episodes: content.episodes,
-        expanded: showAll,
-        onShowAll: onShowAll,
-        onTap: onEpisode,
-        today: DateTime.now(),
-        fallbackStillPath: fallbackStillPath,
-      ),
-      SliverToBoxAdapter(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: Space.x3xl),
-            if (content.videos.isNotEmpty) ...[
-              VideosSection(
-                videos: content.videos,
-                onPlay: (video) => showTrailerPlayer(context, video),
+              const SizedBox(height: Space.x2xl),
+              CastRow(
+                cast: content.cast,
+                onTap: (person) => context.openPerson(person.id),
               ),
               const SizedBox(height: Space.x3xl),
+              InformationSection(rows: content.info),
+              const SizedBox(height: Space.x3xl),
             ],
-            SizedBox(height: MediaQuery.paddingOf(context).bottom + Space.x3xl),
-          ],
+          ),
         ),
-      ),
-    ],
-  );
+        EpisodesSliver(
+          episodes: content.episodes,
+          expanded: showAll,
+          onShowAll: onShowAll,
+          onTap: onEpisode,
+          today: DateTime.now(),
+          fallbackStillPath: fallbackStillPath,
+        ),
+        SliverToBoxAdapter(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: Space.x3xl),
+              if (content.videos.isNotEmpty) ...[
+                VideosSection(
+                  videos: content.videos,
+                  onPlay: (video) => showTrailerPlayer(context, video),
+                ),
+                const SizedBox(height: Space.x3xl),
+              ],
+              SizedBox(
+                height: MediaQuery.paddingOf(context).bottom + Space.x3xl,
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }

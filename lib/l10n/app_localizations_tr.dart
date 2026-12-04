@@ -213,8 +213,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noReviewsAvailable => 'Yorumlar mevcut değil';
 
   @override
-  String get signInHint =>
-      'Giriş yapınızın Favori Filmlerinizi ve Dizilerinizi Senkronize Edin ve Daha Fazla Özellik Kullanın';
+  String get signInHint => 'Giriş yapınızın Favori Filmlerinizi ve Dizilerinizi Senkronize Edin ve Daha Fazla Özellik Kullanın';
 
   @override
   String get airingToday => 'BUGÜN GÖSTERİMDE';
@@ -388,20 +387,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get min => 'dk';
 
   @override
-  String get cartoonDescreption =>
-      'Renkli eğlence, rahat kahkahalar ve saf iyi hisler';
+  String get cartoonDescreption => 'Renkli eğlence, rahat kahkahalar ve saf iyi hisler';
 
   @override
-  String get mafiaDescreption =>
-      'Güç, sadakat, ihanet - yeraltı dünyasının hikayeleri.';
+  String get mafiaDescreption => 'Güç, sadakat, ihanet - yeraltı dünyasının hikayeleri.';
 
   @override
-  String get animeDescreption =>
-      'Epik dünyalar, derin duygular ve unutulmaz savaşlar.';
+  String get animeDescreption => 'Epik dünyalar, derin duygular ve unutulmaz savaşlar.';
 
   @override
-  String get marvelDescreption =>
-      'Kahramanlar, kötüler ve çoklu evren çılgınlığı - hepsi tek yerde.';
+  String get marvelDescreption => 'Kahramanlar, kötüler ve çoklu evren çılgınlığı - hepsi tek yerde.';
 
   @override
   String get logoutSuccessfully => 'Başarıyla çıkış yapıldı';
@@ -445,7 +440,7 @@ class AppLocalizationsTr extends AppLocalizations {
     final intl.NumberFormat numberNumberFormat = intl.NumberFormat.currency(
       locale: localeName,
       decimalDigits: 0,
-      symbol: '\$',
+      symbol: '\$'
     );
     final String numberString = numberNumberFormat.format(number);
 
@@ -456,22 +451,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingTitle1 => 'Bir Sonraki Tutkunu Keşfet';
 
   @override
-  String get onboardingDesc1 =>
-      'Trend filmleri ve bağımlılık yapan dizileri saniyeler içinde keşfet.';
+  String get onboardingDesc1 => 'Trend filmleri ve bağımlılık yapan dizileri saniyeler içinde keşfet.';
 
   @override
   String get onboardingTitle2 => 'Favorilerini Yakınında Tut';
 
   @override
-  String get onboardingDesc2 =>
-      'Sevdiğin film ve dizileri kişisel izleme listene kaydet.';
+  String get onboardingDesc2 => 'Sevdiğin film ve dizileri kişisel izleme listene kaydet.';
 
   @override
   String get onboardingTitle3 => 'Karar Vermeden Önce İzle';
 
   @override
-  String get onboardingDesc3 =>
-      'Oynatmadan önce fragmanları, puanları ve yorumları kontrol et.';
+  String get onboardingDesc3 => 'Oynatmadan önce fragmanları, puanları ve yorumları kontrol et.';
 
   @override
   String get onboardingTitle0 => 'Bir Sonraki Tutkunu Keşfet';
@@ -555,12 +547,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get areYouSureYouWantToDelete => 'Hesabınızı Silmek istiyorsunuz?';
 
   @override
-  String get thisActionCannotBeUndone =>
-      'Sileceksiniz! Tüm favori film ve dizilerinizi kalıcı olarak sileceksiniz.';
+  String get thisActionCannotBeUndone => 'Sileceksiniz! Tüm favori film ve dizilerinizi kalıcı olarak sileceksiniz.';
 
   @override
-  String get loginAgainToContinue =>
-      'İşleme devam etmek için lütfen tekrar giriş yapın';
+  String get loginAgainToContinue => 'İşleme devam etmek için lütfen tekrar giriş yapın';
 
   @override
   String get cancel => 'İptal';
@@ -635,20 +625,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get collectionMarvel => 'Marvel';
 
   @override
-  String get collectionCartoonsDescription =>
-      'Renkli eğlence, samimi kahkahalar ve güzel hisler';
+  String get collectionCartoonsDescription => 'Renkli eğlence, samimi kahkahalar ve güzel hisler';
 
   @override
-  String get collectionMafiaDescription =>
-      'Güç, sadakat ve ihanet: yeraltı dünyasının hikâyeleri.';
+  String get collectionMafiaDescription => 'Güç, sadakat ve ihanet: yeraltı dünyasının hikâyeleri.';
 
   @override
-  String get collectionAnimeDescription =>
-      'Destansı dünyalar, derin duygular ve unutulmaz savaşlar.';
+  String get collectionAnimeDescription => 'Destansı dünyalar, derin duygular ve unutulmaz savaşlar.';
 
   @override
-  String get collectionMarvelDescription =>
-      'Kahramanlar, kötü karakterler ve çoklu evren karmaşası bir arada.';
+  String get collectionMarvelDescription => 'Kahramanlar, kötü karakterler ve çoklu evren karmaşası bir arada.';
 
   @override
   String get country => 'Ülke';
@@ -711,15 +697,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get restart => 'Yeniden başlat';
 
   @override
-  String get searchEmptyMessage =>
-      'Aramanızla eşleşen bir şey bulamadık. Başka bir başlık deneyin veya yazımı kontrol edin.';
+  String get searchEmptyMessage => 'Aramanızla eşleşen bir şey bulamadık. Başka bir başlık deneyin veya yazımı kontrol edin.';
 
   @override
   String get searchHistoryEmptyTitle => 'Bir sonraki favorini keşfet';
 
   @override
-  String get searchHistoryEmptyMessage =>
-      'İzlemeye değer bir şey bulmak için film ve dizileri ara.';
+  String get searchHistoryEmptyMessage => 'İzlemeye değer bir şey bulmak için film ve dizileri ara.';
 
   @override
   String get searchAllHint => 'Film, dizi ve oyuncu ara...';
@@ -737,12 +721,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get back => 'Geri';
 
   @override
-  String get welcomeTagline =>
-      'Ne izleyeceğini bul, hiçbir yeni yayını kaçırma';
+  String get welcomeTagline => 'Ne izleyeceğini bul, hiçbir yeni yayını kaçırma';
 
   @override
-  String get welcomeDescription =>
-      'Trend filmler ve diziler, yayın gününde hatırlatmayla.';
+  String get welcomeDescription => 'Trend filmler ve diziler, yayın gününde hatırlatmayla.';
 
   @override
   String get profileAccount => 'Hesap';
@@ -775,8 +757,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get guestMode => 'Misafir modu';
 
   @override
-  String get guestSyncDescription =>
-      'Favorilerini ve verilerini eşitlemek için giriş yap';
+  String get guestSyncDescription => 'Favorilerini ve verilerini eşitlemek için giriş yap';
 
   @override
   String get signIn => 'Giriş yap';
@@ -788,8 +769,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get clearViewingHistoryTitle => 'İzleme geçmişi temizlensin mi?';
 
   @override
-  String get clearViewingHistoryDescription =>
-      'Bu işlem, yakın zamanda izlediğin içerikleri bu cihazdan kaldırır. Favorilerin ve arama geçmişin etkilenmez.';
+  String get clearViewingHistoryDescription => 'Bu işlem, yakın zamanda izlediğin içerikleri bu cihazdan kaldırır. Favorilerin ve arama geçmişin etkilenmez.';
 
   @override
   String get viewingHistoryCleared => 'İzleme geçmişi temizlendi';
@@ -801,15 +781,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get deleteAccountTitle => 'Hesabını silmek istiyor musun?';
 
   @override
-  String get deleteAccountDescription =>
-      'Hesabın ve eşitlenen favorilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.';
+  String get deleteAccountDescription => 'Hesabın ve eşitlenen favorilerin kalıcı olarak silinecek. Bu işlem geri alınamaz.';
 
   @override
   String get signOutTitle => 'Movify oturumunu kapat?';
 
   @override
-  String get signOutDescription =>
-      'Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.';
+  String get signOutDescription => 'Favorilerin hesabında kayıtlı kalır. Bunları bu veya başka bir cihazda görmek için istediğin zaman tekrar giriş yapabilirsin.';
 
   @override
   String get version => 'Sürüm';
@@ -824,8 +802,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get credits => 'KATKIDA BULUNANLAR';
 
   @override
-  String get tmdbAttribution =>
-      'Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.';
+  String get tmdbAttribution => 'Bu ürün TMDB API\'sini kullanır ancak TMDB tarafından desteklenmez veya onaylanmaz.';
 
   @override
   String get darkMode => 'Koyu mod';
@@ -837,7 +814,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get appearance => 'Görünüm';
 
   @override
-  String get comingUpForYou => 'Yakında';
+  String get comingUpForYou => 'Yaklaşan hatırlatmaların';
 
   @override
   String get notificationSettings => 'Bildirim ayarları';
@@ -855,8 +832,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get releases => 'Yayınlar';
 
   @override
-  String get announcementsDescription =>
-      'Yeni özellikler ve önemli haberler. Ayda en fazla birkaç kez.';
+  String get announcementsDescription => 'Yeni özellikler ve önemli haberler. Ayda en fazla birkaç kez.';
 
   @override
   String get reminders => 'Hatırlatıcılar';
@@ -868,15 +844,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get favoritedTitles => 'Favorilere eklenenler';
 
   @override
-  String get favoritesDescription =>
-      'Favorilerindeki yaklaşan filmler ve yeni bölümler.';
+  String get favoritesDescription => 'Favorilerindeki yaklaşan filmler ve yeni bölümler.';
 
   @override
   String get noRemindersYet => 'Henüz hatırlatıcı yok';
 
   @override
-  String get noRemindersDescription =>
-      'Yaklaşan bir film veya bölümde Beni hatırlat\'a dokun; burada görünsün.';
+  String get noRemindersDescription => 'Yaklaşan bir film veya bölümde Beni hatırlat\'a dokun; burada görünsün.';
 
   @override
   String get couldNotLoadAnnouncements => 'Duyurular yüklenemedi';
@@ -915,8 +889,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dismiss => 'Kapat';
 
   @override
-  String get notificationsBlockedDescription =>
-      'Telefon ayarlarından izin verene kadar hatırlatıcılar sana ulaşamaz.';
+  String get notificationsBlockedDescription => 'Telefon ayarlarından izin verene kadar hatırlatıcılar sana ulaşamaz.';
 
   @override
   String get openPhoneSettings => 'Telefon ayarlarını aç';
@@ -925,8 +898,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get getRemindedWhenReleased => 'Yayınlandığında hatırlat';
 
   @override
-  String get notificationPermissionDescription =>
-      'Yeni bölüm veya yaklaşan bir film yayınlandığında haber verebilmemiz için bildirimleri aç. Başka bir şey göndermeyiz.';
+  String get notificationPermissionDescription => 'Yeni bölüm veya yaklaşan bir film yayınlandığında haber verebilmemiz için bildirimleri aç. Başka bir şey göndermeyiz.';
 
   @override
   String get openSettings => 'Ayarları aç';
@@ -947,8 +919,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get remindMe => 'Beni hatırlat';
 
   @override
-  String get reminderTimingDescription =>
-      'Yayın öncesinde ne zaman bildirim alacağın.';
+  String get reminderTimingDescription => 'Yayın öncesinde ne zaman bildirim alacağın.';
 
   @override
   String get onTheDay => 'Yayınlandığı gün';
@@ -1006,8 +977,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get signInBenefitTitle => 'Favorilerinizi güvende tutun';
 
   @override
-  String get signInBenefitDescription =>
-      'Filmlerinizi ve dizilerinizi yedeklemek ve tüm cihazlarınızda kullanmak için giriş yapın.';
+  String get signInBenefitDescription => 'Filmlerinizi ve dizilerinizi yedeklemek ve tüm cihazlarınızda kullanmak için giriş yapın.';
 
   @override
   String get signInBenefitBackup => 'Favorilerinizi yedekleyin';
@@ -1022,15 +992,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noKeywordsFound => 'Anahtar kelime bulunamadı';
 
   @override
-  String get noKeywordsMessage =>
-      '\"space\", \"zombie\" veya \"heist\" gibi genel konuları aramayı deneyin.';
+  String get noKeywordsMessage => '\"space\", \"zombie\" veya \"heist\" gibi genel konuları aramayı deneyin.';
 
   @override
   String get noPeopleFound => 'Kişi bulunamadı';
 
   @override
-  String get noPeopleMessage =>
-      'Oyuncu veya yönetmen adının yazımını kontrol edin.';
+  String get noPeopleMessage => 'Oyuncu veya yönetmen adının yazımını kontrol edin.';
 
   @override
   String get recentlyViewed => 'Son görüntülenenler';
@@ -1039,8 +1007,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nothingViewedYet => 'Henüz bir şey görüntülenmedi';
 
   @override
-  String get nothingViewedDescription =>
-      'Açtığınız filmler ve diziler burada görünecektir.';
+  String get nothingViewedDescription => 'Açtığınız filmler ve diziler burada görünecektir.';
 
   @override
   String get view => 'Görüntüle';
@@ -1120,4 +1087,109 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get keywords => 'Anahtar kelimeler';
+
+  @override
+  String get reset => 'Sıfırla';
+
+  @override
+  String get favoritesEmptyTitle => 'Koleksiyonun burada başlıyor';
+
+  @override
+  String get favoritesEmptyDescription => 'Sevdiğin film ve dizileri kaydet, hepsini tek bir yerde bul';
+
+  @override
+  String get browseMovies => 'Filmleri keşfet';
+
+  @override
+  String get browseSeries => 'Keşfet Serisi';
+
+  @override
+  String get sortAscending => 'Düşükten Yükseğe (Artan)';
+
+  @override
+  String get sortDescending => 'Yüksekten Düşüğe (Azalan)';
+
+  @override
+  String get sortByPopularity => 'Popülerliğe göre sırala';
+
+  @override
+  String get sortByUserRating => 'Kullanıcı puanına göre sırala';
+
+  @override
+  String get oldestFirst => 'Önce En Eski';
+
+  @override
+  String get newestFirst => 'Önce En Yeni';
+
+  @override
+  String get sortByReleaseDate => 'Yayın tarihine göre sırala';
+
+  @override
+  String get lowestBoxOfficeFirst => 'Önce En Düşük Gişe (↑)';
+
+  @override
+  String get highestBoxOfficeFirst => 'Önce En Yüksek Gişe (↓)';
+
+  @override
+  String get sortByBoxOffice => 'Gişe hasılatına göre sırala';
+
+  @override
+  String favoritesOnlyOnPhone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count favori yalnızca bu telefonda',
+      one: '1 favori yalnızca bu telefonda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reminderOn => 'Hatırlatıcı etkinleştirildi';
+
+  @override
+  String get comingSoon => 'Yakında';
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün içinde',
+      one: '1 gün içinde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String releasesCountdown(String date, String countdown) {
+    return 'Yayın: $date · $countdown';
+  }
+
+  @override
+  String seasonNumber(int number) {
+    return 'Sezon $number';
+  }
+
+  @override
+  String seasonsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sezon',
+      one: '1 Sezon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String episodesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bölüm',
+      one: '1 Bölüm',
+    );
+    return '$_temp0';
+  }
 }

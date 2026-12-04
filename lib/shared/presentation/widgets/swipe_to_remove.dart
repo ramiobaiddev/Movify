@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
-/// Swipe left to remove. The row shrinks away with the gap under it; the
-/// caller shows Undo. [onRemove] must take the item out of the list.
+/// Swipe from trailing edge to remove. The row shrinks away with the gap under
+/// it; the caller shows Undo. [onRemove] must take the item out of the list.
 class SwipeToRemove extends StatelessWidget {
   const SwipeToRemove({
     super.key,
@@ -36,9 +36,9 @@ class SwipeToRemove extends StatelessWidget {
             borderRadius: BorderRadius.circular(Radii.sm),
           ),
           child: Align(
-            alignment: Alignment.centerRight,
+            alignment: AlignmentDirectional.centerEnd,
             child: Padding(
-              padding: const EdgeInsets.only(right: Space.lg),
+              padding: const EdgeInsetsDirectional.only(end: Space.lg),
               child: Icon(Icons.delete_outline, color: colors.textOnImage),
             ),
           ),

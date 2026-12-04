@@ -8,7 +8,7 @@ import 'package:movify/shared/presentation/widgets/bottom_sheet/chip_set_sheet.d
 abstract final class StudioBottomSheet {
   static const movieStudios = <(String label, int id)>[
     ('Marvel Studios', 420),
-    ('Warner Bros.', 174),
+    ('Warner Bros', 174),
     ('Universal Pictures', 33),
     ('Walt Disney Pictures', 2),
     ('Columbia Pictures', 5),

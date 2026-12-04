@@ -40,7 +40,7 @@ class DetailsIntro extends StatelessWidget {
               rating: content.rating,
               comingSoon: upcoming,
               releaseLine: upcoming && release != null
-                  ? releaseCountdown(release, today)
+                  ? releaseCountdown(context, release, today)
                   : null,
             ),
           ),

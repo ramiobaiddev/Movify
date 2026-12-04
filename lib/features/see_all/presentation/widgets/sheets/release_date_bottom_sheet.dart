@@ -3,7 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/preset_chips.dart';
-import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
+// import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/sheet_sliders.dart';
 
 typedef _Years = (int? from, int? to);
@@ -59,12 +59,12 @@ abstract final class ReleaseDateBottomSheet {
     builder: (context, years, set) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ReadoutBadge(
-          icon: Icons.calendar_month_rounded,
-          title: _title(years),
-          subtitle: _subtitle(years),
-          active: years != (null, null),
-        ),
+        // ReadoutBadge(
+        //   icon: Icons.calendar_month_rounded,
+        //   title: _title(years),
+        //   subtitle: _subtitle(years),
+        //   active: years != (null, null),
+        // ),
         const SizedBox(height: Space.md),
         PresetChips<_Years>(presets: _presets, selected: years, onSelect: set),
         const SizedBox(height: Space.sm),

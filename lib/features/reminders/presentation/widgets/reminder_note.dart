@@ -48,7 +48,9 @@ class ReminderNote extends StatelessWidget {
                   ? promptForNotifications(context, force: true)
                   : context.pushNamed(RouteName.notificationsSettings),
               child: Text(
-                phoneOff || !prefs.remindersEnabled ? local.turnOn : local.change,
+                phoneOff || !prefs.remindersEnabled
+                    ? local.turnOn
+                    : local.change,
                 style: text.bodySmall?.copyWith(color: colors.primary300),
               ),
             ),

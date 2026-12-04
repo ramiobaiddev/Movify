@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/features/details/presentation/widgets/common/coming_soon_badge.dart';
+import 'package:movify/features/details/presentation/widgets/common/rating.dart';
 
 /// Title, the short facts under it (year, runtime...) and the rating.
 ///
@@ -32,8 +34,8 @@ class DetailsTitleBlock extends StatelessWidget {
     final factStyle = textTheme.bodyLarge?.copyWith(color: colors.textContrast);
     final items = <Widget>[
       for (final fact in meta) Text(fact, style: factStyle),
-      if (comingSoon) const _ComingSoonBadge(),
-      if (rating != null) _Rating(rating: rating!),
+      if (comingSoon) const ComingSoonBadge(),
+      if (rating != null) Rating(rating: rating!),
     ];
 
     return Column(
@@ -65,58 +67,6 @@ class DetailsTitleBlock extends StatelessWidget {
           ),
         ],
       ],
-    );
-  }
-}
-
-class _Rating extends StatelessWidget {
-  const _Rating({required this.rating});
-
-  final double rating;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.star_rounded, size: 24, color: colors.statusWarning),
-        const SizedBox(width: Space.xsm),
-        Text(
-          rating.toStringAsFixed(1),
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: colors.textPrimary,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ComingSoonBadge extends StatelessWidget {
-  const _ComingSoonBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.surfaceSuccess,
-        borderRadius: BorderRadius.circular(Radii.full),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.sm,
-          vertical: Space.xsm,
-        ),
-        child: Text(
-          'Coming soon',
-          style: Theme.of(
-            context,
-          ).textTheme.labelSmall?.copyWith(color: colors.textOnImage),
-        ),
-      ),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/enums/discover_sort.dart';
 
 /// Right-aligned sort indicator matching Figma node 785:10104.
@@ -9,12 +10,13 @@ class SeeAllSortRow extends StatelessWidget {
   final DiscoverSort sort;
   final VoidCallback onTap;
 
-  String get _label => switch (sort) {
-    DiscoverSort.popularityDesc || DiscoverSort.popularityAsc => 'Popularity',
-    DiscoverSort.ratingDesc || DiscoverSort.ratingAsc => 'Rating',
-    DiscoverSort.releaseDateDesc => 'Release date (Newest)',
-    DiscoverSort.releaseDateAsc => 'Release date (Oldest)',
-    DiscoverSort.revenueDesc || DiscoverSort.revenueAsc => 'Revenue',
+  String _label(AppLocalizations l10n) => switch (sort) {
+    DiscoverSort.popularityDesc ||
+    DiscoverSort.popularityAsc => l10n.popularity,
+    DiscoverSort.ratingDesc || DiscoverSort.ratingAsc => l10n.rating,
+    DiscoverSort.releaseDateDesc => '${l10n.releaseDate} (${l10n.newest})',
+    DiscoverSort.releaseDateAsc => '${l10n.releaseDate} (${l10n.oldest})',
+    DiscoverSort.revenueDesc || DiscoverSort.revenueAsc => l10n.revenue,
   };
 
   IconData get _icon => sort.isAscending
@@ -25,6 +27,7 @@ class SeeAllSortRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.lg),
@@ -37,7 +40,7 @@ class SeeAllSortRow extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                _label,
+                _label(l10n),
                 style: textTheme.labelMedium?.copyWith(
                   color: colors.textContrast,
                 ),

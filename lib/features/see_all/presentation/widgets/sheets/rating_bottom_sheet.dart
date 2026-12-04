@@ -3,7 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/preset_chips.dart';
-import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
+// import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/sheet_sliders.dart';
 
 /// Minimum rating (0.5 steps). null = any rating.
@@ -45,21 +45,25 @@ abstract final class RatingBottomSheet {
     builder: (context, rating, set) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ReadoutBadge(
-          icon: rating == null
-              ? Icons.all_inclusive_rounded
-              : Icons.star_rounded,
-          title: rating == null
-              ? 'Any Rating'
-              : '${rating.toStringAsFixed(1)}+ / 10',
-          subtitle: rating == null
-              ? 'Showing all titles without rating restrictions'
-              : _describe(rating),
-          active: rating != null,
-          accent: context.colors.statusWarning,
-        ),
+        // ReadoutBadge(
+        //   icon: rating == null
+        //       ? Icons.all_inclusive_rounded
+        //       : Icons.star_rounded,
+        //   title: rating == null
+        //       ? 'Any Rating'
+        //       : '${rating.toStringAsFixed(1)}+ / 10',
+        //   subtitle: rating == null
+        //       ? 'Showing all titles without rating restrictions'
+        //       : _describe(rating),
+        //   active: rating != null,
+        //   accent: context.colors.statusWarning,
+        // ),
         const SizedBox(height: Space.lg),
-        PresetChips<double?>(presets: _presets, selected: rating, onSelect: set),
+        PresetChips<double?>(
+          presets: _presets,
+          selected: rating,
+          onSelect: set,
+        ),
         const SizedBox(height: Space.sm),
         SheetSlider(
           min: 0,
