@@ -30,7 +30,11 @@ class AppRouters {
       state.matchedLocation,
     ),
     refreshListenable: GoRouterRefreshStream(
-      StreamGroup.merge([sessionCubit.stream, settingsCubit.stream]),
+      StreamGroup.merge([
+        sessionCubit.stream,
+        settingsCubit.stream,
+        RemoteConfigService.instance.changes,
+      ]),
     ),
     initialLocation: RoutePaths.root,
 
@@ -60,6 +64,14 @@ class AppRouters {
     if (remoteConfig.isUpdateRequired &&
         currentPath != RoutePaths.forceUpdate) {
       return RoutePaths.forceUpdate;
+    }
+    // Block lifted while the user is parked on a block screen: let go.
+    if (!remoteConfig.isMaintenanceMode &&
+        currentPath == RoutePaths.maintenance) {
+      return RoutePaths.root;
+    }
+    if (!remoteConfig.isUpdateRequired && currentPath == RoutePaths.forceUpdate) {
+      return RoutePaths.root;
     }
 
     // 1️⃣ App just started – wait (splash decides)

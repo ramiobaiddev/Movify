@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:movify/core/ads/ad_helper.dart';
+import 'package:movify/core/ads/ads_gate.dart';
 import 'package:movify/core/ads/consent_manager.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
 
@@ -28,6 +29,10 @@ class _BannerAdWidgetState extends State<BannerAdWidget> {
   }
 
   Future<void> _loadAd() async {
+    if (!AdsGate.enabled) {
+      return;
+    }
+    await AdsGate.start();
     await ConsentManager.waitForInitialization;
     if (!await ConsentManager.canRequestAds()) {
       return;
