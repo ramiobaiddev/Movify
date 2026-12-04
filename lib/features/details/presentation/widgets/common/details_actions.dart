@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:movify/core/analytics/share_link.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
@@ -8,7 +9,6 @@ import 'package:movify/features/favorite/presentation/widgets/favorite_button.da
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// Link shared for a movie, series, season or episode.
 String shareUrlOf(DetailsNavigationData data) => switch (data) {
@@ -20,6 +20,13 @@ String shareUrlOf(DetailsNavigationData data) => switch (data) {
   SeriesNavData() => 'https://www.themoviedb.org/tv/${data.tmdbId}',
   _ => 'https://www.themoviedb.org/movie/${data.tmdbId}',
 };
+
+/// Opens the share sheet for the movie, series, season or episode in [data].
+Future<void> shareDetails(DetailsNavigationData data) => shareLink(
+  text: shareUrlOf(data),
+  contentType: data.contentType.text,
+  itemId: data.tmdbId.toString(),
+);
 
 /// Heart, share and home as dark round buttons, for the photo header.
 List<Widget> headerActions(BuildContext context, DetailsNavigationData data) {
@@ -37,8 +44,7 @@ List<Widget> headerActions(BuildContext context, DetailsNavigationData data) {
     HeaderCircleAction(
       icon: Icons.ios_share_rounded,
       label: l10n.share,
-      onTap: () =>
-          SharePlus.instance.share(ShareParams(text: shareUrlOf(data))),
+      onTap: () => shareDetails(data),
     ),
     HeaderCircleAction(
       icon: Icons.home_rounded,
@@ -67,8 +73,7 @@ List<Widget> barActions(BuildContext context, DetailsNavigationData data) {
     _BarIcon(
       icon: Icons.ios_share_rounded,
       label: l10n.share,
-      onTap: () =>
-          SharePlus.instance.share(ShareParams(text: shareUrlOf(data))),
+      onTap: () => shareDetails(data),
     ),
     _BarIcon(
       icon: Icons.home_rounded,

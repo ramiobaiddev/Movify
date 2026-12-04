@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
 import 'package:movify/features/reminders/domain/entities/favorite_series.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
@@ -20,10 +21,13 @@ class ReminderCubit extends Cubit<ReminderState> {
     this._topic,
     this._favoriteSync, {
     DateTime Function()? now,
+    AppAnalytics? analytics,
   })
     : _now = now ?? DateTime.now,
+      _analytics = analytics,
       super(const ReminderState());
 
+  final AppAnalytics? _analytics;
   final ReminderRepo _repo;
   final ReminderNotifier _notifier;
   final AnnouncementTopic _topic;
@@ -46,6 +50,16 @@ class ReminderCubit extends Cubit<ReminderState> {
     await _repo.save(reminder);
     await _repo.undismiss(reminder.key);
     await _refresh();
+  }
+
+  /// The user tapped Remind me. Same as [save], and reported to analytics;
+  /// [save] alone is for rewrites such as a moved release date.
+  Future<void> setReminder(Reminder reminder) async {
+    await save(reminder);
+    _analytics?.logReminderSet(
+      contentType: reminder.contentType.text,
+      isEpisode: reminder.isEpisode,
+    );
   }
 
   /// Removing an automatic reminder remembers it, so the next sync does not

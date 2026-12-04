@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/search/domain/entities/search_history_entity.dart';
@@ -16,15 +17,22 @@ class SearchCubit extends Cubit<SearchState> {
   SearchCubit({
     required SearchRepo searchRepo,
     required SearchHistoryRepo historyRepo,
+    AppAnalytics? analytics,
   }) : _searchRepo = searchRepo,
        _historyRepo = historyRepo,
+       _analytics = analytics,
        super(const SearchInitial()) {
     loadHistory();
   }
 
   final SearchRepo _searchRepo;
   final SearchHistoryRepo _historyRepo;
+  final AppAnalytics? _analytics;
   Timer? _debounceTimer;
+
+  /// Last term reported, so switching tabs or retyping the same words does not
+  /// count as a new search.
+  String _lastLoggedTerm = '';
   SearchTab _currentTab = SearchTab.moviesAndSeries;
   String _query = '';
 
@@ -36,6 +44,7 @@ class SearchCubit extends Cubit<SearchState> {
     _debounceTimer?.cancel();
     _query = newQuery.trim();
     if (_query.isEmpty) {
+      _lastLoggedTerm = '';
       _closeActiveLists();
       loadHistory();
       return;
@@ -67,6 +76,11 @@ class SearchCubit extends Cubit<SearchState> {
     final current = state is SearchActive ? state as SearchActive : null;
     final query = _query;
     final tab = _currentTab;
+
+    if (query.length >= 2 && query != _lastLoggedTerm) {
+      _lastLoggedTerm = query;
+      _analytics?.logSearch(term: query, tab: tab.name);
+    }
 
     // Keep-previous-data: reuse the active PagedCubit when the new tab uses
     // the same list type so existing results stay visible while loading.

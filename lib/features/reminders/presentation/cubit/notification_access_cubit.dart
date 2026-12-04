@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/core/notification/settings/domain/usecases/check_notification_permanently_denied_usecase.dart';
 import 'package:movify/core/notification/settings/domain/usecases/get_notification_status_usecase.dart';
 import 'package:movify/core/notification/settings/domain/usecases/open_notification_settings_usecase.dart';
@@ -33,7 +34,9 @@ class NotificationAccessCubit extends Cubit<NotificationAccess> {
     required NotificationPromptStore promptStore,
     this.cooldown = const Duration(days: 7),
     DateTime Function()? clock,
-  }) : _getStatus = getStatus,
+    AppAnalytics? analytics,
+  }) : _analytics = analytics,
+       _getStatus = getStatus,
        _requestPermission = requestPermission,
        _openSettings = openSettings,
        _checkPermanentlyDenied = checkPermanentlyDenied,
@@ -47,6 +50,12 @@ class NotificationAccessCubit extends Cubit<NotificationAccess> {
   final CheckNotificationPermanentlyDeniedUseCase _checkPermanentlyDenied;
   final NotificationPromptStore _promptStore;
   final DateTime Function() _clock;
+  final AppAnalytics? _analytics;
+
+  /// Whether the user asked for the prompt now showing, and whether it has
+  /// been answered yet. Both reset each time [shouldPrompt] says yes.
+  bool _forced = false;
+  bool _answered = false;
 
   /// How long to leave the user alone after they said "Not now".
   final Duration cooldown;
@@ -62,13 +71,29 @@ class NotificationAccessCubit extends Cubit<NotificationAccess> {
   Future<bool> allow() async {
     if (state.permanentlyDenied) {
       await _openSettings();
+      _report('opened_settings');
 
       return false;
     }
     await _requestPermission();
     await refresh();
+    final granted = state.granted ?? false;
+    _report(granted ? 'granted' : 'denied');
 
-    return state.granted ?? false;
+    return granted;
+  }
+
+  /// The sheet was closed without the user answering ("Not now", swipe down,
+  /// back). Does nothing when [allow] already reported an answer.
+  void dismissed() {
+    if (!_answered) {
+      _report('dismissed');
+    }
+  }
+
+  void _report(String result) {
+    _answered = true;
+    _analytics?.logNotificationPromptResult(result: result, forced: _forced);
   }
 
   /// Whether the sheet should be shown now. An explicit tap on a reminder
@@ -85,6 +110,8 @@ class NotificationAccessCubit extends Cubit<NotificationAccess> {
       return false;
     }
     await _promptStore.markPrompted(now);
+    _forced = force;
+    _answered = false;
 
     return true;
   }

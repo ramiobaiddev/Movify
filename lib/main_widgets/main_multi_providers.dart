@@ -44,7 +44,7 @@ class MainMultiProviders extends StatelessWidget {
         lazy: false,
       ),
       BlocProvider(
-        create: (_) => getIt.get<InterstitialAdCubit>()..loadAd(),
+        create: (_) => getIt.get<InterstitialAdCubit>(),
         lazy: false,
       ),
     ],

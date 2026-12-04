@@ -32,23 +32,39 @@ class RemoteConfigService {
         'maintenance_message':
             'We are currently undergoing maintenance. Please check back soon.',
         'min_required_version': '1.0.0',
-        'show_ads': true,
+        // Off until AdMob is confirmed; also the fail-safe if fetch fails.
+        'show_ads': false,
         'ad_frequency_clicks': 8,
-        'enable_new_home_ui': false,
-        'show_announcement_banner': false,
-        'announcement_text': '',
       });
 
       // Fetch in the background so offline/slow launches never stall splash.
       unawaited(_fetchInBackground());
+      _listenForUpdates();
     } catch (e, st) {
       AppLogger.error('❌ RemoteConfig init failed: $e', e, st);
     }
   }
 
+  /// Emits whenever new values are activated (fetch or real-time update).
+  Stream<void> get changes => _changes.stream;
+  final _changes = StreamController<void>.broadcast();
+
+  void _listenForUpdates() {
+    _remoteConfig.onConfigUpdated.listen(
+      (_) async {
+        await _remoteConfig.activate();
+        _changes.add(null);
+      },
+      onError: (Object e, StackTrace st) {
+        AppLogger.error('RemoteConfig update stream failed: $e', e, st);
+      },
+    );
+  }
+
   Future<void> _fetchInBackground() async {
     try {
       await _remoteConfig.fetchAndActivate();
+      _changes.add(null);
       AppLogger.log('✅ RemoteConfig initialized successfully.');
     } catch (e, st) {
       AppLogger.error('❌ RemoteConfig fetch failed: $e', e, st);
@@ -89,8 +105,4 @@ class RemoteConfigService {
       _remoteConfig.getString('min_required_version');
   bool get showAds => _remoteConfig.getBool('show_ads');
   int get adFrequencyClicks => _remoteConfig.getInt('ad_frequency_clicks');
-  bool get enableNewHomeUi => _remoteConfig.getBool('enable_new_home_ui');
-  bool get showAnnouncementBanner =>
-      _remoteConfig.getBool('show_announcement_banner');
-  String get announcementText => _remoteConfig.getString('announcement_text');
 }

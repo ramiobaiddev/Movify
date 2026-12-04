@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:movify/core/ads/consent_manager.dart';
+import 'package:movify/core/ads/ads_gate.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar.dart';
 import 'package:movify/shared/presentation/widgets/navigation/tab_reselect_scope.dart';
@@ -16,16 +15,7 @@ class NavigationViews extends HookWidget {
     final reselectController = useMemoized(TabReselectController.new);
     useEffect(() => reselectController.dispose, [reselectController]);
 
-    useMemoized(() async {
-      ConsentManager.initialize(
-        onConsentGathered: () async {
-          final canRequestAds = await ConsentManager.canRequestAds();
-          if (canRequestAds) {
-            await MobileAds.instance.initialize();
-          }
-        },
-      );
-    });
+    useMemoized(AdsGate.start);
 
     return TabReselectScope(
       controller: reselectController,

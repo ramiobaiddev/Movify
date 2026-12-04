@@ -15,4 +15,5 @@ Future<void> promptForNotifications(
     return;
   }
   await NotificationPermissionSheet.show(context, access);
+  access.dismissed();
 }
