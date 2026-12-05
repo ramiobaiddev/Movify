@@ -8,18 +8,40 @@ import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dar
 import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
-/// Releases the user asked about that are now out, newest first.
-class ReleasesTab extends StatelessWidget {
+/// Releases the user asked about whose reminder has fired or whose day has
+/// passed, newest first. Opening it marks them as seen.
+class ReleasesTab extends StatefulWidget {
   const ReleasesTab({super.key});
+
+  @override
+  State<ReleasesTab> createState() => _ReleasesTabState();
+}
+
+class _ReleasesTabState extends State<ReleasesTab> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ReminderCubit>().markReleasesSeen();
+  }
 
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final local = AppLocalizations.of(context)!;
 
-    return BlocBuilder<ReminderCubit, ReminderState>(
+    return BlocConsumer<ReminderCubit, ReminderState>(
+      // A release can arrive while the tab is open, or the list can load late.
+      listenWhen: (previous, current) =>
+          current.unseenReleases > 0 &&
+          previous.unseenReleases != current.unseenReleases,
+      listener: (context, _) => context.read<ReminderCubit>().markReleasesSeen(),
       builder: (context, state) {
-        final out = state.reminders.where((r) => r.isOut(now)).toList()
+        if (state.isLoading) {
+          return const Center(child: CircularProgressIndicator.adaptive());
+        }
+        final out = state.reminders
+            .where((r) => r.hasArrived(now, state.prefs))
+            .toList()
           ..sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
 
         if (out.isEmpty) {

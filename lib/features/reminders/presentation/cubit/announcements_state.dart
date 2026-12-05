@@ -16,10 +16,17 @@ class AnnouncementsState extends Equatable {
   final List<Announcement> items;
   final DateTime? lastSeen;
 
-  /// True while the newest announcement is newer than the one last seen.
-  bool get hasUnread =>
-      items.isNotEmpty &&
-      (lastSeen == null || items.first.createdAt.isAfter(lastSeen!));
+  /// How many announcements are newer than the one last seen.
+  int get unreadCount {
+    final seen = lastSeen;
+    if (seen == null) {
+      return items.length;
+    }
+
+    return items.where((a) => a.createdAt.isAfter(seen)).length;
+  }
+
+  bool get hasUnread => unreadCount > 0;
 
   AnnouncementsState copyWith({
     AnnouncementsStatus? status,

@@ -7,12 +7,13 @@ import 'package:movify/features/favorite/presentation/cubits/favorite_state.dart
 import 'package:movify/features/reminders/data/reminder_payload.dart';
 import 'package:movify/features/reminders/domain/entities/favorite_series.dart';
 import 'package:movify/features/reminders/presentation/core/reminder_tap_handler.dart';
+import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 
 /// Hands the favorite series to the reminders whenever the favorites load or
 /// change, and when the app comes back to the foreground, which is what
-/// creates episode reminders. The sync itself decides whether it is due, so
+/// creates episode reminders and refreshes the Notifications numbers. The sync itself decides whether it is due, so
 /// most calls cost one small local read.
 class FavoriteReminderListener extends StatefulWidget {
   const FavoriteReminderListener({super.key, required this.child});
@@ -36,6 +37,8 @@ class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
       final payload = NotificationService.instance.consumeLaunchPayload();
       if (ReminderPayload.isReminder(payload)) {
         handleReminderTap(payload);
+      } else if (payload != null) {
+        openNotificationsInbox();
       }
     });
   }
@@ -51,6 +54,9 @@ class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
     if (state == AppLifecycleState.resumed) {
       // The user may have changed notifications in phone settings.
       context.read<NotificationAccessCubit>().refresh();
+      // New announcements, and releases that arrived while the app was away.
+      context.read<AnnouncementsCubit>().load();
+      context.read<ReminderCubit>().refreshArrivals();
       _sync(context.read<FavoriteCubit>().state);
     }
   }

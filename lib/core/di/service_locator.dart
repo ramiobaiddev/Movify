@@ -530,6 +530,7 @@ void _registerCubits() {
       getIt<AnnouncementTopic>(),
       getIt<FavoriteReminderSync>(),
       analytics: getIt<AppAnalytics>(),
+      watchArrivals: true,
     ),
   );
   getIt.registerLazySingleton<NotificationPromptStore>(

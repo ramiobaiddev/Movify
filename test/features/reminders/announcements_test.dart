@@ -80,6 +80,34 @@ void main() {
       await cubit.close();
     });
 
+    test('counts every announcement newer than the last seen one', () async {
+      final newest = DateTime(2026, 11, 25);
+      final repo = _FakeRepo([
+        _announcement('c', newest),
+        _announcement('b', newer),
+        _announcement('a', older),
+      ], lastSeen: older);
+      final cubit = AnnouncementsCubit(repo);
+
+      await cubit.load();
+      expect(cubit.state.unreadCount, 2);
+
+      await cubit.markSeen();
+      expect(cubit.state.unreadCount, 0);
+      expect(repo.lastSeen, newest);
+      await cubit.close();
+    });
+
+    test('everything is unread before anything has been seen', () async {
+      final repo = _FakeRepo([_announcement('b', newer), _announcement('a', older)]);
+      final cubit = AnnouncementsCubit(repo);
+
+      await cubit.load();
+
+      expect(cubit.state.unreadCount, 2);
+      await cubit.close();
+    });
+
     test('nothing is unread when there are no announcements', () async {
       final cubit = AnnouncementsCubit(_FakeRepo([]));
 

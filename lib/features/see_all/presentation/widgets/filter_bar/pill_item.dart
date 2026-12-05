@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/components/count_badge.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/motion.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
@@ -10,11 +11,15 @@ class PillItem extends StatelessWidget {
     required this.title,
     required this.isSelected,
     required this.onTap,
+    this.badgeCount = 0,
   });
 
   final String title;
   final bool isSelected;
   final VoidCallback onTap;
+
+  /// A number next to the title, e.g. unread items. Nothing when 0.
+  final int badgeCount;
 
   @override
   Widget build(BuildContext context) {
@@ -36,13 +41,22 @@ class PillItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(Radii.md),
         ),
         alignment: Alignment.center,
-        child: Text(
-          title,
-          maxLines: 1,
-          softWrap: false,
-          style: textTheme.labelMedium?.copyWith(
-            color: isSelected ? colors.textOnImage : colors.textContrast,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: Space.sm,
+          children: [
+            Flexible(
+              child: Text(
+                title,
+                maxLines: 1,
+                softWrap: false,
+                style: textTheme.labelMedium?.copyWith(
+                  color: isSelected ? colors.textOnImage : colors.textContrast,
+                ),
+              ),
+            ),
+            if (badgeCount > 0) CountBadge(count: badgeCount),
+          ],
         ),
       ),
     );

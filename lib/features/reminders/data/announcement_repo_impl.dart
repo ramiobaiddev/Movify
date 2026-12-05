@@ -4,8 +4,8 @@ import 'package:movify/core/storage/hive/hive_service.dart';
 import 'package:movify/features/reminders/domain/entities/announcement.dart';
 import 'package:movify/features/reminders/domain/repo/announcement_repo.dart';
 
-/// Reads the read-only `announcements` collection. Each document has a
-/// `title`, a `body` and a `createdAt` timestamp.
+/// Reads the read-only `announcements` collection, newest first. Each
+/// document has a `title`, a `body` and a `createdAt` timestamp.
 class AnnouncementRepoImpl implements AnnouncementRepo {
   AnnouncementRepoImpl(
     this._firestore, {
@@ -23,7 +23,7 @@ class AnnouncementRepoImpl implements AnnouncementRepo {
   Future<List<Announcement>> fetch() async {
     final snapshot = await _firestore
         .collection('announcements')
-        .orderBy('createdAt', descending: false)
+        .orderBy('createdAt', descending: true)
         .limit(limit)
         .get();
 
