@@ -19,8 +19,15 @@ abstract final class Motion {
   /// State changes.
   static const Curve standard = Curves.easeInOutCubic;
 
-  /// Overshoot, for the heart pop only.
+  /// Overshoot, for the heart pop and the number on the Home bell.
   static const Curve spring = Curves.easeOutBack;
+
+  /// One ring of the Home bell: a few swings that settle.
+  static const Duration ring = Duration(milliseconds: 700);
+
+  /// How far the bell swings at first, in radians (about 17 degrees). Each
+  /// swing after it is smaller.
+  static const double ringAngle = 0.3;
 
   /// Delay between neighbours in a staggered entrance. Items past
   /// [staggerMaxItems] appear without an entrance.
