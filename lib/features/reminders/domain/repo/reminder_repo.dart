@@ -33,4 +33,9 @@ abstract interface class ReminderRepo {
   Future<void> saveSyncState(FavoriteSyncState state);
 
   Future<void> savePrefs(NotificationPrefs prefs);
+
+  /// When the user last opened the Releases tab, if ever.
+  Future<DateTime?> getReleasesLastSeen();
+
+  Future<void> markReleasesSeen(DateTime at);
 }

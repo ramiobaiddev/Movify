@@ -17,6 +17,7 @@ class ReminderRepoImpl implements ReminderRepo {
   static const _prefsKey = 'notification_prefs';
   static const _dismissedKey = 'reminders_dismissed';
   static const _syncKey = 'reminders_favorites_sync';
+  static const _releasesSeenKey = 'releases_last_seen';
 
   final Future<Box<dynamic>> Function() _openReminders;
   final Future<Box<dynamic>> Function() _openMeta;
@@ -98,5 +99,19 @@ class ReminderRepoImpl implements ReminderRepo {
       'at': state.at.millisecondsSinceEpoch,
       'ids': state.seriesIds.toList(),
     });
+  }
+
+  @override
+  Future<DateTime?> getReleasesLastSeen() async {
+    final box = await _openMeta();
+    final millis = box.get(_releasesSeenKey);
+
+    return millis is int ? DateTime.fromMillisecondsSinceEpoch(millis) : null;
+  }
+
+  @override
+  Future<void> markReleasesSeen(DateTime at) async {
+    final box = await _openMeta();
+    await box.put(_releasesSeenKey, at.millisecondsSinceEpoch);
   }
 }

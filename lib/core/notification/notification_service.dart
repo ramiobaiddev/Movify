@@ -25,6 +25,10 @@ class NotificationService {
   /// notifications (reminders).
   FlutterLocalNotificationsPlugin get local => _local;
 
+  /// Stands in for a pushed announcement that launched the app, which has no
+  /// payload of its own.
+  static const announcementPayload = 'announcement';
+
   String? _pendingLaunchPayload;
 
   /// Returns and clears the notification payload that launched the app from a
@@ -95,6 +99,8 @@ class NotificationService {
         final payload = resp.payload;
         if (ReminderPayload.isReminder(payload)) {
           handleReminderTap(payload);
+        } else {
+          openNotificationsInbox();
         }
       },
     );
@@ -127,14 +133,14 @@ class NotificationService {
     });
 
     // Tapped when app was in background
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      // _handleFCMClick(message.data);
+    FirebaseMessaging.onMessageOpenedApp.listen((_) {
+      openNotificationsInbox();
     });
 
     // Tapped when app was terminated
     final initialMessage = await _fcm.getInitialMessage();
     if (initialMessage != null) {
-      // _handleFCMClick(initialMessage.data);
+      _pendingLaunchPayload ??= announcementPayload;
     }
   }
 

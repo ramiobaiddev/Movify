@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
@@ -8,6 +10,7 @@ import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/reminder_planner.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/domain/unseen_releases.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 
 /// App-wide reminders and notification preferences.
@@ -22,10 +25,12 @@ class ReminderCubit extends Cubit<ReminderState> {
     this._favoriteSync, {
     DateTime Function()? now,
     AppAnalytics? analytics,
+    bool watchArrivals = false,
   })
     : _now = now ?? DateTime.now,
+      _watchArrivals = watchArrivals,
       _analytics = analytics,
-      super(const ReminderState());
+      super(const ReminderState(isLoading: true));
 
   final AppAnalytics? _analytics;
   final ReminderRepo _repo;
@@ -36,6 +41,11 @@ class ReminderCubit extends Cubit<ReminderState> {
   bool _syncing = false;
   bool _syncAgain = false;
   final DateTime Function() _now;
+
+  /// Whether to count again when the next release arrives while the app is
+  /// open. Off in tests, which must not leave a timer running.
+  final bool _watchArrivals;
+  Timer? _arrivalTimer;
 
   /// Also runs at app start, which repairs the schedule after an update or
   /// anything else that cleared it.
@@ -68,11 +78,10 @@ class ReminderCubit extends Cubit<ReminderState> {
     final removed = state.reminders.where((r) => r.key == key).toList();
     // Drop it from the list at once so a swiped row leaves the tree in the
     // same frame; the refresh below confirms it from storage.
-    emit(
-      ReminderState(
-        reminders: state.reminders.where((r) => r.key != key).toList(),
-        prefs: state.prefs,
-      ),
+    _publish(
+      state.reminders.where((r) => r.key != key).toList(),
+      state.prefs,
+      state.releasesLastSeen,
     );
     await _repo.remove(key);
     if (removed.any((r) => r.auto)) {
@@ -137,10 +146,11 @@ class ReminderCubit extends Cubit<ReminderState> {
   Future<void> _refresh() async {
     final reminders = await _repo.getAll();
     final prefs = await _repo.getPrefs();
+    final releasesSeen = await _repo.getReleasesLastSeen();
     if (isClosed) {
       return;
     }
-    emit(ReminderState(reminders: reminders, prefs: prefs));
+    _publish(reminders, prefs, releasesSeen);
 
     if (prefs.remindersEnabled) {
       await _notifier.schedule(
@@ -149,5 +159,77 @@ class ReminderCubit extends Cubit<ReminderState> {
     } else {
       await _notifier.cancelAll();
     }
+  }
+
+  /// The user is looking at Releases: clears the number on the bell.
+  Future<void> markReleasesSeen() async {
+    if (state.unseenReleases == 0) {
+      return;
+    }
+    final now = _now();
+    await _repo.markReleasesSeen(now);
+    if (!isClosed) {
+      _publish(state.reminders, state.prefs, now);
+    }
+  }
+
+  /// Counts again which releases have arrived. Cheap, so the app calls it
+  /// whenever it comes back to the foreground.
+  void refreshArrivals() {
+    if (isClosed || state.isLoading) {
+      return;
+    }
+    _publish(state.reminders, state.prefs, state.releasesLastSeen);
+  }
+
+  void _publish(
+    List<Reminder> reminders,
+    NotificationPrefs prefs,
+    DateTime? releasesSeen,
+  ) {
+    final now = _now();
+    emit(
+      ReminderState(
+        reminders: reminders,
+        prefs: prefs,
+        releasesLastSeen: releasesSeen,
+        unseenReleases: countUnseenReleases(
+          reminders: reminders,
+          prefs: prefs,
+          now: now,
+          lastSeen: releasesSeen,
+        ),
+      ),
+    );
+    _armArrivalTimer(reminders, prefs, now);
+  }
+
+  /// Counts again when the next release arrives while the app is open, so
+  /// the number on the bell appears when the reminder fires.
+  void _armArrivalTimer(
+    List<Reminder> reminders,
+    NotificationPrefs prefs,
+    DateTime now,
+  ) {
+    _arrivalTimer?.cancel();
+    if (!_watchArrivals) {
+      return;
+    }
+    final next = nextArrival(reminders: reminders, prefs: prefs, now: now);
+    if (next == null) {
+      return;
+    }
+    final wait = next.difference(now);
+    if (wait > const Duration(hours: 24)) {
+      return;
+    }
+    _arrivalTimer = Timer(wait + const Duration(seconds: 1), refreshArrivals);
+  }
+
+  @override
+  Future<void> close() {
+    _arrivalTimer?.cancel();
+
+    return super.close();
   }
 }

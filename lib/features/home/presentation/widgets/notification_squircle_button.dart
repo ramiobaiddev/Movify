@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movify/core/design_system/components/count_badge.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 
@@ -6,11 +7,12 @@ class NotificationSquircleButton extends StatelessWidget {
   const NotificationSquircleButton({
     super.key,
     required this.onTap,
-    required this.hasUnread,
+    this.unreadCount = 0,
   });
 
   final VoidCallback? onTap;
-  final bool hasUnread;
+  /// Shown as a number on the bell; nothing when 0.
+  final int unreadCount;
 
   @override
   Widget build(BuildContext context) {
@@ -39,18 +41,11 @@ class NotificationSquircleButton extends StatelessWidget {
                 color: colors.iconPrimary,
                 size: 24,
               ),
-              if (hasUnread)
+              if (unreadCount > 0)
                 Positioned(
-                  top: 12,
-                  right: 12,
-                  child: Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: colors.surfaceError,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
+                  top: 4,
+                  right: 4,
+                  child: CountBadge(count: unreadCount),
                 ),
             ],
           ),

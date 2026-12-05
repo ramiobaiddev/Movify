@@ -30,3 +30,8 @@ Future<void> handleReminderTap(String? payload) async {
       return;
   }
 }
+
+/// Opens Notifications, where announcements live. A pushed announcement
+/// carries no title to open, so a tap on it lands here.
+void openNotificationsInbox() =>
+    getIt<GoRouter>().pushNamed(RouteName.notifications);

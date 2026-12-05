@@ -48,6 +48,13 @@ class _MemoryRepo implements ReminderRepo {
   @override
   Future<void> saveSyncState(FavoriteSyncState state) async =>
       syncState = state;
+  DateTime? releasesSeen;
+
+  @override
+  Future<DateTime?> getReleasesLastSeen() async => releasesSeen;
+
+  @override
+  Future<void> markReleasesSeen(DateTime at) async => releasesSeen = at;
 }
 
 class _FakeSource implements UpcomingEpisodeSource {

@@ -7,7 +7,8 @@ import 'package:movify/features/reminders/presentation/cubit/announcements_state
 import 'package:movify/features/reminders/presentation/widgets/announcement_tile.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
-/// The Announcements list. Opening it marks everything as seen.
+/// The Announcements list. Opening it marks everything as seen, and pulling
+/// down loads the latest.
 class AnnouncementsTab extends StatefulWidget {
   const AnnouncementsTab({super.key});
 
@@ -47,10 +48,15 @@ class _AnnouncementsTabState extends State<AnnouncementsTab> {
           return Center(child: Text(local.noAnnouncementsYet, style: muted));
         }
 
-        return ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-          itemCount: state.items.length,
-          itemBuilder: (_, i) => AnnouncementTile(announcement: state.items[i]),
+        return RefreshIndicator(
+          onRefresh: context.read<AnnouncementsCubit>().load,
+          child: ListView.builder(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+            itemCount: state.items.length,
+            itemBuilder: (_, i) =>
+                AnnouncementTile(announcement: state.items[i]),
+          ),
         );
       },
     );

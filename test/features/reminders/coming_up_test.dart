@@ -55,6 +55,13 @@ class _MemoryRepo implements ReminderRepo {
 
   @override
   Future<void> savePrefs(NotificationPrefs prefs) async {}
+  DateTime? releasesSeen;
+
+  @override
+  Future<DateTime?> getReleasesLastSeen() async => releasesSeen;
+
+  @override
+  Future<void> markReleasesSeen(DateTime at) async => releasesSeen = at;
 }
 
 class _Noop implements ReminderNotifier, AnnouncementTopic {

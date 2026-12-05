@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
+import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 
 /// A release the user asked to be reminded about: a movie, a series premiere,
 /// or one episode of a series.
@@ -42,6 +43,19 @@ class Reminder extends Equatable {
   /// the day itself still counts as coming up.
   bool isOut(DateTime now) =>
       releaseDate.isBefore(DateTime(now.year, now.month, now.day));
+
+  /// When it lands in Releases: the moment its reminder fires, but never
+  /// before the release day itself (a day-before reminder fires early).
+  DateTime arrivedAt(NotificationPrefs prefs) {
+    final fireAt = prefs.fireTimeFor(releaseDate);
+
+    return fireAt.isAfter(releaseDate) ? fireAt : releaseDate;
+  }
+
+  /// True once the reminder has fired on the release day, or the day is past.
+  /// Unlike [isOut], the release day counts as soon as its reminder fires.
+  bool hasArrived(DateTime now, NotificationPrefs prefs) =>
+      !arrivedAt(prefs).isAfter(now);
 
   bool get isEpisode => seasonNumber != null && episodeNumber != null;
 

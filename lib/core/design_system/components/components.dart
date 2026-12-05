@@ -1,6 +1,7 @@
 // Export the refactored modular poster card components
 export 'app_button.dart';
 export 'app_chip.dart';
+export 'count_badge.dart';
 export 'drift.dart';
 export 'entrance.dart';
 export 'hairline_frame.dart';

@@ -11,11 +11,12 @@ class HomeTopBar extends StatelessWidget {
     super.key,
 
     this.onNotificationTap,
-    this.hasUnreadNotifications = true,
+    this.unreadCount = 0,
   });
 
   final VoidCallback? onNotificationTap;
-  final bool hasUnreadNotifications;
+  /// Unread notifications, shown as a number on the bell.
+  final int unreadCount;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -30,7 +31,7 @@ class HomeTopBar extends StatelessWidget {
 
         NotificationSquircleButton(
           onTap: onNotificationTap,
-          hasUnread: hasUnreadNotifications,
+          unreadCount: unreadCount,
         ),
       ],
     ),
