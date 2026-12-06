@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:movify/core/ads/ads_gate.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar.dart';
+import 'package:movify/shared/presentation/widgets/navigation/bottom_bar_collapse_controller.dart';
 import 'package:movify/shared/presentation/widgets/navigation/tab_reselect_scope.dart';
 
 class NavigationViews extends HookWidget {
@@ -14,6 +15,8 @@ class NavigationViews extends HookWidget {
   Widget build(BuildContext context) {
     final reselectController = useMemoized(TabReselectController.new);
     useEffect(() => reselectController.dispose, [reselectController]);
+    final collapse = useMemoized(BottomBarCollapseController.new);
+    useEffect(() => collapse.dispose, [collapse]);
 
     useMemoized(AdsGate.start);
 
@@ -23,24 +26,33 @@ class NavigationViews extends HookWidget {
         canPop: navigationShell.currentIndex == 0,
         onPopInvokedWithResult: (didPop, result) async {
           if (!didPop) {
-            _onItemTapped(0, context, reselectController);
+            _onItemTapped(0, context, reselectController, collapse);
           }
         },
         child: Scaffold(
           extendBody: true,
-          body: navigationShell,
-          bottomNavigationBar: FloatingBottomBar(
-            currentIndex: navigationShell.currentIndex,
-            onTap: (index) => _onItemTapped(index, context, reselectController),
-            destinations: NavigationItems.values
-                .map(
-                  (item) => FloatingBottomBarDestination(
-                    label: item.localizedLabel(context),
-                    selectedIcon: item.selectedIcon,
-                    unselectedIcon: item.unselectedIcon,
-                  ),
-                )
-                .toList(),
+          // The bar shrinks while any tab scrolls down.
+          body: NotificationListener<ScrollNotification>(
+            onNotification: collapse.onNotification,
+            child: navigationShell,
+          ),
+          bottomNavigationBar: ValueListenableBuilder<bool>(
+            valueListenable: collapse,
+            builder: (context, collapsed, _) => FloatingBottomBar(
+              collapsed: collapsed,
+              currentIndex: navigationShell.currentIndex,
+              onTap: (index) =>
+                  _onItemTapped(index, context, reselectController, collapse),
+              destinations: NavigationItems.values
+                  .map(
+                    (item) => FloatingBottomBarDestination(
+                      label: item.localizedLabel(context),
+                      selectedIcon: item.selectedIcon,
+                      unselectedIcon: item.unselectedIcon,
+                    ),
+                  )
+                  .toList(),
+            ),
           ),
         ),
       ),
@@ -51,7 +63,9 @@ class NavigationViews extends HookWidget {
     int index,
     BuildContext context,
     TabReselectController reselectController,
+    BottomBarCollapseController collapse,
   ) {
+    collapse.expand();
     final reselected = index == navigationShell.currentIndex;
     navigationShell.goBranch(index, initialLocation: reselected);
     if (reselected) {

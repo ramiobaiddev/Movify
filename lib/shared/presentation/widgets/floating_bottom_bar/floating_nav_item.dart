@@ -13,6 +13,7 @@ class FloatingNavItem extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.isTablet = false,
+    this.animate = true,
   });
 
   final bool isSelected;
@@ -21,6 +22,10 @@ class FloatingNavItem extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
   final bool isTablet;
+
+  /// False for a copy that is only measured, so it is at its final size at
+  /// once.
+  final bool animate;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +45,7 @@ class FloatingNavItem extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
+          duration: animate ? const Duration(milliseconds: 250) : Duration.zero,
           curve: Curves.easeInOutCubic,
           padding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
@@ -68,7 +73,7 @@ class FloatingNavItem extends StatelessWidget {
               if (isSelected) ...[
                 SizedBox(width: isTablet ? Space.md : Space.sm),
                 AnimatedDefaultTextStyle(
-                  duration: const Duration(milliseconds: 200),
+                  duration: animate ? const Duration(milliseconds: 200) : Duration.zero,
                   style: Theme.of(
                     context,
                   ).textTheme.labelSmall!.copyWith(color: colors.textSecondary),
