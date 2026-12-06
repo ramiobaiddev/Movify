@@ -18,13 +18,13 @@ class PosterWallBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    // The tints of the Figma poster wall; each fades to the page colour.
     final accents = [
-      colors.surfaceError,
-      colors.surfaceSuccess,
-      colors.primaryDefault,
-      colors.primary700,
+      colors.primary800,
+      colors.surfacePlaceholderImage,
       colors.statusWarning,
-      colors.primary300,
+      colors.primary600,
+      colors.surfaceError,
     ];
 
     return LayoutBuilder(
@@ -47,7 +47,7 @@ class PosterWallBackground extends StatelessWidget {
                 child: Transform.translate(
                   offset: const Offset(0, -80),
                   child: Transform.rotate(
-                    angle: 8 * math.pi / 180,
+                    angle: -8 * math.pi / 180,
                     child: Opacity(
                       opacity: 0.9,
                       child: Row(
@@ -84,7 +84,7 @@ class PosterWallBackground extends StatelessWidget {
                     colors.surfacePrimary.withValues(alpha: 0.55),
                     colors.surfacePrimary,
                   ],
-                  stops: const [0.0, 0.45, 0.80],
+                  stops: const [0.0, 0.5, 0.82],
                 ),
               ),
             ),

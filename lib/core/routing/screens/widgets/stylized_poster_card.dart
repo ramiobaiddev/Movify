@@ -28,7 +28,7 @@ class StylizedPosterCard extends StatelessWidget {
       height: height,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Radii.md),
+          borderRadius: BorderRadius.circular(Radii.lg),
           border: Border.all(
             color: highlighted
                 ? colors.primary300
@@ -36,14 +36,9 @@ class StylizedPosterCard extends StatelessWidget {
             width: highlighted ? 1.5 : 1,
           ),
           gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              accentColor.withValues(alpha: highlighted ? 0.55 : 0.34),
-              colors.surfaceContainerTonal,
-              colors.surfacePrimary,
-            ],
-            stops: const [0.0, 0.58, 1.0],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [accentColor, colors.surfacePrimary],
           ),
           boxShadow: highlighted
               ? [
