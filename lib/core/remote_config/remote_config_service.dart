@@ -32,6 +32,8 @@ class RemoteConfigService {
         'maintenance_message':
             'We are currently undergoing maintenance. Please check back soon.',
         'min_required_version': '1.0.0',
+        // App Store link of the iOS app. Empty until it is published.
+        'ios_store_url': '',
         // Off until AdMob is confirmed; also the fail-safe if fetch fails.
         'show_ads': false,
         'ad_frequency_clicks': 8,
@@ -102,6 +104,7 @@ class RemoteConfigService {
 
   // Getters for keys
   String get currentAppVersion => _currentAppVersion;
+  String get iosStoreUrl => _remoteConfig.getString('ios_store_url');
   bool get isMaintenanceMode => _remoteConfig.getBool('is_maintenance_mode');
   String get maintenanceMessage =>
       _remoteConfig.getString('maintenance_message');

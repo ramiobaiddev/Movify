@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
-import 'package:movify/core/routing/screens/widgets/restocking_shelf_illustration.dart';
+import 'package:movify/core/routing/screens/widgets/maintenance_copy.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 class MaintenanceScreen extends StatefulWidget {
@@ -12,6 +12,10 @@ class MaintenanceScreen extends StatefulWidget {
 }
 
 class _MaintenanceScreenState extends State<MaintenanceScreen> {
+  /// Widest the content grows, and the button, on a tablet.
+  static const _maxContentWidth = 560.0;
+  static const _maxButtonWidth = 380.0;
+
   bool _isRefreshing = false;
 
   Future<void> _tryAgain() async {
@@ -27,70 +31,63 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
-    final textTheme = Theme.of(context).textTheme;
     final local = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: colors.surfacePrimary,
+      backgroundColor: context.colors.surfacePrimary,
       body: SafeArea(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: Space.xl,
-              vertical: Space.x2xl,
-            ),
-            child: StreamBuilder<void>(
-              stream: RemoteConfigService.instance.changes,
-              builder: (context, _) {
-                final remoteMessage = RemoteConfigService
-                    .instance
-                    .maintenanceMessage
-                    .trim();
-                final message =
-                    remoteMessage.isEmpty ||
-                        remoteMessage ==
-                            'We are currently undergoing maintenance. Please check back soon.'
-                    ? local.maintenanceDefaultBody
-                    : remoteMessage;
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Entrance(
-                      child: Center(child: RestockingShelfIllustration()),
-                    ),
-                    const Spacer(flex: 2),
-                    Entrance(
-                      index: 1,
-                      child: Text(
-                        local.maintenanceTitle,
-                        style: textTheme.headlineLarge?.copyWith(
-                          color: colors.textPrimary,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.xl,
+                vertical: Space.x2xl,
+              ),
+              child: StreamBuilder<void>(
+                stream: RemoteConfigService.instance.changes,
+                builder: (context, _) {
+                  final remoteMessage = RemoteConfigService
+                      .instance
+                      .maintenanceMessage
+                      .trim();
+                  final message =
+                      remoteMessage.isEmpty ||
+                          remoteMessage ==
+                              'We are currently undergoing maintenance. Please check back soon.'
+                      ? local.maintenanceDefaultBody
+                      : remoteMessage;
+
+                  return Column(
+                    children: [
+                      Expanded(
+                        child: MaintenanceCopy(
+                          title: local.maintenanceTitle,
+                          message: message,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: Space.lg),
-                    Entrance(
-                      index: 2,
-                      child: Text(
-                        message,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: colors.textContrast,
+                      const SizedBox(height: Space.xl),
+                      Entrance(
+                        index: 3,
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(
+                              maxWidth: _maxButtonWidth,
+                            ),
+                            child: AppButton(
+                              label: local.tryAgain,
+                              loading: _isRefreshing,
+                              onPressed: _tryAgain,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: Space.x5xl),
-                    Entrance(
-                      index: 3,
-                      child: AppButton(
-                        label: local.tryAgain,
-                        loading: _isRefreshing,
-                        onPressed: _tryAgain,
-                      ),
-                    ),
-                  ],
-                );
-              },
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
