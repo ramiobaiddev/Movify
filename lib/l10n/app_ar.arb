@@ -1305,5 +1305,7 @@
   "whatsNewBarSubtitle": "واسع عند التوقف، ومضغوط أثناء التمرير.",
   "whatsNewRemindersTitle": "تذكيرات تظهر في وقتها",
   "whatsNewRemindersSubtitle": "تظهر الإصدارات فور انطلاق التذكير.",
-  "whatsNewGotIt": "فهمت"
+  "whatsNewGotIt": "فهمت",
+  "maintenanceOfflineTitle": "أنت غير متصل.",
+  "maintenanceOfflineBody": "تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء."
 }

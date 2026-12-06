@@ -1279,4 +1279,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get whatsNewGotIt => 'Anladım';
+
+  @override
+  String get maintenanceOfflineTitle => 'Çevrimdışısınız.';
+
+  @override
+  String get maintenanceOfflineBody => 'Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı.';
 }

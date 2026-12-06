@@ -73,8 +73,20 @@ class RemoteConfigService {
     }
   }
 
-  /// Re-fetches and activates Remote Config values on demand.
-  Future<void> refresh() => _fetchInBackground();
+  /// Re-fetches and activates Remote Config values on demand. False when the
+  /// server could not be reached, e.g. the phone is offline.
+  Future<bool> refresh() async {
+    try {
+      await _remoteConfig.fetchAndActivate();
+      _changes.add(null);
+
+      return true;
+    } catch (e, st) {
+      AppLogger.error('RemoteConfig refresh failed: $e', e, st);
+
+      return false;
+    }
+  }
 
   // Version check logic
   bool get isUpdateRequired {

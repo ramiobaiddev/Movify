@@ -2508,6 +2508,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get whatsNewGotIt;
+
+  /// No description provided for @maintenanceOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline.'**
+  String get maintenanceOfflineTitle;
+
+  /// No description provided for @maintenanceOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection, then try again. Nothing has been lost.'**
+  String get maintenanceOfflineBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

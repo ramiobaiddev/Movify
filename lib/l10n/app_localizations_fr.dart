@@ -1279,4 +1279,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get whatsNewGotIt => 'Compris';
+
+  @override
+  String get maintenanceOfflineTitle => 'Vous êtes hors ligne.';
+
+  @override
+  String get maintenanceOfflineBody => 'Vérifiez votre connexion, puis réessayez. Rien n\'a été perdu.';
 }

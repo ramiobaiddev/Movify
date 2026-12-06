@@ -1308,5 +1308,7 @@
   "whatsNewBarSubtitle": "Breit im Ruhezustand, kompakt beim Scrollen.",
   "whatsNewRemindersTitle": "Erinnerungen, die ankommen",
   "whatsNewRemindersSubtitle": "Veröffentlichungen erscheinen genau dann, wenn die Erinnerung auslöst.",
-  "whatsNewGotIt": "Verstanden"
+  "whatsNewGotIt": "Verstanden",
+  "maintenanceOfflineTitle": "Du bist offline.",
+  "maintenanceOfflineBody": "Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen."
 }

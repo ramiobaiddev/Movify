@@ -1285,4 +1285,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get whatsNewGotIt => 'فهمت';
+
+  @override
+  String get maintenanceOfflineTitle => 'أنت غير متصل.';
+
+  @override
+  String get maintenanceOfflineBody => 'تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.';
 }

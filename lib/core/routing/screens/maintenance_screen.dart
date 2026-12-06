@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
 import 'package:movify/core/routing/screens/widgets/maintenance_copy.dart';
+import 'package:movify/core/routing/screens/widgets/offline_shelf_illustration.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 class MaintenanceScreen extends StatefulWidget {
@@ -18,14 +19,20 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
 
   bool _isRefreshing = false;
 
+  /// Set when "Try again" could not reach the server.
+  bool _offline = false;
+
   Future<void> _tryAgain() async {
     if (_isRefreshing) {
       return;
     }
     setState(() => _isRefreshing = true);
-    await RemoteConfigService.instance.refresh();
+    final reached = await RemoteConfigService.instance.refresh();
     if (mounted) {
-      setState(() => _isRefreshing = false);
+      setState(() {
+        _isRefreshing = false;
+        _offline = !reached;
+      });
     }
   }
 
@@ -62,10 +69,16 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
                   return Column(
                     children: [
                       Expanded(
-                        child: MaintenanceCopy(
-                          title: local.maintenanceTitle,
-                          message: message,
-                        ),
+                        child: _offline
+                            ? MaintenanceCopy(
+                                title: local.maintenanceOfflineTitle,
+                                message: local.maintenanceOfflineBody,
+                                illustration: const OfflineShelfIllustration(),
+                              )
+                            : MaintenanceCopy(
+                                title: local.maintenanceTitle,
+                                message: message,
+                              ),
                       ),
                       const SizedBox(height: Space.xl),
                       Entrance(

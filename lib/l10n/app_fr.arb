@@ -1253,5 +1253,7 @@
   "whatsNewBarSubtitle": "Large au repos, compacte lorsque vous faites défiler.",
   "whatsNewRemindersTitle": "Des rappels au rendez-vous",
   "whatsNewRemindersSubtitle": "Les sorties apparaissent dès qu'un rappel se déclenche.",
-  "whatsNewGotIt": "Compris"
+  "whatsNewGotIt": "Compris",
+  "maintenanceOfflineTitle": "Vous êtes hors ligne.",
+  "maintenanceOfflineBody": "Vérifiez votre connexion, puis réessayez. Rien n'a été perdu."
 }

@@ -1490,5 +1490,9 @@
   "whatsNewRemindersSubtitle": "Releases appear the moment a reminder fires.",
   "@whatsNewRemindersSubtitle": {},
   "whatsNewGotIt": "Got it",
-  "@whatsNewGotIt": {}
+  "@whatsNewGotIt": {},
+  "maintenanceOfflineTitle": "You're offline.",
+  "@maintenanceOfflineTitle": {},
+  "maintenanceOfflineBody": "Check your connection, then try again. Nothing has been lost.",
+  "@maintenanceOfflineBody": {}
 }

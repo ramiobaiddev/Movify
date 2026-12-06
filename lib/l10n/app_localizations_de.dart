@@ -1279,4 +1279,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsNewGotIt => 'Verstanden';
+
+  @override
+  String get maintenanceOfflineTitle => 'Du bist offline.';
+
+  @override
+  String get maintenanceOfflineBody => 'Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen.';
 }

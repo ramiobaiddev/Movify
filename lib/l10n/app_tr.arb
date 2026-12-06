@@ -1253,5 +1253,7 @@
   "whatsNewBarSubtitle": "Dururken geniş, kaydırırken kompakt.",
   "whatsNewRemindersTitle": "Zamanında görünen hatırlatıcılar",
   "whatsNewRemindersSubtitle": "Hatırlatıcı çaldığı anda yeni yapımlar görünür.",
-  "whatsNewGotIt": "Anladım"
+  "whatsNewGotIt": "Anladım",
+  "maintenanceOfflineTitle": "Çevrimdışısınız.",
+  "maintenanceOfflineBody": "Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı."
 }
