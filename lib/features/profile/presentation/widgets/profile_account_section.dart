@@ -64,6 +64,13 @@ class ProfileAccountSection extends StatelessWidget {
                   );
                 },
               ),
+              ProfileSettingTile(
+                icon: Icons.login_rounded,
+                title: l10n.authLogin,
+                onTap: () {
+                  context.pushNamed(RouteName.forceUpdateScreen);
+                },
+              ),
             ] else
               ProfileSettingTile(
                 icon: Icons.login_rounded,

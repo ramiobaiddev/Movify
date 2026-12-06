@@ -56,23 +56,23 @@ class AppRouters {
     FirebaseCrashlytics.instance.setCustomKey('current_route', currentPath);
 
     // 0️⃣ Check Remote Config Blocks First (Highest Priority)
-    final remoteConfig = RemoteConfigService.instance;
-    if (remoteConfig.isMaintenanceMode &&
-        currentPath != RoutePaths.maintenance) {
-      return RoutePaths.maintenance;
-    }
-    if (remoteConfig.isUpdateRequired &&
-        currentPath != RoutePaths.forceUpdate) {
-      return RoutePaths.forceUpdate;
-    }
-    // Block lifted while the user is parked on a block screen: let go.
-    if (!remoteConfig.isMaintenanceMode &&
-        currentPath == RoutePaths.maintenance) {
-      return RoutePaths.root;
-    }
-    if (!remoteConfig.isUpdateRequired && currentPath == RoutePaths.forceUpdate) {
-      return RoutePaths.root;
-    }
+    // final remoteConfig = RemoteConfigService.instance;
+    // if (remoteConfig.isMaintenanceMode &&
+    //     currentPath != RoutePaths.maintenance) {
+    //   return RoutePaths.maintenance;
+    // }
+    // if (remoteConfig.isUpdateRequired &&
+    //     currentPath != RoutePaths.forceUpdate) {
+    //   return RoutePaths.forceUpdate;
+    // }
+    // // Block lifted while the user is parked on a block screen: let go.
+    // if (!remoteConfig.isMaintenanceMode &&
+    //     currentPath == RoutePaths.maintenance) {
+    //   return RoutePaths.root;
+    // }
+    // if (!remoteConfig.isUpdateRequired && currentPath == RoutePaths.forceUpdate) {
+    //   return RoutePaths.root;
+    // }
 
     // 1️⃣ App just started – wait (splash decides)
     if (sessionState is SessionUnknown || settingsState is SettingsUnknown) {

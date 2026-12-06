@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/ads/cubits/interstitial_ad_cubit.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
@@ -38,6 +39,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
     if (viewed != null) {
       context.read<ViewingHistoryCubit>().record(viewed);
     }
+    context.read<InterstitialAdCubit>().showAd();
   }
 
   @override

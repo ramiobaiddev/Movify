@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:movify/core/ads/banner_ad_widget.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
@@ -75,6 +76,8 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
               const SizedBox(height: Space.x2xl),
               MoodSection(onTap: (mood) => context.openMood(_kind, mood)),
+              const SizedBox(height: Space.x2xl),
+              const Center(child: BannerAdWidget()),
 
               SizedBox(height: MediaQuery.paddingOf(context).bottom + 96),
             ],

@@ -1,16 +1,16 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:movify/core/utils/app_colors.dart';
+import 'package:movify/core/remote_config/remote_config_service.dart';
+import 'package:movify/core/routing/screens/widgets/status_gate_scaffold.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ForceUpdateScreen extends StatelessWidget {
   const ForceUpdateScreen({super.key});
 
   Future<void> _openStore() async {
-    // In a real app, replace with your actual store URLs
     final url = Platform.isAndroid
-        ? 'https://play.google.com/store/apps/details?id=com.yourcompany.cinemax'
+        ? 'https://play.google.com/store/apps/details?id=com.rami.movify'
         : 'https://apps.apple.com/app/id123456789';
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
@@ -19,47 +19,17 @@ class ForceUpdateScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      backgroundColor: AppPrimaryColors.dark,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Icons.system_update,
-                size: 100,
-                color: AppPrimaryColors.blueAccent,
-              ),
-              const SizedBox(height: 32),
-              Text('Update Required', style: textTheme.titleLarge),
-              const SizedBox(height: 16),
-              Text(
-                'A new version of the app is available. Please update to continue using the app.',
-                style: textTheme.titleMedium,
-              ),
-              const SizedBox(height: 48),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppPrimaryColors.blueAccent,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                  onPressed: _openStore,
-                  child: Text('Update Now', style: textTheme.titleMedium),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => StreamBuilder<void>(
+    stream: RemoteConfigService.instance.changes,
+    builder: (context, _) => StatusGateScaffold(
+      icon: Icons.rocket_launch_rounded,
+      badgeLabel: 'v${RemoteConfigService.instance.minRequiredVersion}',
+      title: 'Update Required',
+      message:
+          'A newer version of Movify is available. Please update to continue enjoying the latest features and fixes.',
+      actionLabel: 'Update Now',
+      actionIcon: const Icon(Icons.open_in_new_rounded, size: 18),
+      onAction: _openStore,
+    ),
+  );
 }
