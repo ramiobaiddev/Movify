@@ -1237,4 +1237,52 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Authentifizierung fehlgeschlagen. Bitte versuche es erneut.';
+
+  @override
+  String get statusUpdateTitle => 'Aktualisiere, um weiter zu entdecken.';
+
+  @override
+  String get statusUpdateMessage => 'Diese Version wird nicht mehr unterstützt. Aktualisiere, damit Listen, Erinnerungen und Favoriten synchron bleiben.';
+
+  @override
+  String get statusUpdateAction => 'Jetzt aktualisieren';
+
+  @override
+  String get statusMaintenanceTitle => 'Wartungsarbeiten.';
+
+  @override
+  String get statusMaintenanceMessage => 'Wir füllen gerade die Regale mit neuen Tipps. Deine Listen, Favoriten und Erinnerungen sind sicher.';
+
+  @override
+  String get statusOfflineTitle => 'Du bist offline.';
+
+  @override
+  String get statusOfflineMessage => 'Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen.';
+
+  @override
+  String get statusTryAgain => 'Erneut versuchen';
+
+  @override
+  String get whatsNewTitle => 'Neu in Movify';
+
+  @override
+  String get whatsNewInboxTitle => 'Benachrichtigungen';
+
+  @override
+  String get whatsNewInboxBody => 'Ankündigungen und Erinnerungen an Veröffentlichungen an einem Ort, mit Zähler an der Glocke.';
+
+  @override
+  String get whatsNewBarTitle => 'Eine Leiste, die nicht im Weg ist';
+
+  @override
+  String get whatsNewBarBody => 'Breit im Ruhezustand, kompakt beim Scrollen.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Erinnerungen, die ankommen';
+
+  @override
+  String get whatsNewRemindersBody => 'Veröffentlichungen erscheinen in dem Moment, in dem eine Erinnerung auslöst.';
+
+  @override
+  String get whatsNewDone => 'Verstanden';
 }

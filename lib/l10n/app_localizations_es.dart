@@ -1237,4 +1237,52 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Error de autenticación. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get statusUpdateTitle => 'Actualiza para seguir descubriendo.';
+
+  @override
+  String get statusUpdateMessage => 'Esta versión ya no es compatible. Actualiza para mantener sincronizadas tus listas, recordatorios y favoritos.';
+
+  @override
+  String get statusUpdateAction => 'Actualizar ahora';
+
+  @override
+  String get statusMaintenanceTitle => 'En mantenimiento.';
+
+  @override
+  String get statusMaintenanceMessage => 'Estamos reponiendo las estanterías con novedades. Tus listas, favoritos y recordatorios están a salvo.';
+
+  @override
+  String get statusOfflineTitle => 'Sin conexión.';
+
+  @override
+  String get statusOfflineMessage => 'Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada.';
+
+  @override
+  String get statusTryAgain => 'Intentar de nuevo';
+
+  @override
+  String get whatsNewTitle => 'Novedades en Movify';
+
+  @override
+  String get whatsNewInboxTitle => 'Bandeja de notificaciones';
+
+  @override
+  String get whatsNewInboxBody => 'Anuncios y recordatorios de estrenos en un solo lugar, con un contador en la campana.';
+
+  @override
+  String get whatsNewBarTitle => 'Una barra que no estorba';
+
+  @override
+  String get whatsNewBarBody => 'Ancha en reposo y compacta al desplazarte.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Recordatorios que llegan';
+
+  @override
+  String get whatsNewRemindersBody => 'Los estrenos aparecen en el momento en que se activa un recordatorio.';
+
+  @override
+  String get whatsNewDone => 'Entendido';
 }

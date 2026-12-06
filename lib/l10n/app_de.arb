@@ -1294,5 +1294,21 @@
   "errorEmailInUse": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
   "errorUserNotFound": "Kein Benutzer für diese E-Mail-Adresse gefunden.",
   "errorWrongPassword": "Falsches Passwort für diesen Benutzer.",
-  "errorAuthFailed": "Authentifizierung fehlgeschlagen. Bitte versuche es erneut."
+  "errorAuthFailed": "Authentifizierung fehlgeschlagen. Bitte versuche es erneut.",
+  "statusUpdateTitle": "Aktualisiere, um weiter zu entdecken.",
+  "statusUpdateMessage": "Diese Version wird nicht mehr unterstützt. Aktualisiere, damit Listen, Erinnerungen und Favoriten synchron bleiben.",
+  "statusUpdateAction": "Jetzt aktualisieren",
+  "statusMaintenanceTitle": "Wartungsarbeiten.",
+  "statusMaintenanceMessage": "Wir füllen gerade die Regale mit neuen Tipps. Deine Listen, Favoriten und Erinnerungen sind sicher.",
+  "statusOfflineTitle": "Du bist offline.",
+  "statusOfflineMessage": "Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen.",
+  "statusTryAgain": "Erneut versuchen",
+  "whatsNewTitle": "Neu in Movify",
+  "whatsNewInboxTitle": "Benachrichtigungen",
+  "whatsNewInboxBody": "Ankündigungen und Erinnerungen an Veröffentlichungen an einem Ort, mit Zähler an der Glocke.",
+  "whatsNewBarTitle": "Eine Leiste, die nicht im Weg ist",
+  "whatsNewBarBody": "Breit im Ruhezustand, kompakt beim Scrollen.",
+  "whatsNewRemindersTitle": "Erinnerungen, die ankommen",
+  "whatsNewRemindersBody": "Veröffentlichungen erscheinen in dem Moment, in dem eine Erinnerung auslöst.",
+  "whatsNewDone": "Verstanden"
 }

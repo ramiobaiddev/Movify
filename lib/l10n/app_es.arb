@@ -1239,5 +1239,21 @@
   "errorEmailInUse": "Ya existe una cuenta con ese correo electrónico.",
   "errorUserNotFound": "No se encontró ningún usuario con ese correo electrónico.",
   "errorWrongPassword": "Contraseña incorrecta para ese usuario.",
-  "errorAuthFailed": "Error de autenticación. Por favor, inténtalo de nuevo."
+  "errorAuthFailed": "Error de autenticación. Por favor, inténtalo de nuevo.",
+  "statusUpdateTitle": "Actualiza para seguir descubriendo.",
+  "statusUpdateMessage": "Esta versión ya no es compatible. Actualiza para mantener sincronizadas tus listas, recordatorios y favoritos.",
+  "statusUpdateAction": "Actualizar ahora",
+  "statusMaintenanceTitle": "En mantenimiento.",
+  "statusMaintenanceMessage": "Estamos reponiendo las estanterías con novedades. Tus listas, favoritos y recordatorios están a salvo.",
+  "statusOfflineTitle": "Sin conexión.",
+  "statusOfflineMessage": "Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada.",
+  "statusTryAgain": "Intentar de nuevo",
+  "whatsNewTitle": "Novedades en Movify",
+  "whatsNewInboxTitle": "Bandeja de notificaciones",
+  "whatsNewInboxBody": "Anuncios y recordatorios de estrenos en un solo lugar, con un contador en la campana.",
+  "whatsNewBarTitle": "Una barra que no estorba",
+  "whatsNewBarBody": "Ancha en reposo y compacta al desplazarte.",
+  "whatsNewRemindersTitle": "Recordatorios que llegan",
+  "whatsNewRemindersBody": "Los estrenos aparecen en el momento en que se activa un recordatorio.",
+  "whatsNewDone": "Entendido"
 }

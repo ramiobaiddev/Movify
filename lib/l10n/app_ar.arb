@@ -1291,5 +1291,21 @@
   "errorEmailInUse": "يوجد حساب بالفعل لهذا البريد الإلكتروني.",
   "errorUserNotFound": "لا يوجد مستخدم مسجل بهذا البريد الإلكتروني.",
   "errorWrongPassword": "كلمة المرور غير صحيحة.",
-  "errorAuthFailed": "فشلت المصادقة. يرجى المحاولة مرة أخرى."
+  "errorAuthFailed": "فشلت المصادقة. يرجى المحاولة مرة أخرى.",
+  "statusUpdateTitle": "حدّث التطبيق لتواصل الاكتشاف.",
+  "statusUpdateMessage": "هذا الإصدار لم يعد مدعومًا. حدّث لتبقى قوائمك وتذكيراتك ومفضلتك متزامنة.",
+  "statusUpdateAction": "حدّث الآن",
+  "statusMaintenanceTitle": "قيد الصيانة.",
+  "statusMaintenanceMessage": "نعيد ترتيب الرفوف بإضافات جديدة. قوائمك ومفضلتك وتذكيراتك بأمان.",
+  "statusOfflineTitle": "أنت غير متصل.",
+  "statusOfflineMessage": "تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.",
+  "statusTryAgain": "حاول مرة أخرى",
+  "whatsNewTitle": "جديد في Movify",
+  "whatsNewInboxTitle": "صندوق الإشعارات",
+  "whatsNewInboxBody": "الإعلانات وتذكيرات الإصدارات في مكان واحد، مع عدّاد على الجرس.",
+  "whatsNewBarTitle": "شريط يبتعد عن طريقك",
+  "whatsNewBarBody": "عريض عند السكون، ومضغوط أثناء التمرير.",
+  "whatsNewRemindersTitle": "تذكيرات تصلك فورًا",
+  "whatsNewRemindersBody": "تظهر الإصدارات لحظة إطلاق التذكير.",
+  "whatsNewDone": "فهمت"
 }

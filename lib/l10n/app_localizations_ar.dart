@@ -1243,4 +1243,52 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'فشلت المصادقة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get statusUpdateTitle => 'حدّث التطبيق لتواصل الاكتشاف.';
+
+  @override
+  String get statusUpdateMessage => 'هذا الإصدار لم يعد مدعومًا. حدّث لتبقى قوائمك وتذكيراتك ومفضلتك متزامنة.';
+
+  @override
+  String get statusUpdateAction => 'حدّث الآن';
+
+  @override
+  String get statusMaintenanceTitle => 'قيد الصيانة.';
+
+  @override
+  String get statusMaintenanceMessage => 'نعيد ترتيب الرفوف بإضافات جديدة. قوائمك ومفضلتك وتذكيراتك بأمان.';
+
+  @override
+  String get statusOfflineTitle => 'أنت غير متصل.';
+
+  @override
+  String get statusOfflineMessage => 'تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.';
+
+  @override
+  String get statusTryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get whatsNewTitle => 'جديد في Movify';
+
+  @override
+  String get whatsNewInboxTitle => 'صندوق الإشعارات';
+
+  @override
+  String get whatsNewInboxBody => 'الإعلانات وتذكيرات الإصدارات في مكان واحد، مع عدّاد على الجرس.';
+
+  @override
+  String get whatsNewBarTitle => 'شريط يبتعد عن طريقك';
+
+  @override
+  String get whatsNewBarBody => 'عريض عند السكون، ومضغوط أثناء التمرير.';
+
+  @override
+  String get whatsNewRemindersTitle => 'تذكيرات تصلك فورًا';
+
+  @override
+  String get whatsNewRemindersBody => 'تظهر الإصدارات لحظة إطلاق التذكير.';
+
+  @override
+  String get whatsNewDone => 'فهمت';
 }

@@ -1237,4 +1237,52 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Échec de l\'authentification. Veuillez réessayer.';
+
+  @override
+  String get statusUpdateTitle => 'Mettez à jour pour continuer à découvrir.';
+
+  @override
+  String get statusUpdateMessage => 'Cette version n\'est plus prise en charge. Mettez à jour pour garder vos listes, rappels et favoris synchronisés.';
+
+  @override
+  String get statusUpdateAction => 'Mettre à jour';
+
+  @override
+  String get statusMaintenanceTitle => 'En maintenance.';
+
+  @override
+  String get statusMaintenanceMessage => 'Nous réapprovisionnons les étagères avec de nouvelles sélections. Vos listes, favoris et rappels sont en sécurité.';
+
+  @override
+  String get statusOfflineTitle => 'Vous êtes hors ligne.';
+
+  @override
+  String get statusOfflineMessage => 'Vérifiez votre connexion, puis réessayez. Rien n\'a été perdu.';
+
+  @override
+  String get statusTryAgain => 'Réessayer';
+
+  @override
+  String get whatsNewTitle => 'Nouveautés dans Movify';
+
+  @override
+  String get whatsNewInboxTitle => 'Boîte de notifications';
+
+  @override
+  String get whatsNewInboxBody => 'Annonces et rappels de sorties au même endroit, avec un compteur sur la cloche.';
+
+  @override
+  String get whatsNewBarTitle => 'Une barre qui se fait discrète';
+
+  @override
+  String get whatsNewBarBody => 'Large au repos, compacte pendant le défilement.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Des rappels qui arrivent';
+
+  @override
+  String get whatsNewRemindersBody => 'Les sorties apparaissent dès qu\'un rappel se déclenche.';
+
+  @override
+  String get whatsNewDone => 'Compris';
 }

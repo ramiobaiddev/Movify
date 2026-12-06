@@ -2424,6 +2424,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication failed. Please try again.'**
   String get errorAuthFailed;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Update to keep discovering.'**
+  String get statusUpdateTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update to keep your lists, reminders and favorites in sync.'**
+  String get statusUpdateMessage;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get statusUpdateAction;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Under maintenance.'**
+  String get statusMaintenanceTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'We are restocking the shelves with new picks. Your lists, favorites and reminders are safe.'**
+  String get statusMaintenanceMessage;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline.'**
+  String get statusOfflineTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection, then try again. Nothing has been lost.'**
+  String get statusOfflineMessage;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get statusTryAgain;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh in Movify'**
+  String get whatsNewTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications inbox'**
+  String get whatsNewInboxTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements and release reminders, with a count on the bell.'**
+  String get whatsNewInboxBody;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'A bar that gets out of the way'**
+  String get whatsNewBarTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Wide at rest, compact while you scroll.'**
+  String get whatsNewBarBody;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders that show up'**
+  String get whatsNewRemindersTitle;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Releases appear the moment a reminder fires.'**
+  String get whatsNewRemindersBody;
+
+  /// Status screens and what's new sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get whatsNewDone;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

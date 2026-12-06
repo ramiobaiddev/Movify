@@ -1237,4 +1237,52 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin.';
+
+  @override
+  String get statusUpdateTitle => 'Keşfetmeye devam etmek için güncelleyin.';
+
+  @override
+  String get statusUpdateMessage => 'Bu sürüm artık desteklenmiyor. Listelerinizin, hatırlatıcılarınızın ve favorilerinizin senkronize kalması için güncelleyin.';
+
+  @override
+  String get statusUpdateAction => 'Şimdi güncelle';
+
+  @override
+  String get statusMaintenanceTitle => 'Bakımda.';
+
+  @override
+  String get statusMaintenanceMessage => 'Rafları yeni seçkilerle dolduruyoruz. Listeleriniz, favorileriniz ve hatırlatıcılarınız güvende.';
+
+  @override
+  String get statusOfflineTitle => 'Çevrimdışısınız.';
+
+  @override
+  String get statusOfflineMessage => 'Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı.';
+
+  @override
+  String get statusTryAgain => 'Tekrar dene';
+
+  @override
+  String get whatsNewTitle => 'Movify\'da yenilikler';
+
+  @override
+  String get whatsNewInboxTitle => 'Bildirim kutusu';
+
+  @override
+  String get whatsNewInboxBody => 'Duyurular ve çıkış hatırlatıcıları tek yerde, zilin üzerinde bir sayaçla.';
+
+  @override
+  String get whatsNewBarTitle => 'Yoldan çekilen bir çubuk';
+
+  @override
+  String get whatsNewBarBody => 'Dururken geniş, kaydırırken kompakt.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Gelen hatırlatıcılar';
+
+  @override
+  String get whatsNewRemindersBody => 'Bir hatırlatıcı tetiklendiği anda çıkışlar görünür.';
+
+  @override
+  String get whatsNewDone => 'Anladım';
 }

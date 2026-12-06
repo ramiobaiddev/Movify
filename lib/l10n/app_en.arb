@@ -1462,5 +1462,69 @@
   "errorWrongPassword": "Wrong password provided for that user.",
   "@errorWrongPassword": {},
   "errorAuthFailed": "Authentication failed. Please try again.",
-  "@errorAuthFailed": {}
+  "@errorAuthFailed": {},
+  "statusUpdateTitle": "Update to keep discovering.",
+  "@statusUpdateTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusUpdateMessage": "This version is no longer supported. Update to keep your lists, reminders and favorites in sync.",
+  "@statusUpdateMessage": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusUpdateAction": "Update now",
+  "@statusUpdateAction": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusMaintenanceTitle": "Under maintenance.",
+  "@statusMaintenanceTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusMaintenanceMessage": "We are restocking the shelves with new picks. Your lists, favorites and reminders are safe.",
+  "@statusMaintenanceMessage": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusOfflineTitle": "You're offline.",
+  "@statusOfflineTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusOfflineMessage": "Check your connection, then try again. Nothing has been lost.",
+  "@statusOfflineMessage": {
+    "description": "Status screens and what's new sheet"
+  },
+  "statusTryAgain": "Try again",
+  "@statusTryAgain": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewTitle": "Fresh in Movify",
+  "@whatsNewTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewInboxTitle": "Notifications inbox",
+  "@whatsNewInboxTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewInboxBody": "Announcements and release reminders, with a count on the bell.",
+  "@whatsNewInboxBody": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewBarTitle": "A bar that gets out of the way",
+  "@whatsNewBarTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewBarBody": "Wide at rest, compact while you scroll.",
+  "@whatsNewBarBody": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewRemindersTitle": "Reminders that show up",
+  "@whatsNewRemindersTitle": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewRemindersBody": "Releases appear the moment a reminder fires.",
+  "@whatsNewRemindersBody": {
+    "description": "Status screens and what's new sheet"
+  },
+  "whatsNewDone": "Got it",
+  "@whatsNewDone": {
+    "description": "Status screens and what's new sheet"
+  }
 }

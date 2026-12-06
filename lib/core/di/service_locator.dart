@@ -119,6 +119,7 @@ import 'package:movify/features/settings/domain/repos/settings_repo.dart';
 import 'package:movify/features/settings/domain/use_cases/get_is_first_time_use_case.dart';
 import 'package:movify/features/settings/domain/use_cases/set_is_first_time_use_case.dart';
 import 'package:movify/features/settings/presentation/cubits/settings_cubit.dart';
+import 'package:movify/features/whats_new/data/whats_new_store.dart';
 import 'package:movify/shared/data/data_sources/remote_media_data_source.dart';
 import 'package:movify/shared/data/data_sources/remote_media_data_source_impl.dart';
 import 'package:movify/shared/data/repos/media_repo_impl.dart';
@@ -533,6 +534,7 @@ void _registerCubits() {
       watchArrivals: true,
     ),
   );
+  getIt.registerLazySingleton<WhatsNewStore>(() => WhatsNewStore());
   getIt.registerLazySingleton<NotificationPromptStore>(
     () => NotificationPromptStore(),
   );
@@ -590,6 +592,8 @@ void _registerSettings() {
     () => SettingsCubit(
       getIsFirstTimeUseCase: getIt<GetIsFirstTimeUseCase>(),
       setIsFirstTimeUseCase: getIt<SetIsFirstTimeUseCase>(),
+      whatsNewStore: getIt<WhatsNewStore>(),
+      appVersion: getIt<PackageInfo>().version,
     ),
   );
 }

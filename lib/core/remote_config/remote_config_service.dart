@@ -29,9 +29,11 @@ class RemoteConfigService {
       // Set default values before fetching from the server
       await _remoteConfig.setDefaults(const {
         'is_maintenance_mode': false,
-        'maintenance_message':
-            'We are currently undergoing maintenance. Please check back soon.',
+        // Empty: the Maintenance screen then shows its own translated text.
+        'maintenance_message': '',
         'min_required_version': '1.0.0',
+        // The App Store link of the iOS app. Empty until it is published.
+        'ios_store_url': '',
         // Off until AdMob is confirmed; also the fail-safe if fetch fails.
         'show_ads': false,
         'ad_frequency_clicks': 8,
@@ -61,6 +63,21 @@ class RemoteConfigService {
     );
   }
 
+  /// Fetches the latest values now. False when the server could not be
+  /// reached, e.g. the phone is offline.
+  Future<bool> refresh() async {
+    try {
+      await _remoteConfig.fetchAndActivate();
+      _changes.add(null);
+
+      return true;
+    } catch (e, st) {
+      AppLogger.error('RemoteConfig refresh failed: $e', e, st);
+
+      return false;
+    }
+  }
+
   Future<void> _fetchInBackground() async {
     try {
       await _remoteConfig.fetchAndActivate();
@@ -70,6 +87,9 @@ class RemoteConfigService {
       AppLogger.error('❌ RemoteConfig fetch failed: $e', e, st);
     }
   }
+
+  /// The installed version, e.g. `1.0.1` (without the build number).
+  String get currentAppVersion => _currentAppVersion;
 
   // Version check logic
   bool get isUpdateRequired {
@@ -103,6 +123,7 @@ class RemoteConfigService {
       _remoteConfig.getString('maintenance_message');
   String get minRequiredVersion =>
       _remoteConfig.getString('min_required_version');
+  String get iosStoreUrl => _remoteConfig.getString('ios_store_url');
   bool get showAds => _remoteConfig.getBool('show_ads');
   int get adFrequencyClicks => _remoteConfig.getInt('ad_frequency_clicks');
 }
