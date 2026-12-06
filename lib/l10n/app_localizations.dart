@@ -2424,6 +2424,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Authentication failed. Please try again.'**
   String get errorAuthFailed;
+
+  /// No description provided for @forceUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update to keep discovering.'**
+  String get forceUpdateTitle;
+
+  /// No description provided for @forceUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Update to keep your lists, reminders and favorites in sync.'**
+  String get forceUpdateBody;
+
+  /// No description provided for @forceUpdateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get forceUpdateButton;
+
+  /// No description provided for @maintenanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Under maintenance.'**
+  String get maintenanceTitle;
+
+  /// No description provided for @maintenanceDefaultBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We are currently undergoing maintenance. Please check back soon.'**
+  String get maintenanceDefaultBody;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh in Movify'**
+  String get whatsNewTitle;
+
+  /// No description provided for @whatsNewNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications inbox'**
+  String get whatsNewNotificationsTitle;
+
+  /// No description provided for @whatsNewNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements and release reminders, with a count on the bell.'**
+  String get whatsNewNotificationsSubtitle;
+
+  /// No description provided for @whatsNewBarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A bar that gets out of the way'**
+  String get whatsNewBarTitle;
+
+  /// No description provided for @whatsNewBarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wide at rest, compact while you scroll.'**
+  String get whatsNewBarSubtitle;
+
+  /// No description provided for @whatsNewRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders that show up'**
+  String get whatsNewRemindersTitle;
+
+  /// No description provided for @whatsNewRemindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Releases appear the moment a reminder fires.'**
+  String get whatsNewRemindersSubtitle;
+
+  /// No description provided for @whatsNewGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get whatsNewGotIt;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

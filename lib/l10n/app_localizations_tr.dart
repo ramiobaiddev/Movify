@@ -1237,4 +1237,46 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin.';
+
+  @override
+  String get forceUpdateTitle => 'Keşfetmeye devam etmek için güncelle.';
+
+  @override
+  String get forceUpdateBody => 'Bu sürüm artık desteklenmiyor. Listelerini, hatırlatıcılarını ve favorilerini senkronize tutmak için güncelle.';
+
+  @override
+  String get forceUpdateButton => 'Şimdi güncelle';
+
+  @override
+  String get maintenanceTitle => 'Bakım çalışması.';
+
+  @override
+  String get maintenanceDefaultBody => 'Şu anda bakım çalışması yapıyoruz. Lütfen yakında tekrar kontrol edin.';
+
+  @override
+  String get tryAgain => 'Tekrar dene';
+
+  @override
+  String get whatsNewTitle => 'Movify\'da Yenilikler';
+
+  @override
+  String get whatsNewNotificationsTitle => 'Bildirim kutusu';
+
+  @override
+  String get whatsNewNotificationsSubtitle => 'Duyurular ve yayın hatırlatıcıları, zil üzerinde sayaç ile.';
+
+  @override
+  String get whatsNewBarTitle => 'Yoldan çekilen bir çubuk';
+
+  @override
+  String get whatsNewBarSubtitle => 'Dururken geniş, kaydırırken kompakt.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Zamanında görünen hatırlatıcılar';
+
+  @override
+  String get whatsNewRemindersSubtitle => 'Hatırlatıcı çaldığı anda yeni yapımlar görünür.';
+
+  @override
+  String get whatsNewGotIt => 'Anladım';
 }

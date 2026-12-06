@@ -1239,5 +1239,19 @@
   "errorEmailInUse": "Bu e-posta adresi için zaten bir hesap var.",
   "errorUserNotFound": "Bu e-posta adresiyle eşleşen kullanıcı bulunamadı.",
   "errorWrongPassword": "Bu kullanıcı için yanlış şifre girildi.",
-  "errorAuthFailed": "Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin."
+  "errorAuthFailed": "Kimlik doğrulama başarısız oldu. Lütfen tekrar deneyin.",
+  "forceUpdateTitle": "Keşfetmeye devam etmek için güncelle.",
+  "forceUpdateBody": "Bu sürüm artık desteklenmiyor. Listelerini, hatırlatıcılarını ve favorilerini senkronize tutmak için güncelle.",
+  "forceUpdateButton": "Şimdi güncelle",
+  "maintenanceTitle": "Bakım çalışması.",
+  "maintenanceDefaultBody": "Şu anda bakım çalışması yapıyoruz. Lütfen yakında tekrar kontrol edin.",
+  "tryAgain": "Tekrar dene",
+  "whatsNewTitle": "Movify'da Yenilikler",
+  "whatsNewNotificationsTitle": "Bildirim kutusu",
+  "whatsNewNotificationsSubtitle": "Duyurular ve yayın hatırlatıcıları, zil üzerinde sayaç ile.",
+  "whatsNewBarTitle": "Yoldan çekilen bir çubuk",
+  "whatsNewBarSubtitle": "Dururken geniş, kaydırırken kompakt.",
+  "whatsNewRemindersTitle": "Zamanında görünen hatırlatıcılar",
+  "whatsNewRemindersSubtitle": "Hatırlatıcı çaldığı anda yeni yapımlar görünür.",
+  "whatsNewGotIt": "Anladım"
 }

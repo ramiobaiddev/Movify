@@ -1239,5 +1239,19 @@
   "errorEmailInUse": "Un compte existe déjà pour cet e-mail.",
   "errorUserNotFound": "Aucun utilisateur trouvé pour cet e-mail.",
   "errorWrongPassword": "Mot de passe incorrect pour cet utilisateur.",
-  "errorAuthFailed": "Échec de l'authentification. Veuillez réessayer."
+  "errorAuthFailed": "Échec de l'authentification. Veuillez réessayer.",
+  "forceUpdateTitle": "Mettez à jour pour continuer à découvrir.",
+  "forceUpdateBody": "Cette version n'est plus prise en charge. Mettez à jour pour garder vos listes, rappels et favoris synchronisés.",
+  "forceUpdateButton": "Mettre à jour",
+  "maintenanceTitle": "En maintenance.",
+  "maintenanceDefaultBody": "Nous effectuons actuellement une maintenance. Veuillez revenir bientôt.",
+  "tryAgain": "Réessayer",
+  "whatsNewTitle": "Nouveautés dans Movify",
+  "whatsNewNotificationsTitle": "Boîte de notifications",
+  "whatsNewNotificationsSubtitle": "Annonces et rappels de sortie, avec un compteur sur la cloche.",
+  "whatsNewBarTitle": "Une barre qui sait s'effacer",
+  "whatsNewBarSubtitle": "Large au repos, compacte lorsque vous faites défiler.",
+  "whatsNewRemindersTitle": "Des rappels au rendez-vous",
+  "whatsNewRemindersSubtitle": "Les sorties apparaissent dès qu'un rappel se déclenche.",
+  "whatsNewGotIt": "Compris"
 }

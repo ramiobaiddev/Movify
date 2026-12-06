@@ -79,14 +79,18 @@ void main() {
               children: [
                 Expanded(
                   child: ListView(
-                    children: [for (var i = 0; i < 30; i++) const SizedBox(height: 100)],
+                    children: [
+                      for (var i = 0; i < 30; i++) const SizedBox(height: 100),
+                    ],
                   ),
                 ),
                 SizedBox(
                   height: 100,
                   child: ListView(
                     scrollDirection: Axis.horizontal,
-                    children: [for (var i = 0; i < 30; i++) const SizedBox(width: 100)],
+                    children: [
+                      for (var i = 0; i < 30; i++) const SizedBox(width: 100),
+                    ],
                   ),
                 ),
               ],
@@ -123,8 +127,13 @@ void main() {
               collapsed: collapsed,
               currentIndex: 0,
               onTap: (_) {},
-              destinations: const [
-                for (final label in ['Home', 'Discover', 'Favorites', 'Profile'])
+              destinations: [
+                for (final label in [
+                  'Home',
+                  'Discover',
+                  'Favorites',
+                  'Profile',
+                ])
                   FloatingBottomBarDestination(
                     label: label,
                     selectedIcon: Icons.circle,

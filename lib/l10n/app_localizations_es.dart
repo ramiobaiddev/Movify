@@ -1237,4 +1237,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Error de autenticación. Por favor, inténtalo de nuevo.';
+
+  @override
+  String get forceUpdateTitle => 'Actualiza para seguir descubriendo.';
+
+  @override
+  String get forceUpdateBody => 'Esta versión ya no es compatible. Actualiza para mantener sincronizadas tus listas, recordatorios y favoritos.';
+
+  @override
+  String get forceUpdateButton => 'Actualizar ahora';
+
+  @override
+  String get maintenanceTitle => 'En mantenimiento.';
+
+  @override
+  String get maintenanceDefaultBody => 'Estamos realizando tareas de mantenimiento. Por favor, vuelve pronto.';
+
+  @override
+  String get tryAgain => 'Intentar de nuevo';
+
+  @override
+  String get whatsNewTitle => 'Novedades en Movify';
+
+  @override
+  String get whatsNewNotificationsTitle => 'Bandeja de notificaciones';
+
+  @override
+  String get whatsNewNotificationsSubtitle => 'Anuncios y recordatorios de estrenos, con contador en la campana.';
+
+  @override
+  String get whatsNewBarTitle => 'Una barra que no estorba';
+
+  @override
+  String get whatsNewBarSubtitle => 'Amplia en reposo, compacta mientras haces scroll.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Recordatorios que aparecen';
+
+  @override
+  String get whatsNewRemindersSubtitle => 'Los estrenos aparecen en cuanto suena un recordatorio.';
+
+  @override
+  String get whatsNewGotIt => 'Entendido';
 }

@@ -58,7 +58,11 @@ class AppButton extends StatelessWidget {
                           Text(
                             label,
                             style: Theme.of(context).textTheme.labelLarge
-                                ?.copyWith(color: colors.textPrimary),
+                                ?.copyWith(
+                                  color: tonal
+                                      ? colors.textPrimary
+                                      : colors.textOnImage,
+                                ),
                           ),
                         ],
                       ),

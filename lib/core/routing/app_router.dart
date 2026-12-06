@@ -70,7 +70,8 @@ class AppRouters {
     //     currentPath == RoutePaths.maintenance) {
     //   return RoutePaths.root;
     // }
-    // if (!remoteConfig.isUpdateRequired && currentPath == RoutePaths.forceUpdate) {
+    // if (!remoteConfig.isUpdateRequired &&
+    //     currentPath == RoutePaths.forceUpdate) {
     //   return RoutePaths.root;
     // }
 
@@ -128,7 +129,7 @@ class AppRouters {
     RoutePaths.notifications,
   };
 
-  static const _blockedWhenGuest = {RoutePaths.root, RoutePaths.welcome};
+  static const _blockedWhenGuest = {RoutePaths.root};
 
   List<RouteBase> routes = [
     ...AuthRoutes.routes,

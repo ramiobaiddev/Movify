@@ -1243,4 +1243,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'فشلت المصادقة. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get forceUpdateTitle => 'حدّث التطبيق لمواصلة الاكتشاف.';
+
+  @override
+  String get forceUpdateBody => 'لم يعد هذا الإصدار مدعوماً. حدّث التطبيق للحفاظ على مزامنة قوائمك وتذكيراتك ومفضلاتك.';
+
+  @override
+  String get forceUpdateButton => 'تحديث الآن';
+
+  @override
+  String get maintenanceTitle => 'تحت الصيانة.';
+
+  @override
+  String get maintenanceDefaultBody => 'نجري حالياً أعمال صيانة. يرجى التحقق مرة أخرى قريباً.';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get whatsNewTitle => 'الجديد في Movify';
+
+  @override
+  String get whatsNewNotificationsTitle => 'صندوق الإشعارات';
+
+  @override
+  String get whatsNewNotificationsSubtitle => 'الإعلانات وتذكيرات الإصدارات، مع عدّاد على الجرس.';
+
+  @override
+  String get whatsNewBarTitle => 'شريط يبتعد عن طريقك';
+
+  @override
+  String get whatsNewBarSubtitle => 'واسع عند التوقف، ومضغوط أثناء التمرير.';
+
+  @override
+  String get whatsNewRemindersTitle => 'تذكيرات تظهر في وقتها';
+
+  @override
+  String get whatsNewRemindersSubtitle => 'تظهر الإصدارات فور انطلاق التذكير.';
+
+  @override
+  String get whatsNewGotIt => 'فهمت';
 }

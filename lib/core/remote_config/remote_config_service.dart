@@ -71,6 +71,9 @@ class RemoteConfigService {
     }
   }
 
+  /// Re-fetches and activates Remote Config values on demand.
+  Future<void> refresh() => _fetchInBackground();
+
   // Version check logic
   bool get isUpdateRequired {
     final minVersion = minRequiredVersion;
@@ -98,6 +101,7 @@ class RemoteConfigService {
   }
 
   // Getters for keys
+  String get currentAppVersion => _currentAppVersion;
   bool get isMaintenanceMode => _remoteConfig.getBool('is_maintenance_mode');
   String get maintenanceMessage =>
       _remoteConfig.getString('maintenance_message');

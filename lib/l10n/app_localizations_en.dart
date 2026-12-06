@@ -1237,4 +1237,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorAuthFailed => 'Authentication failed. Please try again.';
+
+  @override
+  String get forceUpdateTitle => 'Update to keep discovering.';
+
+  @override
+  String get forceUpdateBody => 'This version is no longer supported. Update to keep your lists, reminders and favorites in sync.';
+
+  @override
+  String get forceUpdateButton => 'Update now';
+
+  @override
+  String get maintenanceTitle => 'Under maintenance.';
+
+  @override
+  String get maintenanceDefaultBody => 'We are currently undergoing maintenance. Please check back soon.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get whatsNewTitle => 'Fresh in Movify';
+
+  @override
+  String get whatsNewNotificationsTitle => 'Notifications inbox';
+
+  @override
+  String get whatsNewNotificationsSubtitle => 'Announcements and release reminders, with a count on the bell.';
+
+  @override
+  String get whatsNewBarTitle => 'A bar that gets out of the way';
+
+  @override
+  String get whatsNewBarSubtitle => 'Wide at rest, compact while you scroll.';
+
+  @override
+  String get whatsNewRemindersTitle => 'Reminders that show up';
+
+  @override
+  String get whatsNewRemindersSubtitle => 'Releases appear the moment a reminder fires.';
+
+  @override
+  String get whatsNewGotIt => 'Got it';
 }

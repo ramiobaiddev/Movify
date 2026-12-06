@@ -1294,5 +1294,19 @@
   "errorEmailInUse": "Für diese E-Mail-Adresse existiert bereits ein Konto.",
   "errorUserNotFound": "Kein Benutzer für diese E-Mail-Adresse gefunden.",
   "errorWrongPassword": "Falsches Passwort für diesen Benutzer.",
-  "errorAuthFailed": "Authentifizierung fehlgeschlagen. Bitte versuche es erneut."
+  "errorAuthFailed": "Authentifizierung fehlgeschlagen. Bitte versuche es erneut.",
+  "forceUpdateTitle": "Aktualisieren, um weiter zu entdecken.",
+  "forceUpdateBody": "Diese Version wird nicht mehr unterstützt. Aktualisiere die App, um deine Listen, Erinnerungen und Favoriten synchron zu halten.",
+  "forceUpdateButton": "Jetzt aktualisieren",
+  "maintenanceTitle": "Wartungsarbeiten.",
+  "maintenanceDefaultBody": "Wir führen derzeit Wartungsarbeiten durch. Bitte schau bald wieder vorbei.",
+  "tryAgain": "Erneut versuchen",
+  "whatsNewTitle": "Neu in Movify",
+  "whatsNewNotificationsTitle": "Benachrichtigungs-Posteingang",
+  "whatsNewNotificationsSubtitle": "Ankündigungen und Release-Erinnerungen, mit Zähler an der Glocke.",
+  "whatsNewBarTitle": "Eine Leiste, die Platz macht",
+  "whatsNewBarSubtitle": "Breit im Ruhezustand, kompakt beim Scrollen.",
+  "whatsNewRemindersTitle": "Erinnerungen, die ankommen",
+  "whatsNewRemindersSubtitle": "Veröffentlichungen erscheinen genau dann, wenn die Erinnerung auslöst.",
+  "whatsNewGotIt": "Verstanden"
 }
