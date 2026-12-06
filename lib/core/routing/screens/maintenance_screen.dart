@@ -14,8 +14,6 @@ class MaintenanceScreen extends StatefulWidget {
 
 class _MaintenanceScreenState extends State<MaintenanceScreen> {
   /// Widest the content grows, and the button, on a tablet.
-  static const _maxContentWidth = 560.0;
-  static const _maxButtonWidth = 380.0;
 
   bool _isRefreshing = false;
 
@@ -45,62 +43,52 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: Space.xl,
-                vertical: Space.x2xl,
-              ),
-              child: StreamBuilder<void>(
-                stream: RemoteConfigService.instance.changes,
-                builder: (context, _) {
-                  final remoteMessage = RemoteConfigService
-                      .instance
-                      .maintenanceMessage
-                      .trim();
-                  final message =
-                      remoteMessage.isEmpty ||
-                          remoteMessage ==
-                              'We are currently undergoing maintenance. Please check back soon.'
-                      ? local.maintenanceDefaultBody
-                      : remoteMessage;
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.xl,
+              vertical: Space.x2xl,
+            ),
+            child: StreamBuilder<void>(
+              stream: RemoteConfigService.instance.changes,
+              builder: (context, _) {
+                final remoteMessage = RemoteConfigService
+                    .instance
+                    .maintenanceMessage
+                    .trim();
+                final message =
+                    remoteMessage.isEmpty ||
+                        remoteMessage ==
+                            'We are currently undergoing maintenance. Please check back soon.'
+                    ? local.maintenanceDefaultBody
+                    : remoteMessage;
 
-                  return Column(
-                    children: [
-                      Expanded(
-                        child: _offline
-                            ? MaintenanceCopy(
-                                title: local.maintenanceOfflineTitle,
-                                message: local.maintenanceOfflineBody,
-                                illustration: const OfflineShelfIllustration(),
-                              )
-                            : MaintenanceCopy(
-                                title: local.maintenanceTitle,
-                                message: message,
-                              ),
-                      ),
-                      const SizedBox(height: Space.xl),
-                      Entrance(
-                        index: 3,
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(
-                              maxWidth: _maxButtonWidth,
-                            ),
-                            child: AppButton(
-                              label: local.tryAgain,
-                              loading: _isRefreshing,
-                              onPressed: _tryAgain,
-                            ),
+                return Column(
+                  children: [
+                    _offline
+                        ? MaintenanceCopy(
+                            title: local.maintenanceOfflineTitle,
+                            message: local.maintenanceOfflineBody,
+                            illustration: const OfflineShelfIllustration(),
+                          )
+                        : MaintenanceCopy(
+                            title: local.maintenanceTitle,
+                            message: message,
                           ),
+                    const SizedBox(height: Space.xl),
+                    Entrance(
+                      index: 3,
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: AppButton(
+                          label: local.tryAgain,
+                          loading: _isRefreshing,
+                          onPressed: _tryAgain,
                         ),
                       ),
-                    ],
-                  );
-                },
-              ),
+                    ),
+                  ],
+                );
+              },
             ),
           ),
         ),

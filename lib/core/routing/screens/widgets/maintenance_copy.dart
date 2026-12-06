@@ -21,12 +21,12 @@ class MaintenanceCopy extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
 
-    return SingleChildScrollView(
+    return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Entrance(child: Center(child: illustration)),
-          const SizedBox(height: Space.x4xl),
+          const Spacer(),
           Entrance(
             index: 1,
             child: Text(

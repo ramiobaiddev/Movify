@@ -51,73 +51,62 @@ class ForceUpdateScreen extends StatelessWidget {
             SafeArea(
               child: Align(
                 alignment: AlignmentDirectional.bottomStart,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: _maxContentWidth + side * 2,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: side,
+                    vertical: Space.x2xl,
                   ),
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: side,
-                      vertical: Space.x2xl,
-                    ),
-                    // Anchored to the bottom; scrolls when large text makes
-                    // it taller than the screen.
-                    child: SingleChildScrollView(
-                      reverse: true,
-                      child: StreamBuilder<void>(
-                        stream: RemoteConfigService.instance.changes,
-                        builder: (context, _) {
-                          final remoteConfig = RemoteConfigService.instance;
+                  // Anchored to the bottom; scrolls when large text makes
+                  // it taller than the screen.
+                  child: SingleChildScrollView(
+                    reverse: true,
+                    child: StreamBuilder<void>(
+                      stream: RemoteConfigService.instance.changes,
+                      builder: (context, _) {
+                        final remoteConfig = RemoteConfigService.instance;
 
-                          return Column(
-                            mainAxisSize: MainAxisSize.min,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Entrance(
-                                child: Text(
-                                  local.forceUpdateTitle,
-                                  style: textTheme.headlineLarge?.copyWith(
-                                    color: colors.textPrimary,
-                                  ),
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Entrance(
+                              child: Text(
+                                local.forceUpdateTitle,
+                                style: textTheme.headlineLarge?.copyWith(
+                                  color: colors.textPrimary,
                                 ),
                               ),
-                              const SizedBox(height: Space.lg),
-                              Entrance(
-                                index: 1,
-                                child: VersionDiffPills(
-                                  currentVersion: remoteConfig.currentAppVersion,
-                                  requiredVersion:
-                                      remoteConfig.minRequiredVersion,
+                            ),
+                            const SizedBox(height: Space.lg),
+                            Entrance(
+                              index: 1,
+                              child: VersionDiffPills(
+                                currentVersion: remoteConfig.currentAppVersion,
+                                requiredVersion:
+                                    remoteConfig.minRequiredVersion,
+                              ),
+                            ),
+                            const SizedBox(height: Space.xl),
+                            Entrance(
+                              index: 2,
+                              child: Text(
+                                local.forceUpdateBody,
+                                style: textTheme.bodyMedium?.copyWith(
+                                  color: colors.textContrast,
                                 ),
                               ),
-                              const SizedBox(height: Space.xl),
-                              Entrance(
-                                index: 2,
-                                child: Text(
-                                  local.forceUpdateBody,
-                                  style: textTheme.bodyMedium?.copyWith(
-                                    color: colors.textContrast,
-                                  ),
-                                ),
+                            ),
+                            const SizedBox(height: Space.x3xl),
+                            Entrance(
+                              index: 3,
+                              child: AppButton(
+                                label: local.forceUpdateButton,
+                                onPressed: () => context.openUrl(_storeUrl()),
                               ),
-                              const SizedBox(height: Space.x3xl),
-                              Entrance(
-                                index: 3,
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    maxWidth: _maxButtonWidth,
-                                  ),
-                                  child: AppButton(
-                                    label: local.forceUpdateButton,
-                                    onPressed: () =>
-                                        context.openUrl(_storeUrl()),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          );
-                        },
-                      ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
                   ),
                 ),

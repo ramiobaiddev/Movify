@@ -1263,19 +1263,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsNewNotificationsTitle => 'Notifications inbox';
 
   @override
-  String get whatsNewNotificationsSubtitle => 'Announcements and release reminders, with a count on the bell.';
+  String get whatsNewNotificationsSubtitle => 'Announcements and release alerts in one place, with a live count on the bell.';
 
   @override
-  String get whatsNewBarTitle => 'A bar that gets out of the way';
+  String get whatsNewBarTitle => 'A fresh new look';
 
   @override
-  String get whatsNewBarSubtitle => 'Wide at rest, compact while you scroll.';
+  String get whatsNewBarSubtitle => 'Redesigned screens, smoother navigation, and a cleaner experience throughout.';
 
   @override
-  String get whatsNewRemindersTitle => 'Reminders that show up';
+  String get whatsNewRemindersTitle => 'Release reminders';
 
   @override
-  String get whatsNewRemindersSubtitle => 'Releases appear the moment a reminder fires.';
+  String get whatsNewRemindersSubtitle => 'Set reminders for upcoming movies and episodes—we\'ll alert you the moment they drop.';
 
   @override
   String get whatsNewGotIt => 'Got it';

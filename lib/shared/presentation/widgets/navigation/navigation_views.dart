@@ -30,8 +30,11 @@ class NavigationViews extends HookWidget {
         if (!context.mounted) {
           return;
         }
-        await showWhatsNewSheet(context);
         await WhatsNewGate.markSeen();
+        if (!context.mounted) {
+          return;
+        }
+        await showWhatsNewSheet(context);
       });
       return null;
     }, const []);

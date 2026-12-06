@@ -36,32 +36,35 @@ class WhatsNewSheet extends StatelessWidget {
 
     return SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          Space.xl,
-          Space.md,
-          Space.xl,
-          Space.xl,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: Space.xl),
-            Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [
-                Entrance(
-                  child: Text(
-                    l10n.whatsNewTitle,
-                    style: textTheme.headlineSmall?.copyWith(
-                      color: colors.textPrimary,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            Space.xl,
+            Space.md,
+            Space.xl,
+            Space.xl,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: Space.xl),
+              Row(
+                children: [
+                  Expanded(
+                    child: Entrance(
+                      child: Text(
+                        l10n.whatsNewTitle,
+                        style: textTheme.headlineSmall?.copyWith(
+                          color: colors.textPrimary,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                const AppIcon(size: 48),
-              ],
-            ),
+                  const SizedBox(width: Space.md),
+                  const AppIcon(size: 48),
+                ],
+              ),
             const SizedBox(height: Space.xl),
             for (var i = 0; i < resolvedItems.length; i++) ...[
               if (i > 0) const SizedBox(height: Space.xl),
@@ -80,6 +83,7 @@ class WhatsNewSheet extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

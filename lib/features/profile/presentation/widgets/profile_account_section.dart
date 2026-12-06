@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
-import 'package:movify/core/whats_new/whats_new_sheet.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_state.dart';
 import 'package:movify/features/profile/presentation/widgets/delete_account_sheet.dart';
@@ -80,34 +79,6 @@ class ProfileAccountSection extends StatelessWidget {
                   context.pushNamed(RouteName.login);
                 },
               ),
-            ProfileSettingTile(
-              icon: Icons.login_rounded,
-              title: l10n.moviesAndSeries,
-              onTap: () {
-                context.pushNamed(RouteName.maintenanceScreen);
-              },
-            ),
-            ProfileSettingTile(
-              icon: Icons.login_rounded,
-              title: l10n.moviesAndSeries,
-              onTap: () {
-                context.pushNamed(RouteName.welcome);
-              },
-            ),
-            ProfileSettingTile(
-              icon: Icons.login_rounded,
-              title: l10n.moviesAndSeries,
-              onTap: () async {
-                await showWhatsNewSheet(context);
-              },
-            ),
-            ProfileSettingTile(
-              icon: Icons.login_rounded,
-              title: l10n.moviesAndSeries,
-              onTap: () async {
-                context.pushNamed(RouteName.forceUpdateScreen);
-              },
-            ),
           ],
         );
       },

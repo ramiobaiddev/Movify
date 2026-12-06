@@ -17,12 +17,7 @@ class WhatsNewItem {
 /// Localized highlights for the current app release.
 List<WhatsNewItem> localizedWhatsNewItems(AppLocalizations l10n) => [
   WhatsNewItem(
-    icon: Icons.notifications_none_rounded,
-    title: l10n.whatsNewNotificationsTitle,
-    subtitle: l10n.whatsNewNotificationsSubtitle,
-  ),
-  WhatsNewItem(
-    icon: Icons.more_horiz_rounded,
+    icon: Icons.auto_awesome_rounded,
     title: l10n.whatsNewBarTitle,
     subtitle: l10n.whatsNewBarSubtitle,
   ),
@@ -30,5 +25,10 @@ List<WhatsNewItem> localizedWhatsNewItems(AppLocalizations l10n) => [
     icon: Icons.calendar_today_outlined,
     title: l10n.whatsNewRemindersTitle,
     subtitle: l10n.whatsNewRemindersSubtitle,
+  ),
+  WhatsNewItem(
+    icon: Icons.notifications_none_rounded,
+    title: l10n.whatsNewNotificationsTitle,
+    subtitle: l10n.whatsNewNotificationsSubtitle,
   ),
 ];

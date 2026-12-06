@@ -2476,31 +2476,31 @@ abstract class AppLocalizations {
   /// No description provided for @whatsNewNotificationsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Announcements and release reminders, with a count on the bell.'**
+  /// **'Announcements and release alerts in one place, with a live count on the bell.'**
   String get whatsNewNotificationsSubtitle;
 
   /// No description provided for @whatsNewBarTitle.
   ///
   /// In en, this message translates to:
-  /// **'A bar that gets out of the way'**
+  /// **'A fresh new look'**
   String get whatsNewBarTitle;
 
   /// No description provided for @whatsNewBarSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Wide at rest, compact while you scroll.'**
+  /// **'Redesigned screens, smoother navigation, and a cleaner experience throughout.'**
   String get whatsNewBarSubtitle;
 
   /// No description provided for @whatsNewRemindersTitle.
   ///
   /// In en, this message translates to:
-  /// **'Reminders that show up'**
+  /// **'Release reminders'**
   String get whatsNewRemindersTitle;
 
   /// No description provided for @whatsNewRemindersSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Releases appear the moment a reminder fires.'**
+  /// **'Set reminders for upcoming movies and episodes—we\'ll alert you the moment they drop.'**
   String get whatsNewRemindersSubtitle;
 
   /// No description provided for @whatsNewGotIt.

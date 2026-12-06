@@ -1263,19 +1263,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get whatsNewNotificationsTitle => 'Boîte de notifications';
 
   @override
-  String get whatsNewNotificationsSubtitle => 'Annonces et rappels de sortie, avec un compteur sur la cloche.';
+  String get whatsNewNotificationsSubtitle => 'Annonces et alertes de sortie au même endroit, avec un compteur en direct sur la cloche.';
 
   @override
-  String get whatsNewBarTitle => 'Une barre qui sait s\'effacer';
+  String get whatsNewBarTitle => 'Un tout nouveau look';
 
   @override
-  String get whatsNewBarSubtitle => 'Large au repos, compacte lorsque vous faites défiler.';
+  String get whatsNewBarSubtitle => 'Écrans repensés, navigation plus fluide et une expérience plus épurée partout.';
 
   @override
-  String get whatsNewRemindersTitle => 'Des rappels au rendez-vous';
+  String get whatsNewRemindersTitle => 'Rappels de sortie';
 
   @override
-  String get whatsNewRemindersSubtitle => 'Les sorties apparaissent dès qu\'un rappel se déclenche.';
+  String get whatsNewRemindersSubtitle => 'Programmez des rappels pour les films et épisodes à venir : nous vous prévenons dès leur sortie.';
 
   @override
   String get whatsNewGotIt => 'Compris';

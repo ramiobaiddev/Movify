@@ -1263,19 +1263,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get whatsNewNotificationsTitle => 'Bandeja de notificaciones';
 
   @override
-  String get whatsNewNotificationsSubtitle => 'Anuncios y recordatorios de estrenos, con contador en la campana.';
+  String get whatsNewNotificationsSubtitle => 'Anuncios y alertas de estrenos en un solo lugar, con contador en vivo en la campana.';
 
   @override
-  String get whatsNewBarTitle => 'Una barra que no estorba';
+  String get whatsNewBarTitle => 'Un nuevo diseño renovado';
 
   @override
-  String get whatsNewBarSubtitle => 'Amplia en reposo, compacta mientras haces scroll.';
+  String get whatsNewBarSubtitle => 'Pantallas rediseñadas, navegación más fluida y una experiencia más limpia en toda la app.';
 
   @override
-  String get whatsNewRemindersTitle => 'Recordatorios que aparecen';
+  String get whatsNewRemindersTitle => 'Recordatorios de estrenos';
 
   @override
-  String get whatsNewRemindersSubtitle => 'Los estrenos aparecen en cuanto suena un recordatorio.';
+  String get whatsNewRemindersSubtitle => 'Programa recordatorios para próximas películas y episodios; te avisaremos en cuanto se estrenen.';
 
   @override
   String get whatsNewGotIt => 'Entendido';

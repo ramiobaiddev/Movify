@@ -1269,19 +1269,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatsNewNotificationsTitle => 'صندوق الإشعارات';
 
   @override
-  String get whatsNewNotificationsSubtitle => 'الإعلانات وتذكيرات الإصدارات، مع عدّاد على الجرس.';
+  String get whatsNewNotificationsSubtitle => 'الإعلانات وتنبيهات الإصدارات في مكان واحد، مع عدّاد مباشر على الجرس.';
 
   @override
-  String get whatsNewBarTitle => 'شريط يبتعد عن طريقك';
+  String get whatsNewBarTitle => 'إطلالة جديدة كلياً';
 
   @override
-  String get whatsNewBarSubtitle => 'واسع عند التوقف، ومضغوط أثناء التمرير.';
+  String get whatsNewBarSubtitle => 'شاشات معاد تصميمها، وتنقل أكثر سلاسة، وتجربة أنظف في كل مكان.';
 
   @override
-  String get whatsNewRemindersTitle => 'تذكيرات تظهر في وقتها';
+  String get whatsNewRemindersTitle => 'تذكيرات الإصدارات';
 
   @override
-  String get whatsNewRemindersSubtitle => 'تظهر الإصدارات فور انطلاق التذكير.';
+  String get whatsNewRemindersSubtitle => 'اضبط تذكيرات للأفلام والحلقات القادمة، وسننبهك فور صدورها.';
 
   @override
   String get whatsNewGotIt => 'فهمت';

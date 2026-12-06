@@ -1263,19 +1263,19 @@ class AppLocalizationsTr extends AppLocalizations {
   String get whatsNewNotificationsTitle => 'Bildirim kutusu';
 
   @override
-  String get whatsNewNotificationsSubtitle => 'Duyurular ve yayın hatırlatıcıları, zil üzerinde sayaç ile.';
+  String get whatsNewNotificationsSubtitle => 'Duyurular ve yayın bildirimleri tek yerde, zil üzerinde canlı sayaç ile.';
 
   @override
-  String get whatsNewBarTitle => 'Yoldan çekilen bir çubuk';
+  String get whatsNewBarTitle => 'Yepyeni bir görünüm';
 
   @override
-  String get whatsNewBarSubtitle => 'Dururken geniş, kaydırırken kompakt.';
+  String get whatsNewBarSubtitle => 'Yeniden tasarlanan ekranlar, daha akıcı gezinme ve baştan sona daha temiz bir deneyim.';
 
   @override
-  String get whatsNewRemindersTitle => 'Zamanında görünen hatırlatıcılar';
+  String get whatsNewRemindersTitle => 'Yayın hatırlatıcıları';
 
   @override
-  String get whatsNewRemindersSubtitle => 'Hatırlatıcı çaldığı anda yeni yapımlar görünür.';
+  String get whatsNewRemindersSubtitle => 'Yaklaşan film ve bölümler için hatırlatıcı kur, yayınlandığı anda seni uyaralım.';
 
   @override
   String get whatsNewGotIt => 'Anladım';
