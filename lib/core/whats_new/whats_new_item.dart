@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// A single highlight entry displayed in the "What's new" bottom sheet.
 class WhatsNewItem {
@@ -13,21 +14,21 @@ class WhatsNewItem {
   final String subtitle;
 }
 
-/// Highlights for the current app release.
-const List<WhatsNewItem> currentWhatsNewItems = [
+/// Localized highlights for the current app release.
+List<WhatsNewItem> localizedWhatsNewItems(AppLocalizations l10n) => [
   WhatsNewItem(
     icon: Icons.notifications_none_rounded,
-    title: 'Notifications inbox',
-    subtitle: 'Announcements and release reminders, with a count on the bell.',
+    title: l10n.whatsNewNotificationsTitle,
+    subtitle: l10n.whatsNewNotificationsSubtitle,
   ),
   WhatsNewItem(
     icon: Icons.more_horiz_rounded,
-    title: 'A bar that gets out of the way',
-    subtitle: 'Wide at rest, compact while you scroll.',
+    title: l10n.whatsNewBarTitle,
+    subtitle: l10n.whatsNewBarSubtitle,
   ),
   WhatsNewItem(
     icon: Icons.calendar_today_outlined,
-    title: 'Reminders that show up',
-    subtitle: 'Releases appear the moment a reminder fires.',
+    title: l10n.whatsNewRemindersTitle,
+    subtitle: l10n.whatsNewRemindersSubtitle,
   ),
 ];
