@@ -6,34 +6,44 @@ import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar_destination.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar_row.dart';
 
-/// The bar on a phone: [wideFraction] of the screen at rest, and the compact
-/// pill that hugs its tabs while [collapsed].
+/// The bar at rest and while collapsed. On a phone it is [wideFraction] of the
+/// screen wide; on a tablet it is [tabletFraction] of it, kept between
+/// [tabletMinWidth] and [tabletMaxWidth]. While [collapsed] it is the compact
+/// pill that hugs its tabs.
 ///
 /// The compact width depends on the label of the selected tab, so it is read
 /// from an unseen copy of the bar. The visible bar only ever gets a minimum
 /// width to grow to, so a new label can never overflow mid-animation.
-class FloatingPhoneBar extends StatefulWidget {
-  const FloatingPhoneBar({
+class FloatingCollapsingBar extends StatefulWidget {
+  const FloatingCollapsingBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
     required this.destinations,
     required this.collapsed,
+    required this.isTablet,
   });
 
-  /// Share of the screen the bar takes while it is wide.
+  /// Share of a phone's screen the bar takes while it is wide.
   static const wideFraction = 0.9;
+
+  /// Share of a tablet's screen the bar takes while it is wide, and the
+  /// limits it stays within.
+  static const tabletFraction = 0.58;
+  static const tabletMinWidth = 500.0;
+  static const tabletMaxWidth = 640.0;
 
   final int currentIndex;
   final ValueChanged<int> onTap;
   final List<FloatingBottomBarDestination> destinations;
   final bool collapsed;
+  final bool isTablet;
 
   @override
-  State<FloatingPhoneBar> createState() => _FloatingPhoneBarState();
+  State<FloatingCollapsingBar> createState() => _FloatingCollapsingBarState();
 }
 
-class _FloatingPhoneBarState extends State<FloatingPhoneBar> {
+class _FloatingCollapsingBarState extends State<FloatingCollapsingBar> {
   final _compactKey = GlobalKey();
 
   /// Width of the bar when it hugs its tabs, once measured.
@@ -57,7 +67,12 @@ class _FloatingPhoneBarState extends State<FloatingPhoneBar> {
 
     final screenWidth = MediaQuery.widthOf(context);
     final wide = math.min(
-      screenWidth * FloatingPhoneBar.wideFraction,
+      widget.isTablet
+          ? (screenWidth * FloatingCollapsingBar.tabletFraction).clamp(
+              FloatingCollapsingBar.tabletMinWidth,
+              FloatingCollapsingBar.tabletMaxWidth,
+            )
+          : screenWidth * FloatingCollapsingBar.wideFraction,
       screenWidth - Space.lg * 2,
     );
     final compact = _compactWidth;
@@ -65,7 +80,7 @@ class _FloatingPhoneBarState extends State<FloatingPhoneBar> {
       currentIndex: widget.currentIndex,
       onTap: widget.onTap,
       destinations: widget.destinations,
-      isTablet: false,
+      isTablet: widget.isTablet,
     );
 
     return Stack(
@@ -76,12 +91,12 @@ class _FloatingPhoneBarState extends State<FloatingPhoneBar> {
         Offstage(
           child: FloatingBarSurface(
             key: _compactKey,
-            isTablet: false,
+            isTablet: widget.isTablet,
             child: FloatingBottomBarRow(
               currentIndex: widget.currentIndex,
               onTap: widget.onTap,
               destinations: widget.destinations,
-              isTablet: false,
+              isTablet: widget.isTablet,
               animate: false,
             ),
           ),
@@ -91,7 +106,7 @@ class _FloatingPhoneBarState extends State<FloatingPhoneBar> {
           IgnorePointer(
             child: Opacity(
               opacity: 0,
-              child: FloatingBarSurface(isTablet: false, child: row),
+              child: FloatingBarSurface(isTablet: widget.isTablet, child: row),
             ),
           )
         else
@@ -101,7 +116,7 @@ class _FloatingPhoneBarState extends State<FloatingPhoneBar> {
             curve: Motion.standard,
             builder: (context, minWidth, child) => FloatingBarSurface(
               key: const ValueKey('floating-bottom-bar'),
-              isTablet: false,
+              isTablet: widget.isTablet,
               minWidth: minWidth,
               child: child!,
             ),

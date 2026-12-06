@@ -111,7 +111,7 @@ void main() {
     });
   });
 
-  group('FloatingBottomBar on a phone', () {
+  group('FloatingBottomBar', () {
     const bar = ValueKey('floating-bottom-bar');
 
     Future<void> pump(WidgetTester tester, {required bool collapsed}) async {
@@ -168,6 +168,34 @@ void main() {
 
       await pump(tester, collapsed: true);
       expect(tester.getSize(find.byKey(bar)).height, wideHeight);
+    });
+
+    testWidgets('on a tablet it keeps its width at rest and shrinks too', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await pump(tester, collapsed: false);
+      final wide = width(tester);
+      expect(wide, closeTo(500, 0.5));
+
+      await pump(tester, collapsed: true);
+      expect(width(tester), lessThan(wide - 10));
+
+      await pump(tester, collapsed: false);
+      expect(width(tester), closeTo(wide, 0.5));
+    });
+
+    testWidgets('on a big tablet the wide bar stops at 640', (tester) async {
+      tester.view.physicalSize = const Size(1200, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await pump(tester, collapsed: false);
+
+      expect(width(tester), closeTo(640, 0.5));
     });
   });
 }

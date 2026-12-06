@@ -3,9 +3,9 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar_destination.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_nav_item.dart';
 
-/// The tabs of the floating bar. On a phone they sit [Space.sm] apart and
-/// spread out evenly when the bar is given more room; on a tablet they are
-/// spaced evenly across the bar.
+/// The tabs of the floating bar. They hug each other until the bar is given
+/// more room, then spread out: on a phone with the first and last at the
+/// edges, on a tablet spaced evenly.
 class FloatingBottomBarRow extends StatelessWidget {
   const FloatingBottomBarRow({
     super.key,
@@ -39,6 +39,7 @@ class FloatingBottomBarRow extends StatelessWidget {
 
     if (isTablet) {
       return Row(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           for (final item in items)
