@@ -1254,6 +1254,7 @@
   "whatsNewRemindersTitle": "Recordatorios que aparecen",
   "whatsNewRemindersSubtitle": "Los estrenos aparecen en cuanto suena un recordatorio.",
   "whatsNewGotIt": "Entendido",
+  "whatsNewMenuTitle": "Novedades",
   "maintenanceOfflineTitle": "Sin conexión.",
   "maintenanceOfflineBody": "Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada."
 }

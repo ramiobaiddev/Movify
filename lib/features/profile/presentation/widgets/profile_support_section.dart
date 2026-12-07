@@ -6,6 +6,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/services/app_review_service.dart';
+import 'package:movify/core/whats_new/whats_new_sheet.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';
 import 'package:movify/l10n/app_localizations.dart';
@@ -45,6 +46,11 @@ class ProfileSupportSection extends StatelessWidget {
               await launchUrl(uri);
             }
           },
+        ),
+        ProfileSettingTile(
+          icon: Icons.auto_awesome_outlined,
+          title: l10n.whatsNewMenuTitle,
+          onTap: () => showWhatsNewSheet(context),
         ),
         ProfileSettingTile(
           icon: Icons.info_outline_rounded,

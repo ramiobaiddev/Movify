@@ -1491,6 +1491,8 @@
   "@whatsNewRemindersSubtitle": {},
   "whatsNewGotIt": "Got it",
   "@whatsNewGotIt": {},
+  "whatsNewMenuTitle": "What's new",
+  "@whatsNewMenuTitle": {},
   "maintenanceOfflineTitle": "You're offline.",
   "@maintenanceOfflineTitle": {},
   "maintenanceOfflineBody": "Check your connection, then try again. Nothing has been lost.",

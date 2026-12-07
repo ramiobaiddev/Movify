@@ -1254,6 +1254,7 @@
   "whatsNewRemindersTitle": "Zamanında görünen hatırlatıcılar",
   "whatsNewRemindersSubtitle": "Hatırlatıcı çaldığı anda yeni yapımlar görünür.",
   "whatsNewGotIt": "Anladım",
+  "whatsNewMenuTitle": "Yenilikler",
   "maintenanceOfflineTitle": "Çevrimdışısınız.",
   "maintenanceOfflineBody": "Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı."
 }

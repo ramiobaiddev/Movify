@@ -1281,6 +1281,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsNewGotIt => 'Got it';
 
   @override
+  String get whatsNewMenuTitle => 'What\'s new';
+
+  @override
   String get maintenanceOfflineTitle => 'You\'re offline.';
 
   @override
