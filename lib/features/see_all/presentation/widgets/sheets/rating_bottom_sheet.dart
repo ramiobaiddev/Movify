@@ -16,22 +16,6 @@ abstract final class RatingBottomSheet {
     ('8.5+', 8.5),
   ];
 
-  static String _describe(double rating) {
-    if (rating >= 8.5) {
-      return 'Masterpieces & highly celebrated';
-    }
-    if (rating >= 8.0) {
-      return 'Exceptional & critically acclaimed';
-    }
-    if (rating >= 7.0) {
-      return 'Great & positively reviewed';
-    }
-    if (rating >= 6.0) {
-      return 'Good & generally well received';
-    }
-    return 'Titles rated $rating and higher';
-  }
-
   static Future<void> show(
     BuildContext context, {
     required double? selectedRating,

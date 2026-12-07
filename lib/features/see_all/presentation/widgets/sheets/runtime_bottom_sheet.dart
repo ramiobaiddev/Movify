@@ -18,30 +18,6 @@ abstract final class RuntimeBottomSheet {
     ('> 150m', (150, null)),
   ];
 
-  static String _title(_Range r) {
-    final (min, max) = r;
-    if (min == null && max == null) {
-      return 'Any Runtime';
-    }
-    if (min != null && max != null) {
-      return min == max ? '$min min' : '$min – $max min';
-    }
-    return min != null ? 'Over $min min' : 'Under $max min';
-  }
-
-  static String _subtitle(_Range r) {
-    final (min, max) = r;
-    if (min == null && max == null) {
-      return 'Showing movies and series of any duration';
-    }
-    if (min != null && max != null) {
-      return 'Titles lasting between $min and $max minutes';
-    }
-    return min != null
-        ? 'Titles lasting longer than $min minutes'
-        : 'Titles shorter than $max minutes';
-  }
-
   static Future<void> show(
     BuildContext context, {
     required int? minRuntime,
