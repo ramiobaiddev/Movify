@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/whats_new/whats_new_feature_row.dart';
-import 'package:movify/core/whats_new/whats_new_handle.dart';
 import 'package:movify/core/whats_new/whats_new_item.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
@@ -22,7 +21,6 @@ Future<void> showWhatsNewSheet(BuildContext context) {
   if (size.width >= _wideBreakpoint) {
     return showDialog<void>(
       context: context,
-      useRootNavigator: true,
       builder: (_) => Dialog(
         backgroundColor: colors.surfaceBottomSheet,
         insetPadding: const EdgeInsets.all(Space.xl),
@@ -75,47 +73,46 @@ class WhatsNewSheet extends StatelessWidget {
           if (asCard)
             const SizedBox(height: Space.xl)
           else
-            const WhatsNewHandle(),
-          Flexible(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(
-                Space.xl,
-                Space.lg,
-                Space.xl,
-                Space.lg,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: .spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Entrance(
-                          child: Text(
-                            l10n.whatsNewTitle,
-                            style: textTheme.headlineSmall?.copyWith(
-                              color: colors.textPrimary,
+            Flexible(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(
+                  Space.xl,
+                  Space.lg,
+                  Space.xl,
+                  Space.lg,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: .spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Entrance(
+                            child: Text(
+                              l10n.whatsNewTitle,
+                              style: textTheme.headlineSmall?.copyWith(
+                                color: colors.textPrimary,
+                              ),
                             ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: Space.lg),
-                      const AppIcon(size: 48),
-                    ],
-                  ),
-                  const SizedBox(height: Space.xl),
-                  for (var i = 0; i < resolvedItems.length; i++) ...[
-                    if (i > 0) const SizedBox(height: Space.xl),
-                    Entrance(
-                      index: i + 1,
-                      child: WhatsNewFeatureRow(item: resolvedItems[i]),
+                        const SizedBox(width: Space.lg),
+                        const AppIcon(size: 48),
+                      ],
                     ),
+                    const SizedBox(height: Space.xl),
+                    for (var i = 0; i < resolvedItems.length; i++) ...[
+                      if (i > 0) const SizedBox(height: Space.xl),
+                      Entrance(
+                        index: i + 1,
+                        child: WhatsNewFeatureRow(item: resolvedItems[i]),
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               Space.xl,

@@ -42,7 +42,7 @@ class MaintenanceCopy extends StatelessWidget {
                         index: 1,
                         child: Text(
                           title,
-                          style: textTheme.headlineLarge?.copyWith(
+                          style: textTheme.titleLarge?.copyWith(
                             color: colors.textPrimary,
                           ),
                         ),
