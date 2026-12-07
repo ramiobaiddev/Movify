@@ -16,19 +16,24 @@ const double _sheetMaxHeightFactor = 0.85;
 /// stretched edge to edge on a wide screen leaves lines far too long to read.
 Future<void> showWhatsNewSheet(BuildContext context) {
   final colors = context.colors;
-  final size = MediaQuery.sizeOf(context);
+  final width = MediaQuery.widthOf(context);
+  final height = MediaQuery.heightOf(context);
 
-  if (size.width >= _wideBreakpoint) {
+  if (width >= _wideBreakpoint) {
     return showDialog<void>(
       context: context,
       builder: (_) => Dialog(
         backgroundColor: colors.surfaceBottomSheet,
+        clipBehavior: Clip.antiAlias,
         insetPadding: const EdgeInsets.all(Space.xl),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(Radii.xl)),
         ),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: _cardMaxWidth),
+          constraints: BoxConstraints(
+            maxWidth: _cardMaxWidth,
+            maxHeight: height * _sheetMaxHeightFactor,
+          ),
           child: const WhatsNewSheet(asCard: true),
         ),
       ),
@@ -40,7 +45,7 @@ Future<void> showWhatsNewSheet(BuildContext context) {
     useRootNavigator: true,
     isScrollControlled: true,
     backgroundColor: colors.surfaceBottomSheet,
-    constraints: BoxConstraints(maxHeight: size.height * _sheetMaxHeightFactor),
+    constraints: BoxConstraints(maxHeight: height * _sheetMaxHeightFactor),
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl)),
     ),
@@ -70,49 +75,44 @@ class WhatsNewSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (asCard)
-            const SizedBox(height: Space.xl)
-          else
-            Flexible(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  Space.xl,
-                  Space.lg,
-                  Space.xl,
-                  Space.lg,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Expanded(
-                          child: Entrance(
-                            child: Text(
-                              l10n.whatsNewTitle,
-                              style: textTheme.headlineSmall?.copyWith(
-                                color: colors.textPrimary,
-                              ),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(
+                horizontal: Space.xl,
+                vertical: Space.xl,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: .spaceBetween,
+                    children: [
+                      Expanded(
+                        child: Entrance(
+                          child: Text(
+                            l10n.whatsNewTitle,
+                            style: textTheme.headlineSmall?.copyWith(
+                              color: colors.textPrimary,
                             ),
                           ),
                         ),
-                        const SizedBox(width: Space.lg),
-                        const AppIcon(size: 48),
-                      ],
-                    ),
-                    const SizedBox(height: Space.xl),
-                    for (var i = 0; i < resolvedItems.length; i++) ...[
-                      if (i > 0) const SizedBox(height: Space.xl),
-                      Entrance(
-                        index: i + 1,
-                        child: WhatsNewFeatureRow(item: resolvedItems[i]),
                       ),
+                      const SizedBox(width: Space.lg),
+                      const AppIcon(size: 48),
                     ],
+                  ),
+                  const SizedBox(height: Space.xl),
+                  for (var i = 0; i < resolvedItems.length; i++) ...[
+                    if (i > 0) const SizedBox(height: Space.xl),
+                    Entrance(
+                      index: i + 1,
+                      child: WhatsNewFeatureRow(item: resolvedItems[i]),
+                    ),
                   ],
-                ),
+                ],
               ),
             ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               Space.xl,

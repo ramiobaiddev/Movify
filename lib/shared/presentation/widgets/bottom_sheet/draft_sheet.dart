@@ -63,9 +63,7 @@ class _DraftSheetState<T> extends State<DraftSheet<T>> {
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(
-      maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-    ),
+    constraints: BoxConstraints(maxHeight: MediaQuery.heightOf(context) * 0.7),
     child: Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,

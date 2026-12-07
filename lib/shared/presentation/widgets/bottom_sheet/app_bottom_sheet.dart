@@ -72,7 +72,7 @@ class AppBottomSheet extends StatelessWidget {
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
     if (isScrollable) {
-      final maxHeight = MediaQuery.sizeOf(context).height * maxHeightFactor;
+      final maxHeight = MediaQuery.heightOf(context) * maxHeightFactor;
 
       return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
