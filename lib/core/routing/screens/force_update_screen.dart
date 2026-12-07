@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/constants/constant.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
@@ -11,10 +11,6 @@ import 'package:movify/shared/presentation/extensions/launcher_helper.dart';
 
 class ForceUpdateScreen extends StatelessWidget {
   const ForceUpdateScreen({super.key});
-
-  /// Widest the text grows, and the button, on a tablet.
-  static const _maxContentWidth = 560.0;
-  static const _maxButtonWidth = 380.0;
 
   // Opens the App Store search for Movify until `ios_store_url` is set.
   static const _iosSearch =

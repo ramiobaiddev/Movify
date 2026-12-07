@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 double getResponsiveText(BuildContext context, double fontSize) {

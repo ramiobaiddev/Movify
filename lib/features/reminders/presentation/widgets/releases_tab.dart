@@ -1,12 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/presentation/core/reminder_links.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
 import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
-import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/widgets/swipe_to_remove.dart';
 
 /// Releases the user asked about whose reminder has fired or whose day has
 /// passed, newest first. Opening it marks them as seen.

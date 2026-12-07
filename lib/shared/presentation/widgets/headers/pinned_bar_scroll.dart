@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/motion.dart';
 
 /// A [CustomScrollView] with a bar that fades in at the top once the content's

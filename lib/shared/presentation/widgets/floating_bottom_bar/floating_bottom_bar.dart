@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_collapsing_bar.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar_destination.dart';
+import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_collapsing_bar.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 export 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar_destination.dart';

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
@@ -39,11 +39,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final local = AppLocalizations.of(context)!;
-    final unreadAnnouncements = context.select(
-      (AnnouncementsCubit cubit) => cubit.state.unreadCount,
+    final unreadAnnouncements = context.select<AnnouncementsCubit, int>(
+      (cubit) => cubit.state.unreadCount,
     );
-    final unseenReleases = context.select(
-      (ReminderCubit cubit) => cubit.state.unseenReleases,
+    final unseenReleases = context.select<ReminderCubit, int>(
+      (cubit) => cubit.state.unseenReleases,
     );
 
     return Scaffold(

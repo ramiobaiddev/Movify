@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';

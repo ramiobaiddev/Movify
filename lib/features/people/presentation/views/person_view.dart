@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/config/animations/widgets/shimmer_loading.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/paging/widgets/paged_error_view.dart';

@@ -1,11 +1,11 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
 import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/core/services/app_update_service.dart';
 import 'package:movify/features/home/presentation/views/home_feed_view_body.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 class HomeFeedView extends StatefulWidget {
   const HomeFeedView({super.key});

@@ -1,6 +1,6 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Search input field following Figma styling with pure design tokens.
 class SearchTextField extends StatefulWidget {

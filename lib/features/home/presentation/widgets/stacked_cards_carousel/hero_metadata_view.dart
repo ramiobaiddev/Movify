@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/formatters/formatted_date_method.dart';
 import 'package:movify/core/utils/helper/get_gener_name.dart';

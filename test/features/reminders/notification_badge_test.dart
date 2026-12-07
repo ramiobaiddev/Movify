@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:movify/core/design_system/components/count_badge.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_image.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_metadata.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_rating_badge.dart';

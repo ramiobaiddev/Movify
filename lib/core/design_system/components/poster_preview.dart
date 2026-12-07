@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/components.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';
 

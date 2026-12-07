@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar.dart';
 import 'package:movify/shared/presentation/widgets/navigation/bottom_bar_collapse_controller.dart';

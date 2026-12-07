@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/features/people/domain/entities/person_details.dart';
 import 'package:movify/features/people/presentation/widgets/person_header.dart';

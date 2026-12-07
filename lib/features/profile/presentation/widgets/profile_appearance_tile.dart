@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
 import 'package:movify/core/theme/cubit/theme_state.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';

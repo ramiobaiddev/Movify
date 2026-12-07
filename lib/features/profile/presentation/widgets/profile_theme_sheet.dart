@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
-import 'package:movify/shared/presentation/widgets/bottom_sheet/app_selection_bottom_sheet.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/widgets/bottom_sheet/app_selection_bottom_sheet.dart';
 
 /// Theme mode selection bottom sheet utilizing [AppSelectionBottomSheet].
 abstract final class ProfileThemeSheet {

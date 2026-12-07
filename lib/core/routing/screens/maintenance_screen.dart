@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
 import 'package:movify/core/routing/screens/widgets/maintenance_copy.dart';

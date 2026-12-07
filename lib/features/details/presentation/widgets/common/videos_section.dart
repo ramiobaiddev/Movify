@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
 import 'package:movify/features/details/presentation/widgets/common/video_tile.dart';
@@ -9,7 +9,6 @@ import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 class VideosSection extends StatelessWidget {
   const VideosSection({super.key, required this.videos, required this.onPlay});
 
-  static const double _thumbWidth = 179;
   static const double _thumbHeight = 88;
 
   final List<VideoItem> videos;

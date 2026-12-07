@@ -4,7 +4,7 @@ import 'package:movify/features/favorite/presentation/cubits/sign_in_prompt_cubi
 import '../../helpers/hydrated_storage.dart';
 
 void main() {
-  final start = DateTime(2026, 1, 1);
+  final start = DateTime(2026);
 
   group('SignInPromptState.canShow', () {
     test('shows when never dismissed', () {
@@ -42,9 +42,12 @@ void main() {
 
     test('state survives a round trip through json', () {
       final cubit = SignInPromptCubit(clock: () => start);
-      final original = SignInPromptState(dismissCount: 1, lastDismissedAt: start);
+      final original = SignInPromptState(
+        dismissCount: 1,
+        lastDismissedAt: start,
+      );
 
-      expect(cubit.fromJson(cubit.toJson(original)!), original);
+      expect(cubit.fromJson(cubit.toJson(original)), original);
     });
   });
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/see_all/presentation/widgets/filter_bar/filter_chip_labels.dart';
 import 'package:movify/features/see_all/presentation/widgets/sheets/genre_bottom_sheet.dart';

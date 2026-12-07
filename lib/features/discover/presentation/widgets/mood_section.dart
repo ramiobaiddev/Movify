@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/discover/presentation/models/mood.dart';
-import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/features/discover/presentation/widgets/mode_tile.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/common/section_title.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 

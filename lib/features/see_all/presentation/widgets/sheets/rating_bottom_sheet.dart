@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
@@ -15,22 +15,6 @@ abstract final class RatingBottomSheet {
     ('8.0+', 8.0),
     ('8.5+', 8.5),
   ];
-
-  static String _describe(double rating) {
-    if (rating >= 8.5) {
-      return 'Masterpieces & highly celebrated';
-    }
-    if (rating >= 8.0) {
-      return 'Exceptional & critically acclaimed';
-    }
-    if (rating >= 7.0) {
-      return 'Great & positively reviewed';
-    }
-    if (rating >= 6.0) {
-      return 'Good & generally well received';
-    }
-    return 'Titles rated $rating and higher';
-  }
 
   static Future<void> show(
     BuildContext context, {

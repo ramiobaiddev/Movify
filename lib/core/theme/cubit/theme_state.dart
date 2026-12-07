@@ -1,6 +1,6 @@
 // lib/features/theme/cubit/theme_state.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ThemeState {
   final ThemeMode mode;

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';

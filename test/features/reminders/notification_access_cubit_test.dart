@@ -13,7 +13,7 @@ void main() {
   });
 
   test('never prompts when notifications are already on', () async {
-    final cubit = accessCubit(granted: true);
+    final cubit = accessCubit();
 
     expect(await cubit.shouldPrompt(force: true), isFalse);
   });

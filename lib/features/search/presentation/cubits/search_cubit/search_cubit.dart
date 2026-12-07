@@ -229,7 +229,7 @@ class SearchCubit extends Cubit<SearchState> {
     try {
       await _historyRepo.clearSearchHistory();
       if (!isClosed) {
-        emit(const SearchHistoryLoaded(history: []));
+        emit(const SearchHistoryLoaded());
       }
     } catch (_) {}
   }

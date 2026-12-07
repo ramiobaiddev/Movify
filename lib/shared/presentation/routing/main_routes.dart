@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/routing/route_paths.dart';
 import 'package:movify/core/routing/screens/force_update_screen.dart';

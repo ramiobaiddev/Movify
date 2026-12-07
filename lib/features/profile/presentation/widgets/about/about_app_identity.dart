@@ -1,8 +1,8 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/app_icon.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 /// App identity header matching Figma node `573:4346`.

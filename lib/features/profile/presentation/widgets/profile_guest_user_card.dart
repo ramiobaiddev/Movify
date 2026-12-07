@@ -1,9 +1,9 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_user_avatar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// User profile header card for guest mode matching Figma `Frame 384`.
 class ProfileGuestUserCard extends StatelessWidget {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/discover/core/enum/movie_genre.dart';
 import 'package:movify/features/discover/core/enum/tv_genre.dart';

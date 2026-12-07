@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 String getGenreName(int id, BuildContext context) {

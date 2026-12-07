@@ -55,10 +55,10 @@ void main() {
     test('newest first, at most three, skipping missing posters', () {
       final list = FavoriteLoaded(
         items: [
-          at(1, DateTime(2026, 1, 1), poster: '/old.jpg'),
-          at(2, DateTime(2026, 3, 1), poster: '/new.jpg'),
-          at(3, DateTime(2026, 4, 1), poster: ''),
-          at(4, DateTime(2026, 2, 1), poster: '/mid.jpg'),
+          at(1, DateTime(2026), poster: '/old.jpg'),
+          at(2, DateTime(2026, 3), poster: '/new.jpg'),
+          at(3, DateTime(2026, 4), poster: ''),
+          at(4, DateTime(2026, 2), poster: '/mid.jpg'),
           at(5, null, poster: '/undated.jpg'),
         ],
         currentUserId: 'guest',

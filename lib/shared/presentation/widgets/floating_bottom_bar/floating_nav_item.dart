@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// Single interactive tab item inside the floating navigation bar (Figma node 825:8265).

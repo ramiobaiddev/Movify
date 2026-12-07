@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/notification/notification_service.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
@@ -73,7 +73,6 @@ class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
           title: f.title,
           posterPath: f.posterImage,
           backdropPath: f.backdropImage,
-          contentType: ContentType.series,
         ),
       for (final f in state.ofType(ContentType.movies))
         FavoriteSeries(

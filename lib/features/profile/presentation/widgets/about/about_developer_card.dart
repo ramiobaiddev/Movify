@@ -1,10 +1,10 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
-import 'package:movify/constants/constant.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/constants/assets.dart';
+import 'package:movify/constants/constant.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/profile/presentation/widgets/about/card_container_decorator.dart';
 import 'package:movify/features/profile/presentation/widgets/about/social_media_row.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/extensions/launcher_helper.dart';
 
 /// Developer card matching Figma node `575:4352`.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/whats_new/whats_new_gate.dart';
 import 'package:movify/core/whats_new/whats_new_sheet.dart';
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// Reusable radio option card for bottom sheets matching Figma node 789:11321 & 567:4009.

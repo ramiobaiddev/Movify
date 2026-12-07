@@ -1,8 +1,8 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/constants/assets.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Credits card matching Figma node `573:4341`.
 /// Contains TMDB logo placeholder and attribution disclaimer.

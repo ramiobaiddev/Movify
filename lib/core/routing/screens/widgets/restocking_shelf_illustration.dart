@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/screens/widgets/shelf_row.dart';
 import 'package:movify/core/routing/screens/widgets/stylized_poster_card.dart';

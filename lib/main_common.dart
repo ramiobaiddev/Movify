@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:device_preview/device_preview.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/config/env/app_config.dart';
 import 'package:movify/core/bootstrap/app_bootstrap.dart';
 import 'package:movify/core/di/service_locator.dart';

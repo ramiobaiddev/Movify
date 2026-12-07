@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
@@ -18,32 +18,6 @@ abstract final class ReleaseDateBottomSheet {
     ('2010s', (2010, 2019)),
     ('Classic', (1970, 1999)),
   ];
-
-  static String _title(_Years y) {
-    final (from, to) = y;
-    if (from == null && to == null) {
-      return 'All Time';
-    }
-    if (from != null && to != null) {
-      return from == to ? '$from' : '$from – $to';
-    }
-    return from != null ? '$from and later' : 'Up to $to';
-  }
-
-  static String _subtitle(_Years y) {
-    final (from, to) = y;
-    if (from == null && to == null) {
-      return 'Showing movies and series from any year';
-    }
-    if (from != null && to != null) {
-      return from == to
-          ? 'Titles released specifically in $from'
-          : 'Titles released between $from and $to';
-    }
-    return from != null
-        ? 'Titles released in $from or after'
-        : 'Titles released before or in $to';
-  }
 
   static Future<void> show(
     BuildContext context, {

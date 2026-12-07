@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/l10n/app_localizations.dart';
 

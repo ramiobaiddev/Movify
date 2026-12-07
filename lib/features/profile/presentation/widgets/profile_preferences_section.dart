@@ -1,12 +1,12 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_appearance_tile.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_language_tile.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// Preferences section containing notifications, appearance, and language settings.
 class ProfilePreferencesSection extends StatelessWidget {

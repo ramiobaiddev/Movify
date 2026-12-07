@@ -29,8 +29,8 @@ void main() {
   test('recently added puts the newest first and undated items last', () {
     final items = [
       _fav(1, 'A'),
-      _fav(2, 'B', addedAt: DateTime(2026, 1, 1)),
-      _fav(3, 'C', addedAt: DateTime(2026, 6, 1)),
+      _fav(2, 'B', addedAt: DateTime(2026)),
+      _fav(3, 'C', addedAt: DateTime(2026, 6)),
     ];
 
     expect(_ids(FavoriteSort.recentlyAdded.apply(items)), [3, 2, 1]);

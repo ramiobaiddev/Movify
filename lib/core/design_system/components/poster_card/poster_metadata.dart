@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 
 /// Poster metadata below the image: Title & optional Media Type / Genre subtitle.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/routing/screens/widgets/dashed_poster_slot.dart';
 import 'package:movify/core/routing/screens/widgets/stylized_poster_card.dart';
 
@@ -27,8 +27,7 @@ class ShelfRow extends StatelessWidget {
   final double gap;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
+  Widget build(BuildContext context) => Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         for (var i = 0; i < slots.length; i++) ...[
@@ -44,5 +43,4 @@ class ShelfRow extends StatelessWidget {
         ],
       ],
     );
-  }
 }

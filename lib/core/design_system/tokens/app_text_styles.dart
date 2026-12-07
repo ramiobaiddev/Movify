@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/theme/movify_text_theme.dart';
 
 /// Figma text styles that have no Material role:

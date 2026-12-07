@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/primitives/brand_colors.dart';
 import 'package:movify/core/design_system/theme/movify_text_theme.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';

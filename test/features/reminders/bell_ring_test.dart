@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/features/home/presentation/widgets/notification_squircle_button.dart';
 import 'package:movify/features/reminders/presentation/core/bell_ring_tracker.dart';

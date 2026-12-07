@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/constants/constant.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 import 'package:movify/features/profile/presentation/widgets/about/social_icon_button.dart';

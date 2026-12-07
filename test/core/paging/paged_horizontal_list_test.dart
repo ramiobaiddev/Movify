@@ -1,11 +1,11 @@
 import 'package:dartz/dartz.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
 import 'package:movify/core/paging/widgets/paged_horizontal_list.dart';
-import 'package:movify/core/paging/domain/entites/page_result.dart';
 
 PagedCubit<int> _cubit() => PagedCubit<int>(
   (page) async => Right(

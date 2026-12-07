@@ -1,7 +1,7 @@
 // lib/features/theme/cubit/theme_cubit.dart
 
-import 'package:flutter/material.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/theme/cubit/theme_state.dart';
 
 class ThemeCubit extends HydratedCubit<ThemeState> {

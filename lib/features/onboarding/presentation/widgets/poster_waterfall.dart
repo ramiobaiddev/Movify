@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/constants/welcome_assets.dart';
 import 'package:movify/features/onboarding/presentation/widgets/infinite_scrolling_list_view.dart';
 

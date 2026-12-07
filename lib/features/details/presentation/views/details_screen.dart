@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/ads/cubits/interstitial_ad_cubit.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
@@ -10,12 +10,12 @@ import 'package:movify/features/details/presentation/mappers/series_content_mapp
 import 'package:movify/features/details/presentation/widgets/common/content_error.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_header.dart';
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
-import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
 import 'package:movify/features/details/presentation/widgets/details/details_body.dart';
 import 'package:movify/features/details/presentation/widgets/details/details_loading.dart';
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/recently_viewed/presentation/mappers/viewed_title_mapper.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
 
 /// Movie or series details (Figma "movie details" / "Series details").

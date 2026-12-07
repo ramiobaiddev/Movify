@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:movify/core/errors/failure.dart';
+import 'package:movify/core/paging/domain/entites/page_result.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
 import 'package:movify/core/paging/paged_state.dart';
-import 'package:movify/core/paging/domain/entites/page_result.dart';
 
 PageResult<int> _page(int page, {int totalPages = 3}) => PageResult<int>(
   page: page,

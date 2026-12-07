@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/home/presentation/widgets/home_top_bar.dart';
 import 'package:movify/features/reminders/presentation/core/bell_ring_tracker.dart';
@@ -66,11 +66,11 @@ class _NotificationsHomeTopBarState extends State<NotificationsHomeTopBar>
 
   @override
   Widget build(BuildContext context) {
-    final announcements = context.select(
-      (AnnouncementsCubit cubit) => cubit.state.unreadCount,
+    final announcements = context.select<AnnouncementsCubit, int>(
+      (cubit) => cubit.state.unreadCount,
     );
-    final releases = context.select(
-      (ReminderCubit cubit) => cubit.state.unseenReleases,
+    final releases = context.select<ReminderCubit, int>(
+      (cubit) => cubit.state.unseenReleases,
     );
 
     return MultiBlocListener(

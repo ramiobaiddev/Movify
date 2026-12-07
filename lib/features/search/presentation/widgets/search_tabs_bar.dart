@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/app_chip.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 import 'package:movify/features/search/presentation/models/search_tab.dart';

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/presentation/widgets/notification_toggle_tile.dart';
 import 'package:movify/features/reminders/presentation/widgets/remind_time_tile.dart';

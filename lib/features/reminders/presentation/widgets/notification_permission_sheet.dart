@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
 import 'package:movify/l10n/app_localizations.dart';
@@ -38,7 +38,7 @@ class NotificationPermissionSheet extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.lg),
         child: BlocConsumer<NotificationAccessCubit, NotificationAccess>(
           bloc: access,
-          listenWhen: (_, current) => current.granted == true,
+          listenWhen: (_, current) => current.granted ?? false,
           listener: (context, _) => Navigator.of(context).pop(),
           builder: (context, state) => Column(
             mainAxisSize: MainAxisSize.min,

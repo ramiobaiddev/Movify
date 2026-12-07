@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/features/home/presentation/widgets/stacked_cards_carousel/orbit_flow_delegate.dart';
 import 'package:movify/features/home/presentation/widgets/stacked_cards_carousel/orbit_model.dart';
 import 'package:movify/features/home/presentation/widgets/stacked_cards_carousel/orbit_utlis.dart';

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 part 'content_type.g.dart';

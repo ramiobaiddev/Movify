@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/home/presentation/feeds/feed_fetchers.dart';
 import 'package:movify/features/home/presentation/widgets/rows/home_poster_row.dart';

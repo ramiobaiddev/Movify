@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 
 /// Clean, predictable metrics for poster cards across horizontal rows and grids.

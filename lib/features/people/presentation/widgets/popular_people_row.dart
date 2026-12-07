@@ -1,7 +1,6 @@
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
@@ -9,6 +8,7 @@ import 'package:movify/core/paging/widgets/paged_horizontal_list.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/features/home/presentation/widgets/rows/home_row_header.dart';
 import 'package:movify/features/people/domain/use_cases/get_popular_people_use_case.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_avatar_card.dart';
 import 'package:movify/shared/presentation/widgets/layout/keep_alive_wrapper.dart';

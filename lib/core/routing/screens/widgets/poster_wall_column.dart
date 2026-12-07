@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/screens/widgets/stylized_poster_card.dart';
 
@@ -18,8 +18,7 @@ class PosterWallColumn extends StatelessWidget {
   final List<Color> accents;
 
   @override
-  Widget build(BuildContext context) {
-    return Transform.translate(
+  Widget build(BuildContext context) => Transform.translate(
       offset: Offset(0, topOffset),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -35,5 +34,4 @@ class PosterWallColumn extends StatelessWidget {
         ],
       ),
     );
-  }
 }

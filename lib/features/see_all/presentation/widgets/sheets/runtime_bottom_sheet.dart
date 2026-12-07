@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
@@ -17,30 +17,6 @@ abstract final class RuntimeBottomSheet {
     ('120–150m', (120, 150)),
     ('> 150m', (150, null)),
   ];
-
-  static String _title(_Range r) {
-    final (min, max) = r;
-    if (min == null && max == null) {
-      return 'Any Runtime';
-    }
-    if (min != null && max != null) {
-      return min == max ? '$min min' : '$min – $max min';
-    }
-    return min != null ? 'Over $min min' : 'Under $max min';
-  }
-
-  static String _subtitle(_Range r) {
-    final (min, max) = r;
-    if (min == null && max == null) {
-      return 'Showing movies and series of any duration';
-    }
-    if (min != null && max != null) {
-      return 'Titles lasting between $min and $max minutes';
-    }
-    return min != null
-        ? 'Titles lasting longer than $min minutes'
-        : 'Titles shorter than $max minutes';
-  }
 
   static Future<void> show(
     BuildContext context, {

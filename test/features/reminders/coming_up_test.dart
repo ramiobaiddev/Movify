@@ -1,17 +1,17 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/reminders/domain/announcement_topic.dart';
-import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
-import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
-import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/domain/entities/notification_prefs.dart';
 import 'package:movify/features/reminders/domain/entities/reminder.dart';
 import 'package:movify/features/reminders/domain/entities/reminder_slot.dart';
+import 'package:movify/features/reminders/domain/entities/upcoming_episode.dart';
+import 'package:movify/features/reminders/domain/favorite_reminder_sync.dart';
 import 'package:movify/features/reminders/domain/reminder_notifier.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/domain/upcoming_episode_source.dart';
 import 'package:movify/features/reminders/presentation/core/coming_up_groups.dart';
 import 'package:movify/features/reminders/presentation/cubit/notification_access_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
@@ -134,7 +134,7 @@ void main() {
     expect(_reminder(1, DateTime(2026, 11, 30)).isOut(now), isFalse);
     expect(_reminder(1, DateTime(2026, 11, 29)).isOut(now), isFalse);
     expect(_reminder(1, DateTime(2026, 11, 28)).isOut(now), isTrue);
-    expect(_reminder(1, DateTime(2026, 11, 1)).isOut(now), isTrue);
+    expect(_reminder(1, DateTime(2026, 11)).isOut(now), isTrue);
   });
 
   testWidgets('the Home row collapses with no upcoming reminders', (

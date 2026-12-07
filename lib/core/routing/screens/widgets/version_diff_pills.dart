@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
 /// Displays the current app version vs. required minimum version as pills.
@@ -58,8 +58,7 @@ class _VersionPill extends StatelessWidget {
   final TextStyle? textStyle;
 
   @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
+  Widget build(BuildContext context) => DecoratedBox(
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(Radii.full),
@@ -75,5 +74,4 @@ class _VersionPill extends StatelessWidget {
         ),
       ),
     );
-  }
 }

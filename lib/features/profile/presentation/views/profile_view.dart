@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/features/profile/presentation/views/profile_body.dart';
 
 /// Profile screen following Figma node `413:3939`.

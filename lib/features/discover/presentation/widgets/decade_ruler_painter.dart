@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One decade of the ruler: a baseline with a tall tick at the start and a
 /// small tick for each following year. The "now" decade gets an accent tick

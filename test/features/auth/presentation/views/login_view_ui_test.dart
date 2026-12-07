@@ -1,17 +1,17 @@
 import 'package:bloc_test/bloc_test.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:movify/core/design_system/theme/movify_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:movify/core/design_system/theme/movify_theme.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/features/auth/presentation/cubits/login_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/login_state.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_state.dart';
 import 'package:movify/features/auth/presentation/views/login_view.dart';
-import 'package:movify/shared/presentation/widgets/terms_footer.dart';
 import 'package:movify/features/auth/presentation/widgets/sign_in_content.dart';
+import 'package:movify/shared/presentation/widgets/terms_footer.dart';
 
 class MockLoginCubit extends MockCubit<LoginState> implements LoginCubit {}
 

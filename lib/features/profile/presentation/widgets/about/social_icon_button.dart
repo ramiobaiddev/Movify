@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/shared/presentation/extensions/launcher_helper.dart';
 

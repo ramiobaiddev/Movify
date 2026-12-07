@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/home/presentation/widgets/rows/kind_chip.dart';
 import 'package:movify/l10n/app_localizations.dart';
