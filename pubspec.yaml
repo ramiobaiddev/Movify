@@ -35,7 +35,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   dio: ^5.10.0
-  firebase_auth: ^6.1.2
+  firebase_auth: 7.1.0
   hive_flutter: ^1.1.0
   device_preview: ^1.2.0
   flutter_bloc: ^9.1.1
@@ -43,7 +43,7 @@ dependencies:
   share_plus: ^13.1.0
   dartz: ^0.10.1
   cached_network_image: ^3.4.1
-  firebase_core: ^4.2.1
+  firebase_core: 5.2.0
   get_it: ^9.0.5
   flutter_native_splash: ^2.4.7
   flutter_svg: ^2.1.0
@@ -59,7 +59,7 @@ dependencies:
   youtube_player_flutter: ^10.0.1
   freezed_annotation: ^3.1.0
   shared_preferences: ^2.5.5
-  cloud_firestore: ^6.1.0
+  cloud_firestore: 7.2.0
   json_annotation: ^4.9.0
   flutter_staggered_animations: ^1.1.1
   flutter_hooks: ^0.21.3+1
@@ -76,7 +76,7 @@ dependencies:
   flutter_launcher_icons: ^0.14.4
  
   flutter_animate: ^4.5.2
-  firebase_messaging: ^16.1.1
+  firebase_messaging: 17.1.0
   flutter_local_notifications: ^20.0.0
   timezone: ^0.10.1
   hydrated_bloc: ^10.1.1
@@ -86,15 +86,15 @@ dependencies:
   bloc_test: ^10.0.0
   envied: ^1.3.4
   async: ^2.13.1
-  firebase_crashlytics: ^5.2.3
-  firebase_analytics: ^12.4.2
+  firebase_crashlytics: 6.1.0
+  firebase_analytics: 13.1.0
   permission_handler: ^12.0.3
   google_mobile_ads: ^9.0.0
   shorebird_code_push: ^2.0.6
-  firebase_performance: ^0.11.4+3
-  firebase_remote_config: ^6.5.3
+  firebase_performance: 0.12.2
+  firebase_remote_config: 7.1.0
   package_info_plus: ^10.2.0
-  firebase_app_check: ^0.4.5
+  firebase_app_check: 0.5.2
   in_app_review: ^2.0.12
   in_app_update: ^4.2.4
   material_ui: ^1.12.0

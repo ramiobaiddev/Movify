@@ -29,11 +29,15 @@ class DiscoverSearchField extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  local.discoverSearchHint,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.bodySmall?.copyWith(color: colors.textContrast),
+                Expanded(
+                  child: Text(
+                    local.discoverSearchHint,
+                    maxLines: 1,
+                    overflow: .ellipsis,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: colors.textContrast,
+                    ),
+                  ),
                 ),
                 Icon(Icons.search_rounded, size: 24, color: colors.iconPrimary),
               ],
