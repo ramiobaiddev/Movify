@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:movify/core/utils/app_logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -7,7 +9,12 @@ class RemoteConfigService {
   RemoteConfigService._();
 
   final FirebaseRemoteConfig _remoteConfig = FirebaseRemoteConfig.instance;
+  final StreamController<void> _changesController =
+      StreamController<void>.broadcast();
   String _currentAppVersion = '1.0.0';
+
+  Stream<void> get changes => _changesController.stream;
+  String get currentAppVersion => _currentAppVersion;
 
   Future<void> init() async {
     try {
@@ -17,7 +24,7 @@ class RemoteConfigService {
       await _remoteConfig.setConfigSettings(
         RemoteConfigSettings(
           fetchTimeout: const Duration(minutes: 1),
-          minimumFetchInterval: const Duration(hours: 1),
+          minimumFetchInterval: const Duration(seconds: 1),
         ),
       );
 
@@ -36,9 +43,29 @@ class RemoteConfigService {
 
       // Fetch and activate values
       await _remoteConfig.fetchAndActivate();
+      _changesController.add(null);
       AppLogger.log('✅ RemoteConfig initialized successfully.');
     } catch (e, st) {
       AppLogger.error('❌ RemoteConfig fetch failed: $e', e, st);
+    }
+  }
+
+  /// Re-fetches Remote Config immediately (used by the Maintenance "Try again"
+  /// button). Returns `true` if the server was reached, `false` otherwise.
+  Future<bool> refresh() async {
+    try {
+      await _remoteConfig.setConfigSettings(
+        RemoteConfigSettings(
+          fetchTimeout: const Duration(seconds: 15),
+          minimumFetchInterval: Duration.zero,
+        ),
+      );
+      await _remoteConfig.fetchAndActivate();
+      _changesController.add(null);
+      return true;
+    } catch (e, st) {
+      AppLogger.error('❌ RemoteConfig refresh failed: $e', e, st);
+      return false;
     }
   }
 
@@ -80,4 +107,5 @@ class RemoteConfigService {
   bool get showAnnouncementBanner =>
       _remoteConfig.getBool('show_announcement_banner');
   String get announcementText => _remoteConfig.getString('announcement_text');
+  String get iosStoreUrl => _remoteConfig.getString('ios_store_url');
 }

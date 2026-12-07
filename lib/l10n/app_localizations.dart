@@ -397,7 +397,7 @@ abstract class AppLocalizations {
   /// Informations of the content
   ///
   /// In en, this message translates to:
-  /// **'Informations'**
+  /// **'Information'**
   String get informations;
 
   /// Trailers of the content

@@ -30,7 +30,11 @@ class AppRouters {
       state.matchedLocation,
     ),
     refreshListenable: GoRouterRefreshStream(
-      StreamGroup.merge([sessionCubit.stream, settingsCubit.stream]),
+      StreamGroup.merge([
+        sessionCubit.stream,
+        settingsCubit.stream,
+        RemoteConfigService.instance.changes,
+      ]),
     ),
     initialLocation: RoutePaths.root,
 

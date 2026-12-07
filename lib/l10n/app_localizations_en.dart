@@ -155,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get countries => 'Countries';
 
   @override
-  String get informations => 'Informations';
+  String get informations => 'Information';
 
   @override
   String get trailers => 'Trailers';

@@ -1,65 +1,108 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
-import 'package:movify/core/utils/app_colors.dart';
-import 'package:movify/core/utils/app_styles.dart';
+import 'package:movify/core/routing/screens/widgets/maintenance_copy.dart';
+import 'package:movify/core/routing/screens/widgets/offline_shelf_illustration.dart';
 
-class MaintenanceScreen extends StatelessWidget {
+class MaintenanceScreen extends StatefulWidget {
   const MaintenanceScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: AppPrimaryColors.dark,
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.build_circle_outlined,
-              size: 100,
-              color: AppPrimaryColors.blueAccent,
-            ),
-            const SizedBox(height: 32),
-            Text(
-              'Under Maintenance',
-              style: AppStyles.textStyle24(
-                context,
-              ).copyWith(fontWeight: FontWeight.bold, color: Colors.white),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              RemoteConfigService.instance.maintenanceMessage,
-              style: AppStyles.textStyle16(
-                context,
-              ).copyWith(color: Colors.grey.shade200),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 48),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppPrimaryColors.blueAccent,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: () => SystemNavigator.pop(),
-                child: Text(
-                  'Close App',
-                  style: AppStyles.textStyle16(
-                    context,
-                  ).copyWith(color: Colors.white, fontWeight: FontWeight.w600),
-                ),
+  State<MaintenanceScreen> createState() => _MaintenanceScreenState();
+}
+
+class _MaintenanceScreenState extends State<MaintenanceScreen> {
+  static const Color _surfacePrimary = Color(0xFF1F1D2B);
+  static const Color _primaryDefault = Color(0xFF2563EB);
+
+  bool _isRefreshing = false;
+  bool _offline = false;
+
+  Future<void> _tryAgain() async {
+    if (_isRefreshing) {
+      return;
+    }
+    setState(() => _isRefreshing = true);
+    final reached = await RemoteConfigService.instance.refresh();
+    if (mounted) {
+      setState(() {
+        _isRefreshing = false;
+        _offline = !reached;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: _surfacePrimary,
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+              child: StreamBuilder<void>(
+                stream: RemoteConfigService.instance.changes,
+                builder: (context, _) {
+                  final remoteMessage =
+                      RemoteConfigService.instance.maintenanceMessage.trim();
+                  final message = remoteMessage.isEmpty
+                      ? 'We are currently undergoing maintenance. Please check back soon.'
+                      : remoteMessage;
+
+                  return Column(
+                    children: [
+                      _offline
+                          ? const MaintenanceCopy(
+                              title: 'No Internet Connection',
+                              message:
+                                  'We could not reach the server. Check your connection and try again.',
+                              illustration: OfflineShelfIllustration(),
+                            )
+                          : MaintenanceCopy(
+                              title: 'Under Maintenance',
+                              message: message,
+                            ),
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 52,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: _primaryDefault,
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                          ),
+                          onPressed: _isRefreshing ? null : _tryAgain,
+                          child: _isRefreshing
+                              ? const SizedBox(
+                                  width: 20,
+                                  height: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Text(
+                                  'Try again',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
-          ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

@@ -17,6 +17,7 @@ List<ProfileIstTileModel> profileListTileList(BuildContext context) {
         context.goNamed(RouteName.favorite);
       },
     ),
+
     ProfileIstTileModel(
       title: l10n.searchHistory,
       icon: const FaIcon(FontAwesomeIcons.clockRotateLeft),

@@ -198,7 +198,7 @@
   "@countries": {
     "description": "Countries of the content"
   },
-  "informations": "Informations",
+  "informations": "Information",
   "@informations": {
     "description": "Informations of the content"
   },
