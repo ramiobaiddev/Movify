@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/ads/ads_gate.dart';
-import 'package:movify/core/whats_new/whats_new_gate.dart';
-import 'package:movify/core/whats_new/whats_new_sheet.dart';
+import 'package:movify/core/whats_new/whats_new_launcher.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar.dart';
 import 'package:movify/shared/presentation/widgets/navigation/bottom_bar_collapse_controller.dart';
@@ -23,19 +22,7 @@ class NavigationViews extends HookWidget {
     useMemoized(AdsGate.start);
 
     useEffect(() {
-      if (!WhatsNewGate.shouldShow()) {
-        return null;
-      }
-      WidgetsBinding.instance.addPostFrameCallback((_) async {
-        if (!context.mounted) {
-          return;
-        }
-        await WhatsNewGate.markSeen();
-        if (!context.mounted) {
-          return;
-        }
-        await showWhatsNewSheet(context);
-      });
+      WhatsNewLauncher.maybeShow(context);
       return null;
     }, const []);
 

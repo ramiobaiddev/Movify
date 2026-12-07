@@ -21,30 +21,49 @@ class MaintenanceCopy extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
 
+    // Fills the space so the text sits just above the button, and scrolls
+    // only when the content is taller than the screen.
     return Expanded(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Entrance(child: Center(child: illustration)),
-          const Spacer(),
-          Entrance(
-            index: 1,
-            child: Text(
-              title,
-              style: textTheme.headlineLarge?.copyWith(
-                color: colors.textPrimary,
-              ),
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Column(
+              mainAxisAlignment: .spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Entrance(child: Center(child: illustration)),
+                Padding(
+                  padding: const EdgeInsets.only(top: Space.x2xl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Entrance(
+                        index: 1,
+                        child: Text(
+                          title,
+                          style: textTheme.headlineLarge?.copyWith(
+                            color: colors.textPrimary,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: Space.lg),
+                      Entrance(
+                        index: 2,
+                        child: Text(
+                          message,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: colors.textContrast,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
-          const SizedBox(height: Space.lg),
-          Entrance(
-            index: 2,
-            child: Text(
-              message,
-              style: textTheme.bodyMedium?.copyWith(color: colors.textContrast),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

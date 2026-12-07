@@ -1281,6 +1281,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get whatsNewGotIt => 'Anladım';
 
   @override
+  String get whatsNewMenuTitle => 'Yenilikler';
+
+  @override
   String get maintenanceOfflineTitle => 'Çevrimdışısınız.';
 
   @override

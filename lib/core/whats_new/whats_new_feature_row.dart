@@ -16,7 +16,15 @@ class WhatsNewFeatureRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(item.icon, size: 22, color: colors.iconSecondary),
+        Container(
+          width: 44,
+          height: 44,
+          decoration: BoxDecoration(
+            color: colors.surfaceContainerTonal,
+            borderRadius: const BorderRadius.all(Radius.circular(Radii.md)),
+          ),
+          child: Icon(item.icon, size: 22, color: colors.iconSecondary),
+        ),
         const SizedBox(width: Space.lg),
         Expanded(
           child: Column(

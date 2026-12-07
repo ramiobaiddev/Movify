@@ -2509,6 +2509,12 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get whatsNewGotIt;
 
+  /// No description provided for @whatsNewMenuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get whatsNewMenuTitle;
+
   /// No description provided for @maintenanceOfflineTitle.
   ///
   /// In en, this message translates to:

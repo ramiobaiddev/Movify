@@ -1287,6 +1287,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get whatsNewGotIt => 'فهمت';
 
   @override
+  String get whatsNewMenuTitle => 'الجديد';
+
+  @override
   String get maintenanceOfflineTitle => 'أنت غير متصل.';
 
   @override

@@ -13,8 +13,6 @@ class MaintenanceScreen extends StatefulWidget {
 }
 
 class _MaintenanceScreenState extends State<MaintenanceScreen> {
-  /// Widest the content grows, and the button, on a tablet.
-
   bool _isRefreshing = false;
 
   /// Set when "Try again" could not reach the server.
