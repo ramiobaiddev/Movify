@@ -36,11 +36,13 @@ class PhotoHeaderPortrait extends StatelessWidget {
       borderRadius: BorderRadius.circular(Radii.lg),
       child: url == null
           ? const PosterCardPlaceholder()
-          : CachedNetworkImage(
-              imageUrl: url,
-              fit: BoxFit.cover,
-              fadeInDuration: Motion.short,
-              errorWidget: (_, _, _) => const PosterCardPlaceholder(),
+          : HairlineFrame(
+              child: CachedNetworkImage(
+                imageUrl: url,
+                fit: BoxFit.cover,
+                fadeInDuration: Motion.short,
+                errorWidget: (_, _, _) => const PosterCardPlaceholder(),
+              ),
             ),
     );
 

@@ -6,7 +6,6 @@ import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/domain/entites/person_item.dart';
 import 'package:movify/shared/presentation/widgets/cards/person_list_tile.dart';
-import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Everyone listed for a title, one row each. Uses the cast the details
 /// screen already loaded, so nothing is fetched here.
@@ -23,11 +22,9 @@ class CastCrewView extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverToBoxAdapter(
-            child: ScreenGutter(
-              child: SeeAllTopBar(
-                title: AppLocalizations.of(context)!.castAndCrew,
-                showResetButton: false,
-              ),
+            child: SeeAllTopBar(
+              title: AppLocalizations.of(context)!.castAndCrew,
+              showResetButton: false,
             ),
           ),
           SliverPadding(

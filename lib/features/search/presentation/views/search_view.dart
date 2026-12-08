@@ -65,7 +65,6 @@ class _SearchViewState extends State<SearchView> {
                     label: AppLocalizations.of(context)!.back,
                     onTap: () => context.pop(),
                   ),
-                  const SizedBox(width: Space.md),
                 ],
                 Expanded(
                   child: SearchTextField(

@@ -7,7 +7,6 @@ import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/layout/poster_grid_layout.dart';
-import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 /// Every season of a series as a two-column poster grid. Uses the seasons the
@@ -39,24 +38,17 @@ class _AllSeasonsViewState extends State<AllSeasonsView> {
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
-              child: ScreenGutter(
-                child: SeeAllTopBar(
-                  title: AppLocalizations.of(context)!.seasons,
-                  showResetButton: false,
-                  trailing: SortToggle(
-                    newestFirst: _newestFirst,
-                    onTap: () => setState(() => _newestFirst = !_newestFirst),
-                  ),
+              child: SeeAllTopBar(
+                title: AppLocalizations.of(context)!.seasons,
+                showResetButton: false,
+                trailing: SortToggle(
+                  newestFirst: _newestFirst,
+                  onTap: () => setState(() => _newestFirst = !_newestFirst),
                 ),
               ),
             ),
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(
-                Space.lg,
-                Space.lg,
-                Space.lg,
-                MediaQuery.paddingOf(context).bottom + Space.x3xl,
-              ),
+              padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, 0),
               sliver: SliverGrid.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: isMobile ? 2 : 4,

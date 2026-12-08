@@ -12,7 +12,6 @@ import 'package:movify/shared/presentation/extensions/open_media_details.dart';
 import 'package:movify/shared/presentation/models/card_display_model.dart';
 import 'package:movify/shared/presentation/widgets/cards/media_poster_card.dart';
 import 'package:movify/shared/presentation/widgets/layout/poster_grid_layout.dart';
-import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
 /// Full Recommended or Similar list of a title, as a paged poster grid.
 class RelatedView extends StatelessWidget {
@@ -30,7 +29,8 @@ class RelatedView extends StatelessWidget {
     final layout = PosterGridLayout.of(context);
 
     return BlocProvider<PagedCubit<CardDisplayModel>>(
-      create: (_) => PagedCubit<CardDisplayModel>(fetcher, keyOf: cardKey)..load(),
+      create: (_) =>
+          PagedCubit<CardDisplayModel>(fetcher, keyOf: cardKey)..load(),
       child: Scaffold(
         backgroundColor: context.colors.surfacePrimary,
         body: SafeArea(
@@ -38,31 +38,21 @@ class RelatedView extends StatelessWidget {
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
-                child: ScreenGutter(
-                  child: SeeAllTopBar(
-                    title: args.list.title,
-                    showResetButton: false,
-                  ),
+                child: SeeAllTopBar(
+                  title: args.list.title,
+                  showResetButton: false,
                 ),
               ),
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  Space.lg,
-                  Space.lg,
-                  Space.lg,
-                  MediaQuery.paddingOf(context).bottom + Space.x3xl,
+              SliverPagedGrid<CardDisplayModel>(
+                gridDelegate: layout.delegate,
+                loadingBuilder: (context) => SeeAllGridSkeleton(
+                  columns: layout.columns,
+                  childAspectRatio: layout.childAspectRatio,
                 ),
-                sliver: SliverPagedGrid<CardDisplayModel>(
-                  gridDelegate: layout.delegate,
-                  loadingBuilder: (context) => SeeAllGridSkeleton(
-                    columns: layout.columns,
-                    childAspectRatio: layout.childAspectRatio,
-                  ),
-                  itemBuilder: (context, item, _) => MediaPosterCard(
-                    item: item,
-                    width: null,
-                    onTap: () => context.openMediaDetails(item),
-                  ),
+                itemBuilder: (context, item, _) => MediaPosterCard(
+                  item: item,
+                  width: null,
+                  onTap: () => context.openMediaDetails(item),
                 ),
               ),
             ],
