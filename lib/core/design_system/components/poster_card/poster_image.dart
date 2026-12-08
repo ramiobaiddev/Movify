@@ -40,6 +40,16 @@ class PosterImage extends StatelessWidget {
             ),
     );
 
-    return heroTag != null ? Hero(tag: heroTag!, child: image) : image;
+    if (heroTag == null) {
+      return image;
+    }
+
+    return Hero(
+      tag: heroTag!,
+      // Fly the poster that is already on screen. The Details picture is still
+      // decoding when the flight starts, which showed an empty grey frame.
+      flightShuttleBuilder: (_, _, _, _, _) => image,
+      child: image,
+    );
   }
 }

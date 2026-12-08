@@ -39,6 +39,7 @@ class PhotoHeaderPortrait extends StatelessWidget {
           : CachedNetworkImage(
               imageUrl: url,
               fit: BoxFit.cover,
+              fadeInDuration: Motion.short,
               errorWidget: (_, _, _) => const PosterCardPlaceholder(),
             ),
     );

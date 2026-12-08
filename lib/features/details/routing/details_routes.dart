@@ -71,12 +71,16 @@ class DetailsRoutes {
     GoRoute(
       path: RoutePaths.movieDetail,
       name: RouteName.movieDetail,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
-        return BlocProvider(
-          key: ValueKey('movie-$id'), // guarantees disposal
-          create: (_) => getIt<DetailsCubit>()..load(ContentType.movies, id),
-          child: DetailsScreen(data: state.extra! as MovieNavData),
+
+        return AppTransitions.fadeScaleAnimation(
+          state: state,
+          child: BlocProvider(
+            key: ValueKey('movie-$id'), // guarantees disposal
+            create: (_) => getIt<DetailsCubit>()..load(ContentType.movies, id),
+            child: DetailsScreen(data: state.extra! as MovieNavData),
+          ),
         );
       },
     ),
