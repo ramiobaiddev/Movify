@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_button_row.dart';
-import 'package:movify/shared/presentation/widgets/headers/parallax_backdrop.dart';
 import 'package:movify/shared/presentation/widgets/headers/photo_header_backdrop.dart';
 import 'package:movify/shared/presentation/widgets/headers/photo_header_portrait.dart';
 
@@ -62,15 +61,12 @@ class PhotoHeader extends StatelessWidget {
       alignment: Alignment.topCenter,
       children: [
         Positioned.fill(
-          child: ParallaxBackdrop(
-            height: height,
-            child: PhotoHeaderBackdrop(
-              imageUrl: backdropUrl,
-              isPortraitBackdrop: isPortraitBackdrop,
-              backdropHeight: backdropHeight,
-              fadeHeight: fadeHeight,
-              totalHeight: height,
-            ),
+          child: PhotoHeaderBackdrop(
+            imageUrl: backdropUrl,
+            isPortraitBackdrop: isPortraitBackdrop,
+            backdropHeight: backdropHeight,
+            fadeHeight: fadeHeight,
+            totalHeight: height,
           ),
         ),
         Positioned(
