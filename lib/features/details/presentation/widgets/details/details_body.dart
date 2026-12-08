@@ -29,17 +29,25 @@ class DetailsBody extends StatelessWidget {
       children: [
         DetailsIntro(content: content),
         const SizedBox(height: Space.x2xl),
-        CastRow(
-          title: local.castAndCrew,
-          cast: content.cast,
-          onTap: (person) => context.openPerson(person.id),
-          onTitleTap: () => context.openCastCrew(content.cast),
+        // The title block is already on screen while loading, so it stays out
+        // of the stagger. The sections below rise in one after another.
+        Entrance(
+          index: 1,
+          child: CastRow(
+            title: local.castAndCrew,
+            cast: content.cast,
+            onTap: (person) => context.openPerson(person.id),
+            onTitleTap: () => context.openCastCrew(content.cast),
+          ),
         ),
-        SeriesEpisodeSections(content: content),
+        Entrance(index: 2, child: SeriesEpisodeSections(content: content)),
         const SizedBox(height: Space.x3xl),
-        ReviewsSection(
-          reviews: content.reviews,
-          onSeeMore: () => context.openReviews(content.reviews),
+        Entrance(
+          index: 3,
+          child: ReviewsSection(
+            reviews: content.reviews,
+            onSeeMore: () => context.openReviews(content.reviews),
+          ),
         ),
         const SizedBox(height: Space.x3xl),
         if (collectionId != null) ...[

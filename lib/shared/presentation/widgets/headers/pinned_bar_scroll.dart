@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/motion.dart';
 
-/// A [CustomScrollView] with a bar that fades in at the top once the content's
-/// own header buttons have scrolled away, and stays there.
+/// A [CustomScrollView] with a bar that fades in at the top as the content's
+/// own header buttons scroll away, and stays there. The fade follows the
+/// scroll position, so it tracks the finger instead of switching on.
 ///
 /// The bar draws its own status-bar inset and is [toolbarHeight] tall below it.
 class PinnedBarScroll extends StatefulWidget {
@@ -19,7 +20,11 @@ class PinnedBarScroll extends StatefulWidget {
 
 class _PinnedBarScrollState extends State<PinnedBarScroll> {
   final _controller = ScrollController();
-  final _visible = ValueNotifier<bool>(false);
+  final _progress = ValueNotifier<double>(0);
+
+  /// Scroll distance over which the bar fades in, centred on the point where
+  /// the header buttons have just left the screen.
+  static const double _fadeRange = 48;
 
   @override
   void initState() {
@@ -30,7 +35,10 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
   void _onScroll() {
     final threshold =
         MediaQuery.paddingOf(context).top + PinnedBarScroll.toolbarHeight;
-    _visible.value = _controller.offset > threshold;
+    final start = threshold - _fadeRange / 2;
+    _progress.value = ((_controller.offset - start) / _fadeRange)
+        .clamp(0.0, 1.0)
+        .toDouble();
   }
 
   @override
@@ -38,7 +46,7 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
     _controller
       ..removeListener(_onScroll)
       ..dispose();
-    _visible.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
@@ -50,15 +58,13 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
         top: 0,
         left: 0,
         right: 0,
-        child: ValueListenableBuilder<bool>(
-          valueListenable: _visible,
+        child: ValueListenableBuilder<double>(
+          valueListenable: _progress,
           child: widget.bar,
-          builder: (context, visible, bar) => IgnorePointer(
-            ignoring: !visible,
-            child: AnimatedOpacity(
-              opacity: visible ? 1 : 0,
-              duration: Motion.resolve(context, Motion.short),
-              curve: Motion.standard,
+          builder: (context, progress, bar) => IgnorePointer(
+            ignoring: progress < 0.5,
+            child: Opacity(
+              opacity: Motion.standard.transform(progress),
               child: bar,
             ),
           ),
