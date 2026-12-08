@@ -35,16 +35,8 @@ class SortOptionTile extends StatelessWidget {
             vertical: Space.md,
           ),
           decoration: BoxDecoration(
-            color: isSelected
-                ? colors.surfaceCommentCard
-                : colors.surfaceContainerTonal.withValues(alpha: 0.25),
             borderRadius: BorderRadius.circular(Radii.md),
-            border: Border.all(
-              color: isSelected
-                  ? colors.buttonPrimary.withValues(alpha: 0.5)
-                  : colors.surfaceDivider,
-              width: isSelected ? 1.5 : 1.0,
-            ),
+            color: isSelected ? colors.surfaceCommentCard : null,
           ),
           child: Row(
             children: [
@@ -62,33 +54,17 @@ class SortOptionTile extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Text(
-                      directionLabel,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: isSelected
-                            ? colors.buttonPrimary
-                            : colors.textPrimary,
-                      ),
-                    ),
                   ],
                 ),
               ),
               const SizedBox(width: Space.sm),
               if (isSelected)
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: colors.buttonPrimary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    isAscending
-                        ? Icons.arrow_downward_rounded
-                        : Icons.arrow_upward_rounded,
-                    color: colors.textOnImage,
-                    size: 20,
-                  ),
+                Icon(
+                  isAscending
+                      ? Icons.arrow_downward_rounded
+                      : Icons.arrow_upward_rounded,
+                  color: colors.iconSecondary,
+                  size: 24,
                 )
               else
                 const SizedBox(width: 36, height: 36),
