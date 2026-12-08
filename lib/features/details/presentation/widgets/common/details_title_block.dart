@@ -1,9 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/widgets/common/coming_soon_badge.dart';
-import 'package:movify/features/details/presentation/widgets/common/rating.dart';
+import 'package:movify/features/details/presentation/widgets/common/rating_pill.dart';
 
-/// Title, the short facts under it (year, runtime...) and the rating.
+/// Title, the short facts under it (year, runtime...) as one muted line, and
+/// a row of pills (rating, "Coming soon") under that.
 ///
 /// While the screen is still loading it is built from the navigation data, so
 /// the title is on screen from the first frame.
@@ -13,6 +14,7 @@ class DetailsTitleBlock extends StatelessWidget {
     required this.title,
     required this.meta,
     this.rating,
+    this.onRatingTap,
     this.comingSoon = false,
     this.releaseLine,
   });
@@ -20,6 +22,9 @@ class DetailsTitleBlock extends StatelessWidget {
   final String title;
   final List<String> meta;
   final double? rating;
+
+  /// Makes the rating pill tappable (e.g. to open the reviews).
+  final VoidCallback? onRatingTap;
 
   /// Shows the green "Coming soon" badge next to the rating.
   final bool comingSoon;
@@ -32,10 +37,9 @@ class DetailsTitleBlock extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
     final factStyle = textTheme.bodyLarge?.copyWith(color: colors.textContrast);
-    final items = <Widget>[
-      for (final fact in meta) Text(fact, style: factStyle),
+    final pills = <Widget>[
+      if (rating != null) RatingPill(rating: rating!, onTap: onRatingTap),
       if (comingSoon) const ComingSoonBadge(),
-      if (rating != null) Rating(rating: rating!),
     ];
 
     return Column(
@@ -45,19 +49,22 @@ class DetailsTitleBlock extends StatelessWidget {
           style: textTheme.headlineMedium?.copyWith(color: colors.textPrimary),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: Space.xsm),
-        Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: Space.sm,
-          runSpacing: Space.xsm,
-          children: [
-            for (var i = 0; i < items.length; i++) ...[
-              if (i > 0) Text('·', style: factStyle),
-              items[i],
-            ],
-          ],
-        ),
+        // One Text, so a narrow screen wraps it between words and never
+        // leaves a dot alone at the end of a line.
+        if (meta.isNotEmpty) ...[
+          const SizedBox(height: Space.xsm),
+          Text(meta.join(' · '), style: factStyle, textAlign: TextAlign.center),
+        ],
+        if (pills.isNotEmpty) ...[
+          const SizedBox(height: Space.md),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: Space.sm,
+            runSpacing: Space.sm,
+            children: pills,
+          ),
+        ],
         if (releaseLine != null) ...[
           const SizedBox(height: Space.md),
           Text(

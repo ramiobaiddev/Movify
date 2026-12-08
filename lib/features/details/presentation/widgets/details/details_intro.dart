@@ -12,8 +12,8 @@ import 'package:movify/features/discover/presentation/models/discover_links.dart
 import 'package:movify/features/reminders/presentation/widgets/reminder_section.dart';
 import 'package:movify/shared/presentation/widgets/layout/screen_gutter.dart';
 
-/// Everything between the header and the cast: title, next episode, genres
-/// and storyline.
+/// Everything between the header and the cast: title, genres, reminder or
+/// next episode, and storyline.
 class DetailsIntro extends StatelessWidget {
   const DetailsIntro({super.key, required this.content});
 
@@ -39,14 +39,25 @@ class DetailsIntro extends StatelessWidget {
               title: content.title,
               meta: content.meta,
               rating: content.rating,
+              onRatingTap: content.reviews.isEmpty
+                  ? null
+                  : () => context.openReviews(content.reviews),
               comingSoon: upcoming,
               releaseLine: upcoming && release != null
                   ? releaseCountdown(context, release, today)
                   : null,
             ),
           ),
+          if (content.genres.isNotEmpty) ...[
+            const SizedBox(height: Space.x2xl),
+            GenreChips(
+              genres: content.genres,
+              onTap: (genre) =>
+                  context.openGenre(content.kind, genre.id, genre.name),
+            ),
+          ],
           if (titleReminder != null && nextEpisode == null) ...[
-            const SizedBox(height: Space.lg),
+            const SizedBox(height: Space.xl),
             ReminderSection(reminder: titleReminder),
           ],
           if (nextEpisode != null) ...[
@@ -57,14 +68,6 @@ class DetailsIntro extends StatelessWidget {
               fallbackStillPath: content.backdropPath ?? content.posterPath,
               reminder: episodeReminder,
               onTap: () => context.openEpisode(content, nextEpisode),
-            ),
-          ],
-          if (content.genres.isNotEmpty) ...[
-            const SizedBox(height: Space.x2xl),
-            GenreChips(
-              genres: content.genres,
-              onTap: (genre) =>
-                  context.openGenre(content.kind, genre.id, genre.name),
             ),
           ],
           if (content.overview.isNotEmpty) ...[
