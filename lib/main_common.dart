@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/config/env/app_config.dart';
@@ -20,7 +19,6 @@ Future<void> bootApp(AppConfig config) async {
   getIt.registerSingleton<AppConfig>(config);
   await initLocalStorage();
   await initFirebase(config);
-  await GoogleSignIn.instance.initialize();
 
   Bloc.observer = SimpleBlocObserver();
   await setupDependencies();

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 // lib/core/di/get_it.dart
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
@@ -27,6 +30,7 @@ import 'package:movify/core/routing/app_router.dart';
 import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/core/services/app_update_service.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
+import 'package:movify/core/utils/app_logger.dart';
 import 'package:movify/features/auth/data/data_sources/local/auth_local_data_source.dart';
 import 'package:movify/features/auth/data/data_sources/local/auth_local_data_source_impl.dart';
 import 'package:movify/features/auth/data/data_sources/remote/auth_remote_data_source.dart';
@@ -136,6 +140,7 @@ Future<void> setupDependencies() async {
   // Order is critical — each step depends on the previous one.
   await _registerCoreSync(); // 1. infrastructure (Dio, Prefs, Firebase)
   _registerExternalDependencies(); // 2. third-party singletons
+  await getIt.isReady<GoogleSignIn>(); // Google needs initialize() first
   _registerDataSources(); // 4. data sources (need AuthEventSink ready)
   _registerRepositories(); // 5. repos (need data sources + AuthEventSink)
   _registerUseCases(); // 6. use cases (need repos)
@@ -196,7 +201,18 @@ void _registerExternalDependencies() {
     getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   }
   if (!getIt.isRegistered<GoogleSignIn>()) {
-    getIt.registerLazySingleton<GoogleSignIn>(() => GoogleSignIn.instance);
+    // initialize() must run once, before any other call. A failure here must
+    // not block app start: only the Google button would fail when tapped.
+    getIt.registerSingletonAsync<GoogleSignIn>(() async {
+      final googleSignIn = GoogleSignIn.instance;
+      try {
+        await googleSignIn.initialize();
+      } catch (error, stack) {
+        AppLogger.log('GoogleSignIn init failed: $error');
+        unawaited(FirebaseCrashlytics.instance.recordError(error, stack));
+      }
+      return googleSignIn;
+    });
   }
   if (!getIt.isRegistered<AppReviewService>()) {
     getIt.registerLazySingleton<AppReviewService>(() => AppReviewServiceImpl());
