@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/features/details/presentation/core/details_links.dart';
 import 'package:movify/features/details/presentation/mappers/release_countdown.dart';
 import 'package:movify/features/details/presentation/mappers/reminder_mapper.dart';
 import 'package:movify/features/details/presentation/models/details_content.dart';
@@ -55,6 +56,7 @@ class DetailsIntro extends StatelessWidget {
               today: today,
               fallbackStillPath: content.backdropPath ?? content.posterPath,
               reminder: episodeReminder,
+              onTap: () => context.openEpisode(content, nextEpisode),
             ),
           ],
           if (content.genres.isNotEmpty) ...[

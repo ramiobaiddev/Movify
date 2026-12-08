@@ -18,6 +18,7 @@ class NextEpisodeCard extends StatelessWidget {
     required this.today,
     this.fallbackStillPath,
     this.reminder,
+    required this.onTap,
   });
 
   final EpisodeSummary episode;
@@ -26,6 +27,7 @@ class NextEpisodeCard extends StatelessWidget {
 
   /// Reminder for this episode; null when it has no air date.
   final Reminder? reminder;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -33,45 +35,48 @@ class NextEpisodeCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final airDate = episode.airDate;
 
-    return EpisodeBannerCard(
-      label: AppLocalizations.of(context)!.nextEpisode,
-      surfaceColor: colors.surfaceBottomSheet,
-      imagePath: episode.stillPath,
-      fallbackPath: fallbackStillPath,
-      trailing: airDate == null
-          ? null
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.schedule_rounded,
-                  size: 14,
-                  color: colors.primaryDefault,
-                ),
-                const SizedBox(width: Space.xsm),
-                Text(
-                  daysUntil(context, airDate, today),
-                  style: text.labelSmall?.copyWith(color: colors.textOnImage),
-                ),
-              ],
+    return GestureDetector(
+      onTap: onTap,
+      child: EpisodeBannerCard(
+        label: AppLocalizations.of(context)!.nextEpisode,
+        surfaceColor: colors.surfaceBottomSheet,
+        imagePath: episode.stillPath,
+        fallbackPath: fallbackStillPath,
+        trailing: airDate == null
+            ? null
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.schedule_rounded,
+                    size: 14,
+                    color: colors.primaryDefault,
+                  ),
+                  const SizedBox(width: Space.xsm),
+                  Text(
+                    daysUntil(context, airDate, today),
+                    style: text.labelSmall?.copyWith(color: colors.textOnImage),
+                  ),
+                ],
+              ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            EpisodeTimeCardInfo(
+              episode: episode,
+              dateLabel: airDate == null
+                  ? null
+                  : DateFormat(
+                      'EEE, d MMM',
+                      Localizations.localeOf(context).languageCode,
+                    ).format(airDate),
             ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          EpisodeTimeCardInfo(
-            episode: episode,
-            dateLabel: airDate == null
-                ? null
-                : DateFormat(
-                    'EEE, d MMM',
-                    Localizations.localeOf(context).languageCode,
-                  ).format(airDate),
-          ),
-          if (reminder != null) ...[
-            const SizedBox(height: Space.lg),
-            ReminderSection(reminder: reminder!),
+            if (reminder != null) ...[
+              const SizedBox(height: Space.lg),
+              ReminderSection(reminder: reminder!),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
