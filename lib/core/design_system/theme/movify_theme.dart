@@ -63,15 +63,12 @@ abstract final class MovifyTheme {
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
-          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
         },
       ),
       iconTheme: IconThemeData(color: c.iconPrimary),
-      textTheme: MovifyTextTheme.build(scale: textScale).apply(
-        bodyColor: c.textPrimary,
-        displayColor: c.textPrimary,
-      ),
+      textTheme: MovifyTextTheme.build(
+        scale: textScale,
+      ).apply(bodyColor: c.textPrimary, displayColor: c.textPrimary),
       extensions: <ThemeExtension<dynamic>>[
         c,
         AppTextStyles.build(scale: textScale),
