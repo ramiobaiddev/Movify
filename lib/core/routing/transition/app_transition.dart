@@ -139,31 +139,12 @@ class AppTransitions {
     },
   );
 
-  /// iOS-style page transition
-  static CustomTransitionPage<void> cupertino({
+  /// The platform's own page transition (see `pageTransitionsTheme`):
+  /// swipe-back and a moving page behind on iOS, predictive back on Android.
+  static MaterialPage<void> cupertino({
     required Widget child,
     required GoRouterState state,
-    Duration duration = const Duration(milliseconds: 350),
-  }) => CustomTransitionPage(
-    key: state.pageKey,
-    child: child,
-    transitionDuration: duration,
-    transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      const begin = Offset(1.0, 0.0);
-      const end = Offset.zero;
-      const curve = Curves.linearToEaseOut;
-
-      final slideTween = Tween(
-        begin: begin,
-        end: end,
-      ).chain(CurveTween(curve: curve));
-
-      return SlideTransition(
-        position: animation.drive(slideTween),
-        child: child,
-      );
-    },
-  );
+  }) => MaterialPage<void>(key: state.pageKey, child: child);
 
   /// Rotation + Fade (Creative)
   static CustomTransitionPage<void> rotationFade({

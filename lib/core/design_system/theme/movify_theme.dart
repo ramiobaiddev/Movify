@@ -58,6 +58,15 @@ abstract final class MovifyTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
+      // Real platform transitions: swipe-back with the page behind moving on
+      // iOS, and the system predictive-back animation on Android.
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
+        },
+      ),
       iconTheme: IconThemeData(color: c.iconPrimary),
       textTheme: MovifyTextTheme.build(scale: textScale).apply(
         bodyColor: c.textPrimary,
