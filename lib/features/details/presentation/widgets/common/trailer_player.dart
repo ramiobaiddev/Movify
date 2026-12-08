@@ -38,7 +38,6 @@ class _TrailerPlayerState extends State<_TrailerPlayer> {
     _controller = YoutubePlayerController.fromVideoId(
       autoPlay: true,
       videoId: widget.video.youtubeKey,
-      params: const YoutubePlayerParams(showFullscreenButton: true),
     );
     Future<void>.delayed(const Duration(milliseconds: 250), () {
       if (mounted) {

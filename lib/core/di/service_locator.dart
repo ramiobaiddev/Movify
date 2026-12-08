@@ -196,9 +196,7 @@ void _registerExternalDependencies() {
     getIt.registerLazySingleton<FirebaseAuth>(() => FirebaseAuth.instance);
   }
   if (!getIt.isRegistered<GoogleSignIn>()) {
-    getIt.registerLazySingleton<GoogleSignIn>(
-      () => GoogleSignIn(scopes: ['email', 'profile']),
-    );
+    getIt.registerLazySingleton<GoogleSignIn>(() => GoogleSignIn.instance);
   }
   if (!getIt.isRegistered<AppReviewService>()) {
     getIt.registerLazySingleton<AppReviewService>(() => AppReviewServiceImpl());

@@ -26,8 +26,11 @@ class CustomMaterialApp extends StatelessWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
 
-      builder: (context, child) => const Stack(
-        children: [RepaintBoundary(child: NetworkStatusBanner())],
+      builder: (context, child) => Stack(
+        children: [
+          ?child,
+          const RepaintBoundary(child: NetworkStatusBanner()),
+        ],
       ),
 
       theme: MovifyTheme.light(textScale: textScale),

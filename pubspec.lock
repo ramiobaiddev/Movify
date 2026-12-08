@@ -889,42 +889,42 @@ packages:
     dependency: "direct main"
     description:
       name: google_sign_in
-      sha256: d0a2c3bcb06e607bb11e4daca48bd4b6120f0bbc4015ccebbe757d24ea60ed2a
+      sha256: "521031b65853b4409b8213c0387d57edaad7e2a949ce6dea0d8b2afc9cb29763"
       url: "https://pub.dev"
     source: hosted
-    version: "6.3.0"
+    version: "7.2.0"
   google_sign_in_android:
     dependency: transitive
     description:
       name: google_sign_in_android
-      sha256: d5e23c56a4b84b6427552f1cf3f98f716db3b1d1a647f16b96dbb5b93afa2805
+      sha256: a67815e872aaaccfca83fea047c3c930d9ba0ba4aade9aaf8dfd41960a63673d
       url: "https://pub.dev"
     source: hosted
-    version: "6.2.1"
+    version: "7.2.20"
   google_sign_in_ios:
     dependency: transitive
     description:
       name: google_sign_in_ios
-      sha256: "102005f498ce18442e7158f6791033bbc15ad2dcc0afa4cf4752e2722a516c96"
+      sha256: bc03e8f8cf0e5a5cbbc1d582516e5f792c734f0a41d324d4760dcb8bef523b28
       url: "https://pub.dev"
     source: hosted
-    version: "5.9.0"
+    version: "6.4.0"
   google_sign_in_platform_interface:
     dependency: transitive
     description:
       name: google_sign_in_platform_interface
-      sha256: "5f6f79cf139c197261adb6ac024577518ae48fdff8e53205c5373b5f6430a8aa"
+      sha256: "7f59208c42b415a3cca203571128d6f84f885fead2d5b53eb65a9e27f2965bb5"
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.0"
+    version: "3.1.0"
   google_sign_in_web:
     dependency: transitive
     description:
       name: google_sign_in_web
-      sha256: "460547beb4962b7623ac0fb8122d6b8268c951cf0b646dd150d60498430e4ded"
+      sha256: d473003eeca892f96a01a64fc803378be765071cb0c265ee872c7f8683245d14
       url: "https://pub.dev"
     source: hosted
-    version: "0.12.4+4"
+    version: "1.1.3"
   graphs:
     dependency: transitive
     description:
@@ -2002,30 +2002,54 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.4"
+  youtube_player:
+    dependency: transitive
+    description:
+      name: youtube_player
+      sha256: e98356b1b55fe6795c0fc460ad71c821b981e6887825e8e3f8754181b652b1cd
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.0.3"
+  youtube_player_android:
+    dependency: transitive
+    description:
+      name: youtube_player_android
+      sha256: fbeccc363e0dae29b5839afb1df48d436e69b3e8cff1cfbd32d529c7bf861d26
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.2"
+  youtube_player_darwin:
+    dependency: transitive
+    description:
+      name: youtube_player_darwin
+      sha256: "0f239aea0f7d127d3619a533f986ef368b71fc3f1116ecd6941547e09fa29b2e"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.1.3"
   youtube_player_flutter:
     dependency: "direct main"
     description:
       name: youtube_player_flutter
-      sha256: "57b1de176bb239d40ef76b0fa73e5f3a5a27b5e19448a6e1a35eec6a729a6e42"
+      sha256: "996077ffc9422e2ca8999c39338ec7dff187bdfec5ce1fa3ccec6381e0ad07d3"
       url: "https://pub.dev"
     source: hosted
-    version: "10.0.2"
-  youtube_player_iframe:
+    version: "11.0.0"
+  youtube_player_html:
     dependency: transitive
     description:
-      name: youtube_player_iframe
-      sha256: e0657a27599f2b78546fbe0de71ff095e09660bb103400e4caed703b076aba8c
+      name: youtube_player_html
+      sha256: c5756f5a69e14dc169ee3ef3e47d8a7277801649d9ef2c93f44af4344c3b94c0
       url: "https://pub.dev"
     source: hosted
-    version: "6.0.4"
-  youtube_player_iframe_web:
+    version: "0.1.3"
+  youtube_player_platform_interface:
     dependency: transitive
     description:
-      name: youtube_player_iframe_web
-      sha256: "49ae8cb0d447e69b5af049846588a2d98f3d117660e1cab6f6d9b9bcc4419cbc"
+      name: youtube_player_platform_interface
+      sha256: ab9e85a9bb367ebb5d9701e962f117aa3affd29a59339bc99c691e13e606276e
       url: "https://pub.dev"
     source: hosted
-    version: "3.1.5"
+    version: "0.1.3"
 sdks:
   dart: ">=3.14.0 <4.0.0"
-  flutter: ">=3.47.0"
+  flutter: ">=3.50.0"

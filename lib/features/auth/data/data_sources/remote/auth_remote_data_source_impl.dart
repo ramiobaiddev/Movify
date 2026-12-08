@@ -35,19 +35,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     }
   }
 
+  Future<OAuthCredential> _authenticateWithGoogle() async {
+    final googleUser = await googleSignIn.authenticate(
+      scopeHint: const ['email', 'profile'],
+    );
+    return GoogleAuthProvider.credential(
+      idToken: googleUser.authentication.idToken,
+    );
+  }
+
   @override
   Future<UserModel> signInWithGoogle() async {
     try {
-      final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-      if (googleUser == null) {
-        throw CancelledException();
-      }
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
-      final credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.accessToken,
-        idToken: googleAuth.idToken,
-      );
+      final credential = await _authenticateWithGoogle();
       final userCredential = await firebaseAuth.signInWithCredential(
         credential,
       );
@@ -56,6 +56,14 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         throw const ServerFailure(errorMessage: 'Google sign in failed');
       }
       return UserModel.fromFirebaseUser(user);
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled ||
+          e.code == GoogleSignInExceptionCode.interrupted) {
+        throw CancelledException(e.description ?? '');
+      }
+      throw ServerFailure(
+        errorMessage: e.description ?? 'Google sign in failed',
+      );
     } on FirebaseAuthException catch (e) {
       throw ServerFailure(errorMessage: e.message ?? 'An error occurred');
     } on CancelledException catch (e) {
@@ -99,21 +107,22 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
           await user.delete();
         } on FirebaseAuthException catch (e) {
           if (e.code == 'requires-recent-login') {
-            // Re-authenticate the user silently
-            final GoogleSignInAccount? googleUser = await googleSignIn.signIn();
-            if (googleUser != null) {
-              final GoogleSignInAuthentication googleAuth =
-                  await googleUser.authentication;
-              final credential = GoogleAuthProvider.credential(
-                accessToken: googleAuth.accessToken,
-                idToken: googleAuth.idToken,
-              );
+            try {
+              final credential = await _authenticateWithGoogle();
               await user.reauthenticateWithCredential(credential);
               await user.delete(); // Try deleting again after re-auth
-            } else {
-              throw const ServerFailure(
+            } on GoogleSignInException catch (signInError) {
+              if (signInError.code == GoogleSignInExceptionCode.canceled ||
+                  signInError.code == GoogleSignInExceptionCode.interrupted) {
+                throw const ServerFailure(
+                  errorMessage:
+                      'Re-authentication is required to delete your account. Please try logging in again.',
+                );
+              }
+              throw ServerFailure(
                 errorMessage:
-                    'Re-authentication is required to delete your account. Please try logging in again.',
+                    signInError.description ??
+                    'Google re-authentication failed',
               );
             }
           } else {
