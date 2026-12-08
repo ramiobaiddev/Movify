@@ -7,12 +7,12 @@ import 'package:movify/features/recently_viewed/domain/entities/viewed_title.dar
 import 'package:movify/features/recently_viewed/presentation/mappers/viewed_title_mapper.dart';
 
 extension RecentlyViewedLinks on BuildContext {
-  void openViewedTitle(ViewedTitle title) => pushNamed(
+  void openViewedTitle(ViewedTitle title, {String? heroTag}) => pushNamed(
     title.contentType == ContentType.movies
         ? RouteName.movieDetail
         : RouteName.tvDetail,
     pathParameters: {'id': title.id.toString()},
-    extra: title.toCard().toNavigationData(),
+    extra: title.toCard().toNavigationData(heroTag: heroTag),
   );
 
   void openRecentlyViewed() => pushNamed(RouteName.recentlyViewed);

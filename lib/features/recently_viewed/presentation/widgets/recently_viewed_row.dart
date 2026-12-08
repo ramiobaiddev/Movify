@@ -22,6 +22,7 @@ class RecentlyViewedRow extends StatelessWidget {
           if (items.isEmpty) {
             return const SizedBox.shrink();
           }
+          final title = AppLocalizations.of(context)!.recentlyViewed;
 
           return Padding(
             padding: const EdgeInsets.only(bottom: Space.xl),
@@ -29,7 +30,7 @@ class RecentlyViewedRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 HomeRowHeader(
-                  title: AppLocalizations.of(context)!.recentlyViewed,
+                  title: title,
                   onSeeAll: context.openRecentlyViewed,
                 ),
                 const SizedBox(height: Space.sm),
@@ -42,11 +43,15 @@ class RecentlyViewedRow extends StatelessWidget {
                     separatorBuilder: (_, _) => const SizedBox(width: Space.md),
                     itemBuilder: (context, index) {
                       final item = items[index];
+                      final heroTag =
+                          '$title-${item.contentType.name}-${item.id}';
 
                       return MediaPosterCard(
                         key: ValueKey(item.key),
                         item: item.toCard(),
-                        onTap: () => context.openViewedTitle(item),
+                        heroTag: heroTag,
+                        onTap: () =>
+                            context.openViewedTitle(item, heroTag: heroTag),
                       );
                     },
                   ),
