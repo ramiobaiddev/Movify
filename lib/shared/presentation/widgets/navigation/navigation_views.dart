@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +7,7 @@ import 'package:movify/core/whats_new/whats_new_launcher.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/floating_bottom_bar/floating_bottom_bar.dart';
 import 'package:movify/shared/presentation/widgets/navigation/bottom_bar_collapse_controller.dart';
+import 'package:movify/shared/presentation/widgets/navigation/tab_fade.dart';
 import 'package:movify/shared/presentation/widgets/navigation/tab_reselect_scope.dart';
 
 class NavigationViews extends HookWidget {
@@ -40,7 +42,10 @@ class NavigationViews extends HookWidget {
           // The bar shrinks while any tab scrolls down.
           body: NotificationListener<ScrollNotification>(
             onNotification: collapse.onNotification,
-            child: navigationShell,
+            child: TabFade(
+              index: navigationShell.currentIndex,
+              child: navigationShell,
+            ),
           ),
           bottomNavigationBar: ValueListenableBuilder<bool>(
             valueListenable: collapse,
@@ -73,6 +78,9 @@ class NavigationViews extends HookWidget {
   ) {
     collapse.expand();
     final reselected = index == navigationShell.currentIndex;
+    if (!reselected) {
+      HapticFeedback.selectionClick();
+    }
     navigationShell.goBranch(index, initialLocation: reselected);
     if (reselected) {
       reselectController.notify(index);
