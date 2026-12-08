@@ -38,6 +38,7 @@ class DetailsSkeletonLoading extends StatelessWidget {
             title: title,
             meta: [?year],
             rating: rating != null && rating > 0 ? rating : null,
+            countUpRating: true,
           ),
           const SizedBox(height: Space.x2xl),
           const ShimmerLoading(

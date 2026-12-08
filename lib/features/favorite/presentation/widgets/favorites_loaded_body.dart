@@ -13,6 +13,7 @@ import 'package:movify/features/favorite/presentation/widgets/favorite_actions_s
 import 'package:movify/features/favorite/presentation/widgets/favorite_count_sort_row.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_empty_state.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_sign_in_card.dart';
+import 'package:movify/features/favorite/presentation/widgets/favorites_grid.dart';
 import 'package:movify/shared/presentation/models/card_display_mappers.dart';
 import 'package:movify/shared/presentation/widgets/layout/poster_grid_layout.dart';
 
@@ -89,27 +90,18 @@ class FavoritesLoadedBody extends StatelessWidget {
                 Space.lg,
                 Space.lg,
               ),
-              sliver: SliverGrid.builder(
-                gridDelegate: layout.delegate,
-                itemCount: items.length,
-                itemBuilder: (context, index) {
-                  final item = items[index];
-
-                  return PosterCard(
-                    key: ValueKey(
-                      '${item.contentType.name}_${item.specificId}',
-                    ),
-                    imageUrl: tmdbImageSize(
-                      TmdbImageSize.w500,
-                      item.posterImage,
-                    ),
-                    title: item.title,
-                    subtitle: item.toCardDisplay().year,
-                    rating: item.rating,
-                    onTap: () => openFavoriteDetails(GoRouter.of(context), item),
-                    onLongPress: () => FavoriteActionsSheet.show(context, item),
-                  );
-                },
+              sliver: FavoritesGrid(
+                items: items,
+                delegate: layout.delegate,
+                itemBuilder: (context, item) => PosterCard(
+                  key: ValueKey('${item.contentType.name}_${item.specificId}'),
+                  imageUrl: tmdbImageSize(TmdbImageSize.w500, item.posterImage),
+                  title: item.title,
+                  subtitle: item.toCardDisplay().year,
+                  rating: item.rating,
+                  onTap: () => openFavoriteDetails(GoRouter.of(context), item),
+                  onLongPress: () => FavoriteActionsSheet.show(context, item),
+                ),
               ),
             ),
           ),

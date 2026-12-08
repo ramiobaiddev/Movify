@@ -15,6 +15,7 @@ class DetailsTitleBlock extends StatelessWidget {
     required this.meta,
     this.rating,
     this.onRatingTap,
+    this.countUpRating = false,
     this.comingSoon = false,
     this.releaseLine,
   });
@@ -25,6 +26,10 @@ class DetailsTitleBlock extends StatelessWidget {
 
   /// Makes the rating pill tappable (e.g. to open the reviews).
   final VoidCallback? onRatingTap;
+
+  /// Counts the rating up when the block first appears. Only the loading
+  /// state sets this, so the loaded block does not count a second time.
+  final bool countUpRating;
 
   /// Shows the green "Coming soon" badge next to the rating.
   final bool comingSoon;
@@ -38,7 +43,11 @@ class DetailsTitleBlock extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final factStyle = textTheme.bodyLarge?.copyWith(color: colors.textContrast);
     final pills = <Widget>[
-      if (rating != null) RatingPill(rating: rating!, onTap: onRatingTap),
+      if (rating != null) RatingPill(
+          rating: rating!,
+          onTap: onRatingTap,
+          countUp: countUpRating,
+        ),
       if (comingSoon) const ComingSoonBadge(),
     ];
 
