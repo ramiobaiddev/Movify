@@ -26,8 +26,12 @@ class CustomMaterialApp extends StatelessWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
 
-      builder: (context, child) => const Stack(
-        children: [RepaintBoundary(child: NetworkStatusBanner())],
+      builder: (context, child) => Stack(
+        children: [
+          // The router's Navigator. Without it the app shows a blank screen.
+          if (child != null) child,
+          const RepaintBoundary(child: NetworkStatusBanner()),
+        ],
       ),
 
       theme: MovifyTheme.light(textScale: textScale),
