@@ -36,7 +36,7 @@ class DetailsSkeletonLoading extends StatelessWidget {
         children: [
           DetailsTitleBlock(
             title: title,
-            meta: [if (year != null) year],
+            meta: [?year],
             rating: rating != null && rating > 0 ? rating : null,
           ),
           const SizedBox(height: Space.x2xl),

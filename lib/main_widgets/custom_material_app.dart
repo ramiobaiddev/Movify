@@ -1,4 +1,3 @@
-import 'package:device_preview/device_preview.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,15 +26,9 @@ class CustomMaterialApp extends StatelessWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
 
-      builder: (context, child) {
-        final previewed = DevicePreview.appBuilder(context, child);
-        return Stack(
-          children: [
-            previewed,
-            const RepaintBoundary(child: NetworkStatusBanner()),
-          ],
-        );
-      },
+      builder: (context, child) => const Stack(
+        children: [RepaintBoundary(child: NetworkStatusBanner())],
+      ),
 
       theme: MovifyTheme.light(textScale: textScale),
       darkTheme: MovifyTheme.dark(textScale: textScale),

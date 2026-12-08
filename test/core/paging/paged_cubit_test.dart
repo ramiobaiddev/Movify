@@ -114,7 +114,9 @@ void main() {
       var calls = 0;
       final cubit = PagedCubit<int>((page) async {
         calls++;
-        if (page == 2) await gate.future;
+        if (page == 2) {
+          await gate.future;
+        }
         return _ok(page);
       });
       await cubit.load();

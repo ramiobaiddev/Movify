@@ -18,10 +18,7 @@ extension MovieDetailsContent on MovieDetailsEntity {
       backdropPath: nonEmpty(backgroundImage),
       rating: ratingOrNull(rating),
       releaseDate: release,
-      meta: [
-        if (release != null) '${release.year}',
-        if (formatRuntime(duration) case final runtime?) runtime,
-      ],
+      meta: [if (release != null) '${release.year}', ?formatRuntime(duration)],
       overview: overView,
       genres: genresOf(kGeners),
       cast: castOf(actorName),
