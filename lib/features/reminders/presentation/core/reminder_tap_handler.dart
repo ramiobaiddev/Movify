@@ -23,6 +23,10 @@ Future<void> handleReminderTap(String? payload) async {
       );
       if (match.isNotEmpty) {
         openReminderTitle(router, match.first);
+      } else {
+        // The reminder was cleared or un-favorited after its notification
+        // was shown. The payload still says what it was about, so open that.
+        openTitleFromPayload(router, target);
       }
     case OpenComingUp():
       router.pushNamed(RouteName.comingUp);
