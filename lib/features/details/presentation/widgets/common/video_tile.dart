@@ -43,7 +43,7 @@ class VideoTile extends StatelessWidget {
                         child: Icon(
                           Icons.play_circle_fill_rounded,
                           size: 32,
-                          color: colors.iconPrimary,
+                          color: colors.textOnImage,
                         ),
                       ),
                     ],

@@ -9,12 +9,14 @@ class AppBottomSheetRadioTile extends StatelessWidget {
     this.subtitle,
     required this.isSelected,
     required this.onTap,
+    this.iconData,
   });
 
   final String title;
   final String? subtitle;
   final bool isSelected;
   final VoidCallback onTap;
+  final IconData? iconData;
 
   @override
   Widget build(BuildContext context) {
@@ -35,11 +37,6 @@ class AppBottomSheetRadioTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: isSelected ? colors.surfaceCommentCard : null,
             borderRadius: BorderRadius.circular(Radii.md),
-            border: isSelected
-                ? Border.all(
-                    color: colors.surfaceGenreSelected.withValues(alpha: 0.4),
-                  )
-                : null,
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -72,9 +69,9 @@ class AppBottomSheetRadioTile extends StatelessWidget {
               const SizedBox(width: Space.sm),
               if (isSelected)
                 Icon(
-                  Icons.check_circle_rounded,
-                  color: colors.surfaceGenreSelected,
-                  size: 22,
+                  iconData ?? Icons.check,
+                  color: colors.iconSecondary,
+                  size: 24,
                 ),
             ],
           ),

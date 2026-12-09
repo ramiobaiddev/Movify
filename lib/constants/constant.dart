@@ -12,7 +12,7 @@ class Constants {
     crossAxisSpacing: 10,
     mainAxisSpacing: 20,
   );
-  static const String bundleIdentifier = 'com.example.movify';
+  static const String bundleIdentifier = 'com.rami.movify';
   static const int pageCacheCount = 3;
   static const String appLinlk =
       'https://play.google.com/store/apps/details?id=com.rami.movify';

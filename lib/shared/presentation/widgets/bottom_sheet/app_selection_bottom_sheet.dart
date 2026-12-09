@@ -8,11 +8,13 @@ class AppSelectionOption<T> {
   final String label;
   final String? subtitle;
   final T value;
+  final IconData? iconData;
 
   const AppSelectionOption(
     this.label,
     this.value, {
     this.subtitle,
+    this.iconData,
   });
 }
 
@@ -25,13 +27,11 @@ class AppSelectionBottomSheet<T> extends StatelessWidget {
     super.key,
     required this.options,
     required this.selectedValue,
-    this.onSelect,
     this.scrollable = false,
   });
 
   final List<AppSelectionOption<T>> options;
   final T selectedValue;
-  final ValueChanged<T>? onSelect;
   final bool scrollable;
 
   static Future<T?> show<T>(
@@ -56,14 +56,6 @@ class AppSelectionBottomSheet<T> extends StatelessWidget {
     );
   }
 
-  void _select(BuildContext context, T value) {
-    if (onSelect != null) {
-      onSelect!(value);
-    } else {
-      Navigator.of(context, rootNavigator: true).pop(value);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     if (scrollable) {
@@ -72,46 +64,37 @@ class AppSelectionBottomSheet<T> extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         itemCount: options.length,
         separatorBuilder: (_, _) => const SizedBox(height: Space.sm),
-        itemBuilder: (context, index) => _OptionTile<T>(
-          option: options[index],
-          selected: selectedValue == options[index].value,
-          onTap: () => _select(context, options[index].value),
-        ),
+        itemBuilder: (context, index) {
+          final option = options[index];
+          return AppBottomSheetRadioTile(
+            title: option.label,
+            subtitle: option.subtitle,
+            isSelected: selectedValue == option.value,
+            iconData: option.iconData,
+            onTap: () =>
+                Navigator.of(context, rootNavigator: true).pop(option.value),
+          );
+        },
       );
     }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (final option in options) ...[
-          _OptionTile<T>(
-            option: option,
-            selected: selectedValue == option.value,
-            onTap: () => _select(context, option.value),
+        for (var i = 0; i < options.length; i++) ...[
+          AppBottomSheetRadioTile(
+            title: options[i].label,
+            subtitle: options[i].subtitle,
+            isSelected: selectedValue == options[i].value,
+            iconData: options[i].iconData,
+            onTap: () => Navigator.of(
+              context,
+              rootNavigator: true,
+            ).pop(options[i].value),
           ),
-          const SizedBox(height: Space.sm),
+          if (i < options.length - 1) const SizedBox(height: Space.sm),
         ],
       ],
     );
   }
-}
-
-class _OptionTile<T> extends StatelessWidget {
-  const _OptionTile({
-    required this.option,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final AppSelectionOption<T> option;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => AppBottomSheetRadioTile(
-    title: option.label,
-    subtitle: option.subtitle,
-    isSelected: selected,
-    onTap: onTap,
-  );
 }

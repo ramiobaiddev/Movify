@@ -13,10 +13,23 @@ abstract final class ProfileThemeSheet {
     final picked = await AppSelectionBottomSheet.show<ThemeMode>(
       context,
       title: l10n.appearance,
+
       options: [
-        AppSelectionOption(l10n.dark, ThemeMode.dark),
-        AppSelectionOption(l10n.light, ThemeMode.light),
-        AppSelectionOption(l10n.systemDefault, ThemeMode.system),
+        AppSelectionOption(
+          l10n.dark,
+          ThemeMode.dark,
+          iconData: Icons.dark_mode_outlined,
+        ),
+        AppSelectionOption(
+          l10n.light,
+          ThemeMode.light,
+          iconData: Icons.light_mode_outlined,
+        ),
+        AppSelectionOption(
+          l10n.systemDefault,
+          ThemeMode.system,
+          iconData: Icons.settings,
+        ),
       ],
       selectedValue: currentMode,
     );

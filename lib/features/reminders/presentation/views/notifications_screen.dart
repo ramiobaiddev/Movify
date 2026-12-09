@@ -51,13 +51,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-              child: SeeAllTopBar(
-                title: local.notifications,
-                showResetButton: false,
-              ),
-            ),
+            SeeAllTopBar(title: local.notifications, showResetButton: false),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: Space.lg,

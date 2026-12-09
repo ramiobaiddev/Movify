@@ -16,19 +16,21 @@ class ReviewsView extends StatelessWidget {
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: context.colors.surfacePrimary,
     body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Space.lg),
-        child: ListView.separated(
-          itemCount: reviews.length + 1,
-          separatorBuilder: (_, index) =>
-              SizedBox(height: index == 0 ? Space.sm : Space.lg),
-          itemBuilder: (context, index) => index == 0
-              ? SeeAllTopBar(
-                  title: AppLocalizations.of(context)!.reviews,
-                  showResetButton: false,
-                )
-              : KeepAliveWrapper(child: ReviewCard(review: reviews[index - 1])),
-        ),
+      child: ListView.separated(
+        itemCount: reviews.length + 1,
+        separatorBuilder: (_, index) =>
+            SizedBox(height: index == 0 ? Space.sm : Space.lg),
+        itemBuilder: (context, index) => index == 0
+            ? SeeAllTopBar(
+                title: AppLocalizations.of(context)!.reviews,
+                showResetButton: false,
+              )
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+                child: KeepAliveWrapper(
+                  child: ReviewCard(review: reviews[index - 1]),
+                ),
+              ),
       ),
     ),
   );

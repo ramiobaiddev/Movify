@@ -6,8 +6,6 @@ import 'package:movify/features/search/domain/entities/search_history_entity.dar
 import 'package:movify/features/search/presentation/cubits/search_cubit/search_cubit.dart';
 import 'package:movify/features/search/presentation/views/search_view_body.dart';
 import 'package:movify/features/search/presentation/widgets/search_text_field.dart';
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 /// Top-level Search screen with search bar and responsive body.
 class SearchView extends StatefulWidget {
@@ -60,10 +58,9 @@ class _SearchViewState extends State<SearchView> {
             child: Row(
               children: [
                 if (Navigator.of(context).canPop()) ...[
-                  HeaderCircleAction(
-                    icon: Icons.arrow_back_ios_new_rounded,
-                    label: AppLocalizations.of(context)!.back,
-                    onTap: () => context.pop(),
+                  IconButton(
+                    onPressed: () => context.pop(),
+                    icon: const Icon(Icons.arrow_back_ios_new_rounded),
                   ),
                 ],
                 Expanded(

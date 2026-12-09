@@ -73,7 +73,7 @@ class SeeAllHero extends StatelessWidget {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      colors.surfacePrimary.withValues(alpha: 0),
+                      colors.surfaceBlurBackground.withValues(alpha: 0),
                       colors.surfacePrimary,
                     ],
                   ),
@@ -91,13 +91,13 @@ class SeeAllHero extends StatelessWidget {
                   Text(
                     title,
                     style: text.headlineLarge?.copyWith(
-                      color: colors.textPrimary,
+                      color: colors.textOnImage,
                     ),
                   ),
                   const SizedBox(height: Space.xsm),
                   Text(
                     hero.description,
-                    style: text.bodyMedium?.copyWith(color: colors.textPrimary),
+                    style: text.bodyMedium?.copyWith(color: colors.textOnImage),
                   ),
                 ],
               ),

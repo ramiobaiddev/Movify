@@ -10,7 +10,7 @@ class AboutTopBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
-    final l10n = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Space.md),
@@ -36,7 +36,7 @@ class AboutTopBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: Space.md),
-          Text(l10n?.about ?? 'About', style: textTheme.titleLarge),
+          Text(l10n.about, style: textTheme.labelLarge),
         ],
       ),
     );
