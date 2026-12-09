@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
-import 'package:movify/features/details/presentation/widgets/shared/safe_hero_card.dart';
 import 'package:movify/features/favorite/domain/entities/favorite_entity.dart';
 import 'package:movify/features/favorite/presentation/widgets/favorite_button.dart';
 import 'package:movify/features/home/presentation/extensions/main_vertical_card_extention.dart';
@@ -10,6 +9,7 @@ import 'package:movify/features/home/presentation/widgets/main_list_card_metadat
 import 'package:movify/features/home/presentation/widgets/main_list_image.dart';
 import 'package:movify/features/search/presentation/widgets/simple_animated_card.dart';
 import 'package:movify/shared/presentation/models/card_display_model.dart';
+import 'package:movify/shared/presentation/widgets/cards/safe_hero_card.dart';
 
 class MainListCard extends StatelessWidget {
   const MainListCard({
@@ -36,7 +36,7 @@ class MainListCard extends StatelessWidget {
         ? cardData.rating!.toStringAsFixed(1)
         : 'NR';
     final subtitle =
-        '⭐ $rating ${releaseYear.isNotEmpty ? " • $releaseYear" : ""}';
+        'â­ $rating ${releaseYear.isNotEmpty ? " â€¢ $releaseYear" : ""}';
     final favoriteEntity = FavoriteEntity(
       tmbdId: cardData.id,
       title: cardData.title,

@@ -10,6 +10,8 @@ import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/notification/fcm_token_manger.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_state.dart';
+import 'package:movify/features/reminders/data/reminder_payload.dart';
+import 'package:movify/features/reminders/presentation/core/reminder_tap_handler.dart';
 
 class NotificationService {
   NotificationService._();
@@ -18,6 +20,10 @@ class NotificationService {
   final FirebaseMessaging _fcm = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _local =
       FlutterLocalNotificationsPlugin();
+
+  /// The shared plugin instance, for features that schedule their own
+  /// notifications (reminders).
+  FlutterLocalNotificationsPlugin get local => _local;
 
   // Counter to generate unique notification IDs
   int _notificationId = 0;
@@ -78,8 +84,8 @@ class NotificationService {
       settings: initSettings,
       onDidReceiveNotificationResponse: (resp) {
         final payload = resp.payload;
-        if (payload != null) {
-          // _handleNotificationClick(payload);
+        if (ReminderPayload.isReminder(payload)) {
+          handleReminderTap(payload);
         }
       },
     );

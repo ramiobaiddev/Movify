@@ -1,0 +1,45 @@
+import 'package:flutter/widgets.dart';
+
+/// Motion tokens. Mirror the Figma `motion` collection.
+///
+/// Durations: [quick] press and switches, [short] fades and state changes,
+/// [medium] entrances and reveals, [long] Hero and other large transitions.
+abstract final class Motion {
+  static const Duration quick = Duration(milliseconds: 120);
+  static const Duration short = Duration(milliseconds: 200);
+  static const Duration medium = Duration(milliseconds: 300);
+  static const Duration long = Duration(milliseconds: 450);
+
+  /// Things appearing.
+  static const Curve enter = Curves.easeOutCubic;
+
+  /// Things leaving.
+  static const Curve exit = Curves.easeInCubic;
+
+  /// State changes.
+  static const Curve standard = Curves.easeInOutCubic;
+
+  /// Overshoot, for the heart pop only.
+  static const Curve spring = Curves.easeOutBack;
+
+  /// Delay between neighbours in a staggered entrance. Items past
+  /// [staggerMaxItems] appear without an entrance.
+  static const Duration staggerStep = Duration(milliseconds: 40);
+  static const int staggerMaxItems = 8;
+
+  /// Scale of a pressed tappable.
+  static const double pressScale = 0.96;
+
+  /// How far an entrance rises, in logical pixels.
+  static const double riseOffset = 12;
+
+  /// True when the system asks for reduced motion.
+  static bool reduced(BuildContext context) =>
+      MediaQuery.disableAnimationsOf(context);
+
+  /// [duration], or zero when the system asks for reduced motion.
+  static Duration resolve(BuildContext context, Duration duration) =>
+      reduced(context) ? Duration.zero : duration;
+
+  static Duration staggerDelay(int index) => staggerStep * index;
+}

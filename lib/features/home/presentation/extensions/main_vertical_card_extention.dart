@@ -4,7 +4,7 @@ import 'package:movify/features/details/presentation/core/details_data_navigatio
 import 'package:movify/shared/presentation/models/card_display_model.dart';
 
 extension BaseCardModelExtensions on CardDisplayModel {
-  DetailsNavigationData toNavigationData() {
+  DetailsNavigationData toNavigationData({String? heroTag}) {
     switch (contentType) {
       case ContentType.movies:
         return MovieNavData(
@@ -16,6 +16,7 @@ extension BaseCardModelExtensions on CardDisplayModel {
           backdropImage: backdropPath,
           genres: genreIds,
           specificId: id,
+          heroTag: heroTag,
         );
       case ContentType.series:
         return SeriesNavData(
@@ -27,6 +28,7 @@ extension BaseCardModelExtensions on CardDisplayModel {
           backdropImage: backdropPath,
           genres: genreIds,
           specificId: id,
+          heroTag: heroTag,
         );
       default:
         throw UnsupportedError(

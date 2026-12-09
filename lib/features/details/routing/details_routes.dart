@@ -5,12 +5,17 @@ import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/routing/route_paths.dart';
 import 'package:movify/core/routing/transition/app_transition.dart';
-import 'package:movify/features/details/domain/use_cases/details_params.dart';
+import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
-import 'package:movify/features/details/presentation/cubits/fetch_details_cubit/fetch_details_cubit.dart';
-import 'package:movify/features/details/presentation/cubits/fetch_series_season_details_cubit/fetch_series_season_details_cubit.dart';
-import 'package:movify/features/details/presentation/views/details_view.dart';
-import 'package:movify/features/details/presentation/views/episode_view.dart';
+import 'package:movify/features/details/presentation/cubits/details_cubit/details_cubit.dart';
+import 'package:movify/features/details/presentation/models/details_content.dart';
+import 'package:movify/features/details/presentation/models/related_args.dart';
+import 'package:movify/features/details/presentation/views/all_seasons_view.dart';
+import 'package:movify/features/details/presentation/views/cast_crew_view.dart';
+import 'package:movify/features/details/presentation/views/details_screen.dart';
+import 'package:movify/features/details/presentation/views/episode_screen.dart';
+import 'package:movify/features/details/presentation/views/related_view.dart';
+import 'package:movify/features/details/presentation/views/reviews_view.dart';
 import 'package:movify/features/details/presentation/views/season_view.dart';
 
 class DetailsRoutes {
@@ -19,10 +24,39 @@ class DetailsRoutes {
       path: RoutePaths.season,
       name: RouteName.season,
       pageBuilder: (context, state) => AppTransitions.fadeThrough(
-        child: BlocProvider(
-          create: (context) => getIt.get<FetchSeriesSeasonDetailsCubit>(),
-          child: SeasonView(seasonDataNav: state.extra as SeasonNavData),
-        ),
+        child: SeasonView(data: state.extra! as SeasonNavData),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.reviews,
+      name: RouteName.reviews,
+      pageBuilder: (context, state) => AppTransitions.cupertino(
+        child: ReviewsView(reviews: state.extra! as List<ReviewItem>),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.castCrew,
+      name: RouteName.castCrew,
+      pageBuilder: (context, state) => AppTransitions.cupertino(
+        child: CastCrewView(cast: state.extra! as List<CastMember>),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.allSeasons,
+      name: RouteName.allSeasons,
+      pageBuilder: (context, state) => AppTransitions.cupertino(
+        child: AllSeasonsView(series: state.extra! as DetailsContent),
+        state: state,
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.related,
+      name: RouteName.related,
+      pageBuilder: (context, state) => AppTransitions.cupertino(
+        child: RelatedView(args: state.extra! as RelatedArgs),
         state: state,
       ),
     ),
@@ -30,10 +64,7 @@ class DetailsRoutes {
       path: RoutePaths.episode,
       name: RouteName.episode,
       pageBuilder: (context, state) => AppTransitions.slideFromBottom(
-        child: BlocProvider(
-          create: (context) => getIt.get<FetchSeriesSeasonDetailsCubit>(),
-          child: EpisodeView(episodeDataNav: state.extra as EpisodeNavData),
-        ),
+        child: EpisodeScreen(data: state.extra! as EpisodeNavData),
         state: state,
       ),
     ),
@@ -43,14 +74,9 @@ class DetailsRoutes {
       builder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
         return BlocProvider(
-          key: ValueKey('movie-$id'), // 🔑 guarantees disposal
-          create: (_) =>
-              getIt<FetchDetailsCubit>()
-                ..fetchDetails(DetailsParams(id: id, type: 'movie')),
-          child: DetailsView(
-            data: state.extra as MovieNavData,
-            heroTag: state.uri.queryParameters['heroTag'],
-          ),
+          key: ValueKey('movie-$id'), // guarantees disposal
+          create: (_) => getIt<DetailsCubit>()..load(ContentType.movies, id),
+          child: DetailsScreen(data: state.extra! as MovieNavData),
         );
       },
     ),
@@ -65,13 +91,8 @@ class DetailsRoutes {
           state: state,
           child: BlocProvider(
             key: ValueKey('tv-$id'),
-            create: (_) =>
-                getIt<FetchDetailsCubit>()
-                  ..fetchDetails(DetailsParams(id: id, type: 'tv')),
-            child: DetailsView(
-              data: state.extra as SeriesNavData,
-              heroTag: state.uri.queryParameters['heroTag'],
-            ),
+            create: (_) => getIt<DetailsCubit>()..load(ContentType.series, id),
+            child: DetailsScreen(data: state.extra! as SeriesNavData),
           ),
         );
       },

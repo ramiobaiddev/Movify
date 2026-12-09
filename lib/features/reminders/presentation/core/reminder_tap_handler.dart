@@ -1,0 +1,27 @@
+import 'package:go_router/go_router.dart';
+import 'package:movify/core/di/service_locator.dart';
+import 'package:movify/core/routing/route_name.dart';
+import 'package:movify/features/reminders/data/reminder_payload.dart';
+import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
+import 'package:movify/features/reminders/presentation/core/reminder_links.dart';
+
+/// Opens what a tapped reminder notification points at.
+Future<void> handleReminderTap(String? payload) async {
+  final target = ReminderPayload.parse(payload);
+  final router = getIt<GoRouter>();
+
+  switch (target) {
+    case OpenTitle():
+      final reminders = await getIt<ReminderRepo>().getAll();
+      final match = reminders.where(
+        (r) => r.id == target.id && r.contentType == target.contentType,
+      );
+      if (match.isNotEmpty) {
+        openReminderTitle(router, match.first);
+      }
+    case OpenComingUp():
+      router.pushNamed(RouteName.comingUp);
+    case null:
+      return;
+  }
+}

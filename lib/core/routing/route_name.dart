@@ -12,6 +12,14 @@ class RouteName {
   static const String series = 'series';
   static const String favorite = 'favorite';
   static const String seeAll = 'seeAll';
+  static const String recentlyViewed = 'recentlyViewed';
+  static const String notificationsSettings = 'notificationsSettings';
+  static const String notifications = 'notifications';
+  static const String comingUp = 'comingUp';
+  static const String genres = 'genres';
+  static const String person = 'person';
+  static const String popularPeople = 'popularPeople';
+  static const String personCredits = 'personCredits';
   static const String profile = 'profile';
   static const String editProfile = 'editProfile';
   static const String navigation = 'navigation';
@@ -19,6 +27,10 @@ class RouteName {
   static const String movieDetail = 'movieDetail';
   static const String tvDetail = 'tvDetail';
   static const String season = 'season';
+  static const String reviews = 'reviews';
+  static const String castCrew = 'castCrew';
+  static const String allSeasons = 'allSeasons';
+  static const String related = 'related';
   static const String episode = 'episode';
   static const String splash = 'splash';
   static const String youtubePlayer = 'youtubePlayer';
@@ -37,4 +49,5 @@ class RouteName {
   static const String notificationTesting = 'notificationTesting';
   static const String maintenanceScreen = 'maintenanceScreen';
   static const String forceUpdateScreen = 'forceUpdateScreen';
+  static const String aboutview = 'aboutview';
 }

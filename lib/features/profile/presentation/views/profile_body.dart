@@ -1,38 +1,48 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:movify/core/di/service_locator.dart';
-import 'package:movify/core/notification/settings/presentation/notification_settings/notification_settings_cubit.dart';
-import 'package:movify/features/profile/core/profile_list_tile_list.dart';
-import 'package:movify/features/profile/presentation/widgets/notification_switch_tile.dart';
-import 'package:movify/features/profile/presentation/widgets/privacy_button.dart';
-import 'package:movify/features/profile/presentation/widgets/profile_container.dart';
-import 'package:movify/features/profile/presentation/widgets/profile_list_tile_bloc_builder.dart';
+import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/features/profile/presentation/widgets/profile_account_section.dart';
+import 'package:movify/features/profile/presentation/widgets/profile_data_section.dart';
+import 'package:movify/features/profile/presentation/widgets/profile_preferences_section.dart';
+import 'package:movify/features/profile/presentation/widgets/profile_support_section.dart';
+import 'package:movify/features/profile/presentation/widgets/profile_user_card.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
+/// Body of the Profile screen matching Figma node `413:3939`.
 class ProfileViewBody extends StatelessWidget {
   const ProfileViewBody({super.key});
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        spacing: 30,
-        children: [
-          const SizedBox(height: 12),
-          const ProfileListTileBlocBuilder(),
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final textTheme = Theme.of(context).textTheme;
+    final l10n = AppLocalizations.of(context)!;
 
-          ...profileListTileList(context).map(
-            (e) =>
-                ProfileContainer(title: e.title, icon: e.icon, onTap: e.onTap),
-          ),
-
-          BlocProvider(
-            create: (context) => getIt<NotificationSettingsCubit>(),
-            child: const NotificationSwitchTile(),
-          ),
-          const PrivacyButton(),
-        ],
+    return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: Space.md),
+            Text(
+              l10n.profile,
+              style: textTheme.titleLarge?.copyWith(color: colors.textPrimary),
+            ),
+            const SizedBox(height: Space.lg),
+            const ProfileUserCard(),
+            const SizedBox(height: Space.xl),
+            const ProfilePreferencesSection(),
+            const SizedBox(height: Space.xl),
+            const ProfileDataSection(),
+            const SizedBox(height: Space.xl),
+            const ProfileSupportSection(),
+            const SizedBox(height: Space.xl),
+            const ProfileAccountSection(),
+            const SizedBox(height: Space.lg),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

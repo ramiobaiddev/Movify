@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/features/reminders/presentation/core/reminder_links.dart';
+import 'package:movify/features/reminders/presentation/cubit/reminder_cubit.dart';
+import 'package:movify/features/reminders/presentation/cubit/reminder_state.dart';
+import 'package:movify/features/reminders/presentation/widgets/reminder_tile.dart';
+
+/// Releases the user asked about that are now out, newest first.
+class ReleasesTab extends StatelessWidget {
+  const ReleasesTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+
+    return BlocBuilder<ReminderCubit, ReminderState>(
+      builder: (context, state) {
+        final out = state.reminders.where((r) => r.isOut(now)).toList()
+          ..sort((a, b) => b.releaseDate.compareTo(a.releaseDate));
+
+        if (out.isEmpty) {
+          return Center(
+            child: Text(
+              'No releases yet',
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: context.colors.textContrast,
+              ),
+            ),
+          );
+        }
+
+        return ListView.builder(
+          padding: const EdgeInsets.symmetric(horizontal: Space.lg),
+          itemCount: out.length,
+          itemBuilder: (_, i) => ReminderTile(
+            reminder: out[i],
+            prefs: state.prefs,
+            now: now,
+            onTap: () => context.openReminder(out[i]),
+            onClear: () => context.read<ReminderCubit>().remove(out[i].key),
+          ),
+        );
+      },
+    );
+  }
+}

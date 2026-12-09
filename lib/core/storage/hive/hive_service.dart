@@ -7,6 +7,8 @@ class HiveService {
   static Box<SearchHistoryModel>? _searchHistoryBox;
   static Box<FavoriteModel>? _newFavoriteBox;
   static Box<dynamic>? _metaDataBox;
+  static Box<dynamic>? _viewingHistoryBox;
+  static Box<dynamic>? _remindersBox;
   static Future<Box<SearchHistoryModel>> getSearchHistoryBox() async {
     if (_searchHistoryBox != null && _searchHistoryBox!.isOpen) {
       return _searchHistoryBox!;
@@ -53,5 +55,35 @@ class HiveService {
     }
 
     return _metaDataBox!;
+  }
+
+  static Future<Box<dynamic>> getViewingHistoryBox() async {
+    if (_viewingHistoryBox != null && _viewingHistoryBox!.isOpen) {
+      return _viewingHistoryBox!;
+    }
+
+    if (!Hive.isBoxOpen(HiveBoxNames.viewingHistoryBox)) {
+      _viewingHistoryBox = await Hive.openBox<dynamic>(
+        HiveBoxNames.viewingHistoryBox,
+      );
+    } else {
+      _viewingHistoryBox = Hive.box<dynamic>(HiveBoxNames.viewingHistoryBox);
+    }
+
+    return _viewingHistoryBox!;
+  }
+
+  static Future<Box<dynamic>> getRemindersBox() async {
+    if (_remindersBox != null && _remindersBox!.isOpen) {
+      return _remindersBox!;
+    }
+
+    if (!Hive.isBoxOpen(HiveBoxNames.remindersBox)) {
+      _remindersBox = await Hive.openBox<dynamic>(HiveBoxNames.remindersBox);
+    } else {
+      _remindersBox = Hive.box<dynamic>(HiveBoxNames.remindersBox);
+    }
+
+    return _remindersBox!;
   }
 }
