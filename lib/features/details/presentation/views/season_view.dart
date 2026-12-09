@@ -76,7 +76,7 @@ class _SeasonBodyState extends State<_SeasonBody> {
                       : () => showTrailerPlayer(context, trailer),
                 ),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: Space.md)),
+
               if (content != null)
                 SeasonViewBody(
                   content: content,

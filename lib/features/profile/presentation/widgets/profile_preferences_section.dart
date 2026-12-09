@@ -26,7 +26,7 @@ class ProfilePreferencesSection extends StatelessWidget {
           trailing: Icon(
             Icons.arrow_forward_ios,
             size: 18,
-            color: colors.iconSecondary,
+            color: colors.iconContrast,
           ),
         ),
         const ProfileAppearanceTile(),

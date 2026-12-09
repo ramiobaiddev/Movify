@@ -1496,5 +1496,14 @@
   "maintenanceOfflineTitle": "You're offline.",
   "@maintenanceOfflineTitle": {},
   "maintenanceOfflineBody": "Check your connection, then try again. Nothing has been lost.",
-  "@maintenanceOfflineBody": {}
+  "@maintenanceOfflineBody": {},
+  "watchingSeason": "Watching Season {number}",
+  "@watchingSeason": {
+    "description": "Label showing the currently selected season in the seasons sheet",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -29,7 +29,7 @@ class SortToggle extends StatelessWidget {
             newestFirst ? local.newest : local.oldest,
             style: Theme.of(
               context,
-            ).textTheme.labelSmall?.copyWith(color: colors.textSecondary),
+            ).textTheme.labelMedium?.copyWith(color: colors.textSecondary),
           ),
           const SizedBox(width: Space.xsm),
           Icon(Icons.swap_vert_rounded, size: 16, color: colors.textSecondary),

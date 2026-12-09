@@ -1294,4 +1294,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get maintenanceOfflineBody => 'تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.';
+
+  @override
+  String watchingSeason(int number) {
+    return 'تشاهد الموسم $number';
+  }
 }

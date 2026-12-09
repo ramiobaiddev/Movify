@@ -1256,5 +1256,6 @@
   "whatsNewGotIt": "Entendido",
   "whatsNewMenuTitle": "Novedades",
   "maintenanceOfflineTitle": "Sin conexión.",
-  "maintenanceOfflineBody": "Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada."
+  "maintenanceOfflineBody": "Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada.",
+  "watchingSeason": "Viendo temporada {number}"
 }

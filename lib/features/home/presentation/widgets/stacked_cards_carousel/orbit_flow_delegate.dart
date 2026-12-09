@@ -43,10 +43,10 @@ class OrbitFlowDelegate extends FlowDelegate {
       final childH = childSize?.height ?? 295.0;
 
       final matrix = Matrix4.identity()
-        ..translate(cx + x, cy + y)
+        ..translateByDouble(cx + x, cy + y, 0.0, 1.0)
         ..rotateZ(rot)
-        ..scale(scale)
-        ..translate(-childW / 2, -childH / 2);
+        ..scaleByDouble(scale, scale, 1.0, 1.0)
+        ..translateByDouble(-childW / 2, -childH / 2, 0.0, 1.0);
 
       context.paintChild(i, transform: matrix, opacity: opacity);
     }

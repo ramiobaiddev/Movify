@@ -25,7 +25,7 @@ class ProfileDataSection extends StatelessWidget {
           icon: Icons.history,
           trailing: Icon(
             Icons.arrow_forward_ios_rounded,
-            color: colors.iconSecondary,
+            color: colors.iconContrast,
             size: 18,
           ),
           title: l10n.searchHistory,

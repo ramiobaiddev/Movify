@@ -1288,4 +1288,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get maintenanceOfflineBody => 'Vérifiez votre connexion, puis réessayez. Rien n\'a été perdu.';
+
+  @override
+  String watchingSeason(int number) {
+    return 'Vous regardez la saison $number';
+  }
 }

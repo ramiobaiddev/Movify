@@ -118,14 +118,6 @@ class NotificationService {
         ?.createNotificationChannel(_channel);
   }
 
-  Future<void> _initFCMToken() async {
-    // Get current token
-    // final token = await _fcm.getToken();
-
-    // Listen for token refresh
-    _fcm.onTokenRefresh.listen((newToken) {});
-  }
-
   Future<void> _initFCMListeners() async {
     // Foreground: show local notification manually
     FirebaseMessaging.onMessage.listen((message) {

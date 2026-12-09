@@ -1288,4 +1288,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get maintenanceOfflineBody => 'Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı.';
+
+  @override
+  String watchingSeason(int number) {
+    return 'Sezon $number izleniyor';
+  }
 }

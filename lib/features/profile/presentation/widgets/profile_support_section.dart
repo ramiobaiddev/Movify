@@ -57,7 +57,7 @@ class ProfileSupportSection extends StatelessWidget {
           title: l10n.about,
           trailing: Icon(
             Icons.arrow_forward_ios_rounded,
-            color: colors.iconSecondary,
+            color: colors.iconContrast,
             size: 18,
           ),
           onTap: () {

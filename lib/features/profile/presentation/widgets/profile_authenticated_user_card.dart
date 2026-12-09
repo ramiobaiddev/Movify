@@ -6,10 +6,7 @@ import 'package:movify/l10n/app_localizations.dart';
 
 /// User profile header card for authenticated users matching Figma `Frame 384`.
 class ProfileAuthenticatedUserCard extends StatelessWidget {
-  const ProfileAuthenticatedUserCard({
-    super.key,
-    required this.user,
-  });
+  const ProfileAuthenticatedUserCard({super.key, required this.user});
 
   final UserEntity user;
 
@@ -19,7 +16,8 @@ class ProfileAuthenticatedUserCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
-    final name = (user.displayName != null && user.displayName!.trim().isNotEmpty)
+    final name =
+        (user.displayName != null && user.displayName!.trim().isNotEmpty)
         ? user.displayName!
         : l10n.movieFan;
     final email = user.email ?? '';
@@ -55,7 +53,7 @@ class ProfileAuthenticatedUserCard extends StatelessWidget {
                   Text(
                     email,
                     style: textTheme.bodySmall?.copyWith(
-                      color: colors.textSecondary,
+                      color: colors.textContrast,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

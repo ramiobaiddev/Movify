@@ -43,6 +43,7 @@ class _SeasonsCarouselState extends State<_SeasonsCarousel> {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final local = AppLocalizations.of(context)!;
     final sorted = [...widget.seasons]
       ..sort(
         (a, b) => _newestFirst
@@ -57,7 +58,7 @@ class _SeasonsCarouselState extends State<_SeasonsCarousel> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Watching Season ${widget.currentNumber}',
+              local.watchingSeason(widget.currentNumber),
               style: text.bodyMedium?.copyWith(color: colors.textContrast),
             ),
             SortToggle(

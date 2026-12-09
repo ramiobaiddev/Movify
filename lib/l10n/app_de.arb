@@ -610,8 +610,6 @@
   "@delete": {},
   "privacySettings": "Datenschutzeinstellungen",
   "@privacySettings": {},
-  "privacyOptions": "Datenschutzoptionen",
-  "@privacyOptions": {},
   "byContinue": "Indem du fortfährst, stimmst du den ",
   "@byContinue": {},
   "terms": "Nutzungsbedingungen",
@@ -1211,13 +1209,28 @@
   "lastAired": "Zuletzt ausgestrahlt",
   "@lastAired": {},
   "lastAiredEpisode": "Zuletzt ausgestrahlt: {code} {name}",
-  "@lastAiredEpisode": {},
+  "@lastAiredEpisode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "allEpisodes": "Alle Folgen",
   "@allEpisodes": {},
   "showAllEpisodes": "Alle Folgen anzeigen",
   "@showAllEpisodes": {},
   "episodeNumber": "Folge {number}",
-  "@episodeNumber": {},
+  "@episodeNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "oldest": "Älteste",
   "@oldest": {},
   "newest": "Neueste",
@@ -1271,7 +1284,13 @@
   "sortByBoxOffice": "Nach Einspielergebnis sortieren",
   "@sortByBoxOffice": {},
   "favoritesOnlyOnPhone": "{count, plural, =1{1 Favorit ist nur auf diesem Gerät} other{{count} Favoriten sind nur auf diesem Gerät}}",
-  "@favoritesOnlyOnPhone": {},
+  "@favoritesOnlyOnPhone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reminderOn": "Erinnerung aktiviert",
   "@reminderOn": {},
   "comingSoon": "Demnächst",
@@ -1311,5 +1330,6 @@
   "whatsNewGotIt": "Verstanden",
   "whatsNewMenuTitle": "Neuigkeiten",
   "maintenanceOfflineTitle": "Du bist offline.",
-  "maintenanceOfflineBody": "Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen."
+  "maintenanceOfflineBody": "Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen.",
+  "watchingSeason": "Du schaust Staffel {number}"
 }

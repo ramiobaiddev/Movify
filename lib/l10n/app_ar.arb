@@ -610,8 +610,6 @@
   "@delete": {},
   "privacySettings": "إعدادات الخصوصية",
   "@privacySettings": {},
-  "privacyOptions": "خيارات الخصوصية",
-  "@privacyOptions": {},
   "byContinue": "بالاستمرار، أنت توافق على ",
   "@byContinue": {},
   "terms": "الشروط",
@@ -1268,7 +1266,13 @@
   "sortByBoxOffice": "الترتيب حسب إيرادات شباك التذاكر",
   "@sortByBoxOffice": {},
   "favoritesOnlyOnPhone": "{count, plural, =1{مفضلة واحدة موجودة على هذا الهاتف فقط} other{{count} مفضلات موجودة على هذا الهاتف فقط}}",
-  "@favoritesOnlyOnPhone": {},
+  "@favoritesOnlyOnPhone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "reminderOn": "تم تفعيل التذكير",
   "@reminderOn": {},
   "comingSoon": "قريبًا",
@@ -1308,5 +1312,6 @@
   "whatsNewGotIt": "فهمت",
   "whatsNewMenuTitle": "الجديد",
   "maintenanceOfflineTitle": "أنت غير متصل.",
-  "maintenanceOfflineBody": "تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء."
+  "maintenanceOfflineBody": "تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.",
+  "watchingSeason": "تشاهد الموسم {number}"
 }
