@@ -23,7 +23,7 @@ class DetailsRoutes {
     GoRoute(
       path: RoutePaths.season,
       name: RouteName.season,
-      pageBuilder: (context, state) => AppTransitions.fadeThrough(
+      pageBuilder: (context, state) => AppTransitions.cupertino(
         child: SeasonView(data: state.extra! as SeasonNavData),
         state: state,
       ),
@@ -63,7 +63,7 @@ class DetailsRoutes {
     GoRoute(
       path: RoutePaths.episode,
       name: RouteName.episode,
-      pageBuilder: (context, state) => AppTransitions.slideFromBottom(
+      pageBuilder: (context, state) => AppTransitions.cupertino(
         child: EpisodeScreen(data: state.extra! as EpisodeNavData),
         state: state,
       ),
@@ -74,7 +74,7 @@ class DetailsRoutes {
       pageBuilder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
 
-        return AppTransitions.fadeScaleAnimation(
+        return AppTransitions.cupertino(
           state: state,
           child: BlocProvider(
             key: ValueKey('movie-$id'), // guarantees disposal
@@ -91,7 +91,7 @@ class DetailsRoutes {
       pageBuilder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
 
-        return AppTransitions.fadeScaleAnimation(
+        return AppTransitions.cupertino(
           state: state,
           child: BlocProvider(
             key: ValueKey('tv-$id'),
