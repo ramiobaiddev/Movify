@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
 import 'package:movify/core/paging/widgets/paged_horizontal_list.dart';
 import 'package:movify/features/home/presentation/widgets/rows/home_row_header.dart';
@@ -52,7 +51,7 @@ class HomePosterRow extends StatelessWidget {
             onKindTap: onKindTap,
             onSeeAll: onSeeAll,
           ),
-          const SizedBox(height: Space.sm),
+
           PagedHorizontalList<CardDisplayModel>(
             height: PosterRowMetrics.height(context),
             loadingBuilder: (_) => const PosterRowSkeleton(),

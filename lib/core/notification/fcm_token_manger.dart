@@ -1,9 +1,8 @@
-// ignore_for_file: empty_catches
-
 import 'dart:async';
 import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:movify/core/utils/app_logger.dart';
 
 typedef UidProvider = String? Function();
 
@@ -26,8 +25,7 @@ class FcmTokenManager {
   final bool deleteTokenOnLogout;
 
   bool _initialized = false;
-  String? _currentRegistrationId;
-  StreamSubscription<String>? _registeredSubscription;
+  StreamSubscription<String>? _tokenRefreshSubscription;
 
   // ---------------------------
   // Public API
@@ -40,11 +38,13 @@ class FcmTokenManager {
     }
     _initialized = true;
 
-    _registeredSubscription = messaging.onRegistered.listen((fid) async {
-      _currentRegistrationId = fid;
-      await _saveTokenToFirestore(fid);
+    // ignore: deprecated_member_use
+    _tokenRefreshSubscription = messaging.onTokenRefresh.listen((
+      newToken,
+    ) async {
+      await _saveTokenToFirestore(newToken);
 
-      // Important: re-registration can lose topic subscriptions in edge cases,
+      // Important: token refresh can lose topic subscriptions in edge cases,
       // re-subscribe to ensure reliability.
       await resubscribeTopics();
     });
@@ -52,41 +52,48 @@ class FcmTokenManager {
     await syncToken();
   }
 
-  /// Call on startup and after login to ensure registration ID is saved to current user
+  /// Call on startup and after login to ensure FCM token is saved to current user
   Future<void> syncToken() async {
     try {
-      if (_currentRegistrationId != null) {
-        await _saveTokenToFirestore(_currentRegistrationId!);
+      // ignore: deprecated_member_use
+      final token = await messaging.getToken();
+      if (token == null) {
+        return;
       }
-      await messaging.register();
-    } catch (e) {}
+      await _saveTokenToFirestore(token);
+    } on Object catch (e) {
+      AppLogger.log('FcmTokenManager.syncToken failed: $e');
+    }
   }
 
-  /// Call on logout if you want to detach registration ID from the user
+  /// Call on logout if you want to detach FCM token from the user
   Future<void> logoutCleanup() async {
     try {
       final uid = uidProvider();
-      final registrationId = _currentRegistrationId;
-      if (uid != null && registrationId != null) {
+      // ignore: deprecated_member_use
+      final token = await messaging.getToken();
+      if (uid != null && token != null) {
         final doc = firestore
             .collection('users')
             .doc(uid)
             .collection('fcm_tokens')
-            .doc(registrationId);
+            .doc(token);
 
         await doc.delete();
       }
 
       if (deleteTokenOnLogout) {
-        await messaging.unregister();
-        _currentRegistrationId = null;
+        // ignore: deprecated_member_use
+        await messaging.deleteToken();
       }
-    } catch (e) {}
+    } on Object catch (e) {
+      AppLogger.log('FcmTokenManager.logoutCleanup failed: $e');
+    }
   }
 
   Future<void> dispose() async {
-    await _registeredSubscription?.cancel();
-    _registeredSubscription = null;
+    await _tokenRefreshSubscription?.cancel();
+    _tokenRefreshSubscription = null;
   }
 
   /// Optional: run on login/startup occasionally to clean stale tokens
@@ -119,7 +126,9 @@ class FcmTokenManager {
       }
 
       await batch.commit();
-    } catch (e) {}
+    } on Object catch (e) {
+      AppLogger.log('FcmTokenManager.cleanupStaleTokens failed: $e');
+    }
   }
 
   // ---------------------------
@@ -144,6 +153,8 @@ class FcmTokenManager {
         "platform": Platform.isAndroid ? "android" : "ios",
         "lastSeenAt": FieldValue.serverTimestamp(),
       }, SetOptions(merge: true));
-    } catch (e) {}
+    } on Object catch (e) {
+      AppLogger.log('FcmTokenManager._saveTokenToFirestore failed: $e');
+    }
   }
 }

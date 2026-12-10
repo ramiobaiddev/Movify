@@ -63,6 +63,8 @@ class _SeasonBodyState extends State<_SeasonBody> {
           final trailer = content?.trailer;
 
           return PinnedBarScroll(
+            onRefresh: () =>
+                context.read<SeasonCubit>().load(data.tmdbId, data.seasonNumber),
             bar: PinnedDetailsBar(
               title: content?.title ?? data.barTitle,
               data: data,
@@ -83,6 +85,7 @@ class _SeasonBodyState extends State<_SeasonBody> {
                   showAll: _showAll,
                   onShowAll: () => setState(() => _showAll = true),
                   fallbackStillPath: data.backdropImage ?? data.posterImage,
+                  hasBottomBar: neighbours.hasSeveral,
                   onEpisode: (episode) =>
                       context.openSeasonEpisode(data, episode),
                 )

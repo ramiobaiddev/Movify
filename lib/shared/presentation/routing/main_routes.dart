@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/routing/route_paths.dart';
 import 'package:movify/core/routing/screens/force_update_screen.dart';
@@ -26,8 +27,10 @@ class MainRoutes {
     GoRoute(
       path: RoutePaths.root,
       name: RouteName.root,
-      builder: (context, state) =>
-          const Center(child: CircularProgressIndicator()),
+      builder: (context, state) => Scaffold(
+        backgroundColor: context.colors.surfacePrimary,
+        body: const Center(child: CircularProgressIndicator()),
+      ),
     ),
     GoRoute(
       path: RoutePaths.maintenance,

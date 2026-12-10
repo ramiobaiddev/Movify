@@ -54,7 +54,6 @@ class _SeasonsRowState extends State<SeasonsRow> {
           padding: const EdgeInsets.symmetric(horizontal: Space.lg),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Flexible(
                 child: SectionTitle(

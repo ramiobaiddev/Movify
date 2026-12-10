@@ -286,7 +286,7 @@
   "@signInHint": {
     "description": "Text shown when no sign in is found"
   },
-  "airingToday": "AIRING TODAY",
+  "airingToday": "Airing today",
   "@airingToday": {
     "description": "Text shown when no airing today is found"
   },

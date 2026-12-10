@@ -21,6 +21,7 @@ class EpisodeContentBody extends StatelessWidget {
     required this.onSeries,
     required this.onSeason,
     this.reminder,
+    this.hasBottomBar = false,
   });
 
   final EpisodeItem episode;
@@ -32,6 +33,7 @@ class EpisodeContentBody extends StatelessWidget {
   /// Reminder for this episode when it has an air date; [ReminderSection]
   /// hides itself once the reminder time has passed.
   final Reminder? reminder;
+  final bool hasBottomBar;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +82,11 @@ class EpisodeContentBody extends StatelessWidget {
             onTap: (person) => context.openPerson(person.id),
           ),
         ],
-        SizedBox(height: Space.x3xl + MediaQuery.paddingOf(context).bottom),
+        SizedBox(
+          height:
+              Space.x3xl +
+              (hasBottomBar ? 0 : MediaQuery.paddingOf(context).bottom),
+        ),
       ],
     );
   }

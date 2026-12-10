@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/core/utils/extensions/nullable_string_extension.dart';
+import 'package:movify/features/details/presentation/widgets/details/banner_pill.dart';
 
 /// Wide 16:8.5 episode still with a bottom fade into [fadeColor], a frosted
 /// [label] pill in the top-left corner, and an optional [trailing] pill in the
@@ -84,7 +85,7 @@ class EpisodeBanner extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _BannerPill(
+                    BannerPill(
                       child: Text(
                         label,
                         style: text.labelSmall?.copyWith(
@@ -92,7 +93,7 @@ class EpisodeBanner extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (trailing != null) _BannerPill(child: trailing!),
+                    if (trailing != null) BannerPill(child: trailing!),
                   ],
                 ),
               ),
@@ -102,25 +103,4 @@ class EpisodeBanner extends StatelessWidget {
       },
     );
   }
-}
-
-class _BannerPill extends StatelessWidget {
-  const _BannerPill({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: context.colors.surfaceBlurBackground.withValues(alpha: 0.75),
-      borderRadius: BorderRadius.circular(Radii.full),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: Space.md,
-        vertical: Space.xsm,
-      ),
-      child: child,
-    ),
-  );
 }

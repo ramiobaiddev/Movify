@@ -112,7 +112,7 @@ class PersonHeader extends StatelessWidget {
                       size: 24,
                       color: colors.iconSecondary,
                     ),
-                    const SizedBox(width: Space.sm),
+                    const SizedBox(width: Space.xsm),
                     Expanded(
                       child: Text(
                         details.placeOfBirth,

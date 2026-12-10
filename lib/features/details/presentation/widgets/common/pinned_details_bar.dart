@@ -24,36 +24,45 @@ class PinnedDetailsBar extends StatelessWidget {
         child: SizedBox(
           height: PinnedBarScroll.toolbarHeight,
           child: Padding(
-            padding: const EdgeInsets.only(
-              left: Space.sm,
-              right: Space.sm,
-              bottom: Space.md,
-              top: Space.md,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: Space.sm),
             child: Row(
               children: [
                 Semantics(
                   button: true,
                   label: AppLocalizations.of(context)!.back,
-                  child: GestureDetector(
-                    onTap: () => Navigator.of(context).maybePop(),
-                    behavior: HitTestBehavior.opaque,
-                    child: Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      size: 24,
-                      color: colors.textPrimary,
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: InkWell(
+                      onTap: () => Navigator.of(context).maybePop(),
+                      borderRadius: BorderRadius.circular(Radii.full),
+                      child: SizedBox.square(
+                        dimension: 44,
+                        child: Center(
+                          child: ExcludeSemantics(
+                            child: Icon(
+                              Icons.arrow_back_ios_rounded,
+                              size: 20,
+                              color: colors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
                 const SizedBox(width: Space.xsm),
                 Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleSmall?.copyWith(color: colors.textPrimary),
+                  child: GestureDetector(
+                    onTap: () => PinnedBarScroll.scrollToTop(context),
+                    behavior: HitTestBehavior.opaque,
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(
+                        context,
+                      ).textTheme.titleSmall?.copyWith(color: colors.textPrimary),
+                    ),
                   ),
                 ),
                 ...barActions(context, data),

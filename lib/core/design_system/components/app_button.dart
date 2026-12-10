@@ -27,7 +27,7 @@ class AppButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: PressScale(
+      child: PressFeedback(
         onTap: loading ? null : onPressed,
         child: DecoratedBox(
           decoration: BoxDecoration(

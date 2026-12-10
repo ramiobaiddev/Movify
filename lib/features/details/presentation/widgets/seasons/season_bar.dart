@@ -36,7 +36,7 @@ class SeasonBar extends StatelessWidget {
         }
       },
       onPrevious: previous == null ? null : () => onSelect(previous),
-      nextLabel: next == null ? 'Next' : 'Next Ã‚Â· S${next.number}',
+      nextLabel: next == null ? 'Next' : 'Next · S${next.number}',
       onNext: next == null ? null : () => onSelect(next),
     );
   }

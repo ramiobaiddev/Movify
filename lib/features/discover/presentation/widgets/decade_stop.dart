@@ -32,7 +32,7 @@ class DecadeStop extends StatelessWidget {
       button: true,
       label: '${decade}s',
       excludeSemantics: true,
-      child: PressScale(
+      child: PressFeedback(
         onTap: onTap,
         child: SizedBox(
           width: width,

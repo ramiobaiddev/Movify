@@ -5,6 +5,7 @@ import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_actions.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_button_row.dart';
+import 'package:movify/shared/presentation/widgets/headers/image_preview_dialog.dart';
 
 /// Wide still of the episode fading into the screen colour, with the back,
 /// heart, share and home buttons on top (Figma "episode").
@@ -29,16 +30,22 @@ class EpisodeHeader extends StatelessWidget {
         children: [
           if (path != null && path.isNotEmpty)
             Positioned.fill(
-              child: CachedNetworkImage(
-                imageUrl: tmdbImageSize(TmdbImageSize.w780, path),
-                fit: BoxFit.cover,
-                alignment: Alignment.topCenter,
-                memCacheWidth:
-                    (MediaQuery.widthOf(context) *
-                            MediaQuery.devicePixelRatioOf(context))
-                        .round(),
-                fadeInDuration: Motion.short,
-                errorWidget: (_, _, _) => const SizedBox.shrink(),
+              child: GestureDetector(
+                onTap: () => showImagePreview(
+                  context,
+                  imageUrl: tmdbImageSize(TmdbImageSize.w780, path),
+                ),
+                child: CachedNetworkImage(
+                  imageUrl: tmdbImageSize(TmdbImageSize.w780, path),
+                  fit: BoxFit.cover,
+                  alignment: Alignment.topCenter,
+                  memCacheWidth:
+                      (MediaQuery.widthOf(context) *
+                              MediaQuery.devicePixelRatioOf(context))
+                          .round(),
+                  fadeInDuration: Motion.short,
+                  errorWidget: (_, _, _) => const SizedBox.shrink(),
+                ),
               ),
             ),
           Positioned(

@@ -37,7 +37,6 @@ class ComingUpRow extends StatelessWidget {
                 onKindTap: context.openComingUp,
                 onSeeAll: context.openComingUp,
               ),
-              const SizedBox(height: Space.sm),
               const NotificationOffStrip(),
               SizedBox(
                 height: ComingUpCard.rowHeight(context),

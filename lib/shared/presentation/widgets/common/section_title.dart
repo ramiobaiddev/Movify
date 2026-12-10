@@ -34,18 +34,23 @@ class SectionTitle extends StatelessWidget {
     return Semantics(
       button: true,
       label: semanticLabel ?? text,
-      child: GestureDetector(
+      child: PressFeedback(
         onTap: onTap,
-        behavior: HitTestBehavior.opaque,
+        pressedOpacity: 0.6,
+        alignment: AlignmentDirectional.centerStart,
+        haptic: true,
+        minHeight: 44,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Flexible(child: title),
-            const SizedBox(width: Space.xsm),
-            Icon(
-              Icons.chevron_right_rounded,
-              size: 24,
-              color: colors.textSecondary,
+            const SizedBox(width: Space.sm),
+            ExcludeSemantics(
+              child: Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: colors.textSecondary,
+              ),
             ),
           ],
         ),

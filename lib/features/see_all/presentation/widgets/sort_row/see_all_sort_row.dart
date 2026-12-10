@@ -32,22 +32,35 @@ class SeeAllSortRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Space.lg),
       child: Align(
-        alignment: Alignment.centerRight,
-        child: GestureDetector(
-          onTap: onTap,
-          behavior: HitTestBehavior.opaque,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                _label(l10n),
-                style: textTheme.labelMedium?.copyWith(
-                  color: colors.textContrast,
+        alignment: AlignmentDirectional.centerEnd,
+        child: Semantics(
+          button: true,
+          label: _label(l10n),
+          child: Material(
+            type: MaterialType.transparency,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(Radii.md),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 44),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Space.sm),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _label(l10n),
+                        style: textTheme.labelMedium?.copyWith(
+                          color: colors.textContrast,
+                        ),
+                      ),
+                      const SizedBox(width: Space.xsm),
+                      Icon(_icon, size: 16, color: colors.textContrast),
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(width: Space.xsm),
-              Icon(_icon, size: 16, color: colors.textContrast),
-            ],
+            ),
           ),
         ),
       ),

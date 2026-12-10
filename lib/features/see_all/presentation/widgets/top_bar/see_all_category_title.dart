@@ -14,7 +14,7 @@ class SeeAllCategoryTitle extends StatelessWidget {
       title,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: textTheme.labelLarge,
+      style: textTheme.titleSmall,
     );
   }
 }

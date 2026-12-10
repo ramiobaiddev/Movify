@@ -39,7 +39,11 @@ class _DetailsScreenState extends State<DetailsScreen> {
     if (viewed != null) {
       context.read<ViewingHistoryCubit>().record(viewed);
     }
-    context.read<InterstitialAdCubit>().showAd();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<InterstitialAdCubit>().showAd();
+      }
+    });
   }
 
   @override
@@ -59,6 +63,10 @@ class _DetailsScreenState extends State<DetailsScreen> {
           final trailer = content?.trailer;
 
           return PinnedBarScroll(
+            onRefresh: () => context.read<DetailsCubit>().load(
+              data.contentType,
+              data.tmdbId,
+            ),
             bar: PinnedDetailsBar(
               title: content?.title ?? data.barTitle,
               data: data,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_hero.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
@@ -26,19 +27,28 @@ class SeeAllHeaderSliver extends StatelessWidget {
       return SeeAllHero(
         title: title,
         hero: activeHero,
+        showReset: showReset,
+        onReset: onReset,
         onBack: () => Navigator.of(context).maybePop(),
       );
     }
 
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
-        child: SeeAllTopBar(
-          title: title,
-          showResetButton: showReset,
-          onBackTap: () => Navigator.of(context).maybePop(),
-          onResetTap: onReset,
-        ),
+    final colors = context.colors;
+
+    return SliverAppBar(
+      pinned: true,
+      automaticallyImplyLeading: false,
+      backgroundColor: colors.surfacePrimary,
+      surfaceTintColor: colors.surfacePrimary.withValues(alpha: 0),
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      toolbarHeight: 68,
+      titleSpacing: 0,
+      title: SeeAllTopBar(
+        title: title,
+        showResetButton: showReset,
+        onBackTap: () => Navigator.of(context).maybePop(),
+        onResetTap: onReset,
       ),
     );
   }

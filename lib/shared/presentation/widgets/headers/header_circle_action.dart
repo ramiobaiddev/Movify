@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
+import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle.dart';
 
 class HeaderCircleAction extends StatelessWidget {
@@ -18,11 +19,19 @@ class HeaderCircleAction extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: label,
-    child: GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: HeaderCircle(
-        child: Icon(icon, size: 18, color: context.colors.textOnImage),
+    child: Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(Radii.full),
+        child: SizedBox.square(
+          dimension: 48,
+          child: Center(
+            child: HeaderCircle(
+              child: Icon(icon, size: 18, color: context.colors.textOnImage),
+            ),
+          ),
+        ),
       ),
     ),
   );

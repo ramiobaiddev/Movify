@@ -3,6 +3,7 @@ import 'package:movify/core/design_system/components/count_badge.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/motion.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
+import 'package:movify/l10n/app_localizations.dart';
 
 /// The Home bell. The number on it pops whenever it changes, and the bell
 /// swings once each time [ringTick] goes up.
@@ -68,55 +69,63 @@ class _NotificationSquircleButtonState extends State<NotificationSquircleButton>
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final l10n = AppLocalizations.of(context)!;
+    final semanticLabel = widget.unreadCount > 0
+        ? '${l10n.notifications} (${widget.unreadCount})'
+        : l10n.notifications;
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: widget.onTap,
-        borderRadius: BorderRadius.circular(Radii.lg),
-        child: Ink(
-          width: 48,
-          height: 48,
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerTonal,
-            borderRadius: BorderRadius.circular(Radii.lg),
-            border: Border.all(
-              color: colors.surfaceDivider.withValues(alpha: 0.5),
-            ),
-          ),
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              AnimatedBuilder(
-                animation: _angle,
-                builder: (context, bell) => Transform.rotate(
-                  key: const ValueKey('bell-swing'),
-                  angle: _angle.value,
-                  alignment: Alignment.topCenter,
-                  child: bell,
-                ),
-                child: Icon(
-                  Icons.notifications_none_rounded,
-                  color: colors.iconPrimary,
-                  size: 24,
-                ),
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: widget.onTap,
+          borderRadius: BorderRadius.circular(Radii.lg),
+          child: Ink(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(
+              color: colors.surfaceContainerTonal,
+              borderRadius: BorderRadius.circular(Radii.lg),
+              border: Border.all(
+                color: colors.surfaceDivider.withValues(alpha: 0.5),
               ),
-              if (widget.unreadCount > 0)
-                Positioned(
-                  top: 4,
-                  right: 4,
-                  // A new key restarts the pop for every new number.
-                  child: TweenAnimationBuilder<double>(
-                    key: ValueKey(widget.unreadCount),
-                    tween: Tween(begin: 0.6, end: 1),
-                    duration: Motion.resolve(context, Motion.medium),
-                    curve: Motion.spring,
-                    builder: (context, scale, badge) =>
-                        Transform.scale(scale: scale, child: badge),
-                    child: CountBadge(count: widget.unreadCount),
+            ),
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                AnimatedBuilder(
+                  animation: _angle,
+                  builder: (context, bell) => Transform.rotate(
+                    key: const ValueKey('bell-swing'),
+                    angle: _angle.value,
+                    alignment: Alignment.topCenter,
+                    child: bell,
+                  ),
+                  child: Icon(
+                    Icons.notifications_none_rounded,
+                    color: colors.iconPrimary,
+                    size: 24,
                   ),
                 ),
-            ],
+                if (widget.unreadCount > 0)
+                  PositionedDirectional(
+                    top: 4,
+                    end: 4,
+                    // A new key restarts the pop for every new number.
+                    child: TweenAnimationBuilder<double>(
+                      key: ValueKey(widget.unreadCount),
+                      tween: Tween(begin: 0.6, end: 1),
+                      duration: Motion.resolve(context, Motion.medium),
+                      curve: Motion.spring,
+                      builder: (context, scale, badge) =>
+                          Transform.scale(scale: scale, child: badge),
+                      child: CountBadge(count: widget.unreadCount),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

@@ -103,7 +103,7 @@ class LocalReminderNotifier implements ReminderNotifier {
     return [
       for (final entry in grouped.entries)
         _FireBatch.fromSlots(entry.key, entry.value),
-    ];
+    ]..sort((a, b) => a.fireAt.compareTo(b.fireAt));
   }
 }
 

@@ -22,6 +22,7 @@ class SeasonViewBody extends StatelessWidget {
     required this.onShowAll,
     required this.onEpisode,
     this.fallbackStillPath,
+    this.hasBottomBar = false,
   });
 
   final SeasonContent content;
@@ -29,6 +30,7 @@ class SeasonViewBody extends StatelessWidget {
   final VoidCallback onShowAll;
   final ValueChanged<EpisodeItem> onEpisode;
   final String? fallbackStillPath;
+  final bool hasBottomBar;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +53,7 @@ class SeasonViewBody extends StatelessWidget {
               ScreenGutter(
                 child: Column(
                   children: [
+                    const SizedBox(height: Space.x2xl),
                     DetailsTitleBlock(
                       title: title,
                       meta: meta,
@@ -95,7 +98,9 @@ class SeasonViewBody extends StatelessWidget {
                 const SizedBox(height: Space.x3xl),
               ],
               SizedBox(
-                height: MediaQuery.paddingOf(context).bottom + Space.x3xl,
+                height:
+                    (hasBottomBar ? 0 : MediaQuery.paddingOf(context).bottom) +
+                    Space.x3xl,
               ),
             ],
           ),

@@ -505,7 +505,7 @@ abstract class AppLocalizations {
   /// Text shown when no airing today is found
   ///
   /// In en, this message translates to:
-  /// **'AIRING TODAY'**
+  /// **'Airing today'**
   String get airingToday;
 
   /// Text shown when no discover is found

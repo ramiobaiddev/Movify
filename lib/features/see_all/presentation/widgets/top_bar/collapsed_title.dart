@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movify/core/design_system/tokens/app_colors.dart';
+import 'package:movify/features/see_all/presentation/widgets/top_bar/collapsed_slot.dart';
 
 class CollapsedTitle extends StatelessWidget {
   const CollapsedTitle({super.key, required this.title});
@@ -7,24 +7,14 @@ class CollapsedTitle extends StatelessWidget {
   final String title;
 
   @override
-  Widget build(BuildContext context) {
-    final settings = context
-        .dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
-    final collapsed =
-        settings != null &&
-        settings.currentExtent <= settings.minExtent + kToolbarHeight * 0.4;
-
-    return AnimatedOpacity(
-      opacity: collapsed ? 1 : 0,
-      duration: const Duration(milliseconds: 150),
-      child: Text(
-        title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(
-          context,
-        ).textTheme.titleMedium?.copyWith(color: context.colors.textPrimary),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => CollapsedSlot(
+    child: Text(
+      title,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: Theme.of(context).textTheme.titleMedium,
+    ),
+  );
 }
+
+/// Fades [child] in only when the enclosing [SliverAppBar] is collapsed/pinned.

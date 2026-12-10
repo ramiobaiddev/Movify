@@ -55,19 +55,19 @@ void main() {
     });
   });
 
-  group('PressScale', () {
+  group('PressFeedback', () {
     testWidgets('scales down while pressed and back on release', (
       tester,
     ) async {
       await tester.pumpWidget(
-        _host(PressScale(onTap: () {}, child: _box)),
+        _host(PressFeedback(onTap: () {}, child: _box)),
       );
       double scale() =>
           tester.widget<AnimatedScale>(find.byType(AnimatedScale)).scale;
 
       expect(scale(), 1);
       final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(PressScale)),
+        tester.getCenter(find.byType(PressFeedback)),
       );
       await tester.pump();
       expect(scale(), Motion.pressScale);
@@ -82,11 +82,11 @@ void main() {
     ) async {
       var taps = 0;
       await tester.pumpWidget(
-        _host(PressScale(onTap: () => taps++, child: _box), reduced: true),
+        _host(PressFeedback(onTap: () => taps++, child: _box), reduced: true),
       );
 
       final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(PressScale)),
+        tester.getCenter(find.byType(PressFeedback)),
       );
       await tester.pump();
       expect(
@@ -99,11 +99,11 @@ void main() {
 
     testWidgets('does not scale without a tap handler', (tester) async {
       await tester.pumpWidget(
-        _host(const PressScale(child: _box)),
+        _host(const PressFeedback(child: _box)),
       );
 
       final gesture = await tester.startGesture(
-        tester.getCenter(find.byType(PressScale)),
+        tester.getCenter(find.byType(PressFeedback)),
       );
       await tester.pump();
       expect(

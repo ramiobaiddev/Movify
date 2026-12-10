@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
 import 'package:movify/core/services/app_review_service.dart';
@@ -28,12 +29,14 @@ class _HomeFeedViewState extends State<HomeFeedView> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(AppLocalizations.of(context)!.updateDownloadedSuccessfully),
+                  behavior: SnackBarBehavior.floating,
+                  showCloseIcon: true,
                   action: SnackBarAction(
                     label: AppLocalizations.of(context)!.restart,
                     onPressed: () =>
                         getIt<AppUpdateService>().completeFlexibleUpdate(),
                   ),
-                  duration: const Duration(days: 1),
+                  duration: const Duration(seconds: 10),
                 ),
               );
             }
@@ -50,6 +53,7 @@ class _HomeFeedViewState extends State<HomeFeedView> {
     );
 
     return Scaffold(
+      backgroundColor: context.colors.surfacePrimary,
       body: SafeArea(
         bottom: false,
         child: HomeFeedViewBody(key: ValueKey('home-feed-$languageCode')),

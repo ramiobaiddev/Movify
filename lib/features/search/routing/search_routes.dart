@@ -9,7 +9,7 @@ class SearchRoutes {
     GoRoute(
       path: RoutePaths.search,
       name: RouteName.search,
-      pageBuilder: (context, state) => AppTransitions.noTransition(
+      pageBuilder: (context, state) => AppTransitions.cupertino(
         child: const SearchMultiProviders(),
         state: state,
       ),

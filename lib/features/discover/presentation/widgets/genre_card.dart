@@ -20,7 +20,7 @@ class GenreCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: PressScale(
+      child: PressFeedback(
         onTap: () {
           HapticFeedback.lightImpact();
           onTap();

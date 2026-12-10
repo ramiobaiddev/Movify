@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/widgets/common/coming_soon_badge.dart';
@@ -37,49 +38,90 @@ class DetailsTitleBlock extends StatelessWidget {
   /// e.g. `Releases Wed, Nov 25 · in 12 days`.
   final String? releaseLine;
 
+  void _copyTitle(BuildContext context) {
+    Clipboard.setData(ClipboardData(text: title));
+    HapticFeedback.selectionClick();
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+          content: Row(
+            children: [
+              Icon(
+                Icons.check_rounded,
+                size: 18,
+                color: context.colors.textOnImage,
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
-    final factStyle = textTheme.bodyLarge?.copyWith(color: colors.textContrast);
-    final pills = <Widget>[
-      if (rating != null) RatingPill(
-          rating: rating!,
-          onTap: onRatingTap,
-          countUp: countUpRating,
-        ),
-      if (comingSoon) const ComingSoonBadge(),
-    ];
+    final factStyle = textTheme.labelMedium?.copyWith(
+      color: colors.textContrast,
+    );
+    final hasStatusRow = comingSoon || releaseLine != null;
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: textTheme.headlineMedium?.copyWith(color: colors.textPrimary),
-          textAlign: TextAlign.center,
+        const SizedBox(height: Space.x2xl),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: GestureDetector(
+                onLongPress: () => _copyTitle(context),
+                child: Text(title, style: textTheme.titleMedium),
+              ),
+            ),
+            if (rating != null) ...[
+              const SizedBox(width: Space.md),
+              RatingPill(
+                rating: rating!,
+                onTap: onRatingTap,
+                countUp: countUpRating,
+              ),
+            ],
+          ],
         ),
         // One Text, so a narrow screen wraps it between words and never
         // leaves a dot alone at the end of a line.
         if (meta.isNotEmpty) ...[
           const SizedBox(height: Space.xsm),
-          Text(meta.join(' · '), style: factStyle, textAlign: TextAlign.center),
+          Text(meta.join(' · '), style: factStyle),
         ],
-        if (pills.isNotEmpty) ...[
+        if (hasStatusRow) ...[
           const SizedBox(height: Space.md),
           Wrap(
-            alignment: WrapAlignment.center,
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: Space.sm,
             runSpacing: Space.sm,
-            children: pills,
-          ),
-        ],
-        if (releaseLine != null) ...[
-          const SizedBox(height: Space.md),
-          Text(
-            releaseLine!,
-            style: textTheme.labelMedium?.copyWith(color: colors.textContrast),
-            textAlign: TextAlign.center,
+            children: [
+              if (comingSoon) const ComingSoonBadge(),
+              if (releaseLine != null)
+                Text(
+                  releaseLine!,
+                  style: textTheme.labelMedium?.copyWith(
+                    color: colors.textContrast,
+                  ),
+                ),
+            ],
           ),
         ],
       ],

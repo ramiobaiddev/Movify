@@ -42,7 +42,7 @@ class EpisodeBar extends StatelessWidget {
         }
       },
       onPrevious: previous == null ? null : () => onSelect(previous),
-      nextLabel: next == null ? 'Next' : 'Next Ã‚Â· ${next.code}',
+      nextLabel: next == null ? 'Next' : 'Next · ${next.code}',
       onNext: next == null ? null : () => onSelect(next),
     );
   }

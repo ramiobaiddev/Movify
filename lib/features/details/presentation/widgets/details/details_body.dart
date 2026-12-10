@@ -22,6 +22,8 @@ class DetailsBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final collectionId = content.collectionId;
+    final hasEpisodes =
+        content.lastEpisode != null || content.seasons.isNotEmpty;
     final local = AppLocalizations.of(context)!;
 
     return Column(
@@ -40,7 +42,8 @@ class DetailsBody extends StatelessWidget {
             onTitleTap: () => context.openCastCrew(content.cast),
           ),
         ),
-        Entrance(index: 2, child: SeriesEpisodeSections(content: content)),
+        if (hasEpisodes)
+          Entrance(index: 2, child: SeriesEpisodeSections(content: content)),
         const SizedBox(height: Space.x3xl),
         Entrance(
           index: 3,

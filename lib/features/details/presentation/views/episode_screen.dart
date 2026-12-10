@@ -44,8 +44,30 @@ class _EpisodeBody extends StatefulWidget {
 }
 
 class _EpisodeBodyState extends State<_EpisodeBody> {
+  final _scrollController = ScrollController();
+
   /// Stepping previous / next changes this in place; no new route.
   late int _number = widget.data.episodeNumber;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _selectEpisode(EpisodeItem episode) {
+    setState(() => _number = episode.number);
+    if (!_scrollController.hasClients) return;
+    if (Motion.reduced(context)) {
+      _scrollController.jumpTo(0);
+      return;
+    }
+    _scrollController.animateTo(
+      0,
+      duration: Motion.medium,
+      curve: Motion.enter,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +84,7 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
 
         final seasonTitle = state is SeasonLoaded
             ? state.content.title
-            : 'Season ${data.seasonNumber}';
+            : AppLocalizations.of(context)!.seasonNumber(data.seasonNumber);
 
         return Scaffold(
           backgroundColor: context.colors.surfacePrimary,
@@ -73,10 +95,10 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
                   current: current,
                   position: position,
                   fallbackStillPath: data.fallbackStillPath,
-                  onSelect: (episode) =>
-                      setState(() => _number = episode.number),
+                  onSelect: _selectEpisode,
                 ),
           body: PinnedBarScroll(
+            controller: _scrollController,
             bar: PinnedDetailsBar(
               title: current?.name ?? nav.barTitle,
               data: nav,
@@ -89,45 +111,62 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
                 ),
               ),
               SliverToBoxAdapter(
-                child: current != null
-                    ? EpisodeContentBody(
-                        episode: current,
-                        seriesTitle: data.seriesTitle,
-                        seasonTitle: seasonTitle,
-                        reminder: current.airDate == null
-                            ? null
-                            : Reminder(
-                                id: data.tmdbId,
-                                contentType: ContentType.series,
-                                title: data.seriesTitle ?? '',
-                                posterPath:
-                                    data.seriesPosterPath ?? data.posterImage,
-                                backdropPath: data.backdropImage,
-                                releaseDate: current.airDate!,
-                                seasonNumber: current.seasonNumber,
-                                episodeNumber: current.number,
-                              ),
-                        onSeries: () => context.openSeries(data),
-                        onSeason: () => context.openEpisodeSeason(
-                          data,
-                          seasonName: seasonTitle,
-                        ),
-                      )
-                    : switch (state) {
-                        SeasonError(:final message) => ContentError(
-                          message: message,
-                          onRetry: () => context.read<SeasonCubit>().load(
-                            data.tmdbId,
-                            data.seasonNumber,
+                child: AnimatedSwitcher(
+                  duration: Motion.resolve(context, Motion.short),
+                  switchInCurve: Motion.enter,
+                  switchOutCurve: Motion.exit,
+                  layoutBuilder: (currentChild, previousChildren) => Stack(
+                    alignment: Alignment.topCenter,
+                    children: [...previousChildren, ?currentChild],
+                  ),
+                  child: current != null
+                      ? EpisodeContentBody(
+                          key: ValueKey(current.number),
+                          episode: current,
+                          seriesTitle: data.seriesTitle,
+                          seasonTitle: seasonTitle,
+                          hasBottomBar: true,
+                          reminder: current.airDate == null
+                              ? null
+                              : Reminder(
+                                  id: data.tmdbId,
+                                  contentType: ContentType.series,
+                                  title: data.seriesTitle ?? '',
+                                  posterPath:
+                                      data.seriesPosterPath ?? data.posterImage,
+                                  backdropPath: data.backdropImage,
+                                  releaseDate: current.airDate!,
+                                  seasonNumber: current.seasonNumber,
+                                  episodeNumber: current.number,
+                                ),
+                          onSeries: () => context.openSeries(data),
+                          onSeason: () => context.openEpisodeSeason(
+                            data,
+                            seasonName: seasonTitle,
                           ),
-                        ),
-                        SeasonLoaded() => CenteredStatus(
-                          child: Text(
-                            AppLocalizations.of(context)!.episodeNotAvailable,
+                        )
+                      : switch (state) {
+                          SeasonError(:final message) => ContentError(
+                            key: const ValueKey('episode_error'),
+                            message: message,
+                            onRetry: () => context.read<SeasonCubit>().load(
+                              data.tmdbId,
+                              data.seasonNumber,
+                            ),
                           ),
-                        ),
-                        _ => const CenteredStatus(),
-                      },
+                          SeasonLoaded() => CenteredStatus(
+                            key: const ValueKey('episode_unavailable'),
+                            child: Text(
+                              AppLocalizations.of(context)!.episodeNotAvailable,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(color: context.colors.textContrast),
+                            ),
+                          ),
+                          _ => const CenteredStatus(
+                            key: ValueKey('episode_loading'),
+                          ),
+                        },
+                ),
               ),
             ],
           ),

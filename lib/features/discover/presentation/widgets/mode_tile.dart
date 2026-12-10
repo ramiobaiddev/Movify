@@ -1,5 +1,6 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/design_system/components/components.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
@@ -17,9 +18,8 @@ class MoodTile extends StatelessWidget {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
 
-    return GestureDetector(
+    return PressFeedback(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(colors: [mood.from, mood.to]),

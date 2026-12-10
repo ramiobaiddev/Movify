@@ -8,6 +8,7 @@ import 'package:movify/features/details/presentation/feeds/related_fetchers.dart
 import 'package:movify/features/details/presentation/models/related_args.dart';
 import 'package:movify/features/see_all/presentation/widgets/grid/see_all_grid_skeleton.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
+import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/extensions/open_media_details.dart';
 import 'package:movify/shared/presentation/models/card_display_model.dart';
 import 'package:movify/shared/presentation/widgets/cards/media_poster_card.dart';
@@ -39,7 +40,7 @@ class RelatedView extends StatelessWidget {
             slivers: [
               SliverToBoxAdapter(
                 child: SeeAllTopBar(
-                  title: args.list.title,
+                  title: args.list.title(AppLocalizations.of(context)!),
                   showResetButton: false,
                 ),
               ),

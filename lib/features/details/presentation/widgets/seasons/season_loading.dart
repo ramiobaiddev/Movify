@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/design_system/tokens/spacing.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/widgets/common/centered_status.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_title_block.dart';
@@ -16,6 +17,7 @@ class SeasonSkeletonLoading extends StatelessWidget {
 
     return Column(
       children: [
+        const SizedBox(height: Space.x2xl),
         ScreenGutter(
           child: DetailsTitleBlock(
             title: data.seasonName ?? 'Season ${data.seasonNumber}',

@@ -4,7 +4,6 @@ import 'package:movify/core/utils/extensions/nullable_string_extension.dart';
 import 'package:movify/features/details/presentation/core/details_data_navigation.dart';
 import 'package:movify/features/details/presentation/widgets/common/details_actions.dart';
 import 'package:movify/features/details/presentation/widgets/common/play_button.dart';
-import 'package:movify/shared/presentation/widgets/headers/header_circle.dart';
 import 'package:movify/shared/presentation/widgets/headers/photo_header.dart';
 
 /// Photo header of a movie or series, built from the navigation data so it is
@@ -33,7 +32,7 @@ class DetailsHeader extends StatelessWidget {
       portraitHeroTag: data.heroTag,
       portraitOverlay: onPlayTrailer == null
           ? null
-          : HeaderCircle(child: PlayButton(onTap: onPlayTrailer!)),
+          : PlayButton(onTap: onPlayTrailer!),
       onBack: () => Navigator.of(context).maybePop(),
       actions: headerActions(context, data),
     );

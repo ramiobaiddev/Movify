@@ -30,7 +30,7 @@ class CollectionsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SectionTitle(l10n.collections),
-        const SizedBox(height: Space.sm),
+        const SizedBox(height: Space.xsm),
         Text(
           l10n.exploreCollections,
           style: Theme.of(

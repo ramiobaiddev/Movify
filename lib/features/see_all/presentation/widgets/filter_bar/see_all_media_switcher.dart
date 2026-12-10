@@ -32,8 +32,9 @@ class SeeAllMediaSwitcher extends StatelessWidget {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.all(2),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Space.xsm,
               children: [
                 Expanded(

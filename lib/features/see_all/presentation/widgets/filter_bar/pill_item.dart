@@ -34,7 +34,7 @@ class PillItem extends StatelessWidget {
         curve: Motion.standard,
         padding: const EdgeInsets.symmetric(
           horizontal: Space.md,
-          vertical: Space.sm,
+          vertical: Space.xsm,
         ),
         decoration: BoxDecoration(
           color: isSelected ? colors.surfaceGenreSelected : Colors.transparent,

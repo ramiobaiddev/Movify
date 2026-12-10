@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 import 'package:movify/features/see_all/presentation/models/see_all_args.dart';
+import 'package:movify/features/see_all/presentation/widgets/top_bar/collapsed_slot.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/collapsed_title.dart';
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
+import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_hero_back_button.dart';
+import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_reset_button.dart';
 
 /// Collapsible hero header above a collection (Figma "Cartoons · Cinematic
 /// hero"). Scales with screen width and pins the back button + title on scroll.
@@ -15,13 +16,17 @@ class SeeAllHero extends StatelessWidget {
     required this.title,
     required this.hero,
     required this.onBack,
+    this.showReset = false,
+    this.onReset,
   });
 
-  static const double _fadeHeight = 160;
+  static const double _fadeHeight = 200;
 
   final String title;
   final SeeAllHeroData hero;
   final VoidCallback onBack;
+  final bool showReset;
+  final VoidCallback? onReset;
 
   @override
   Widget build(BuildContext context) {
@@ -37,21 +42,22 @@ class SeeAllHero extends StatelessWidget {
       stretch: true,
       automaticallyImplyLeading: false,
       backgroundColor: colors.surfacePrimary,
-      surfaceTintColor: Colors.transparent,
+      surfaceTintColor: colors.surfacePrimary.withValues(alpha: 0),
       elevation: 0,
       scrolledUnderElevation: 0,
       expandedHeight: expandedHeight,
-      leadingWidth: 36 + Space.lg + Space.sm,
-      leading: Padding(
-        padding: const EdgeInsets.only(left: Space.lg),
-        child: Center(
-          child: HeaderCircleAction(
-            icon: Icons.arrow_back_ios_new_rounded,
-            label: AppLocalizations.of(context)!.back,
-            onTap: onBack,
+      titleSpacing: 0,
+      leadingWidth: 48,
+      leading: Center(child: SeeAllHeroBackButton(onBack: onBack)),
+      actions: [
+        if (showReset && onReset != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: Space.lg),
+            child: Center(
+              child: CollapsedSlot(child: SeeAllResetButton(onReset: onReset!)),
+            ),
           ),
-        ),
-      ),
+      ],
       title: CollapsedTitle(title: title),
       flexibleSpace: FlexibleSpaceBar(
         background: Stack(
@@ -60,7 +66,12 @@ class SeeAllHero extends StatelessWidget {
             CachedNetworkImage(
               imageUrl: tmdbImageSize(TmdbImageSize.w780, hero.imagePath),
               fit: BoxFit.cover,
-              errorWidget: (_, _, _) => const SizedBox.shrink(),
+              placeholder: (_, _) => DecoratedBox(
+                decoration: BoxDecoration(color: colors.surfaceBottomSheet),
+              ),
+              errorWidget: (_, _, _) => DecoratedBox(
+                decoration: BoxDecoration(color: colors.surfaceBottomSheet),
+              ),
             ),
             Positioned(
               left: 0,
@@ -74,7 +85,7 @@ class SeeAllHero extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       colors.surfaceBlurBackground.withValues(alpha: 0),
-                      colors.surfacePrimary,
+                      colors.surfaceBlurBackground.withValues(alpha: 5),
                     ],
                   ),
                 ),
@@ -90,13 +101,17 @@ class SeeAllHero extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: text.headlineLarge?.copyWith(
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.headlineMedium?.copyWith(
                       color: colors.textOnImage,
                     ),
                   ),
                   const SizedBox(height: Space.xsm),
                   Text(
                     hero.description,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
                     style: text.bodyMedium?.copyWith(color: colors.textOnImage),
                   ),
                 ],

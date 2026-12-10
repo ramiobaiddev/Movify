@@ -33,6 +33,7 @@ class DetailsSkeletonLoading extends StatelessWidget {
 
     return ScreenGutter(
       child: Column(
+        crossAxisAlignment: .start,
         children: [
           DetailsTitleBlock(
             title: title,

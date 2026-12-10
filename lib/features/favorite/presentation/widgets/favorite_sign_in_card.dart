@@ -28,7 +28,7 @@ class FavoriteSignInCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final title = AppLocalizations.of(context)!.favoritesOnlyOnPhone(count);
 
-    return PressScale(
+    return PressFeedback(
       onTap: () => context.pushNamed(RouteName.login),
       child: DecoratedBox(
         decoration: BoxDecoration(

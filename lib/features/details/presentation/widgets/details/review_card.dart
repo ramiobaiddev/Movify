@@ -17,7 +17,7 @@ class ReviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
-    final small = textTheme.bodySmall?.copyWith(color: colors.textPrimary);
+    final locale = Localizations.localeOf(context).toLanguageTag();
     final date = review.createdAt;
     final rating = review.rating;
 
@@ -25,18 +25,16 @@ class ReviewCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceCommentCard,
         borderRadius: BorderRadius.circular(Radii.md),
+        border: Border.all(color: colors.surfaceDivider.withValues(alpha: 0.4)),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: Space.lg,
-          vertical: Space.sm,
-        ),
+        padding: const EdgeInsets.all(Space.lg),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                _Avatar(path: review.avatarPath),
+                ExcludeSemantics(child: _Avatar(path: review.avatarPath)),
                 const SizedBox(width: Space.md),
                 Expanded(
                   child: Column(
@@ -44,29 +42,61 @@ class ReviewCard extends StatelessWidget {
                     children: [
                       Text(
                         review.author,
-                        style: small,
+                        style: textTheme.labelLarge?.copyWith(
+                          color: colors.textPrimary,
+                        ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       if (date != null) ...[
                         const SizedBox(height: Space.xsm),
-                        Text(DateFormat.yMMMd().format(date), style: small),
+                        Text(
+                          DateFormat.yMMMd(locale).format(date),
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colors.textContrast,
+                          ),
+                        ),
                       ],
                     ],
                   ),
                 ),
                 if (rating != null) ...[
-                  Icon(
-                    Icons.star_rounded,
-                    size: 20,
-                    color: colors.statusWarning,
+                  const SizedBox(width: Space.md),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.surfaceContainerTonal,
+                      borderRadius: BorderRadius.circular(Radii.full),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: Space.sm,
+                        vertical: Space.xsm,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ExcludeSemantics(
+                            child: Icon(
+                              Icons.star_rounded,
+                              size: 16,
+                              color: colors.statusWarning,
+                            ),
+                          ),
+                          const SizedBox(width: Space.xsm),
+                          Text(
+                            rating.toStringAsFixed(1),
+                            style: textTheme.labelMedium?.copyWith(
+                              color: colors.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-                  const SizedBox(width: Space.xsm),
-                  Text(rating.toStringAsFixed(1), style: small),
                 ],
               ],
             ),
-            const SizedBox(height: Space.lg),
+            const SizedBox(height: Space.md),
             ExpandableText(text: review.content, maxLines: 4),
           ],
         ),
@@ -92,6 +122,7 @@ class _Avatar extends StatelessWidget {
           width: _size,
           height: _size,
           fit: BoxFit.cover,
+          placeholder: (_, _) => const PersonAvatar(profilePath: null),
           errorWidget: (_, _, _) => const PersonAvatar(profilePath: null),
         ),
       );

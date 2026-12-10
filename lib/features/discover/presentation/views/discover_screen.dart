@@ -76,7 +76,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
               ),
               const SizedBox(height: Space.x2xl),
               MoodSection(onTap: (mood) => context.openMood(_kind, mood)),
-              const SizedBox(height: Space.x2xl),
+
               const Center(child: BannerAdWidget()),
 
               SizedBox(height: MediaQuery.paddingOf(context).bottom + 96),

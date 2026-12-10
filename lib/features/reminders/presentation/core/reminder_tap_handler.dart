@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/routing/route_name.dart';
+import 'package:movify/core/routing/route_paths.dart';
 import 'package:movify/features/reminders/data/reminder_payload.dart';
 import 'package:movify/features/reminders/domain/repo/reminder_repo.dart';
 import 'package:movify/features/reminders/presentation/core/reminder_links.dart';
@@ -29,7 +30,10 @@ Future<void> handleReminderTap(String? payload) async {
         openTitleFromPayload(router, target);
       }
     case OpenComingUp():
-      router.pushNamed(RouteName.comingUp);
+      if (router.routerDelegate.currentConfiguration.uri.path !=
+          RoutePaths.comingUp) {
+        router.pushNamed(RouteName.comingUp);
+      }
     case null:
       return;
   }
@@ -37,5 +41,10 @@ Future<void> handleReminderTap(String? payload) async {
 
 /// Opens Notifications, where announcements live. A pushed announcement
 /// carries no title to open, so a tap on it lands here.
-void openNotificationsInbox() =>
-    getIt<GoRouter>().pushNamed(RouteName.notifications);
+void openNotificationsInbox() {
+  final router = getIt<GoRouter>();
+  if (router.routerDelegate.currentConfiguration.uri.path !=
+      RoutePaths.notifications) {
+    router.pushNamed(RouteName.notifications);
+  }
+}

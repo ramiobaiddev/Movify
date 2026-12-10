@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_image.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_metadata.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_rating_badge.dart';
-import 'package:movify/core/design_system/components/press_scale.dart';
+import 'package:movify/core/design_system/components/press_feedback.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 
 /// Production-ready Poster Card component mirroring Figma node `10:1258`.
@@ -88,7 +88,7 @@ class PosterCard extends StatelessWidget {
     return Semantics(
       button: onTap != null,
       onTap: onTap,
-      child: PressScale(onTap: onTap, onLongPress: onLongPress, child: card),
+      child: PressFeedback(onTap: onTap, onLongPress: onLongPress, child: card),
     );
   }
 }

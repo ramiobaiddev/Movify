@@ -1,5 +1,3 @@
-// ignore_for_file: empty_catches
-
 import 'dart:async';
 import 'dart:convert';
 
@@ -8,6 +6,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/notification/fcm_token_manger.dart';
+import 'package:movify/core/utils/app_logger.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_state.dart';
 import 'package:movify/features/reminders/data/reminder_payload.dart';
@@ -30,6 +29,10 @@ class NotificationService {
   static const announcementPayload = 'announcement';
 
   String? _pendingLaunchPayload;
+
+  /// Whether a notification payload that launched the app from a terminated
+  /// state is still waiting to be handled.
+  bool get hasPendingLaunchPayload => _pendingLaunchPayload != null;
 
   /// Returns and clears the notification payload that launched the app from a
   /// terminated state, if any.
@@ -79,7 +82,9 @@ class NotificationService {
 
       // Sync FCM token in the background so offline launches don't block splash.
       unawaited(_tokenManager.init());
-    } catch (e) {}
+    } on Object catch (e) {
+      AppLogger.log('NotificationService.init failed: $e');
+    }
   }
 
   Future<void> _initLocalNotifications() async {

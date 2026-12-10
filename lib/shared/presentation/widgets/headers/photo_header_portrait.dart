@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/poster_card/poster_card_placeholder.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/shared/presentation/widgets/headers/image_preview_dialog.dart';
 
 /// Rounded foreground portrait frame for [PhotoHeader], with an optional
 /// bottom-right [overlay] (e.g. a play trailer button).
@@ -46,13 +47,27 @@ class PhotoHeaderPortrait extends StatelessWidget {
             ),
     );
 
+    final interactiveFrame = url == null
+        ? frame
+        : GestureDetector(
+            onTap: () => showImagePreview(
+              context,
+              imageUrl: url,
+              heroTag: tag,
+            ),
+            child: frame,
+          );
+
     return SizedBox(
       width: width,
       height: height,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (tag == null) frame else Hero(tag: tag, child: frame),
+          if (tag == null)
+            interactiveFrame
+          else
+            Hero(tag: tag, child: interactiveFrame),
           if (overlayWidget != null)
             Positioned(right: Space.sm, bottom: Space.sm, child: overlayWidget),
         ],

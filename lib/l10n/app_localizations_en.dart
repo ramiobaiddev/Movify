@@ -216,7 +216,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInHint => 'Log In To Synchornize Your Favorite Movies And Tv Shows And To Use More Features';
 
   @override
-  String get airingToday => 'AIRING TODAY';
+  String get airingToday => 'Airing today';
 
   @override
   String get discover => 'Discover';
