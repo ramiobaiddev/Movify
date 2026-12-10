@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/notification/notification_service.dart';
+import 'package:movify/core/routing/route_paths.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_state.dart';
@@ -33,13 +38,54 @@ class _FavoriteReminderListenerState extends State<FavoriteReminderListener>
     WidgetsBinding.instance.addObserver(this);
     // The favorites may have loaded before this widget was built.
     _sync(context.read<FavoriteCubit>().state);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final payload = NotificationService.instance.consumeLaunchPayload();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openLaunchTarget());
+  }
+
+  /// Opens what the notification that launched the app points at, once the
+  /// router has left the splash. Pushing earlier is undone: until the session
+  /// and settings are known, the redirect sends every location back to root.
+  void _openLaunchTarget() {
+    final payload = NotificationService.instance.consumeLaunchPayload();
+    if (payload == null) {
+      return;
+    }
+
+    void open() {
       if (ReminderPayload.isReminder(payload)) {
         handleReminderTap(payload);
-      } else if (payload != null) {
+      } else {
         openNotificationsInbox();
       }
+    }
+
+    final delegate = getIt<GoRouter>().routerDelegate;
+    bool settled() {
+      final configuration = delegate.currentConfiguration;
+
+      return configuration.isNotEmpty &&
+          configuration.uri.path != RoutePaths.root;
+    }
+
+    if (settled()) {
+      open();
+
+      return;
+    }
+
+    Timer? giveUp;
+    void onRouteChanged() {
+      if (!settled()) {
+        return;
+      }
+      delegate.removeListener(onRouteChanged);
+      giveUp?.cancel();
+      open();
+    }
+
+    delegate.addListener(onRouteChanged);
+    // Never hold the tap forever, e.g. when the app stays on the splash.
+    giveUp = Timer(const Duration(seconds: 10), () {
+      delegate.removeListener(onRouteChanged);
     });
   }
 
