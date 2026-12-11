@@ -17,6 +17,7 @@ class SearchTabsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
+
     physics: const BouncingScrollPhysics(),
     padding: const EdgeInsets.symmetric(horizontal: Space.lg),
     child: Row(

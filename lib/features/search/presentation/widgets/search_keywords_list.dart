@@ -20,6 +20,7 @@ class SearchKeywordsList extends StatelessWidget {
   final ContentType kind;
 
   void _onKeywordTap(BuildContext context, Keyword keyword) {
+    FocusManager.instance.primaryFocus?.unfocus();
     context.pushNamed(
       RouteName.seeAll,
       extra: SeeAllArgs.discover(

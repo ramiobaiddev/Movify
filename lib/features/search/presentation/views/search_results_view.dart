@@ -19,6 +19,7 @@ class SearchResultsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .start,
     children: [
       const SizedBox(height: Space.lg),
       SearchTabsBar(

@@ -65,8 +65,10 @@ class RemoteConfigService {
 
   Future<void> _fetchInBackground() async {
     try {
-      await _remoteConfig.fetchAndActivate();
-      _changes.add(null);
+      final activated = await _remoteConfig.fetchAndActivate();
+      if (activated) {
+        _changes.add(null);
+      }
       AppLogger.log('✅ RemoteConfig initialized successfully.');
     } catch (e, st) {
       AppLogger.error('❌ RemoteConfig fetch failed: $e', e, st);

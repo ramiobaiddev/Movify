@@ -32,10 +32,13 @@ class SearchPeopleList extends StatelessWidget {
     itemBuilder: (context, person, index) => PersonListTile(
       person: person,
       detailed: true,
-      onTap: () => context.pushNamed(
-        RouteName.person,
-        pathParameters: {'id': person.id.toString()},
-      ),
+      onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+        context.pushNamed(
+          RouteName.person,
+          pathParameters: {'id': person.id.toString()},
+        );
+      },
     ),
   );
 }

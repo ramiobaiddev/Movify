@@ -12,6 +12,11 @@ void openReminderTitle(GoRouter router, Reminder reminder) {
   if (reminder.isEpisode) {
     router.pushNamed(
       RouteName.episode,
+      queryParameters: {
+        'id': '${reminder.id}',
+        'season': '${reminder.seasonNumber!}',
+        'episode': '${reminder.episodeNumber!}',
+      },
       extra: EpisodeNavData(
         tmdbId: reminder.id,
         seasonNumber: reminder.seasonNumber!,
@@ -60,6 +65,11 @@ void openTitleFromPayload(GoRouter router, OpenTitle target) {
   if (target.isEpisode) {
     router.pushNamed(
       RouteName.episode,
+      queryParameters: {
+        'id': '${target.id}',
+        'season': '${target.seasonNumber!}',
+        'episode': '${target.episodeNumber!}',
+      },
       extra: EpisodeNavData(
         tmdbId: target.id,
         seasonNumber: target.seasonNumber!,

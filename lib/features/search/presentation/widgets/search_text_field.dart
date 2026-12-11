@@ -3,7 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 /// Search input field following Figma styling with pure design tokens.
-class SearchTextField extends StatefulWidget {
+class SearchTextField extends StatelessWidget {
   const SearchTextField({
     super.key,
     required this.controller,
@@ -22,81 +22,65 @@ class SearchTextField extends StatefulWidget {
   final bool autofocus;
 
   @override
-  State<SearchTextField> createState() => _SearchTextFieldState();
-}
-
-class _SearchTextFieldState extends State<SearchTextField> {
-  final FocusNode _focusNode = FocusNode();
-
-  @override
-  void dispose() {
-    _focusNode.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final colors = context.colors;
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 48),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceBottomSheet,
-            borderRadius: BorderRadius.circular(Radii.lg),
-            border: Border.all(
-              color: colors.surfaceDivider.withValues(alpha: 0.15),
-            ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 48),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: colors.surfaceBottomSheet,
+          borderRadius: BorderRadius.circular(Radii.lg),
+          border: Border.all(
+            color: colors.surfaceDivider.withValues(alpha: 0.15),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.md),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.search_rounded,
-                  color: colors.iconContrast,
-                  size: 22,
-                ),
-                const SizedBox(width: Space.sm),
-                Expanded(
-                  child: TextField(
-                    controller: widget.controller,
-
-                    textInputAction: TextInputAction.search,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colors.textPrimary,
-                    ),
-                    cursorColor: colors.primaryDefault,
-                    decoration: InputDecoration(
-                      hintText: widget.hintText ?? l10n.searchAllHint,
-                      hintMaxLines: 1,
-                      hintStyle: textTheme.bodyMedium?.copyWith(
-                        color: colors.textContrast,
-                      ),
-                      border: InputBorder.none,
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(
-                        vertical: Space.md,
-                      ),
-                    ),
-                    onChanged: widget.onChanged,
-                    onSubmitted: widget.onSubmitted,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Space.md),
+          child: Row(
+            children: [
+              Icon(
+                Icons.search_rounded,
+                color: colors.iconContrast,
+                size: 22,
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  autofocus: autofocus,
+                  textInputAction: TextInputAction.search,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colors.textPrimary,
                   ),
+                  cursorColor: colors.primaryDefault,
+                  decoration: InputDecoration(
+                    hintText: hintText ?? l10n.searchAllHint,
+                    hintMaxLines: 1,
+                    hintStyle: textTheme.bodyMedium?.copyWith(
+                      color: colors.textContrast,
+                    ),
+                    border: InputBorder.none,
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: Space.md,
+                    ),
+                  ),
+                  onChanged: onChanged,
+                  onSubmitted: onSubmitted,
+                  onTapOutside: (_) => FocusScope.of(context).unfocus(),
                 ),
-                _ClearButton(
-                  controller: widget.controller,
-                  onClear: () {
-                    widget.controller.clear();
-                    widget.onClear();
-                  },
-                ),
-              ],
-            ),
+              ),
+              _ClearButton(
+                controller: controller,
+                onClear: () {
+                  controller.clear();
+                  onClear();
+                },
+              ),
+            ],
           ),
         ),
       ),

@@ -26,6 +26,7 @@ class SearchPosterGrid extends StatelessWidget {
   final bool isMulti;
 
   void _onItemTapped(BuildContext context, CardDisplayModel item) {
+    FocusManager.instance.primaryFocus?.unfocus();
     context.read<SearchCubit>().addToHistory(
       SearchHistoryEntity(
         id: item.id,

@@ -63,23 +63,36 @@ class DetailsRoutes {
     GoRoute(
       path: RoutePaths.episode,
       name: RouteName.episode,
-      pageBuilder: (context, state) => AppTransitions.cupertino(
-        child: EpisodeScreen(data: state.extra! as EpisodeNavData),
-        state: state,
-      ),
+      pageBuilder: (context, state) {
+        final data =
+            (state.extra as EpisodeNavData?) ??
+            _episodeFromQuery(state.uri.queryParameters);
+        return AppTransitions.cupertino(
+          child: EpisodeScreen(data: data),
+          state: state,
+        );
+      },
     ),
     GoRoute(
       path: RoutePaths.movieDetail,
       name: RouteName.movieDetail,
       pageBuilder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
+        final data =
+            (state.extra as MovieNavData?) ??
+            MovieNavData(
+              tmdbId: id,
+              title: '',
+              posterImage: '',
+              specificId: id,
+            );
 
         return AppTransitions.cupertino(
           state: state,
           child: BlocProvider(
             key: ValueKey('movie-$id'), // guarantees disposal
             create: (_) => getIt<DetailsCubit>()..load(ContentType.movies, id),
-            child: DetailsScreen(data: state.extra! as MovieNavData),
+            child: DetailsScreen(data: data),
           ),
         );
       },
@@ -90,16 +103,37 @@ class DetailsRoutes {
       name: RouteName.tvDetail,
       pageBuilder: (context, state) {
         final id = int.parse(state.pathParameters['id']!);
+        final data =
+            (state.extra as SeriesNavData?) ??
+            SeriesNavData(
+              tmdbId: id,
+              title: '',
+              posterImage: '',
+              specificId: id,
+            );
 
         return AppTransitions.cupertino(
           state: state,
           child: BlocProvider(
             key: ValueKey('tv-$id'),
             create: (_) => getIt<DetailsCubit>()..load(ContentType.series, id),
-            child: DetailsScreen(data: state.extra! as SeriesNavData),
+            child: DetailsScreen(data: data),
           ),
         );
       },
     ),
   ];
+
+  static EpisodeNavData _episodeFromQuery(Map<String, String> query) {
+    final id = int.tryParse(query['id'] ?? '') ?? 0;
+    final season = int.tryParse(query['season'] ?? '') ?? 1;
+    final episode = int.tryParse(query['episode'] ?? '') ?? 1;
+    return EpisodeNavData(
+      tmdbId: id,
+      seasonNumber: season,
+      episodeNumber: episode,
+      posterImage: '',
+      specificId: id,
+    );
+  }
 }
