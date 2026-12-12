@@ -1,10 +1,15 @@
 /// What Movify reports to analytics. Cubits take this as an optional
 /// dependency, so tests run without Firebase.
 abstract interface class AppAnalytics {
+  /// First launch is over; [method] is `guest` or `google`.
+  Future<void> logOnboardingComplete({required String method});
+
   /// A movie or series details screen finished loading.
+  /// [source] optionally identifies where the user came from (e.g. `home`, `search`).
   Future<void> logContentViewed({
     required int contentId,
     required String contentType,
+    String? source,
   });
 
   /// [term] is a distinct search; [tab] is the results tab it ran on.
@@ -41,4 +46,22 @@ abstract interface class AppAnalytics {
 
   /// The share sheet was opened for [itemId] of [contentType].
   Future<void> logShare({required String contentType, required String itemId});
+
+  /// The blocking force-update screen was shown to the user.
+  Future<void> logForceUpdateShown({
+    required String currentVersion,
+    required String requiredVersion,
+  });
+
+  /// The user tapped the update button on the force-update screen.
+  Future<void> logForceUpdateClicked({
+    required String currentVersion,
+    required String requiredVersion,
+  });
+
+  /// The user reopened the app on a newer version after seeing force-update.
+  Future<void> logForceUpdateCompleted({
+    required String fromVersion,
+    required String toVersion,
+  });
 }

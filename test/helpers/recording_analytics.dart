@@ -6,10 +6,19 @@ class RecordingAnalytics implements AppAnalytics {
   final List<String> events = [];
 
   @override
+  Future<void> logOnboardingComplete({required String method}) async =>
+      events.add('onboarding_complete:$method');
+
+  @override
   Future<void> logContentViewed({
     required int contentId,
     required String contentType,
-  }) async => events.add('content_viewed:$contentType:$contentId');
+    String? source,
+  }) async => events.add(
+    source == null
+        ? 'content_viewed:$contentType:$contentId'
+        : 'content_viewed:$contentType:$contentId:$source',
+  );
 
   @override
   Future<void> logSearch({required String term, required String tab}) async =>
@@ -50,4 +59,23 @@ class RecordingAnalytics implements AppAnalytics {
     required String contentType,
     required String itemId,
   }) async => events.add('share:$contentType:$itemId');
+
+  @override
+  Future<void> logForceUpdateShown({
+    required String currentVersion,
+    required String requiredVersion,
+  }) async => events.add('force_update_shown:$currentVersion->$requiredVersion');
+
+  @override
+  Future<void> logForceUpdateClicked({
+    required String currentVersion,
+    required String requiredVersion,
+  }) async =>
+      events.add('force_update_clicked:$currentVersion->$requiredVersion');
+
+  @override
+  Future<void> logForceUpdateCompleted({
+    required String fromVersion,
+    required String toVersion,
+  }) async => events.add('force_update_completed:$fromVersion->$toVersion');
 }

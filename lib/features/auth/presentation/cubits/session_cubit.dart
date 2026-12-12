@@ -27,16 +27,31 @@ class SessionCubit extends Cubit<SessionState> {
     required this.deleteUserAccountUseCase,
   }) : super(SessionUnknown());
 
+  void _syncAuthenticatedContext(String? uid) {
+    if (uid != null) {
+      FirebaseCrashlytics.instance.setUserIdentifier(uid);
+    }
+    FirebaseCrashlytics.instance.setCustomKey('is_guest_mode', false);
+    FirebaseAnalyticsService.instance.setUserId(uid);
+    FirebaseAnalyticsService.instance.setUserProperty(
+      name: 'is_guest_mode',
+      value: 'false',
+    );
+  }
+
+  void _syncGuestContext() {
+    FirebaseCrashlytics.instance.setUserIdentifier('');
+    FirebaseCrashlytics.instance.setCustomKey('is_guest_mode', true);
+    FirebaseAnalyticsService.instance.setUserId(null);
+    FirebaseAnalyticsService.instance.setUserProperty(
+      name: 'is_guest_mode',
+      value: 'true',
+    );
+  }
+
   /// Called explicitly by other cubits (like LoginCubit) after a successful login
   void setAuthenticated(UserEntity user) {
-    if (user.uid != null) {
-      FirebaseCrashlytics.instance.setUserIdentifier(user.uid!);
-      FirebaseCrashlytics.instance.setCustomKey('is_guest_mode', false);
-      FirebaseAnalyticsService.instance.setUserProperty(
-        name: 'is_guest_mode',
-        value: 'false',
-      );
-    }
+    _syncAuthenticatedContext(user.uid);
     emit(SessionAuthenticated(user: user, isExplicitSignIn: true));
   }
 
@@ -48,22 +63,10 @@ class SessionCubit extends Cubit<SessionState> {
       if (user == null) {
         emit(SessionUnauthenticated());
       } else if (user.isGuest) {
-        FirebaseCrashlytics.instance.setUserIdentifier('');
-        FirebaseCrashlytics.instance.setCustomKey('is_guest_mode', true);
-        FirebaseAnalyticsService.instance.setUserProperty(
-          name: 'is_guest_mode',
-          value: 'true',
-        );
+        _syncGuestContext();
         emit(SessionGuest(user: user));
       } else {
-        if (user.uid != null) {
-          FirebaseCrashlytics.instance.setUserIdentifier(user.uid!);
-          FirebaseCrashlytics.instance.setCustomKey('is_guest_mode', false);
-          FirebaseAnalyticsService.instance.setUserProperty(
-            name: 'is_guest_mode',
-            value: 'false',
-          );
-        }
+        _syncAuthenticatedContext(user.uid);
         emit(
           SessionAuthenticated(user: user, isExplicitSignIn: isExplicitSignIn),
         );
@@ -74,7 +77,7 @@ class SessionCubit extends Cubit<SessionState> {
   Future<void> signOut() async {
     await signOutUseCase(NoParams());
     await enableGuestModeUseCase(NoParams());
-    FirebaseCrashlytics.instance.setUserIdentifier(''); // Clear the identifier
+    _syncGuestContext();
     emit(SessionGuest(user: UserEntity.guest()));
   }
 
@@ -92,7 +95,7 @@ class SessionCubit extends Cubit<SessionState> {
     }
 
     await enableGuestModeUseCase(NoParams());
-    FirebaseCrashlytics.instance.setUserIdentifier('');
+    _syncGuestContext();
     emit(SessionGuest(user: UserEntity.guest()));
 
     return null;
@@ -101,7 +104,7 @@ class SessionCubit extends Cubit<SessionState> {
   Future<void> enableGuestMode() async {
     final result = await enableGuestModeUseCase(NoParams());
     result.fold((failure) {}, (user) {
-      FirebaseCrashlytics.instance.setUserIdentifier('');
+      _syncGuestContext();
       emit(SessionGuest(user: user));
     });
   }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_remote_config/firebase_remote_config.dart';
+import 'package:flutter/foundation.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/utils/app_logger.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -22,7 +23,9 @@ class RemoteConfigService {
       await _remoteConfig.setConfigSettings(
         RemoteConfigSettings(
           fetchTimeout: const Duration(seconds: 15),
-          minimumFetchInterval: const Duration(seconds: 1),
+          minimumFetchInterval: kDebugMode
+              ? const Duration(seconds: 1)
+              : const Duration(hours: 1),
         ),
       );
 

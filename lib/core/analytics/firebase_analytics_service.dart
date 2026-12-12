@@ -14,11 +14,22 @@ class FirebaseAnalyticsService implements AppAnalytics {
   FirebaseAnalytics get analytics => _analytics;
 
   Future<void> setUserId(String? id) async {
-    await _analytics.setUserId(id: id);
+    try {
+      await _analytics.setUserId(id: id);
+    } on Object catch (error) {
+      debugPrint('Analytics setUserId failed: $error');
+    }
   }
 
-  Future<void> setUserProperty({required String name, required String? value}) async {
-    await _analytics.setUserProperty(name: name, value: value);
+  Future<void> setUserProperty({
+    required String name,
+    required String? value,
+  }) async {
+    try {
+      await _analytics.setUserProperty(name: name, value: value);
+    } on Object catch (error) {
+      debugPrint('Analytics setUserProperty "$name" failed: $error');
+    }
   }
 
   /// Analytics must never break a screen, so a failed log is dropped.
@@ -31,6 +42,7 @@ class FirebaseAnalyticsService implements AppAnalytics {
   }
 
   /// First launch is over; [method] is `guest` or `google`.
+  @override
   Future<void> logOnboardingComplete({required String method}) =>
       _log('onboarding_complete', {'method': method});
 
@@ -38,9 +50,11 @@ class FirebaseAnalyticsService implements AppAnalytics {
   Future<void> logContentViewed({
     required int contentId,
     required String contentType,
+    String? source,
   }) => _log('content_viewed', {
     'content_id': contentId,
     'content_type': contentType,
+    'source': ?source,
   });
 
   @override
@@ -97,10 +111,39 @@ class FirebaseAnalyticsService implements AppAnalytics {
   });
 
   @override
-  Future<void> logShare({required String contentType, required String itemId}) =>
-      _log('share', {
-        'content_type': contentType,
-        'item_id': itemId,
-        'method': 'share_sheet',
-      });
+  Future<void> logShare({
+    required String contentType,
+    required String itemId,
+  }) => _log('share', {
+    'content_type': contentType,
+    'item_id': itemId,
+    'method': 'share_sheet',
+  });
+
+  @override
+  Future<void> logForceUpdateShown({
+    required String currentVersion,
+    required String requiredVersion,
+  }) => _log('force_update_shown', {
+    'current_version': currentVersion,
+    'required_version': requiredVersion,
+  });
+
+  @override
+  Future<void> logForceUpdateClicked({
+    required String currentVersion,
+    required String requiredVersion,
+  }) => _log('force_update_clicked', {
+    'current_version': currentVersion,
+    'required_version': requiredVersion,
+  });
+
+  @override
+  Future<void> logForceUpdateCompleted({
+    required String fromVersion,
+    required String toVersion,
+  }) => _log('force_update_completed', {
+    'from_version': fromVersion,
+    'to_version': toVersion,
+  });
 }

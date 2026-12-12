@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -30,13 +31,10 @@ Future<void> initLocalStorage() async {
   );
 }
 
-/// Initializes Firebase Core, App Check, Crashlytics, and background messaging.
+/// Initializes Firebase Core, App Check, Crashlytics, Analytics, and background messaging.
 Future<void> initFirebase(AppConfig config) async {
   if (Firebase.apps.isEmpty) {
-    await Firebase.initializeApp(
-      options: config.firebaseOptions,
-      name: config.environmentName,
-    );
+    await Firebase.initializeApp(options: config.firebaseOptions);
   }
   try {
     await FirebaseAppCheck.instance.activate(
@@ -48,16 +46,37 @@ Future<void> initFirebase(AppConfig config) async {
     // Non-fatal: continue booting if App Check provider fails to register.
   }
 
-  await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
-    !kDebugMode,
-  );
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  await Future.wait([
+    FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(!kDebugMode),
+    FirebaseCrashlytics.instance.setCustomKey('env', config.environmentName),
+    FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(!kDebugMode),
+  ]);
+
+  FlutterError.onError = (details) {
+    if (_isTransientNetworkError(details.exception)) {
+      FirebaseCrashlytics.instance.recordFlutterError(details);
+    } else {
+      FirebaseCrashlytics.instance.recordFlutterFatalError(details);
+    }
+  };
   PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    FirebaseCrashlytics.instance.recordError(
+      error,
+      stack,
+      fatal: !_isTransientNetworkError(error),
+    );
     return true;
   };
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+}
+
+bool _isTransientNetworkError(Object error) {
+  final text = error.toString();
+  return text.contains('SocketException') ||
+      text.contains('ClientException') ||
+      text.contains('HandshakeException') ||
+      text.contains('HttpException');
 }
 
 /// Records the active Shorebird patch number to Crashlytics in the background.

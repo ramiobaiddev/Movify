@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/constants/constant.dart';
+import 'package:movify/core/analytics/force_update_tracker.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
 import 'package:movify/core/routing/screens/widgets/poster_wall_background.dart';
@@ -9,7 +11,7 @@ import 'package:movify/core/routing/screens/widgets/version_diff_pills.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/extensions/launcher_helper.dart';
 
-class ForceUpdateScreen extends StatelessWidget {
+class ForceUpdateScreen extends StatefulWidget {
   const ForceUpdateScreen({super.key});
 
   // Opens the App Store search for Movify until `ios_store_url` is set.
@@ -24,6 +26,23 @@ class ForceUpdateScreen extends StatelessWidget {
     final url = RemoteConfigService.instance.iosStoreUrl;
 
     return url.isEmpty ? _iosSearch : url;
+  }
+
+  @override
+  State<ForceUpdateScreen> createState() => _ForceUpdateScreenState();
+}
+
+class _ForceUpdateScreenState extends State<ForceUpdateScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final remoteConfig = RemoteConfigService.instance;
+    unawaited(
+      ForceUpdateTracker.markPromptShown(
+        currentVersion: remoteConfig.currentAppVersion,
+        requiredVersion: remoteConfig.minRequiredVersion,
+      ),
+    );
   }
 
   @override
@@ -97,7 +116,19 @@ class ForceUpdateScreen extends StatelessWidget {
                               index: 3,
                               child: AppButton(
                                 label: local.forceUpdateButton,
-                                onPressed: () => context.openUrl(_storeUrl()),
+                                onPressed: () {
+                                  unawaited(
+                                    ForceUpdateTracker.logButtonClicked(
+                                      currentVersion:
+                                          remoteConfig.currentAppVersion,
+                                      requiredVersion:
+                                          remoteConfig.minRequiredVersion,
+                                    ),
+                                  );
+                                  context.openUrl(
+                                    ForceUpdateScreen._storeUrl(),
+                                  );
+                                },
                               ),
                             ),
                           ],

@@ -1,6 +1,7 @@
 import 'package:async/async.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
 import 'package:movify/core/routing/core/refresh_stream.dart';
@@ -39,9 +40,23 @@ class AppRouters {
     initialLocation: RoutePaths.root,
 
     observers: [
-      FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
+      FirebaseAnalyticsObserver(
+        analytics: FirebaseAnalytics.instance,
+        nameExtractor: _screenNameExtractor,
+      ),
     ],
   );
+
+  /// Strips query parameters and numeric path segments so screen reports
+  /// stay grouped by route template instead of fragmenting per item ID.
+  static String? _screenNameExtractor(RouteSettings settings) {
+    final name = settings.name;
+    if (name == null || name.isEmpty) {
+      return null;
+    }
+    final path = Uri.tryParse(name)?.path ?? name;
+    return path.replaceAll(RegExp(r'/\d+'), '/:id');
+  }
 
   String? redirectLogic(
     SessionState sessionState,

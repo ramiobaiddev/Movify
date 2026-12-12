@@ -5,6 +5,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/config/env/app_config.dart';
+import 'package:movify/core/analytics/force_update_tracker.dart';
 import 'package:movify/core/bootstrap/app_bootstrap.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/notification/notification_service.dart';
@@ -27,6 +28,12 @@ Future<void> bootApp(AppConfig config) async {
     RemoteConfigService.instance.init(),
     NotificationService.instance.init(),
   ]);
+  unawaited(
+    ForceUpdateTracker.checkAndLogCompleted(
+      currentVersion: RemoteConfigService.instance.currentAppVersion,
+      isUpdateRequired: RemoteConfigService.instance.isUpdateRequired,
+    ),
+  );
   unawaited(recordShorebirdPatch());
 
   FlutterNativeSplash.remove();

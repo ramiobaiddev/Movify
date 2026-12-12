@@ -20,11 +20,11 @@ class SimpleBlocObserver extends BlocObserver {
     AppLogger.log('created  $bloc');
   }
 
-  // @override
-  // void onError(BlocBase<void> bloc, Object error, StackTrace stackTrace) {
-  //   super.onError(bloc, error, stackTrace);
-  //   log('error  $error');
-  // }
+  @override
+  void onError(BlocBase<dynamic> bloc, Object error, StackTrace stackTrace) {
+    super.onError(bloc, error, stackTrace);
+    AppLogger.error('Bloc error in ${bloc.runtimeType}', error, stackTrace);
+  }
 
   // @override
   // void onTransition(

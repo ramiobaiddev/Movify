@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:movify/core/analytics/firebase_analytics_service.dart';
+import 'package:movify/core/analytics/app_analytics.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/whats_new/whats_new_gate.dart';
@@ -24,7 +24,7 @@ Future<void> finishOnboarding(
   } else {
     await session.enableGuestMode();
   }
-  FirebaseAnalyticsService.instance.logOnboardingComplete(
+  getIt<AppAnalytics>().logOnboardingComplete(
     method: signedIn ? 'google' : 'guest',
   );
   router.goNamed(RouteName.home);
