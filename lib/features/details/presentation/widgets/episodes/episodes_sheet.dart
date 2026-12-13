@@ -46,6 +46,22 @@ class _EpisodesList extends StatefulWidget {
 
 class _EpisodesListState extends State<_EpisodesList> {
   bool _newestFirst = true;
+  late List<EpisodeItem> _sorted = _sortEpisodes();
+
+  List<EpisodeItem> _sortEpisodes() => [...widget.episodes]
+    ..sort(
+      (a, b) => _newestFirst
+          ? b.number.compareTo(a.number)
+          : a.number.compareTo(b.number),
+    );
+
+  @override
+  void didUpdateWidget(covariant _EpisodesList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.episodes != widget.episodes) {
+      _sorted = _sortEpisodes();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,12 +69,7 @@ class _EpisodesListState extends State<_EpisodesList> {
     final text = Theme.of(context).textTheme;
     final current = widget.current;
     final number = current.seasonNumber.toString().padLeft(2, '0');
-    final sorted = [...widget.episodes]
-      ..sort(
-        (a, b) => _newestFirst
-            ? b.number.compareTo(a.number)
-            : a.number.compareTo(b.number),
-      );
+    final sorted = _sorted;
 
     return ListView.builder(
       shrinkWrap: true,
@@ -95,7 +106,10 @@ class _EpisodesListState extends State<_EpisodesList> {
                 const SizedBox(width: Space.md),
                 SortToggle(
                   newestFirst: _newestFirst,
-                  onTap: () => setState(() => _newestFirst = !_newestFirst),
+                  onTap: () => setState(() {
+                    _newestFirst = !_newestFirst;
+                    _sorted = _sortEpisodes();
+                  }),
                 ),
               ],
             ),

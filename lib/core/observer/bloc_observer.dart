@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movify/core/utils/app_logger.dart';
 
@@ -11,13 +12,17 @@ class SimpleBlocObserver extends BlocObserver {
   @override
   void onClose(BlocBase<void> bloc) {
     super.onClose(bloc);
-    AppLogger.log('closed  $bloc');
+    if (kDebugMode) {
+      AppLogger.log('closed  $bloc');
+    }
   }
 
   @override
   void onCreate(BlocBase<void> bloc) {
     super.onCreate(bloc);
-    AppLogger.log('created  $bloc');
+    if (kDebugMode) {
+      AppLogger.log('created  $bloc');
+    }
   }
 
   @override

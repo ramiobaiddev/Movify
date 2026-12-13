@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/formatters/formatted_date_method.dart';
 import 'package:movify/core/utils/enums/content_type.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
@@ -227,6 +228,16 @@ class SeasonItem extends Equatable {
     }
 
     return AppLocalizations.of(context)!.episodesCount(count);
+  }
+
+  /// Episode count, or air year / "Coming soon" when no episodes exist yet.
+  String localizedSubtitle(BuildContext context) {
+    final countLabel = localizedEpisodesLabel(context);
+    if (countLabel != null) {
+      return countLabel;
+    }
+    final year = FormattedDateMethods.formatDateYear(airDate);
+    return year.isNotEmpty ? year : AppLocalizations.of(context)!.comingSoon;
   }
 
   @override

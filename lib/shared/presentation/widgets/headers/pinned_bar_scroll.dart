@@ -51,6 +51,10 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
       widget.controller ?? ScrollController();
   late final bool _ownsController = widget.controller == null;
   final _progress = ValueNotifier<double>(0);
+  late final Animation<double> _barOpacity = Animation.fromValueListenable(
+    _progress,
+    transformer: Motion.standard.transform,
+  );
 
   /// Scroll distance over which the bar fades in, centred on the point where
   /// the header buttons have just left the screen.
@@ -118,15 +122,12 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
             right: 0,
             child: ValueListenableBuilder<double>(
               valueListenable: _progress,
-              child: widget.bar,
+              child: FadeTransition(opacity: _barOpacity, child: widget.bar),
               builder: (context, progress, bar) => IgnorePointer(
                 ignoring: progress < 0.5,
                 child: ExcludeSemantics(
                   excluding: progress < 0.5,
-                  child: Opacity(
-                    opacity: Motion.standard.transform(progress),
-                    child: bar,
-                  ),
+                  child: bar,
                 ),
               ),
             ),

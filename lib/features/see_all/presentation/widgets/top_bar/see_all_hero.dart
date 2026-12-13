@@ -66,6 +66,10 @@ class SeeAllHero extends StatelessWidget {
             CachedNetworkImage(
               imageUrl: tmdbImageSize(TmdbImageSize.w780, hero.imagePath),
               fit: BoxFit.cover,
+              memCacheWidth:
+                  (MediaQuery.widthOf(context) *
+                          MediaQuery.devicePixelRatioOf(context))
+                      .round(),
               placeholder: (_, _) => DecoratedBox(
                 decoration: BoxDecoration(color: colors.surfaceBottomSheet),
               ),
@@ -85,7 +89,7 @@ class SeeAllHero extends StatelessWidget {
                     end: Alignment.bottomCenter,
                     colors: [
                       colors.surfaceBlurBackground.withValues(alpha: 0),
-                      colors.surfaceBlurBackground.withValues(alpha: 5),
+                      colors.surfaceBlurBackground.withValues(alpha: 1),
                     ],
                   ),
                 ),

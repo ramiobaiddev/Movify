@@ -121,6 +121,8 @@ class _Avatar extends StatelessWidget {
           imageUrl: value,
           width: _size,
           height: _size,
+          memCacheWidth: (_size * MediaQuery.devicePixelRatioOf(context))
+              .round(),
           fit: BoxFit.cover,
           placeholder: (_, _) => const PersonAvatar(profilePath: null),
           errorWidget: (_, _, _) => const PersonAvatar(profilePath: null),

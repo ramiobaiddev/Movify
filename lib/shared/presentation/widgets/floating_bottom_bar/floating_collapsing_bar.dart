@@ -49,6 +49,26 @@ class _FloatingCollapsingBarState extends State<FloatingCollapsingBar> {
   /// Width of the bar when it hugs its tabs, once measured.
   double? _compactWidth;
 
+  @override
+  void initState() {
+    super.initState();
+    _scheduleMeasure();
+  }
+
+  @override
+  void didUpdateWidget(covariant FloatingCollapsingBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.currentIndex != widget.currentIndex ||
+        oldWidget.isTablet != widget.isTablet ||
+        oldWidget.destinations != widget.destinations) {
+      _scheduleMeasure();
+    }
+  }
+
+  void _scheduleMeasure() {
+    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+  }
+
   void _measure() {
     final box = _compactKey.currentContext?.findRenderObject();
     if (!mounted || box is! RenderBox || !box.hasSize) {
@@ -63,8 +83,6 @@ class _FloatingCollapsingBarState extends State<FloatingCollapsingBar> {
 
   @override
   Widget build(BuildContext context) {
-    WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
-
     final screenWidth = MediaQuery.widthOf(context);
     final wide = math.min(
       widget.isTablet

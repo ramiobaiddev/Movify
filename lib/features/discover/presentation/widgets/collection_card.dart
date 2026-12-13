@@ -27,10 +27,17 @@ class CollectionCard extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             ColoredBox(color: colors.surfaceGenre),
-            CachedNetworkImage(
-              imageUrl: tmdbImageSize(TmdbImageSize.w500, picture),
-              fit: BoxFit.cover,
-              errorWidget: (_, _, _) => const SizedBox.shrink(),
+            LayoutBuilder(
+              builder: (context, constraints) => CachedNetworkImage(
+                imageUrl: tmdbImageSize(TmdbImageSize.w500, picture),
+                fit: BoxFit.cover,
+                memCacheWidth: constraints.maxWidth.isFinite
+                    ? (constraints.maxWidth *
+                              MediaQuery.devicePixelRatioOf(context))
+                          .round()
+                    : null,
+                errorWidget: (_, _, _) => const SizedBox.shrink(),
+              ),
             ),
             ColoredBox(
               color: colors.surfaceBlurBackground.withValues(alpha: 0.4),

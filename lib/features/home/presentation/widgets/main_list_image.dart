@@ -17,6 +17,7 @@ class MainListImage extends StatelessWidget {
     imageUrl: tmdbImageSize(.w185, posterPath),
     width: 60,
     height: 80,
+    memCacheWidth: (60 * MediaQuery.devicePixelRatioOf(context)).round(),
     fit: BoxFit.cover,
     errorWidget: (context, url, error) => Container(
       width: 60,

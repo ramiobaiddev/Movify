@@ -28,6 +28,7 @@ class WelcomeContent extends StatelessWidget {
             index: 1,
             child: Text(
               AppLocalizations.of(context)!.welcomeTagline,
+              textAlign: TextAlign.center,
               style: text.titleLarge?.copyWith(color: colors.textPrimary),
             ),
           ),
@@ -35,6 +36,7 @@ class WelcomeContent extends StatelessWidget {
             index: 2,
             child: Text(
               AppLocalizations.of(context)!.welcomeDescription,
+              textAlign: TextAlign.center,
               style: text.bodyMedium?.copyWith(color: colors.textContrast),
             ),
           ),
@@ -50,7 +52,7 @@ class WelcomeContent extends StatelessWidget {
             index: 4,
             child: GoogleSignInButton(label: AppLocalizations.of(context)!.signWithGoogle),
           ),
-          const Center(child: TermsFooter()),
+          const Entrance(index: 5, child: Center(child: TermsFooter())),
         ],
       ),
     );

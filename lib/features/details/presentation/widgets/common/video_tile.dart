@@ -37,6 +37,9 @@ class VideoTile extends StatelessWidget {
                         imageUrl:
                             'https://img.youtube.com/vi/${video.youtubeKey}/mqdefault.jpg',
                         fit: BoxFit.cover,
+                        memCacheWidth:
+                            (179 * MediaQuery.devicePixelRatioOf(context))
+                                .round(),
                         errorWidget: (_, _, _) => const SizedBox.shrink(),
                       ),
                       Center(

@@ -102,10 +102,16 @@ class _Poster extends StatelessWidget {
     borderRadius: BorderRadius.circular(Radii.sm),
     child: ColoredBox(
       color: context.colors.surfacePlaceholderImage,
-      child: CachedNetworkImage(
-        imageUrl: url,
-        fit: BoxFit.cover,
-        errorWidget: (_, _, _) => const SizedBox.shrink(),
+      child: LayoutBuilder(
+        builder: (context, constraints) => CachedNetworkImage(
+          imageUrl: url,
+          fit: BoxFit.cover,
+          memCacheWidth: constraints.maxWidth.isFinite
+              ? (constraints.maxWidth * MediaQuery.devicePixelRatioOf(context))
+                    .round()
+              : null,
+          errorWidget: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
     ),
   );

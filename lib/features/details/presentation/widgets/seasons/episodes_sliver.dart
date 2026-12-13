@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/models/season_content.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/episode_tile.dart';
+import 'package:movify/features/details/presentation/widgets/seasons/season_empty_episodes.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/show_all_button.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle.dart';
 import 'package:movify/l10n/app_localizations.dart';
@@ -44,7 +45,7 @@ class _EpisodesSliverState extends State<EpisodesSliver> {
   Widget build(BuildContext context) {
     final episodes = widget.episodes;
     if (episodes.isEmpty) {
-      return const SliverToBoxAdapter();
+      return const SliverToBoxAdapter(child: SeasonEmptyEpisodes());
     }
     final canCollapse = episodes.length > EpisodesSliver.collapsedCount;
     final collapsed = !widget.expanded && canCollapse;

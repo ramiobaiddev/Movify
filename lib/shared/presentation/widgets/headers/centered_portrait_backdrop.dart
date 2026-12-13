@@ -24,6 +24,8 @@ class CenteredPortraitBackdrop extends StatelessWidget {
             CachedNetworkImage(
               imageUrl: imageUrl,
               fit: BoxFit.cover,
+              memCacheWidth:
+                  (_maxWidth * MediaQuery.devicePixelRatioOf(context)).round(),
               alignment: Alignment.topCenter,
               errorWidget: (_, _, _) => const SizedBox.shrink(),
             ),

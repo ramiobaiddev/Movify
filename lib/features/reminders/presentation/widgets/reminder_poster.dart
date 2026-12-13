@@ -21,6 +21,8 @@ class ReminderPoster extends StatelessWidget {
             ? null
             : CachedNetworkImage(
                 imageUrl: tmdbImageSize(TmdbImageSize.w154, posterPath),
+                memCacheWidth: (52 * MediaQuery.devicePixelRatioOf(context))
+                    .round(),
                 fit: BoxFit.cover,
                 errorWidget: (_, _, _) => const SizedBox.shrink(),
               ),

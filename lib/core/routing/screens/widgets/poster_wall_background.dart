@@ -20,11 +20,11 @@ class PosterWallBackground extends StatelessWidget {
     final colors = context.colors;
     // The tints of the Figma poster wall; each fades to the page colour.
     final accents = [
-      colors.primary800,
-      colors.surfacePlaceholderImage,
-      colors.statusWarning,
-      colors.primary600,
-      colors.surfaceError,
+      colors.primary800.withValues(alpha: 0.9),
+      colors.surfacePlaceholderImage.withValues(alpha: 0.9),
+      colors.statusWarning.withValues(alpha: 0.9),
+      colors.primary600.withValues(alpha: 0.9),
+      colors.surfaceError.withValues(alpha: 0.9),
     ];
 
     return LayoutBuilder(
@@ -48,27 +48,24 @@ class PosterWallBackground extends StatelessWidget {
                   offset: const Offset(0, -80),
                   child: Transform.rotate(
                     angle: -8 * math.pi / 180,
-                    child: Opacity(
-                      opacity: 0.9,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (var col = 0; col < columnCount; col++) ...[
-                            if (col > 0) const SizedBox(width: Space.md),
-                            PosterWallColumn(
-                              topOffset:
-                                  _columnOffsets[col % _columnOffsets.length],
-                              cardWidth: _cardWidth,
-                              cardHeight: _cardHeight,
-                              accents: [
-                                for (var row = 0; row < 4; row++)
-                                  accents[(col * 2 + row) % accents.length],
-                              ],
-                            ),
-                          ],
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (var col = 0; col < columnCount; col++) ...[
+                          if (col > 0) const SizedBox(width: Space.md),
+                          PosterWallColumn(
+                            topOffset:
+                                _columnOffsets[col % _columnOffsets.length],
+                            cardWidth: _cardWidth,
+                            cardHeight: _cardHeight,
+                            accents: [
+                              for (var row = 0; row < 4; row++)
+                                accents[(col * 2 + row) % accents.length],
+                            ],
+                          ),
                         ],
-                      ),
+                      ],
                     ),
                   ),
                 ),

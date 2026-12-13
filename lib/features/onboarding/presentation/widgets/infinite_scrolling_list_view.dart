@@ -12,12 +12,14 @@ class InfiniteScrollingListView extends StatefulWidget {
     required this.speed,
     required this.initialScrollOffset,
     this.itemExtent = 166,
+    this.tileWidth,
   });
 
   final List<String> posters;
   final int speed;
   final double initialScrollOffset;
   final double itemExtent;
+  final double? tileWidth;
 
   @override
   State<InfiniteScrollingListView> createState() =>
@@ -32,7 +34,12 @@ class _InfiniteScrollingListViewState extends State<InfiniteScrollingListView> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _autoScroll());
+    // Let initial image decoding and WelcomeContent entrances settle first.
+    Future<void>.delayed(Motion.medium, () {
+      if (mounted) {
+        _autoScroll();
+      }
+    });
   }
 
   void _autoScroll() {
@@ -65,27 +72,39 @@ class _InfiniteScrollingListViewState extends State<InfiniteScrollingListView> {
       scrollCacheExtent: ScrollCacheExtent.pixels(widget.itemExtent),
       itemBuilder: (context, index) => Padding(
         padding: const EdgeInsets.all(Space.sm),
-        child: _PosterTile(url: widget.posters[index % widget.posters.length]),
+        child: _PosterTile(
+          url: widget.posters[index % widget.posters.length],
+          tileWidth: widget.tileWidth,
+        ),
       ),
     ),
   );
 }
 
 class _PosterTile extends StatelessWidget {
-  const _PosterTile({required this.url});
+  const _PosterTile({required this.url, this.tileWidth});
 
   final String url;
+  final double? tileWidth;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(Radii.lg),
-    child: ColoredBox(
-      color: context.colors.surfacePlaceholderImage,
-      child: CachedNetworkImage(
-        imageUrl: url,
-        fit: BoxFit.cover,
-        errorWidget: (_, _, _) => const SizedBox.shrink(),
+  Widget build(BuildContext context) {
+    final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    final memCacheWidth = tileWidth != null
+        ? (tileWidth! * pixelRatio).round()
+        : null;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(Radii.lg),
+      child: ColoredBox(
+        color: context.colors.surfacePlaceholderImage,
+        child: CachedNetworkImage(
+          imageUrl: url,
+          fit: BoxFit.cover,
+          memCacheWidth: memCacheWidth,
+          errorWidget: (_, _, _) => const SizedBox.shrink(),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

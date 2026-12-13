@@ -49,6 +49,7 @@ class SeasonViewBody extends StatelessWidget {
       slivers: [
         SliverToBoxAdapter(
           child: Column(
+            crossAxisAlignment: .start,
             children: [
               ScreenGutter(
                 child: Column(

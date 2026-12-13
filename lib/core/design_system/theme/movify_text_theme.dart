@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Mirrors the Figma text styles (title/*, body/*) onto Flutter's Material
@@ -24,13 +23,12 @@ abstract final class MovifyTextTheme {
     FontWeight weight,
     double lineHeight, {
     double scale = 1,
-  }) => GoogleFonts.montserrat(
+  }) => TextStyle(
+    fontFamily: 'Montserrat',
     fontSize: size * scale,
     fontWeight: weight,
     height: lineHeight / size,
-    textStyle: const TextStyle(
-      leadingDistribution: TextLeadingDistribution.even,
-    ),
+    leadingDistribution: TextLeadingDistribution.even,
   );
 
   static TextTheme build({double scale = 1}) {

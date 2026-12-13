@@ -9,11 +9,19 @@ import 'package:movify/core/design_system/tokens/radii.dart';
 /// Token-driven themes. They live next to the old `AppTheme`; nothing uses
 /// them until `CustomMaterialApp` is pointed at them.
 abstract final class MovifyTheme {
+  static final Map<double, ThemeData> _lightCache = {};
+  static final Map<double, ThemeData> _darkCache = {};
+
   /// [textScale] comes from `TextScale.of(context)`; 1.0 matches Figma.
-  static ThemeData light({double textScale = 1}) =>
-      _build(AppColors.light, Brightness.light, textScale);
-  static ThemeData dark({double textScale = 1}) =>
-      _build(AppColors.dark, Brightness.dark, textScale);
+  static ThemeData light({double textScale = 1}) => _lightCache.putIfAbsent(
+    textScale,
+    () => _build(AppColors.light, Brightness.light, textScale),
+  );
+
+  static ThemeData dark({double textScale = 1}) => _darkCache.putIfAbsent(
+    textScale,
+    () => _build(AppColors.dark, Brightness.dark, textScale),
+  );
 
   static ThemeData _build(
     AppColors c,

@@ -25,8 +25,8 @@ class PosterWaterfall extends StatelessWidget {
       final columnCount = (constraints.maxWidth / _targetColumnWidth)
           .floor()
           .clamp(3, _speeds.length);
-      final itemExtent =
-          (constraints.maxWidth / columnCount) * _posterAspectRatio;
+      final tileWidth = constraints.maxWidth / columnCount;
+      final itemExtent = tileWidth * _posterAspectRatio;
 
       return Row(
         children: [
@@ -36,6 +36,7 @@ class PosterWaterfall extends StatelessWidget {
                 posters: _posterColumns[i % _posterColumns.length],
                 speed: _speeds[i],
                 itemExtent: itemExtent,
+                tileWidth: tileWidth,
                 initialScrollOffset:
                     _baseOffset + itemExtent * _offsetMultipliers[i],
               ),

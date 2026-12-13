@@ -14,7 +14,13 @@ class WelcomeBackground extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const PosterWaterfall(),
+        // The gradient is 100% opaque below 48% height, so only the top half
+        // ever needs poster tiles built, decoded, or scrolled.
+        const FractionallySizedBox(
+          heightFactor: 0.5,
+          alignment: Alignment.topCenter,
+          child: PosterWaterfall(),
+        ),
         DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(

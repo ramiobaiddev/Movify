@@ -28,15 +28,9 @@ class StackedCarouselCard extends StatelessWidget {
         child: CachedNetworkImage(
           imageUrl: tmdbImageSize(TmdbImageSize.w500, posterPath),
           fit: BoxFit.cover,
-          placeholder: (context, url) => const ColoredBox(
-            color: Color(0xFF1E2029),
-            child: Center(
-              child: SizedBox(
-                width: 24,
-                height: 24,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              ),
-            ),
+          memCacheWidth: (196 * MediaQuery.devicePixelRatioOf(context)).round(),
+          placeholder: (context, url) => ColoredBox(
+            color: context.colors.surfacePlaceholderImage,
           ),
           errorWidget: (context, url, error) => const PosterCardPlaceholder(),
         ),

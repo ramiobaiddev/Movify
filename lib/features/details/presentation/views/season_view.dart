@@ -13,6 +13,7 @@ import 'package:movify/features/details/presentation/widgets/common/details_head
 import 'package:movify/features/details/presentation/widgets/common/pinned_details_bar.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_player.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/season_bar.dart';
+import 'package:movify/features/details/presentation/widgets/seasons/season_empty_episodes.dart';
 import 'package:movify/features/details/presentation/widgets/seasons/season_loading.dart';
 import 'package:movify/shared/presentation/widgets/headers/pinned_bar_scroll.dart';
 
@@ -91,13 +92,24 @@ class _SeasonBodyState extends State<_SeasonBody> {
                 )
               else if (state is SeasonError)
                 SliverToBoxAdapter(
-                  child: ContentError(
-                    message: state.message,
-                    onRetry: () => context.read<SeasonCubit>().load(
-                      data.tmdbId,
-                      data.seasonNumber,
-                    ),
-                  ),
+                  child: () {
+                    final season = data.seasons
+                        .where((s) => s.number == data.seasonNumber)
+                        .firstOrNull;
+                    final hasNoEpisodes = (season?.episodeCount ?? 0) <= 0;
+                    if (hasNoEpisodes) {
+                      return SeasonEmptyEpisodes(
+                        airDate: season?.airDate ?? data.date,
+                      );
+                    }
+                    return ContentError(
+                      message: state.message,
+                      onRetry: () => context.read<SeasonCubit>().load(
+                        data.tmdbId,
+                        data.seasonNumber,
+                      ),
+                    );
+                  }(),
                 )
               else
                 SliverToBoxAdapter(child: SeasonSkeletonLoading(data: data)),

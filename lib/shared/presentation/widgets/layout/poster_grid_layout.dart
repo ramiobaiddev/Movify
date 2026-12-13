@@ -12,9 +12,12 @@ class PosterGridLayout {
     required this.cardHeight,
   });
 
-  factory PosterGridLayout.of(BuildContext context) {
+  factory PosterGridLayout.of(
+    BuildContext context, {
+    int mobileColumns = 3,
+  }) {
     final screenWidth = MediaQuery.widthOf(context);
-    final columns = screenWidth >= 600 ? 4 : 3;
+    final columns = screenWidth >= 600 ? 4 : mobileColumns;
     final cardWidth =
         (screenWidth - (Space.lg * 2) - ((columns - 1) * Space.md)) / columns;
     final cardHeight = PosterRowMetrics.height(context, width: cardWidth);

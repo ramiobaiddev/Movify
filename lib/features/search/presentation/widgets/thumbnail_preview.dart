@@ -18,6 +18,7 @@ class ThumbnailPreview extends StatelessWidget {
         height: 36,
         child: CachedNetworkImage(
           imageUrl: imageUrl!,
+          memCacheWidth: (64 * MediaQuery.devicePixelRatioOf(context)).round(),
           fit: BoxFit.fill,
           errorWidget: (_, _, _) => ColoredBox(
             color: colors.surfaceGenre,

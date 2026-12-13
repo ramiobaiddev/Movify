@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,19 +5,14 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/cubits/trailer_player_cubit/trailer_player_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/trailer_player_cubit/trailer_player_state.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_chrome_bar.dart';
+import 'package:movify/features/details/presentation/widgets/common/trailer_expanded_scrim.dart';
+import 'package:movify/features/details/presentation/widgets/common/trailer_overlay_geometry.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_video_surface.dart';
-import 'package:movify/l10n/app_localizations.dart';
-import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 
 /// App-wide single-mount trailer overlay that morphs smoothly between an
 /// expanded modal player and a draggable, corner-docked mini-player.
 class TrailerOverlay extends StatefulWidget {
   const TrailerOverlay({super.key});
-
-  static const double _miniWidth = 220;
-  static const double _miniChromeHeight = 32;
-  static const double _bottomBarClearance = 96;
-  static const double _dismissVelocity = 700;
 
   @override
   State<TrailerOverlay> createState() => _TrailerOverlayState();
@@ -28,39 +21,11 @@ class TrailerOverlay extends StatefulWidget {
 class _TrailerOverlayState extends State<TrailerOverlay> {
   Offset? _dragOffset;
 
-  Offset _cornerOffset(
-    MiniCorner corner,
-    Size size,
-    EdgeInsets padding,
-    double miniH,
-  ) {
-    final left = corner == MiniCorner.topLeft || corner == MiniCorner.bottomLeft
-        ? padding.left + Space.md
-        : size.width - padding.right - Space.md - TrailerOverlay._miniWidth;
-    final top = corner == MiniCorner.topLeft || corner == MiniCorner.topRight
-        ? padding.top + Space.md
-        : size.height -
-              padding.bottom -
-              TrailerOverlay._bottomBarClearance -
-              miniH;
-    return Offset(left, top);
-  }
-
-  MiniCorner _nearestCorner(Offset center, Size size) {
-    final isLeft = center.dx < size.width / 2;
-    final isTop = center.dy < size.height / 2;
-    return switch ((isTop, isLeft)) {
-      (true, true) => MiniCorner.topLeft,
-      (true, false) => MiniCorner.topRight,
-      (false, true) => MiniCorner.bottomLeft,
-      (false, false) => MiniCorner.bottomRight,
-    };
-  }
-
   void _onPanEnd(
     DragEndDetails details,
     Size size,
-    double miniH,
+    double miniWidth,
+    double miniHeight,
     TrailerPlayerCubit cubit,
   ) {
     final offset = _dragOffset;
@@ -68,10 +33,13 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
       return;
     }
 
-    final center = offset + Offset(TrailerOverlay._miniWidth / 2, miniH / 2);
-    final vx = details.velocity.pixelsPerSecond.dx;
-    final flungOff = vx.abs() > TrailerOverlay._dismissVelocity;
-    final pastEdge = center.dx < 24 || center.dx > size.width - 24;
+    final center = offset + Offset(miniWidth / 2, miniHeight / 2);
+    final flungOff =
+        details.velocity.pixelsPerSecond.dx.abs() >
+        TrailerOverlayGeometry.dismissVelocity;
+    final pastEdge =
+        center.dx < TrailerOverlayGeometry.edgeDismissMargin ||
+        center.dx > size.width - TrailerOverlayGeometry.edgeDismissMargin;
 
     setState(() => _dragOffset = null);
     if (flungOff || pastEdge) {
@@ -81,7 +49,7 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
     }
 
     HapticFeedback.selectionClick();
-    cubit.dockTo(_nearestCorner(center, size));
+    cubit.dockTo(TrailerOverlayGeometry.nearestCorner(center, size));
   }
 
   @override
@@ -101,18 +69,24 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
         final size = MediaQuery.sizeOf(context);
         final padding = MediaQuery.paddingOf(context);
 
-        final expandedWidth = math.min(size.width, 640.0);
+        final expandedWidth = TrailerOverlayGeometry.expandedWidthFor(
+          size.width,
+        );
         final expandedHeight = expandedWidth * 9 / 16;
-        const miniHeight =
-            TrailerOverlay._miniChromeHeight +
-            TrailerOverlay._miniWidth * 9 / 16;
+        final miniWidth = TrailerOverlayGeometry.miniWidthFor(size.width);
+        final miniHeight = TrailerOverlayGeometry.miniHeightFor(miniWidth);
 
-        final dock = _cornerOffset(state.corner, size, padding, miniHeight);
+        final dock = TrailerOverlayGeometry.cornerOffset(
+          corner: state.corner,
+          size: size,
+          padding: padding,
+          miniWidth: miniWidth,
+          miniHeight: miniHeight,
+        );
         final expandedTop = (size.height - expandedHeight) / 2;
         final pos = state.isMini
             ? (_dragOffset ?? dock)
             : Offset((size.width - expandedWidth) / 2, expandedTop);
-        final closeLabel = AppLocalizations.of(context)?.close ?? 'Close';
 
         return PopScope(
           canPop: state.isMini,
@@ -130,55 +104,16 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
                 switchOutCurve: Motion.exit,
                 child: state.isMini
                     ? const SizedBox.shrink(key: ValueKey('no_scrim'))
-                    : GestureDetector(
+                    : TrailerExpandedScrim(
                         key: const ValueKey('scrim'),
-                        onTap: cubit.minimize,
-                        child: ColoredBox(
-                          color: colors.surfacePrimary.withValues(alpha: 0.92),
-                          child: SafeArea(
-                            child: Stack(
-                              children: [
-                                Positioned(
-                                  top: Space.sm,
-                                  left: Space.lg,
-                                  child: HeaderCircleAction(
-                                    icon: Icons.close_rounded,
-                                    label: closeLabel,
-                                    onTap: cubit.dismiss,
-                                  ),
-                                ),
-                                Positioned(
-                                  top: Space.sm,
-                                  right: Space.lg,
-                                  child: HeaderCircleAction(
-                                    icon: Icons.picture_in_picture_alt_rounded,
-                                    label: 'PiP',
-                                    onTap: cubit.minimize,
-                                  ),
-                                ),
-                                Positioned(
-                                  left: Space.lg,
-                                  right: Space.lg,
-                                  top:
-                                      expandedTop -
-                                      padding.top +
-                                      expandedHeight +
-                                      Space.lg,
-                                  child: Text(
-                                    video.name,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge
-                                        ?.copyWith(color: colors.textPrimary),
-                                    textAlign: TextAlign.center,
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
+                        title: video.name,
+                        titleTop:
+                            expandedTop -
+                            padding.top +
+                            expandedHeight +
+                            Space.lg,
+                        onMinimize: cubit.minimize,
+                        onClose: cubit.dismiss,
                       ),
               ),
               AnimatedPositioned(
@@ -186,7 +121,7 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
                 curve: Motion.standard,
                 left: pos.dx,
                 top: pos.dy,
-                width: state.isMini ? TrailerOverlay._miniWidth : expandedWidth,
+                width: state.isMini ? miniWidth : expandedWidth,
                 height: state.isMini ? miniHeight : expandedHeight,
                 child: GestureDetector(
                   onPanStart: state.isMini
@@ -198,7 +133,7 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
                         )
                       : null,
                   onPanEnd: state.isMini
-                      ? (d) => _onPanEnd(d, size, miniHeight, cubit)
+                      ? (d) => _onPanEnd(d, size, miniWidth, miniHeight, cubit)
                       : null,
                   // Avoid clipping or elevation shadows around the native
                   // PlatformView (WebView) so video frames don't re-mask every tick.

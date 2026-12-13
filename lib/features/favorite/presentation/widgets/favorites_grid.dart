@@ -96,8 +96,8 @@ class _FavoritesGridState extends State<FavoritesGrid> {
         duration: Motion.resolve(context, Motion.short),
         curve: Motion.exit,
         child: IgnorePointer(child: card),
-        builder: (context, value, child) => Opacity(
-          opacity: value,
+        builder: (context, value, child) => FadeTransition(
+          opacity: AlwaysStoppedAnimation<double>(value),
           child: Transform.scale(scale: 0.9 + 0.1 * value, child: child),
         ),
       );

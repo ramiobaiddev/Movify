@@ -35,6 +35,7 @@ class AnimatedGridCard extends StatefulWidget {
 class _AnimatedGridCardState extends State<AnimatedGridCard>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  late final CurvedAnimation _curved;
   Offset _fromOffset = const Offset(0, 28);
   double _fromScale = 0.92;
 
@@ -44,7 +45,9 @@ class _AnimatedGridCardState extends State<AnimatedGridCard>
     _controller = AnimationController(
       vsync: this,
       duration: widget.enterDuration + (widget.staggerStep * widget.index),
-    )..forward();
+    );
+    _curved = CurvedAnimation(parent: _controller, curve: Curves.easeOutBack);
+    _controller.forward();
   }
 
   @override
@@ -72,30 +75,24 @@ class _AnimatedGridCardState extends State<AnimatedGridCard>
 
   @override
   void dispose() {
+    _curved.dispose();
     _controller.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    final curved = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutBack,
-    );
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _curved,
+    builder: (context, child) {
+      final t = _curved.value;
+      final offset = Offset.lerp(_fromOffset, Offset.zero, t)!;
+      final scale = _fromScale + (1.0 - _fromScale) * t;
 
-    return AnimatedBuilder(
-      animation: curved,
-      builder: (context, child) {
-        final t = curved.value;
-        final offset = Offset.lerp(_fromOffset, Offset.zero, t)!;
-        final scale = _fromScale + (1.0 - _fromScale) * t;
-
-        return Transform.translate(
-          offset: offset,
-          child: Transform.scale(scale: scale, child: child),
-        );
-      },
-      child: widget.child,
-    );
-  }
+      return Transform.translate(
+        offset: offset,
+        child: Transform.scale(scale: scale, child: child),
+      );
+    },
+    child: widget.child,
+  );
 }

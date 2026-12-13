@@ -44,10 +44,7 @@ class MainMultiProviders extends StatelessWidget {
         create: (_) => getIt.get<ReminderCubit>()..load(),
         lazy: false,
       ),
-      BlocProvider(
-        create: (_) => getIt.get<InterstitialAdCubit>(),
-        lazy: false,
-      ),
+      BlocProvider(create: (_) => getIt.get<InterstitialAdCubit>()),
       BlocProvider(create: (_) => TrailerPlayerCubit()),
     ],
     child: const FavoriteReminderListener(child: CustomMaterialApp()),

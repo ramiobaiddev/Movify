@@ -71,10 +71,8 @@ class NextEpisodeCard extends StatelessWidget {
                       Localizations.localeOf(context).languageCode,
                     ).format(airDate),
             ),
-            if (reminder != null) ...[
-              const SizedBox(height: Space.lg),
-              ReminderSection(reminder: reminder!),
-            ],
+            if (reminder != null)
+              ReminderSection(reminder: reminder!, topSpacing: Space.lg),
           ],
         ),
       ),

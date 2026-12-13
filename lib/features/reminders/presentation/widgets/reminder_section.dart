@@ -12,9 +12,14 @@ import 'package:movify/features/reminders/presentation/widgets/reminder_note.dar
 /// "Remind me" button for one release, and the line saying when the reminder
 /// will fire once it is set. Needs the app-wide [ReminderCubit].
 class ReminderSection extends StatefulWidget {
-  const ReminderSection({super.key, required this.reminder});
+  const ReminderSection({
+    super.key,
+    required this.reminder,
+    this.topSpacing = 0,
+  });
 
   final Reminder reminder;
+  final double topSpacing;
 
   @override
   State<ReminderSection> createState() => _ReminderSectionState();
@@ -76,8 +81,10 @@ class _ReminderSectionState extends State<ReminderSection> {
             return const SizedBox.shrink();
           }
 
-          return Column(
-            children: [
+          return Padding(
+            padding: EdgeInsets.only(top: widget.topSpacing),
+            child: Column(
+              children: [
               ReminderButton(isSet: isSet, onPressed: () => _toggle(isSet)),
               AnimatedSize(
                 duration: Motion.resolve(context, Motion.medium),
@@ -101,6 +108,7 @@ class _ReminderSectionState extends State<ReminderSection> {
                 ),
               ),
             ],
+            ),
           );
         },
       );

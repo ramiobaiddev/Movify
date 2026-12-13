@@ -21,7 +21,12 @@ class ProfileUserAvatar extends StatelessWidget {
         color: colors.surfaceGenre,
         child: photoUrl == null
             ? Image.asset(Assets.guestAvatar, fit: BoxFit.cover)
-            : CachedNetworkImage(imageUrl: photoUrl!),
+            : CachedNetworkImage(
+                imageUrl: photoUrl!,
+                memCacheWidth: (48 * MediaQuery.devicePixelRatioOf(context))
+                    .round(),
+                fit: BoxFit.cover,
+              ),
       ),
     );
   }

@@ -7,7 +7,6 @@ import 'package:movify/features/details/presentation/widgets/seasons/sort_toggle
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/layout/poster_grid_layout.dart';
-import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 /// Every season of a series as a two-column poster grid. Uses the seasons the
 /// details screen already loaded, so nothing is fetched here.
@@ -22,14 +21,16 @@ class AllSeasonsView extends StatefulWidget {
 
 class _AllSeasonsViewState extends State<AllSeasonsView> {
   bool _newestFirst = true;
+  bool _entered = false;
 
   @override
   Widget build(BuildContext context) {
     final series = widget.series;
     final seasons = series.seasons;
-    final layout = PosterGridLayout.of(context);
-    final screenwidth = MediaQuery.widthOf(context);
-    final isMobile = screenwidth < SizeConfig.tablet;
+    final layout = PosterGridLayout.of(context, mobileColumns: 2);
+    if (!_entered) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _entered = true);
+    }
 
     return Scaffold(
       backgroundColor: context.colors.surfacePrimary,
@@ -48,29 +49,35 @@ class _AllSeasonsViewState extends State<AllSeasonsView> {
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, 0),
+              padding: EdgeInsets.fromLTRB(
+                Space.lg,
+                Space.md,
+                Space.lg,
+                MediaQuery.paddingOf(context).bottom + Space.x3xl,
+              ),
               sliver: SliverGrid.builder(
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: isMobile ? 2 : 4,
-                  crossAxisSpacing: Space.md,
-                  mainAxisSpacing: Space.lg,
-                  childAspectRatio: layout.childAspectRatio,
-                ),
+                gridDelegate: layout.delegate,
                 itemCount: seasons.length,
                 itemBuilder: (context, index) {
                   final season = _newestFirst
                       ? seasons[seasons.length - 1 - index]
                       : seasons[index];
 
-                  return PosterCard(
-                    imageUrl: tmdbImageSize(
-                      TmdbImageSize.w500,
-                      season.posterPath ?? series.posterPath ?? '',
+                  return Entrance(
+                    key: ValueKey(season.id),
+                    index: index,
+                    initialDelay: Motion.long,
+                    animate: !_entered,
+                    child: PosterCard(
+                      imageUrl: tmdbImageSize(
+                        TmdbImageSize.w500,
+                        season.posterPath ?? series.posterPath ?? '',
+                      ),
+                      title: season.name,
+                      subtitle: season.localizedSubtitle(context),
+                      rating: season.rating,
+                      onTap: () => context.openSeason(series, season),
                     ),
-                    title: season.name,
-                    subtitle: season.localizedEpisodesLabel(context),
-                    rating: season.rating,
-                    onTap: () => context.openSeason(series, season),
                   );
                 },
               ),

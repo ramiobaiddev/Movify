@@ -41,6 +41,8 @@ class PhotoHeaderPortrait extends StatelessWidget {
               child: CachedNetworkImage(
                 imageUrl: url,
                 fit: BoxFit.cover,
+                memCacheWidth: (width * MediaQuery.devicePixelRatioOf(context))
+                    .round(),
                 fadeInDuration: Motion.short,
                 errorWidget: (_, _, _) => const PosterCardPlaceholder(),
               ),
