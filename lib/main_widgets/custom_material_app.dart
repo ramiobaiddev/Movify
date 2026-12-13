@@ -6,6 +6,7 @@ import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
 import 'package:movify/core/network/connectivity/network_status_banner.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
+import 'package:movify/features/details/presentation/widgets/common/trailer_overlay.dart';
 import 'package:movify/l10n/app_localizations.dart';
 
 class CustomMaterialApp extends StatelessWidget {
@@ -29,6 +30,7 @@ class CustomMaterialApp extends StatelessWidget {
       builder: (context, child) => Stack(
         children: [
           ?child,
+          const RepaintBoundary(child: TrailerOverlay()),
           const RepaintBoundary(child: NetworkStatusBanner()),
         ],
       ),

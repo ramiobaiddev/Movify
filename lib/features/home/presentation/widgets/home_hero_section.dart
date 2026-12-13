@@ -27,7 +27,7 @@ class HomeHeroSection extends StatelessWidget {
         BlocBuilder<PagedCubit<CardDisplayModel>, PagedState<CardDisplayModel>>(
           builder: (context, state) {
             final Widget child;
-            if (state.isFirstLoading) {
+            if (state.isFirstLoading || state.status == PagedStatus.initial) {
               child = const HomeHeroSkeleton(key: ValueKey('loading'));
             } else if (state.isFirstError) {
               child = HomeHeroErrorView(
@@ -45,9 +45,13 @@ class HomeHeroSection extends StatelessWidget {
             }
 
             return AnimatedSwitcher(
-              duration: Motion.resolve(context, Motion.short),
+              duration: Motion.resolve(context, Motion.medium),
               switchInCurve: Motion.enter,
               switchOutCurve: Motion.exit,
+              layoutBuilder: (currentChild, previousChildren) => Stack(
+                alignment: Alignment.topCenter,
+                children: [...previousChildren, ?currentChild],
+              ),
               child: child,
             );
           },

@@ -6,6 +6,7 @@ import 'package:movify/core/language/presentation/cubits/language_cubit.dart';
 import 'package:movify/core/network/connectivity/connectivity_cubit.dart';
 import 'package:movify/core/theme/cubit/theme_cubit.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
+import 'package:movify/features/details/presentation/cubits/trailer_player_cubit/trailer_player_cubit.dart';
 import 'package:movify/features/favorite/presentation/cubits/favorite_cubit.dart';
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/features/reminders/presentation/cubit/announcements_cubit.dart';
@@ -47,6 +48,7 @@ class MainMultiProviders extends StatelessWidget {
         create: (_) => getIt.get<InterstitialAdCubit>(),
         lazy: false,
       ),
+      BlocProvider(create: (_) => TrailerPlayerCubit()),
     ],
     child: const FavoriteReminderListener(child: CustomMaterialApp()),
   );

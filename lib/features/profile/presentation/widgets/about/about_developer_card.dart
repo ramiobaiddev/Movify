@@ -25,7 +25,7 @@ class AboutDeveloperCard extends StatelessWidget {
           CircleAvatar(
             radius: 32,
             backgroundColor: colors.surfaceDivider,
-            backgroundImage: const AssetImage(Assets.imagesDeveloperAvatar),
+            backgroundImage: const AssetImage(Assets.imagesRamiAvatar),
           ),
           const SizedBox(height: Space.md),
           Text(
