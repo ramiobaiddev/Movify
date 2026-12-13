@@ -72,16 +72,14 @@ class _PinnedBarScrollState extends State<PinnedBarScroll> {
   }
 
   void _scrollToTop() {
-    if (!_controller.hasClients) return;
+    if (!_controller.hasClients) {
+      return;
+    }
     if (Motion.reduced(context)) {
       _controller.jumpTo(0);
       return;
     }
-    _controller.animateTo(
-      0,
-      duration: Motion.long,
-      curve: Motion.enter,
-    );
+    _controller.animateTo(0, duration: Motion.long, curve: Motion.enter);
   }
 
   @override

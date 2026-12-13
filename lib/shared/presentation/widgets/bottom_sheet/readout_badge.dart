@@ -25,6 +25,7 @@ class ReadoutBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final text = Theme.of(context).textTheme;
+    final duration = Motion.resolve(context, Motion.short);
     final color = active ? (accent ?? colors.buttonPrimary) : colors.iconSecondary;
 
     return Container(
@@ -37,7 +38,9 @@ class ReadoutBadge extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
+          AnimatedContainer(
+            duration: duration,
+            curve: Motion.standard,
             width: 44,
             height: 44,
             decoration: BoxDecoration(
@@ -46,7 +49,12 @@ class ReadoutBadge extends StatelessWidget {
                   : colors.surfaceContainerTonal.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(Radii.md),
             ),
-            child: Icon(icon, color: color, size: 24),
+            child: AnimatedSwitcher(
+              duration: Motion.resolve(context, Motion.quick),
+              switchInCurve: Motion.enter,
+              switchOutCurve: Motion.exit,
+              child: Icon(icon, key: ValueKey(icon), color: color, size: 24),
+            ),
           ),
           const SizedBox(width: Space.md),
           Expanded(

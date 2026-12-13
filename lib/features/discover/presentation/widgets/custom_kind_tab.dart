@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:movify/core/design_system/tokens/app_colors.dart';
-import 'package:movify/core/design_system/tokens/radii.dart';
-import 'package:movify/core/design_system/tokens/spacing.dart';
+import 'package:movify/core/design_system/design_system.dart';
 
 class CustomKindTab extends StatelessWidget {
   const CustomKindTab({
@@ -18,30 +16,37 @@ class CustomKindTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final duration = Motion.resolve(context, Motion.short);
+    final labelStyle = Theme.of(context).textTheme.titleSmall?.copyWith(
+      color: selected ? colors.textPrimary : colors.textContrast,
+    );
 
     return Semantics(
       button: true,
       selected: selected,
-      child: GestureDetector(
+      child: PressFeedback(
         onTap: onTap,
-        behavior: HitTestBehavior.opaque,
+        pressedOpacity: 0.75,
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Space.md),
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: selected ? colors.textPrimary : colors.textContrast,
-                ),
+              child: AnimatedDefaultTextStyle(
+                duration: duration,
+                curve: Motion.standard,
+                style: labelStyle ?? const TextStyle(),
+                child: Text(label),
               ),
             ),
-            DecoratedBox(
+            AnimatedContainer(
+              duration: duration,
+              curve: Motion.standard,
+              height: 4,
+              width: double.infinity,
               decoration: BoxDecoration(
                 color: selected ? colors.primaryDefault : colors.surfaceDivider,
                 borderRadius: BorderRadius.circular(Radii.full),
               ),
-              child: const SizedBox(height: 4, width: double.infinity),
             ),
           ],
         ),

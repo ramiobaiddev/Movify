@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/components/count_badge.dart';
+import 'package:movify/core/design_system/components/press_feedback.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/motion.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
@@ -25,12 +26,16 @@ class PillItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final textTheme = Theme.of(context).textTheme;
+    final duration = Motion.resolve(context, Motion.short);
+    final labelStyle = textTheme.labelMedium?.copyWith(
+      color: isSelected ? colors.textOnImage : colors.textContrast,
+    );
 
-    return GestureDetector(
+    return PressFeedback(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+      pressedOpacity: 0.75,
       child: AnimatedContainer(
-        duration: Motion.resolve(context, Motion.short),
+        duration: duration,
         curve: Motion.standard,
         padding: const EdgeInsets.symmetric(
           horizontal: Space.md,
@@ -46,13 +51,13 @@ class PillItem extends StatelessWidget {
           spacing: Space.sm,
           children: [
             Flexible(
-              child: Text(
-                title,
+              child: AnimatedDefaultTextStyle(
+                duration: duration,
+                curve: Motion.standard,
+                style: labelStyle ?? const TextStyle(),
                 maxLines: 1,
                 softWrap: false,
-                style: textTheme.labelMedium?.copyWith(
-                  color: isSelected ? colors.textOnImage : colors.textContrast,
-                ),
+                child: Text(title),
               ),
             ),
             if (badgeCount > 0) CountBadge(count: badgeCount),

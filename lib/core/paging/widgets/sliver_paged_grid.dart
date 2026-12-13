@@ -10,7 +10,7 @@ import 'package:movify/core/paging/widgets/paged_error_view.dart';
 ///
 /// There is no scroll controller: the next page is requested when an item
 /// near the end gets built ([prefetchDistance] items before the last one).
-class SliverPagedGrid<T> extends StatelessWidget {
+class SliverPagedGrid<T> extends StatefulWidget {
   const SliverPagedGrid({
     super.key,
     required this.gridDelegate,
@@ -34,45 +34,64 @@ class SliverPagedGrid<T> extends StatelessWidget {
   final int prefetchDistance;
 
   @override
+  State<SliverPagedGrid<T>> createState() => _SliverPagedGridState<T>();
+}
+
+class _SliverPagedGridState<T> extends State<SliverPagedGrid<T>> {
+  /// Set after the first content frame; items built after it appear at once.
+  bool _entered = false;
+
+  @override
   Widget build(BuildContext context) {
     final cubit = context.read<PagedCubit<T>>();
     return BlocBuilder<PagedCubit<T>, PagedState<T>>(
       builder: (context, state) {
         if (state.isFirstLoading || state.status == PagedStatus.initial) {
-          return SliverToBoxAdapter(child: loadingBuilder(context));
+          _entered = false;
+          return SliverToBoxAdapter(child: widget.loadingBuilder(context));
         }
         if (state.isFirstError) {
+          _entered = false;
           final message = state.error ?? '';
           return SliverFillRemaining(
             hasScrollBody: false,
             child:
-                errorBuilder?.call(context, message, cubit.refresh) ??
+                widget.errorBuilder?.call(context, message, cubit.refresh) ??
                 PagedErrorView(message: message, onRetry: cubit.refresh),
           );
         }
         if (state.isEmpty) {
+          _entered = false;
           return SliverFillRemaining(
             hasScrollBody: false,
             child: Center(
-              child: emptyBuilder?.call(context) ?? const SizedBox.shrink(),
+              child:
+                  widget.emptyBuilder?.call(context) ?? const SizedBox.shrink(),
             ),
           );
+        }
+        if (!_entered) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => _entered = true);
         }
         return SliverMainAxisGroup(
           slivers: [
             SliverPadding(
               padding: const EdgeInsetsGeometry.symmetric(horizontal: Space.lg),
               sliver: SliverGrid(
-                gridDelegate: gridDelegate,
+                gridDelegate: widget.gridDelegate,
                 delegate: SliverChildBuilderDelegate((context, index) {
-                  if (index >= state.items.length - prefetchDistance &&
+                  if (index >= state.items.length - widget.prefetchDistance &&
                       state.canLoadMore) {
                     // Not during build: loadMore emits a new state.
                     WidgetsBinding.instance.addPostFrameCallback(
                       (_) => cubit.loadMore(),
                     );
                   }
-                  return itemBuilder(context, state.items[index], index);
+                  return Entrance(
+                    index: index,
+                    animate: !_entered,
+                    child: widget.itemBuilder(context, state.items[index], index),
+                  );
                 }, childCount: state.items.length),
               ),
             ),

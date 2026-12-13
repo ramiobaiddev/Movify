@@ -1,9 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:movify/core/design_system/tokens/app_colors.dart';
-import 'package:movify/core/design_system/tokens/radii.dart';
-import 'package:movify/core/design_system/tokens/spacing.dart';
 import 'package:movify/core/network/tmdb/tmdb_image_size.dart';
 
 class CollectionCard extends StatelessWidget {

@@ -54,19 +54,28 @@ class DetailsBody extends StatelessWidget {
         ),
         const SizedBox(height: Space.x3xl),
         if (collectionId != null) ...[
-          CollectionRow(collectionId: collectionId, movieId: content.id),
-          const SizedBox(height: Space.x3xl),
-        ],
-        InformationSection(rows: content.info),
-        const SizedBox(height: Space.x3xl),
-        if (content.videos.isNotEmpty) ...[
-          VideosSection(
-            videos: content.videos,
-            onPlay: (video) => showTrailerPlayer(context, video),
+          Entrance(
+            index: 4,
+            child: CollectionRow(
+              collectionId: collectionId,
+              movieId: content.id,
+            ),
           ),
           const SizedBox(height: Space.x3xl),
         ],
-        RelatedSections(content: content),
+        Entrance(index: 5, child: InformationSection(rows: content.info)),
+        const SizedBox(height: Space.x3xl),
+        if (content.videos.isNotEmpty) ...[
+          Entrance(
+            index: 6,
+            child: VideosSection(
+              videos: content.videos,
+              onPlay: (video) => showTrailerPlayer(context, video),
+            ),
+          ),
+          const SizedBox(height: Space.x3xl),
+        ],
+        Entrance(index: 7, child: RelatedSections(content: content)),
         SizedBox(height: MediaQuery.paddingOf(context).bottom + Space.x3xl),
       ],
     );

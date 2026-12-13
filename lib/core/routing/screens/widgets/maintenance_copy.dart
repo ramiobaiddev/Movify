@@ -23,9 +23,8 @@ class MaintenanceCopy extends StatelessWidget {
 
     // Fills the space so the text sits just above the button, and scrolls
     // only when the content is taller than the screen.
-    return Expanded(
-      child: LayoutBuilder(
-        builder: (context, constraints) => SingleChildScrollView(
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Column(
@@ -64,7 +63,6 @@ class MaintenanceCopy extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 }

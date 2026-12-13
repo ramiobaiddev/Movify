@@ -8,6 +8,7 @@ import 'package:movify/features/profile/presentation/widgets/profile_section.dar
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';
 import 'package:movify/features/recently_viewed/presentation/cubit/viewing_history_cubit.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/utils/show_snack_bar.dart';
 
 /// Your data section containing viewing history and search history settings.
 class ProfileDataSection extends StatelessWidget {
@@ -41,20 +42,20 @@ class ProfileDataSection extends StatelessWidget {
               context,
               onConfirmClear: () async {
                 final messenger = ScaffoldMessenger.of(context);
+                final textTheme = Theme.of(context).textTheme;
                 final cleared = await context
                     .read<ViewingHistoryCubit>()
                     .clear();
-                messenger.showSnackBar(
-                  SnackBar(
-                    backgroundColor: cleared
-                        ? colors.surfaceSuccess
-                        : colors.surfaceError,
-                    content: Text(
-                      cleared
-                          ? l10n.viewingHistoryCleared
-                          : l10n.clearViewingHistoryFailed,
-                    ),
-                  ),
+                showSnackBarOn(
+                  messenger,
+                  colors: colors,
+                  textTheme: textTheme,
+                  tone: cleared
+                      ? AppSnackBarTone.success
+                      : AppSnackBarTone.error,
+                  text: cleared
+                      ? l10n.viewingHistoryCleared
+                      : l10n.clearViewingHistoryFailed,
                 );
               },
             );

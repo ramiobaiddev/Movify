@@ -7,6 +7,7 @@ import 'package:movify/core/services/app_review_service.dart';
 import 'package:movify/core/services/app_update_service.dart';
 import 'package:movify/features/home/presentation/views/home_feed_view_body.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/utils/show_snack_bar.dart';
 
 class HomeFeedView extends StatefulWidget {
   const HomeFeedView({super.key});
@@ -26,17 +27,17 @@ class _HomeFeedViewState extends State<HomeFeedView> {
           immediate: true,
           onFlexibleUpdateDownloaded: () {
             if (mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(AppLocalizations.of(context)!.updateDownloadedSuccessfully),
-                  behavior: SnackBarBehavior.floating,
-                  showCloseIcon: true,
-                  action: SnackBarAction(
-                    label: AppLocalizations.of(context)!.restart,
-                    onPressed: () =>
-                        getIt<AppUpdateService>().completeFlexibleUpdate(),
-                  ),
-                  duration: const Duration(seconds: 10),
+              final local = AppLocalizations.of(context)!;
+              showSnackBar(
+                context,
+                text: local.updateDownloadedSuccessfully,
+                icon: Icons.system_update_rounded,
+                showCloseIcon: true,
+                duration: const Duration(seconds: 10),
+                action: SnackBarAction(
+                  label: local.restart,
+                  onPressed: () =>
+                      getIt<AppUpdateService>().completeFlexibleUpdate(),
                 ),
               );
             }

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +18,7 @@ import 'package:movify/main_widgets/main_multi_providers.dart';
 Future<void> bootApp(AppConfig config) async {
   final binding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: binding);
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
   getIt.registerSingleton<AppConfig>(config);
   await initLocalStorage();
@@ -38,7 +41,11 @@ Future<void> bootApp(AppConfig config) async {
 
   FlutterNativeSplash.remove();
 
-  runApp(DevicePreview(builder: (context) => const MyApp()));
+  runApp(
+    kDebugMode
+        ? DevicePreview(builder: (context) => const MyApp())
+        : const MyApp(),
+  );
 }
 
 class MyApp extends StatelessWidget {

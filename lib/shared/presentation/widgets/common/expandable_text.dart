@@ -44,18 +44,24 @@ class _ExpandableTextState extends State<ExpandableText> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              widget.text,
-              style: style,
-              maxLines: _expanded ? null : widget.maxLines,
-              overflow: _expanded
-                  ? TextOverflow.visible
-                  : TextOverflow.ellipsis,
+            AnimatedSize(
+              duration: Motion.resolve(context, Motion.short),
+              curve: Motion.standard,
+              alignment: Alignment.topCenter,
+              child: Text(
+                widget.text,
+                style: style,
+                maxLines: _expanded ? null : widget.maxLines,
+                overflow: _expanded
+                    ? TextOverflow.visible
+                    : TextOverflow.ellipsis,
+              ),
             ),
             if (overflows)
-              GestureDetector(
+              PressFeedback(
                 onTap: () => setState(() => _expanded = !_expanded),
-                behavior: HitTestBehavior.opaque,
+                pressedOpacity: 0.6,
+                alignment: AlignmentDirectional.centerStart,
                 child: Padding(
                   padding: const EdgeInsets.only(top: Space.sm),
                   child: Text(

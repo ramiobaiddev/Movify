@@ -3,7 +3,7 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/draft_sheet.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/preset_chips.dart';
-// import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
+import 'package:movify/shared/presentation/widgets/bottom_sheet/readout_badge.dart';
 import 'package:movify/shared/presentation/widgets/bottom_sheet/sheet_sliders.dart';
 
 /// Minimum rating (0.5 steps). null = any rating.
@@ -15,6 +15,19 @@ abstract final class RatingBottomSheet {
     ('8.0+', 8.0),
     ('8.5+', 8.5),
   ];
+
+  static String _describe(double rating) {
+    if (rating >= 8.5) {
+      return 'Critically acclaimed titles only';
+    }
+    if (rating >= 7.5) {
+      return 'Highly rated favorites';
+    }
+    if (rating >= 6.0) {
+      return 'Solid crowd-pleasers and above';
+    }
+    return 'Includes mixed and niche picks';
+  }
 
   static Future<void> show(
     BuildContext context, {
@@ -29,20 +42,20 @@ abstract final class RatingBottomSheet {
     builder: (context, rating, set) => Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // ReadoutBadge(
-        //   icon: rating == null
-        //       ? Icons.all_inclusive_rounded
-        //       : Icons.star_rounded,
-        //   title: rating == null
-        //       ? 'Any Rating'
-        //       : '${rating.toStringAsFixed(1)}+ / 10',
-        //   subtitle: rating == null
-        //       ? 'Showing all titles without rating restrictions'
-        //       : _describe(rating),
-        //   active: rating != null,
-        //   accent: context.colors.statusWarning,
-        // ),
-        const SizedBox(height: Space.lg),
+        ReadoutBadge(
+          icon: rating == null
+              ? Icons.all_inclusive_rounded
+              : Icons.star_rounded,
+          title: rating == null
+              ? 'Any Rating'
+              : '${rating.toStringAsFixed(1)}+ / 10',
+          subtitle: rating == null
+              ? 'Showing all titles without rating restrictions'
+              : _describe(rating),
+          active: rating != null,
+          accent: context.colors.statusWarning,
+        ),
+        const SizedBox(height: Space.md),
         PresetChips<double?>(
           presets: _presets,
           selected: rating,
@@ -55,6 +68,7 @@ abstract final class RatingBottomSheet {
           divisions: 20,
           value: rating,
           onChanged: set,
+          labelBuilder: (v) => v == null ? 'Any' : '${v.toStringAsFixed(1)}+',
           tickLabels: const ['0.0 (Any)', '5.0', '10.0'],
         ),
       ],

@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/primitives/brand_colors.dart';
 import 'package:movify/core/design_system/theme/movify_text_theme.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
 import 'package:movify/core/design_system/tokens/app_text_styles.dart';
+import 'package:movify/core/design_system/tokens/radii.dart';
 
 /// Token-driven themes. They live next to the old `AppTheme`; nothing uses
 /// them until `CustomMaterialApp` is pointed at them.
@@ -39,6 +41,9 @@ abstract final class MovifyTheme {
     );
 
     final base = ThemeData(brightness: brightness, useMaterial3: true);
+    final textTheme = MovifyTextTheme.build(
+      scale: textScale,
+    ).apply(bodyColor: c.textPrimary, displayColor: c.textPrimary);
 
     return base.copyWith(
       colorScheme: scheme,
@@ -52,11 +57,26 @@ abstract final class MovifyTheme {
         backgroundColor: c.surfaceBottomSheet,
         modalBackgroundColor: c.surfaceBottomSheet,
       ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: c.surfaceBottomSheet,
+        contentTextStyle: textTheme.bodyMedium?.copyWith(color: c.textPrimary),
+        actionTextColor: c.textSecondary,
+        closeIconColor: c.iconSecondary,
+        elevation: 4,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Radii.lg),
+          side: BorderSide(color: c.surfaceDivider.withValues(alpha: 0.6)),
+        ),
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: c.surfacePrimary,
         foregroundColor: c.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
+        systemOverlayStyle: brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
       ),
       // Real platform transitions: swipe-back with the page behind moving on
       // iOS, and the system predictive-back animation on Android.
@@ -66,9 +86,7 @@ abstract final class MovifyTheme {
         },
       ),
       iconTheme: IconThemeData(color: c.iconPrimary),
-      textTheme: MovifyTextTheme.build(
-        scale: textScale,
-      ).apply(bodyColor: c.textPrimary, displayColor: c.textPrimary),
+      textTheme: textTheme,
       extensions: <ThemeExtension<dynamic>>[
         c,
         AppTextStyles.build(scale: textScale),

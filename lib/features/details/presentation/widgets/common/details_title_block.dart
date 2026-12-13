@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/widgets/common/coming_soon_badge.dart';
 import 'package:movify/features/details/presentation/widgets/common/rating_pill.dart';
+import 'package:movify/shared/presentation/utils/show_snack_bar.dart';
 
 /// Title, the short facts under it (year, runtime...) as one muted line, and
 /// a row of pills (rating, "Coming soon") under that.
@@ -41,31 +42,12 @@ class DetailsTitleBlock extends StatelessWidget {
   void _copyTitle(BuildContext context) {
     Clipboard.setData(ClipboardData(text: title));
     HapticFeedback.selectionClick();
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
-          content: Row(
-            children: [
-              Icon(
-                Icons.check_rounded,
-                size: 18,
-                color: context.colors.textOnImage,
-              ),
-              const SizedBox(width: Space.sm),
-              Expanded(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
+    showSnackBar(
+      context,
+      text: title,
+      icon: Icons.check_rounded,
+      duration: const Duration(seconds: 2),
+    );
   }
 
   @override

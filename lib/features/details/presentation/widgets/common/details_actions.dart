@@ -98,9 +98,9 @@ class _BarIcon extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: label,
-    child: GestureDetector(
+    child: PressFeedback(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
+      pressedOpacity: 0.6,
       child: SizedBox(
         width: 40,
         height: 48,

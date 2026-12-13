@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/tokens/app_colors.dart';
+import 'package:movify/core/design_system/tokens/motion.dart';
 import 'package:movify/core/design_system/tokens/radii.dart';
 import 'package:movify/core/design_system/tokens/spacing.dart';
 
@@ -37,8 +38,26 @@ class AppChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    final duration = Motion.resolve(context, Motion.quick);
     final radius = BorderRadius.circular(pill ? Radii.full : Radii.md);
     final textColor = selected ? colors.textOnImage : colors.textPrimary;
+    final labelStyle = Theme.of(
+      context,
+    ).textTheme.labelMedium?.copyWith(color: textColor);
+
+    final Widget? accessory = trailing != null
+        ? Padding(
+            key: ValueKey('trailing_$selected'),
+            padding: const EdgeInsets.only(left: Space.xsm),
+            child: trailing,
+          )
+        : (selected && showCheck
+              ? Padding(
+                  key: const ValueKey('check'),
+                  padding: const EdgeInsets.only(left: Space.xsm),
+                  child: Icon(Icons.check_rounded, size: 16, color: textColor),
+                )
+              : null);
 
     return Material(
       color: Colors.transparent,
@@ -48,7 +67,9 @@ class AppChip extends StatelessWidget {
           onTap();
         },
         borderRadius: radius,
-        child: Ink(
+        child: AnimatedContainer(
+          duration: duration,
+          curve: Motion.standard,
           padding: const EdgeInsets.symmetric(
             horizontal: Space.md,
             vertical: Space.sm,
@@ -58,13 +79,13 @@ class AppChip extends StatelessWidget {
                 ? colors.surfaceGenreSelected
                 : (outlined ? Colors.transparent : colors.surfaceGenre),
             borderRadius: radius,
-            border: selected
-                ? null
-                : Border.all(
-                    color: colors.surfaceDivider.withValues(
+            border: Border.all(
+              color: selected
+                  ? Colors.transparent
+                  : colors.surfaceDivider.withValues(
                       alpha: outlined ? 0.6 : 0.3,
                     ),
-                  ),
+            ),
           ),
           child: Center(
             widthFactor: 1,
@@ -72,19 +93,18 @@ class AppChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(
-                  label,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.labelMedium?.copyWith(color: textColor),
+                AnimatedDefaultTextStyle(
+                  duration: duration,
+                  curve: Motion.standard,
+                  style: labelStyle ?? const TextStyle(),
+                  child: Text(label),
                 ),
-                if (trailing != null) ...[
-                  const SizedBox(width: Space.xsm),
-                  trailing!,
-                ] else if (selected && showCheck) ...[
-                  const SizedBox(width: Space.xsm),
-                  Icon(Icons.check_rounded, size: 16, color: textColor),
-                ],
+                AnimatedSwitcher(
+                  duration: duration,
+                  switchInCurve: Motion.enter,
+                  switchOutCurve: Motion.exit,
+                  child: accessory ?? const SizedBox.shrink(),
+                ),
               ],
             ),
           ),

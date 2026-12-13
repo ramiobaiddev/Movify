@@ -57,7 +57,9 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
 
   void _selectEpisode(EpisodeItem episode) {
     setState(() => _number = episode.number);
-    if (!_scrollController.hasClients) return;
+    if (!_scrollController.hasClients) {
+      return;
+    }
     if (Motion.reduced(context)) {
       _scrollController.jumpTo(0);
       return;
@@ -159,7 +161,9 @@ class _EpisodeBodyState extends State<_EpisodeBody> {
                             child: Text(
                               AppLocalizations.of(context)!.episodeNotAvailable,
                               style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(color: context.colors.textContrast),
+                                  ?.copyWith(
+                                    color: context.colors.textContrast,
+                                  ),
                             ),
                           ),
                           _ => const CenteredStatus(

@@ -62,16 +62,25 @@ class _MaintenanceScreenState extends State<MaintenanceScreen> {
 
                 return Column(
                   children: [
-                    _offline
-                        ? MaintenanceCopy(
-                            title: local.maintenanceOfflineTitle,
-                            message: local.maintenanceOfflineBody,
-                            illustration: const OfflineShelfIllustration(),
-                          )
-                        : MaintenanceCopy(
-                            title: local.maintenanceTitle,
-                            message: message,
-                          ),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: Motion.resolve(context, Motion.short),
+                        switchInCurve: Motion.enter,
+                        switchOutCurve: Motion.exit,
+                        child: _offline
+                            ? MaintenanceCopy(
+                                key: const ValueKey('offline'),
+                                title: local.maintenanceOfflineTitle,
+                                message: local.maintenanceOfflineBody,
+                                illustration: const OfflineShelfIllustration(),
+                              )
+                            : MaintenanceCopy(
+                                key: const ValueKey('maintenance'),
+                                title: local.maintenanceTitle,
+                                message: message,
+                              ),
+                      ),
+                    ),
                     const SizedBox(height: Space.xl),
                     Entrance(
                       index: 3,

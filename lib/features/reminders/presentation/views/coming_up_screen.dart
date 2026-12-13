@@ -14,6 +14,7 @@ import 'package:movify/features/reminders/presentation/widgets/coming_up_section
 import 'package:movify/features/reminders/presentation/widgets/notification_off_strip.dart';
 import 'package:movify/features/see_all/presentation/widgets/top_bar/see_all_top_bar.dart';
 import 'package:movify/l10n/app_localizations.dart';
+import 'package:movify/shared/presentation/utils/show_snack_bar.dart';
 
 /// Coming up for you (Figma "Coming up v2"): upcoming reminders under date
 /// headers, episodes of one series folded together, and what is already out
@@ -25,20 +26,15 @@ class ComingUpScreen extends StatelessWidget {
   void _remove(BuildContext context, Reminder reminder) {
     final cubit = context.read<ReminderCubit>();
     final local = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
     cubit.remove(reminder.key);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          backgroundColor: context.colors.surfaceBottomSheet,
-          content: Text(local.reminderRemoved, style: textTheme.labelLarge),
-          action: SnackBarAction(
-            label: local.undo,
-            onPressed: () => cubit.save(reminder),
-          ),
-        ),
-      );
+    showSnackBar(
+      context,
+      text: local.reminderRemoved,
+      action: SnackBarAction(
+        label: local.undo,
+        onPressed: () => cubit.save(reminder),
+      ),
+    );
   }
 
   @override

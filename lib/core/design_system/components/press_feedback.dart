@@ -68,7 +68,9 @@ class _PressFeedbackState extends State<PressFeedback> {
       _setPressed(true);
       _releaseTimer = Timer(_minHold, () {
         _pressedAt = null;
-        if (mounted) _setPressed(false);
+        if (mounted) {
+          _setPressed(false);
+        }
       });
       return;
     }
@@ -77,7 +79,9 @@ class _PressFeedbackState extends State<PressFeedback> {
     if (elapsed < _minHold) {
       _releaseTimer = Timer(_minHold - elapsed, () {
         _pressedAt = null;
-        if (mounted) _setPressed(false);
+        if (mounted) {
+          _setPressed(false);
+        }
       });
       return;
     }

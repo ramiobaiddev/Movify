@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 
@@ -7,7 +8,10 @@ SliderThemeData _theme(BuildContext context) {
     activeTrackColor: colors.buttonPrimary,
     inactiveTrackColor: colors.surfaceDivider,
     thumbColor: colors.textOnImage,
-    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 9, elevation: 3),
+    thumbShape: const RoundSliderThumbShape(
+      enabledThumbRadius: 9,
+      elevation: 3,
+    ),
     rangeThumbShape: const RoundRangeSliderThumbShape(
       enabledThumbRadius: 9,
       elevation: 3,
@@ -43,7 +47,10 @@ class _TickLabels extends StatelessWidget {
 
 /// One-thumb slider. [value] null means "no filter" and sits at [min];
 /// dragging back to [min] gives null again.
-class SheetSlider extends StatelessWidget {
+///
+/// Glides smoothly when [value] jumps (e.g. preset or Reset tap) while staying
+/// 1:1 during manual finger drags.
+class SheetSlider extends StatefulWidget {
   const SheetSlider({
     super.key,
     required this.min,
@@ -52,6 +59,7 @@ class SheetSlider extends StatelessWidget {
     required this.value,
     required this.onChanged,
     required this.tickLabels,
+    this.labelBuilder,
   });
 
   final double min;
@@ -60,24 +68,57 @@ class SheetSlider extends StatelessWidget {
   final double? value;
   final ValueChanged<double?> onChanged;
   final List<String> tickLabels;
+  final String Function(double? value)? labelBuilder;
+
+  @override
+  State<SheetSlider> createState() => _SheetSliderState();
+}
+
+class _SheetSliderState extends State<SheetSlider> {
+  bool _dragging = false;
+
+  double? _snap(double raw) {
+    if (raw <= widget.min) {
+      return null;
+    }
+    final step = (widget.max - widget.min) / widget.divisions;
+    return (raw / step).round() * step;
+  }
 
   @override
   Widget build(BuildContext context) {
-    final step = (max - min) / divisions;
+    final target = (widget.value ?? widget.min).clamp(widget.min, widget.max);
+    final duration = _dragging
+        ? Duration.zero
+        : Motion.resolve(context, Motion.short);
+
     return Column(
       children: [
         SliderTheme(
           data: _theme(context),
-          child: Slider(
-            min: min,
-            max: max,
-            divisions: divisions,
-            value: (value ?? min).clamp(min, max),
-            onChanged: (v) =>
-                onChanged(v <= min ? null : (v / step).round() * step),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween<double>(end: target),
+            duration: duration,
+            curve: Motion.standard,
+            builder: (context, animatedValue, _) => Slider(
+              min: widget.min,
+              max: widget.max,
+              divisions: widget.divisions,
+              value: animatedValue.clamp(widget.min, widget.max),
+              label: widget.labelBuilder?.call(widget.value),
+              onChangeStart: (_) => setState(() => _dragging = true),
+              onChangeEnd: (_) => setState(() => _dragging = false),
+              onChanged: (v) {
+                final snapped = _snap(v);
+                if (snapped != widget.value) {
+                  HapticFeedback.selectionClick();
+                }
+                widget.onChanged(snapped);
+              },
+            ),
           ),
         ),
-        _TickLabels(tickLabels),
+        _TickLabels(widget.tickLabels),
       ],
     );
   }

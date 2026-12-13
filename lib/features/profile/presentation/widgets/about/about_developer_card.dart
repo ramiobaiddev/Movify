@@ -44,7 +44,7 @@ class AboutDeveloperCard extends StatelessWidget {
                 vertical: Space.xsm,
               ),
               child: Text(
-                'ramiobaid.com',
+                'ramiobaiddev.com',
                 style: textTheme.bodyMedium?.copyWith(
                   color: colors.buttonPrimary,
                 ),

@@ -9,15 +9,26 @@ import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/layout/size_config.dart';
 
 /// Every genre for one kind, opened from the arrow next to "Genres".
-class GenresScreen extends StatelessWidget {
+class GenresScreen extends StatefulWidget {
   const GenresScreen({super.key, required this.kind});
 
   final ContentType kind;
 
   @override
+  State<GenresScreen> createState() => _GenresScreenState();
+}
+
+class _GenresScreenState extends State<GenresScreen> {
+  /// Set after the first content frame so scrolling never replays entrances.
+  bool _entered = false;
+
+  @override
   Widget build(BuildContext context) {
-    final genres = GenreOption.forKind(kind);
+    final genres = GenreOption.forKind(widget.kind);
     final columns = MediaQuery.widthOf(context) >= SizeConfig.tablet ? 3 : 2;
+    if (!_entered) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _entered = true);
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -48,12 +59,17 @@ class GenresScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final genre = genres[index];
 
-                  return GenreCard(
-                    genre: genre,
-                    onTap: () => context.openGenre(
-                      kind,
-                      genre.id,
-                      genre.localizedName(context),
+                  return Entrance(
+                    index: index,
+                    initialDelay: Motion.long,
+                    animate: !_entered,
+                    child: GenreCard(
+                      genre: genre,
+                      onTap: () => context.openGenre(
+                        widget.kind,
+                        genre.id,
+                        genre.localizedName(context),
+                      ),
                     ),
                   );
                 },

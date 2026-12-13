@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/paging/paged_cubit.dart';
 import 'package:movify/core/paging/paged_state.dart';
 import 'package:movify/features/home/presentation/feeds/feed_fetchers.dart';
@@ -25,22 +26,30 @@ class HomeHeroSection extends StatelessWidget {
     child:
         BlocBuilder<PagedCubit<CardDisplayModel>, PagedState<CardDisplayModel>>(
           builder: (context, state) {
+            final Widget child;
             if (state.isFirstLoading) {
-              return const HomeHeroSkeleton();
-            }
-
-            if (state.isFirstError) {
-              return HomeHeroErrorView(
+              child = const HomeHeroSkeleton(key: ValueKey('loading'));
+            } else if (state.isFirstError) {
+              child = HomeHeroErrorView(
+                key: const ValueKey('error'),
                 onRetry: () =>
                     context.read<PagedCubit<CardDisplayModel>>().refresh(),
               );
+            } else if (state.items.isEmpty) {
+              child = const SizedBox.shrink(key: ValueKey('empty'));
+            } else {
+              child = StackedCardsCarousel(
+                key: const ValueKey('content'),
+                cardModel: state.items,
+              );
             }
 
-            if (state.items.isEmpty) {
-              return const SizedBox.shrink();
-            }
-
-            return StackedCardsCarousel(cardModel: state.items);
+            return AnimatedSwitcher(
+              duration: Motion.resolve(context, Motion.short),
+              switchInCurve: Motion.enter,
+              switchOutCurve: Motion.exit,
+              child: child,
+            );
           },
         ),
   );

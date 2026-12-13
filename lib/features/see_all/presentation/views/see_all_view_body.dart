@@ -51,7 +51,9 @@ class _SeeAllViewBodyState extends State<SeeAllViewBody> {
   }
 
   void _scrollToTop() {
-    if (!_scrollController.hasClients) return;
+    if (!_scrollController.hasClients) {
+      return;
+    }
     if (Motion.reduced(context)) {
       _scrollController.jumpTo(0);
       return;
