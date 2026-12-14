@@ -17,10 +17,16 @@ abstract final class TrailerOverlayGeometry {
       ? (screenWidth * 0.34).clamp(320, 400)
       : 220.0;
 
-  static double expandedWidthFor(double screenWidth) =>
-      screenWidth >= SizeConfig.tablet
-      ? math.min(screenWidth * 0.85, 760.0)
-      : screenWidth;
+  static double expandedWidthFor(Size size, EdgeInsets padding) {
+    final availableWidth = math.max(0.0, size.width - padding.horizontal);
+    final availableHeight = math.max(0.0, size.height - padding.vertical);
+    final widthCap = availableWidth >= SizeConfig.tablet
+        ? math.min(availableWidth * 0.85, 760.0)
+        : availableWidth;
+    // Keep room for the top action buttons and bottom title in landscape.
+    final heightCapWidth = availableHeight * 0.72 * 16 / 9;
+    return math.min(widthCap, heightCapWidth);
+  }
 
   static double miniHeightFor(double miniWidth) =>
       miniChromeHeight + miniWidth * 9 / 16;

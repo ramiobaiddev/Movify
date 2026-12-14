@@ -1293,4 +1293,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String watchingSeason(int number) {
     return 'Vous regardez la saison $number';
   }
+
+  @override
+  String get minimizeTrailer => 'Réduire la bande-annonce';
+
+  @override
+  String get expandTrailer => 'Agrandir la bande-annonce';
 }

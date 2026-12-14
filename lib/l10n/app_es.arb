@@ -1257,5 +1257,7 @@
   "whatsNewMenuTitle": "Novedades",
   "maintenanceOfflineTitle": "Sin conexión.",
   "maintenanceOfflineBody": "Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada.",
-  "watchingSeason": "Viendo temporada {number}"
+  "watchingSeason": "Viendo temporada {number}",
+  "minimizeTrailer": "Minimizar tráiler",
+  "expandTrailer": "Ampliar tráiler"
 }

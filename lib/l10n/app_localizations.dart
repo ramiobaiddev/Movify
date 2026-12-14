@@ -2529,6 +2529,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Watching Season {number}'**
   String watchingSeason(int number);
+
+  /// Accessibility label for minimizing the trailer into picture-in-picture
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize trailer'**
+  String get minimizeTrailer;
+
+  /// Accessibility label for expanding the mini-player trailer
+  ///
+  /// In en, this message translates to:
+  /// **'Expand trailer'**
+  String get expandTrailer;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

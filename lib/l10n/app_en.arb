@@ -1505,5 +1505,13 @@
         "type": "int"
       }
     }
+  },
+  "minimizeTrailer": "Minimize trailer",
+  "@minimizeTrailer": {
+    "description": "Accessibility label for minimizing the trailer into picture-in-picture"
+  },
+  "expandTrailer": "Expand trailer",
+  "@expandTrailer": {
+    "description": "Accessibility label for expanding the mini-player trailer"
   }
 }

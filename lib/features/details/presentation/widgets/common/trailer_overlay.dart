@@ -18,8 +18,32 @@ class TrailerOverlay extends StatefulWidget {
   State<TrailerOverlay> createState() => _TrailerOverlayState();
 }
 
-class _TrailerOverlayState extends State<TrailerOverlay> {
+class _TrailerOverlayState extends State<TrailerOverlay>
+    with WidgetsBindingObserver {
   Offset? _dragOffset;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Future<bool> didPopRoute() async {
+    final cubit = context.read<TrailerPlayerCubit>();
+    final state = cubit.state;
+    if (state.isVisible && !state.isMini) {
+      cubit.minimize();
+      return true;
+    }
+    return false;
+  }
 
   void _onPanEnd(
     DragEndDetails details,
@@ -70,7 +94,8 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
         final padding = MediaQuery.paddingOf(context);
 
         final expandedWidth = TrailerOverlayGeometry.expandedWidthFor(
-          size.width,
+          size,
+          padding,
         );
         final expandedHeight = expandedWidth * 9 / 16;
         final miniWidth = TrailerOverlayGeometry.miniWidthFor(size.width);
@@ -83,105 +108,98 @@ class _TrailerOverlayState extends State<TrailerOverlay> {
           miniWidth: miniWidth,
           miniHeight: miniHeight,
         );
-        final expandedTop = (size.height - expandedHeight) / 2;
+        final expandedTop =
+            padding.top + (size.height - padding.vertical - expandedHeight) / 2;
         final pos = state.isMini
             ? (_dragOffset ?? dock)
             : Offset((size.width - expandedWidth) / 2, expandedTop);
 
-        return PopScope(
-          canPop: state.isMini,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop && !state.isMini) {
-              cubit.minimize();
-            }
-          },
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              AnimatedSwitcher(
-                duration: animDuration,
-                switchInCurve: Motion.enter,
-                switchOutCurve: Motion.exit,
-                child: state.isMini
-                    ? const SizedBox.shrink(key: ValueKey('no_scrim'))
-                    : TrailerExpandedScrim(
-                        key: const ValueKey('scrim'),
-                        title: video.name,
-                        titleTop:
-                            expandedTop -
-                            padding.top +
-                            expandedHeight +
-                            Space.lg,
-                        onMinimize: cubit.minimize,
-                        onClose: cubit.dismiss,
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            AnimatedSwitcher(
+              duration: animDuration,
+              switchInCurve: Motion.enter,
+              switchOutCurve: Motion.exit,
+              child: state.isMini
+                  ? const SizedBox.shrink(key: ValueKey('no_scrim'))
+                  : TrailerExpandedScrim(
+                      key: const ValueKey('scrim'),
+                      title: video.name,
+                      titleTop:
+                          expandedTop -
+                          padding.top +
+                          expandedHeight +
+                          Space.lg,
+                      onMinimize: cubit.minimize,
+                      onClose: cubit.dismiss,
+                    ),
+            ),
+            AnimatedPositioned(
+              duration: _dragOffset != null ? Duration.zero : animDuration,
+              curve: Motion.standard,
+              left: pos.dx,
+              top: pos.dy,
+              width: state.isMini ? miniWidth : expandedWidth,
+              height: state.isMini ? miniHeight : expandedHeight,
+              child: GestureDetector(
+                onPanStart: state.isMini
+                    ? (_) => setState(() => _dragOffset = dock)
+                    : null,
+                onPanUpdate: state.isMini
+                    ? (d) => setState(
+                        () => _dragOffset = (_dragOffset ?? dock) + d.delta,
+                      )
+                    : null,
+                onPanEnd: state.isMini
+                    ? (d) => _onPanEnd(d, size, miniWidth, miniHeight, cubit)
+                    : null,
+                // Avoid clipping or elevation shadows around the native
+                // PlatformView (WebView) so video frames don't re-mask every tick.
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: state.isMini
+                        ? colors.surfaceBottomSheet
+                        : Colors.transparent,
+                    borderRadius: state.isMini
+                        ? const BorderRadius.vertical(
+                            top: Radius.circular(Radii.md),
+                          )
+                        : BorderRadius.zero,
+                    border: state.isMini
+                        ? Border.all(
+                            color: colors.surfaceDivider.withValues(
+                              alpha: 0.6,
+                            ),
+                          )
+                        : null,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedSize(
+                        duration: animDuration,
+                        curve: Motion.standard,
+                        child: state.isMini
+                            ? TrailerChromeBar(
+                                title: video.name,
+                                onExpand: cubit.expand,
+                                onClose: cubit.dismiss,
+                              )
+                            : const SizedBox.shrink(),
                       ),
-              ),
-              AnimatedPositioned(
-                duration: _dragOffset != null ? Duration.zero : animDuration,
-                curve: Motion.standard,
-                left: pos.dx,
-                top: pos.dy,
-                width: state.isMini ? miniWidth : expandedWidth,
-                height: state.isMini ? miniHeight : expandedHeight,
-                child: GestureDetector(
-                  onPanStart: state.isMini
-                      ? (_) => setState(() => _dragOffset = dock)
-                      : null,
-                  onPanUpdate: state.isMini
-                      ? (d) => setState(
-                          () => _dragOffset = (_dragOffset ?? dock) + d.delta,
-                        )
-                      : null,
-                  onPanEnd: state.isMini
-                      ? (d) => _onPanEnd(d, size, miniWidth, miniHeight, cubit)
-                      : null,
-                  // Avoid clipping or elevation shadows around the native
-                  // PlatformView (WebView) so video frames don't re-mask every tick.
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: state.isMini
-                          ? colors.surfaceBottomSheet
-                          : Colors.transparent,
-                      borderRadius: state.isMini
-                          ? const BorderRadius.vertical(
-                              top: Radius.circular(Radii.md),
-                            )
-                          : BorderRadius.zero,
-                      border: state.isMini
-                          ? Border.all(
-                              color: colors.surfaceDivider.withValues(
-                                alpha: 0.6,
-                              ),
-                            )
-                          : null,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AnimatedSize(
-                          duration: animDuration,
-                          curve: Motion.standard,
-                          child: state.isMini
-                              ? TrailerChromeBar(
-                                  title: video.name,
-                                  onExpand: cubit.expand,
-                                  onClose: cubit.dismiss,
-                                )
-                              : const SizedBox.shrink(),
+                      Expanded(
+                        child: TrailerVideoSurface(
+                          key: ValueKey(video.youtubeKey),
+                          youtubeKey: video.youtubeKey,
                         ),
-                        Flexible(
-                          child: TrailerVideoSurface(
-                            key: ValueKey(video.youtubeKey),
-                            youtubeKey: video.youtubeKey,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

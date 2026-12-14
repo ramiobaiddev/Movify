@@ -1331,5 +1331,7 @@
   "whatsNewMenuTitle": "Neuigkeiten",
   "maintenanceOfflineTitle": "Du bist offline.",
   "maintenanceOfflineBody": "Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen.",
-  "watchingSeason": "Du schaust Staffel {number}"
+  "watchingSeason": "Du schaust Staffel {number}",
+  "minimizeTrailer": "Trailer minimieren",
+  "expandTrailer": "Trailer vergrößern"
 }

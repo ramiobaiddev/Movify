@@ -22,7 +22,9 @@ class TrailerExpandedScrim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final closeLabel = AppLocalizations.of(context)?.close ?? 'Close';
+    final l10n = AppLocalizations.of(context);
+    final closeLabel = l10n?.close ?? 'Close';
+    final minimizeLabel = l10n?.minimizeTrailer ?? 'Minimize trailer';
 
     return GestureDetector(
       onTap: onMinimize,
@@ -45,7 +47,7 @@ class TrailerExpandedScrim extends StatelessWidget {
                 right: Space.lg,
                 child: HeaderCircleAction(
                   icon: Icons.picture_in_picture_alt_rounded,
-                  label: 'PiP',
+                  label: minimizeLabel,
                   onTap: onMinimize,
                 ),
               ),

@@ -1257,5 +1257,7 @@
   "whatsNewMenuTitle": "Nouveautés",
   "maintenanceOfflineTitle": "Vous êtes hors ligne.",
   "maintenanceOfflineBody": "Vérifiez votre connexion, puis réessayez. Rien n'a été perdu.",
-  "watchingSeason": "Vous regardez la saison {number}"
+  "watchingSeason": "Vous regardez la saison {number}",
+  "minimizeTrailer": "Réduire la bande-annonce",
+  "expandTrailer": "Agrandir la bande-annonce"
 }

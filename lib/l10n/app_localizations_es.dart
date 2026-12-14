@@ -1293,4 +1293,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String watchingSeason(int number) {
     return 'Viendo temporada $number';
   }
+
+  @override
+  String get minimizeTrailer => 'Minimizar tráiler';
+
+  @override
+  String get expandTrailer => 'Ampliar tráiler';
 }

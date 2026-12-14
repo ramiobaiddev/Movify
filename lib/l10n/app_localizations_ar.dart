@@ -1299,4 +1299,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String watchingSeason(int number) {
     return 'تشاهد الموسم $number';
   }
+
+  @override
+  String get minimizeTrailer => 'تصغير الإعلان';
+
+  @override
+  String get expandTrailer => 'توسيع الإعلان';
 }

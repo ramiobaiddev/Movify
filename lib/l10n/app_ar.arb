@@ -1313,5 +1313,7 @@
   "whatsNewMenuTitle": "الجديد",
   "maintenanceOfflineTitle": "أنت غير متصل.",
   "maintenanceOfflineBody": "تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.",
-  "watchingSeason": "تشاهد الموسم {number}"
+  "watchingSeason": "تشاهد الموسم {number}",
+  "minimizeTrailer": "تصغير الإعلان",
+  "expandTrailer": "توسيع الإعلان"
 }

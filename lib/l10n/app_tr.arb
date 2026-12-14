@@ -1257,5 +1257,7 @@
   "whatsNewMenuTitle": "Yenilikler",
   "maintenanceOfflineTitle": "Çevrimdışısınız.",
   "maintenanceOfflineBody": "Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı.",
-  "watchingSeason": "Sezon {number} izleniyor"
+  "watchingSeason": "Sezon {number} izleniyor",
+  "minimizeTrailer": "Fragmanı küçült",
+  "expandTrailer": "Fragmanı büyüt"
 }
