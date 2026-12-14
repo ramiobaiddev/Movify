@@ -127,10 +127,7 @@ class _TrailerOverlayState extends State<TrailerOverlay>
                       key: const ValueKey('scrim'),
                       title: video.name,
                       titleTop:
-                          expandedTop -
-                          padding.top +
-                          expandedHeight +
-                          Space.lg,
+                          expandedTop - padding.top + expandedHeight + Space.lg,
                       onMinimize: cubit.minimize,
                       onClose: cubit.dismiss,
                     ),
@@ -168,9 +165,7 @@ class _TrailerOverlayState extends State<TrailerOverlay>
                         : BorderRadius.zero,
                     border: state.isMini
                         ? Border.all(
-                            color: colors.surfaceDivider.withValues(
-                              alpha: 0.6,
-                            ),
+                            color: colors.surfaceDivider.withValues(alpha: 0.6),
                           )
                         : null,
                   ),
