@@ -32,11 +32,9 @@ The application is built with scalability, feature-first Clean Architecture, a t
 
 ## 📸 Screenshots
 
-> Replace the placeholders below with screenshots of the redesigned v2.0 UI (e.g. stored in `docs/screenshots/`).
-
-| Home | Discover | Details | Profile |
-| :---: | :---: | :---: | :---: |
-| <img src="https://via.placeholder.com/250x500.png?text=Home" width="200"/> | <img src="https://via.placeholder.com/250x500.png?text=Discover" width="200"/> | <img src="https://via.placeholder.com/250x500.png?text=Details" width="200"/> | <img src="https://via.placeholder.com/250x500.png?text=Profile" width="200"/> |
+| Home | Discover | Details | Collection | Favorites |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="doc/screenshots/home.jpg" width="180"/> | <img src="doc/screenshots/discover_top.jpg" width="180"/> | <img src="doc/screenshots/details.jpg" width="180"/> | <img src="doc/screenshots/collecion.jpg" width="180"/> | <img src="doc/screenshots/favorites.jpg" width="180"/> |
 
 ---
 
