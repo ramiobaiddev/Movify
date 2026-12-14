@@ -30,7 +30,13 @@ class CustomMaterialApp extends StatelessWidget {
       builder: (context, child) => Stack(
         children: [
           ?child,
-          const RepaintBoundary(child: TrailerOverlay()),
+          RepaintBoundary(
+            child: Overlay(
+              initialEntries: [
+                OverlayEntry(builder: (_) => const TrailerOverlay()),
+              ],
+            ),
+          ),
           const RepaintBoundary(child: NetworkStatusBanner()),
         ],
       ),

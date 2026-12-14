@@ -38,14 +38,20 @@ class LoginView extends StatelessWidget {
                 automaticallyImplyLeading: false,
                 flexibleSpace: const SignInPosterFan(),
                 expandedHeight: height,
-                leading: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: HeaderCircleAction(
-                    icon: Icons.arrow_back_ios_new_outlined,
-                    label: AppLocalizations.of(context)!.back,
-                    onTap: context.pop,
-                  ),
-                ),
+                leading: context.canPop()
+                    ? Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: HeaderCircleAction(
+                          icon: Icons.arrow_back_ios_new_outlined,
+                          label: AppLocalizations.of(context)!.back,
+                          onTap: () {
+                            if (context.canPop()) {
+                              context.pop();
+                            }
+                          },
+                        ),
+                      )
+                    : null,
               ),
               SliverFillRemaining(
                 hasScrollBody: false,

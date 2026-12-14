@@ -52,7 +52,14 @@ class _TrailerVideoSurfaceState extends State<TrailerVideoSurface>
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: 16 / 9,
     child: _showPlayer
-        ? YoutubePlayer(controller: _controller)
+        ? YoutubePlayer(
+            controller: _controller,
+            // TrailerOverlay sits outside GoRouter's Navigator and handles
+            // landscape sizing itself; autoFullScreen would call Navigator.of
+            // with no Navigator ancestor.
+            autoFullScreen: false,
+            enableFullScreenOnVerticalDrag: false,
+          )
         : ColoredBox(color: context.colors.surfaceGenre),
   );
 }
