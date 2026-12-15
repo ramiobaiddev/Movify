@@ -65,7 +65,7 @@ class TrailerPlayerFrame extends StatelessWidget {
               key: ValueKey(video.youtubeKey),
               youtubeKey: video.youtubeKey,
               isFullscreen: isFullscreen,
-              showFullscreenButton: !isMini,
+              isMini: isMini,
               onToggleFullscreen: onToggleFullscreen,
             ),
           ),

@@ -10,13 +10,13 @@ class TrailerVideoSurface extends StatefulWidget {
     super.key,
     required this.youtubeKey,
     required this.isFullscreen,
-    required this.showFullscreenButton,
+    required this.isMini,
     required this.onToggleFullscreen,
   });
 
   final String youtubeKey;
   final bool isFullscreen;
-  final bool showFullscreenButton;
+  final bool isMini;
   final VoidCallback onToggleFullscreen;
 
   @override
@@ -77,7 +77,7 @@ class _TrailerVideoSurfaceState extends State<TrailerVideoSurface>
                 controller: _controller,
                 player: player,
                 isFullscreen: widget.isFullscreen,
-                showFullscreenButton: widget.showFullscreenButton,
+                isMini: widget.isMini,
                 onToggleFullscreen: widget.onToggleFullscreen,
               ),
             )

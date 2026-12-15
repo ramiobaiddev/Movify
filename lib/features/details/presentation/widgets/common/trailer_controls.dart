@@ -2,28 +2,29 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
+import 'package:movify/features/details/presentation/widgets/common/trailer_bottom_bar.dart';
 import 'package:movify/l10n/app_localizations.dart';
 import 'package:movify/shared/presentation/widgets/headers/header_circle_action.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
-/// Minimal custom controls drawn over the YouTube embed: tap to reveal, a
-/// play/pause button and (when allowed) a fullscreen toggle. Replaces the
-/// package's default controls, whose fullscreen button needs a Navigator
-/// ancestor that the app-wide trailer overlay does not have.
+/// Custom controls drawn over the YouTube embed: tap to reveal, a play/pause
+/// button and (outside the mini-player) a seek bar with a fullscreen toggle.
+/// Replaces the package's default controls, whose fullscreen button needs a
+/// Navigator ancestor that the app-wide trailer overlay does not have.
 class TrailerControls extends StatefulWidget {
   const TrailerControls({
     super.key,
     required this.controller,
     required this.player,
     required this.isFullscreen,
-    required this.showFullscreenButton,
+    required this.isMini,
     required this.onToggleFullscreen,
   });
 
   final YoutubePlayerController controller;
   final Widget player;
   final bool isFullscreen;
-  final bool showFullscreenButton;
+  final bool isMini;
   final VoidCallback onToggleFullscreen;
 
   @override
@@ -80,6 +81,7 @@ class _TrailerControlsState extends State<TrailerControls> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final animDuration = Motion.resolve(context, Motion.short);
+    final insets = widget.isFullscreen;
 
     return YoutubeValueBuilder(
       controller: widget.controller,
@@ -114,23 +116,20 @@ class _TrailerControlsState extends State<TrailerControls> {
                         onTap: () => _togglePlayback(isPlaying: isPlaying),
                       ),
                     ),
-                    if (widget.showFullscreenButton)
-                      SafeArea(
-                        top: widget.isFullscreen,
-                        bottom: widget.isFullscreen,
-                        left: widget.isFullscreen,
-                        right: widget.isFullscreen,
-                        minimum: const EdgeInsets.all(Space.sm),
-                        child: Align(
-                          alignment: AlignmentDirectional.bottomEnd,
-                          child: HeaderCircleAction(
-                            icon: widget.isFullscreen
-                                ? Icons.fullscreen_exit_rounded
-                                : Icons.fullscreen_rounded,
-                            label: widget.isFullscreen
-                                ? l10n?.exitFullscreen ?? 'Exit full screen'
-                                : l10n?.enterFullscreen ?? 'Enter full screen',
-                            onTap: widget.onToggleFullscreen,
+                    if (!widget.isMini)
+                      Align(
+                        alignment: Alignment.bottomCenter,
+                        child: SafeArea(
+                          top: false,
+                          bottom: insets,
+                          left: insets,
+                          right: insets,
+                          minimum: const EdgeInsets.all(Space.sm),
+                          child: TrailerBottomBar(
+                            controller: widget.controller,
+                            isFullscreen: widget.isFullscreen,
+                            onToggleFullscreen: widget.onToggleFullscreen,
+                            onInteraction: _scheduleHide,
                           ),
                         ),
                       ),

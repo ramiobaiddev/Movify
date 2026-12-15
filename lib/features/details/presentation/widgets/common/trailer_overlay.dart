@@ -19,36 +19,8 @@ class TrailerOverlay extends StatefulWidget {
   State<TrailerOverlay> createState() => _TrailerOverlayState();
 }
 
-class _TrailerOverlayState extends State<TrailerOverlay>
-    with WidgetsBindingObserver {
+class _TrailerOverlayState extends State<TrailerOverlay> {
   Offset? _dragOffset;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
-  }
-
-  @override
-  Future<bool> didPopRoute() async {
-    final cubit = context.read<TrailerPlayerCubit>();
-    final state = cubit.state;
-    if (state.isVisible && state.isFullscreen) {
-      cubit.exitFullscreen();
-      return true;
-    }
-    if (state.isVisible && !state.isMini) {
-      cubit.minimize();
-      return true;
-    }
-    return false;
-  }
 
   void _onPanEnd(
     DragEndDetails details,
