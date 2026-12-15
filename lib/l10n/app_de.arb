@@ -1333,5 +1333,9 @@
   "maintenanceOfflineBody": "Prüfe deine Verbindung und versuche es erneut. Es ist nichts verloren gegangen.",
   "watchingSeason": "Du schaust Staffel {number}",
   "minimizeTrailer": "Trailer minimieren",
-  "expandTrailer": "Trailer vergrößern"
+  "expandTrailer": "Trailer vergrößern",
+  "playTrailer": "Trailer abspielen",
+  "pauseTrailer": "Trailer pausieren",
+  "enterFullscreen": "Vollbild aktivieren",
+  "exitFullscreen": "Vollbild beenden"
 }

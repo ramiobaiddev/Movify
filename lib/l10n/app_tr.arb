@@ -1259,5 +1259,9 @@
   "maintenanceOfflineBody": "Bağlantınızı kontrol edip tekrar deneyin. Hiçbir şey kaybolmadı.",
   "watchingSeason": "Sezon {number} izleniyor",
   "minimizeTrailer": "Fragmanı küçült",
-  "expandTrailer": "Fragmanı büyüt"
+  "expandTrailer": "Fragmanı büyüt",
+  "playTrailer": "Fragmanı oynat",
+  "pauseTrailer": "Fragmanı duraklat",
+  "enterFullscreen": "Tam ekran",
+  "exitFullscreen": "Tam ekrandan çık"
 }

@@ -6,11 +6,11 @@ class TrailerPlayerCubit extends Cubit<TrailerPlayerState> {
   TrailerPlayerCubit() : super(const TrailerPlayerState());
 
   void play(VideoItem video) =>
-      emit(state.copyWith(video: video, isMini: false));
+      emit(state.copyWith(video: video, isMini: false, isFullscreen: false));
 
   void minimize() {
     if (state.isVisible && !state.isMini) {
-      emit(state.copyWith(isMini: true));
+      emit(state.copyWith(isMini: true, isFullscreen: false));
     }
   }
 
@@ -19,6 +19,21 @@ class TrailerPlayerCubit extends Cubit<TrailerPlayerState> {
       emit(state.copyWith(isMini: false));
     }
   }
+
+  void enterFullscreen() {
+    if (state.isVisible && !state.isMini && !state.isFullscreen) {
+      emit(state.copyWith(isFullscreen: true));
+    }
+  }
+
+  void exitFullscreen() {
+    if (state.isFullscreen) {
+      emit(state.copyWith(isFullscreen: false));
+    }
+  }
+
+  void toggleFullscreen() =>
+      state.isFullscreen ? exitFullscreen() : enterFullscreen();
 
   void dockTo(MiniCorner corner) {
     if (state.corner != corner) {

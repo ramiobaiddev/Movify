@@ -1305,4 +1305,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expandTrailer => 'توسيع الإعلان';
+
+  @override
+  String get playTrailer => 'تشغيل الإعلان';
+
+  @override
+  String get pauseTrailer => 'إيقاف الإعلان مؤقتًا';
+
+  @override
+  String get enterFullscreen => 'ملء الشاشة';
+
+  @override
+  String get exitFullscreen => 'الخروج من ملء الشاشة';
 }

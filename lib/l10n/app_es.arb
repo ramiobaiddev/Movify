@@ -1259,5 +1259,9 @@
   "maintenanceOfflineBody": "Revisa tu conexión e inténtalo de nuevo. No se ha perdido nada.",
   "watchingSeason": "Viendo temporada {number}",
   "minimizeTrailer": "Minimizar tráiler",
-  "expandTrailer": "Ampliar tráiler"
+  "expandTrailer": "Ampliar tráiler",
+  "playTrailer": "Reproducir tráiler",
+  "pauseTrailer": "Pausar tráiler",
+  "enterFullscreen": "Pantalla completa",
+  "exitFullscreen": "Salir de pantalla completa"
 }

@@ -4,13 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/cubits/trailer_player_cubit/trailer_player_cubit.dart';
 import 'package:movify/features/details/presentation/cubits/trailer_player_cubit/trailer_player_state.dart';
-import 'package:movify/features/details/presentation/widgets/common/trailer_chrome_bar.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_expanded_scrim.dart';
+import 'package:movify/features/details/presentation/widgets/common/trailer_fullscreen_effects.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_overlay_geometry.dart';
-import 'package:movify/features/details/presentation/widgets/common/trailer_video_surface.dart';
+import 'package:movify/features/details/presentation/widgets/common/trailer_player_frame.dart';
 
 /// App-wide single-mount trailer overlay that morphs smoothly between an
-/// expanded modal player and a draggable, corner-docked mini-player.
+/// expanded modal player, a fullscreen player and a draggable, corner-docked
+/// mini-player.
 class TrailerOverlay extends StatefulWidget {
   const TrailerOverlay({super.key});
 
@@ -38,6 +39,10 @@ class _TrailerOverlayState extends State<TrailerOverlay>
   Future<bool> didPopRoute() async {
     final cubit = context.read<TrailerPlayerCubit>();
     final state = cubit.state;
+    if (state.isVisible && state.isFullscreen) {
+      cubit.exitFullscreen();
+      return true;
+    }
     if (state.isVisible && !state.isMini) {
       cubit.minimize();
       return true;
@@ -78,125 +83,102 @@ class _TrailerOverlayState extends State<TrailerOverlay>
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     final animDuration = Motion.resolve(context, Motion.medium);
 
-    return BlocBuilder<TrailerPlayerCubit, TrailerPlayerState>(
-      builder: (context, state) {
-        final video = state.video;
-        if (video == null) {
-          _dragOffset = null;
-          return const SizedBox.shrink();
-        }
+    return TrailerFullscreenEffects(
+      child: BlocBuilder<TrailerPlayerCubit, TrailerPlayerState>(
+        builder: (context, state) {
+          final video = state.video;
+          if (video == null) {
+            _dragOffset = null;
+            return const SizedBox.shrink();
+          }
 
-        final cubit = context.read<TrailerPlayerCubit>();
-        final size = MediaQuery.sizeOf(context);
-        final padding = MediaQuery.paddingOf(context);
+          final cubit = context.read<TrailerPlayerCubit>();
+          final size = MediaQuery.sizeOf(context);
+          final padding = MediaQuery.paddingOf(context);
 
-        final expandedWidth = TrailerOverlayGeometry.expandedWidthFor(
-          size,
-          padding,
-        );
-        final expandedHeight = expandedWidth * 9 / 16;
-        final miniWidth = TrailerOverlayGeometry.miniWidthFor(size.width);
-        final miniHeight = TrailerOverlayGeometry.miniHeightFor(miniWidth);
+          final expandedWidth = TrailerOverlayGeometry.expandedWidthFor(
+            size,
+            padding,
+          );
+          final expandedHeight = expandedWidth * 9 / 16;
+          final miniWidth = TrailerOverlayGeometry.miniWidthFor(size.width);
+          final miniHeight = TrailerOverlayGeometry.miniHeightFor(miniWidth);
 
-        final dock = TrailerOverlayGeometry.cornerOffset(
-          corner: state.corner,
-          size: size,
-          padding: padding,
-          miniWidth: miniWidth,
-          miniHeight: miniHeight,
-        );
-        final expandedTop =
-            padding.top + (size.height - padding.vertical - expandedHeight) / 2;
-        final pos = state.isMini
-            ? (_dragOffset ?? dock)
-            : Offset((size.width - expandedWidth) / 2, expandedTop);
+          final dock = TrailerOverlayGeometry.cornerOffset(
+            corner: state.corner,
+            size: size,
+            padding: padding,
+            miniWidth: miniWidth,
+            miniHeight: miniHeight,
+          );
+          final expandedTop =
+              padding.top +
+              (size.height - padding.vertical - expandedHeight) / 2;
+          final frame = switch ((state.isFullscreen, state.isMini)) {
+            (true, _) => Offset.zero & size,
+            (_, true) => (_dragOffset ?? dock) & Size(miniWidth, miniHeight),
+            _ =>
+              Offset((size.width - expandedWidth) / 2, expandedTop) &
+                  Size(expandedWidth, expandedHeight),
+          };
 
-        return Stack(
-          fit: StackFit.expand,
-          children: [
-            AnimatedSwitcher(
-              duration: animDuration,
-              switchInCurve: Motion.enter,
-              switchOutCurve: Motion.exit,
-              child: state.isMini
-                  ? const SizedBox.shrink(key: ValueKey('no_scrim'))
-                  : TrailerExpandedScrim(
-                      key: const ValueKey('scrim'),
-                      title: video.name,
-                      titleTop:
-                          expandedTop - padding.top + expandedHeight + Space.lg,
-                      onMinimize: cubit.minimize,
-                      onClose: cubit.dismiss,
-                    ),
-            ),
-            AnimatedPositioned(
-              duration: _dragOffset != null ? Duration.zero : animDuration,
-              curve: Motion.standard,
-              left: pos.dx,
-              top: pos.dy,
-              width: state.isMini ? miniWidth : expandedWidth,
-              height: state.isMini ? miniHeight : expandedHeight,
-              child: GestureDetector(
-                onPanStart: state.isMini
-                    ? (_) => setState(() => _dragOffset = dock)
-                    : null,
-                onPanUpdate: state.isMini
-                    ? (d) => setState(
-                        () => _dragOffset = (_dragOffset ?? dock) + d.delta,
-                      )
-                    : null,
-                onPanEnd: state.isMini
-                    ? (d) => _onPanEnd(d, size, miniWidth, miniHeight, cubit)
-                    : null,
-                // Avoid clipping or elevation shadows around the native
-                // PlatformView (WebView) so video frames don't re-mask every tick.
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: state.isMini
-                        ? colors.surfaceBottomSheet
-                        : Colors.transparent,
-                    borderRadius: state.isMini
-                        ? const BorderRadius.vertical(
-                            top: Radius.circular(Radii.md),
-                          )
-                        : BorderRadius.zero,
-                    border: state.isMini
-                        ? Border.all(
-                            color: colors.surfaceDivider.withValues(alpha: 0.6),
-                          )
-                        : null,
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AnimatedSize(
-                        duration: animDuration,
-                        curve: Motion.standard,
-                        child: state.isMini
-                            ? TrailerChromeBar(
-                                title: video.name,
-                                onExpand: cubit.expand,
-                                onClose: cubit.dismiss,
-                              )
-                            : const SizedBox.shrink(),
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              AnimatedSwitcher(
+                duration: animDuration,
+                switchInCurve: Motion.enter,
+                switchOutCurve: Motion.exit,
+                child: state.isMini || state.isFullscreen
+                    ? const SizedBox.shrink(key: ValueKey('no_scrim'))
+                    : TrailerExpandedScrim(
+                        key: const ValueKey('scrim'),
+                        title: video.name,
+                        titleTop:
+                            expandedTop -
+                            padding.top +
+                            expandedHeight +
+                            Space.lg,
+                        onMinimize: cubit.minimize,
+                        onClose: cubit.dismiss,
                       ),
-                      Expanded(
-                        child: TrailerVideoSurface(
-                          key: ValueKey(video.youtubeKey),
-                          youtubeKey: video.youtubeKey,
-                        ),
-                      ),
-                    ],
+              ),
+              AnimatedPositioned(
+                duration: _dragOffset != null ? Duration.zero : animDuration,
+                curve: Motion.standard,
+                left: frame.left,
+                top: frame.top,
+                width: frame.width,
+                height: frame.height,
+                child: GestureDetector(
+                  onPanStart: state.isMini
+                      ? (_) => setState(() => _dragOffset = dock)
+                      : null,
+                  onPanUpdate: state.isMini
+                      ? (d) => setState(
+                          () => _dragOffset = (_dragOffset ?? dock) + d.delta,
+                        )
+                      : null,
+                  onPanEnd: state.isMini
+                      ? (d) => _onPanEnd(d, size, miniWidth, miniHeight, cubit)
+                      : null,
+                  child: TrailerPlayerFrame(
+                    video: video,
+                    isMini: state.isMini,
+                    isFullscreen: state.isFullscreen,
+                    animDuration: animDuration,
+                    onExpand: cubit.expand,
+                    onClose: cubit.dismiss,
+                    onToggleFullscreen: cubit.toggleFullscreen,
                   ),
                 ),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }

@@ -1259,5 +1259,9 @@
   "maintenanceOfflineBody": "Vérifiez votre connexion, puis réessayez. Rien n'a été perdu.",
   "watchingSeason": "Vous regardez la saison {number}",
   "minimizeTrailer": "Réduire la bande-annonce",
-  "expandTrailer": "Agrandir la bande-annonce"
+  "expandTrailer": "Agrandir la bande-annonce",
+  "playTrailer": "Lire la bande-annonce",
+  "pauseTrailer": "Mettre la bande-annonce en pause",
+  "enterFullscreen": "Plein écran",
+  "exitFullscreen": "Quitter le plein écran"
 }
