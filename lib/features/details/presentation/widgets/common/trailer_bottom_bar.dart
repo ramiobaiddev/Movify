@@ -32,35 +32,40 @@ class TrailerBottomBar extends StatelessWidget {
         color: colors.surfaceBlurBackground,
         borderRadius: BorderRadius.circular(Radii.md),
       ),
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(start: Space.sm),
-        child: Row(
-          children: [
-            Expanded(
-              child: TrailerProgressBar(
-                controller: controller,
-                onInteraction: onInteraction,
+      // The overlay lives above the router, outside any Scaffold, so nothing
+      // provides the Material ancestor that Slider requires.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(start: Space.sm),
+          child: Row(
+            children: [
+              Expanded(
+                child: TrailerProgressBar(
+                  controller: controller,
+                  onInteraction: onInteraction,
+                ),
               ),
-            ),
-            Semantics(
-              button: true,
-              label: label,
-              child: PressFeedback(
-                onTap: onToggleFullscreen,
-                pressedOpacity: 0.6,
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.sm),
-                  child: Icon(
-                    isFullscreen
-                        ? Icons.fullscreen_exit_rounded
-                        : Icons.fullscreen_rounded,
-                    size: 24,
-                    color: colors.textOnImage,
+              Semantics(
+                button: true,
+                label: label,
+                child: PressFeedback(
+                  onTap: onToggleFullscreen,
+                  pressedOpacity: 0.6,
+                  child: Padding(
+                    padding: const EdgeInsets.all(Space.sm),
+                    child: Icon(
+                      isFullscreen
+                          ? Icons.fullscreen_exit_rounded
+                          : Icons.fullscreen_rounded,
+                      size: 24,
+                      color: colors.textOnImage,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
