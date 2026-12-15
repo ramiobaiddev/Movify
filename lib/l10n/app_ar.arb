@@ -1315,5 +1315,7 @@
   "maintenanceOfflineBody": "تحقق من اتصالك ثم حاول مرة أخرى. لم يضع شيء.",
   "watchingSeason": "تشاهد الموسم {number}",
   "minimizeTrailer": "تصغير الإعلان",
-  "expandTrailer": "توسيع الإعلان"
+  "expandTrailer": "توسيع الإعلان",
+  "enterFullScreen": "ملء الشاشة",
+  "exitFullScreen": "إنهاء ملء الشاشة"
 }

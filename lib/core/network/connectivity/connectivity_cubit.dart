@@ -28,6 +28,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
 
   bool _hasConnection = true;
   bool _isForeground = true;
+  int _checkToken = 0;
   DateTime _lastStatusChange = DateTime.now();
 
   ConnectivityCubit({
@@ -80,23 +81,27 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
   }
 
   Future<void> _checkInitialStatus() async {
-    emit(NetworkStatus.checking);
+    if (isClosed) return;
     try {
       final result = await _connectivity.checkConnectivity();
+      if (isClosed) return;
       await _onConnectivityChanged(result);
     } catch (e) {
-      _updateStatus(false, 'Initial check failed: $e');
+      if (!isClosed) {
+        _updateStatus(false, 'Initial check failed: $e');
+      }
     }
   }
 
   // ── Event handlers ──────────────────────────────────────────────────
 
   Future<void> _onConnectivityChanged(List<ConnectivityResult> results) async {
+    final token = ++_checkToken;
     if (results.contains(ConnectivityResult.none)) {
       _updateStatus(false, 'No connection');
     } else {
-      emit(NetworkStatus.checking);
       final hasInternet = await _internetChecker.hasInternetAccess;
+      if (isClosed || token != _checkToken) return;
       _updateStatus(
         hasInternet,
         hasInternet ? 'Connected' : 'No internet access',
@@ -105,6 +110,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
   }
 
   void _onInternetStatusChanged(InternetStatus status) {
+    ++_checkToken;
     final online = status == InternetStatus.connected;
     _updateStatus(online, online ? 'Internet restored' : 'Internet lost');
   }
@@ -112,6 +118,8 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
   // ── Status management ───────────────────────────────────────────────
 
   void _updateStatus(bool hasConnection, String _) {
+    if (isClosed) return;
+
     // Ignore background probe failures caused by OS background restrictions.
     if (!hasConnection && !_isForeground) {
       return;
@@ -142,7 +150,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
 
   /// [NetworkInfo] implementation — used by the data layer.
   @override
-  bool get isConnected => state != NetworkStatus.disconnected;
+  bool get isConnected => state == NetworkStatus.connected;
 
   bool get isOnline => state == NetworkStatus.connected;
   bool get isOffline => state == NetworkStatus.disconnected;
@@ -152,6 +160,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
 
   /// Force a re-check of connectivity status.
   Future<void> checkStatus() async {
+    if (isClosed) return;
     emit(NetworkStatus.checking);
     await _checkInitialStatus();
   }

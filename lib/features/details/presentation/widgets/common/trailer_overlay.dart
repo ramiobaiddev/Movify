@@ -10,7 +10,7 @@ import 'package:movify/features/details/presentation/widgets/common/trailer_over
 import 'package:movify/features/details/presentation/widgets/common/trailer_video_surface.dart';
 
 /// App-wide single-mount trailer overlay that morphs smoothly between an
-/// expanded modal player and a draggable, corner-docked mini-player.
+/// expanded modal player, a fullscreen player, and a draggable mini-player.
 class TrailerOverlay extends StatefulWidget {
   const TrailerOverlay({super.key});
 
@@ -18,31 +18,31 @@ class TrailerOverlay extends StatefulWidget {
   State<TrailerOverlay> createState() => _TrailerOverlayState();
 }
 
-class _TrailerOverlayState extends State<TrailerOverlay>
-    with WidgetsBindingObserver {
+class _TrailerOverlayState extends State<TrailerOverlay> {
   Offset? _dragOffset;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-  }
+  bool _appliedFullScreenChrome = false;
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
+    if (_appliedFullScreenChrome) {
+      _restoreSystemChrome();
+    }
     super.dispose();
   }
 
-  @override
-  Future<bool> didPopRoute() async {
-    final cubit = context.read<TrailerPlayerCubit>();
-    final state = cubit.state;
-    if (state.isVisible && !state.isMini) {
-      cubit.minimize();
-      return true;
-    }
-    return false;
+  void _applyFullScreenChrome() {
+    _appliedFullScreenChrome = true;
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+  }
+
+  void _restoreSystemChrome() {
+    _appliedFullScreenChrome = false;
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    SystemChrome.setPreferredOrientations(const []);
   }
 
   void _onPanEnd(
@@ -81,7 +81,11 @@ class _TrailerOverlayState extends State<TrailerOverlay>
     final colors = context.colors;
     final animDuration = Motion.resolve(context, Motion.medium);
 
-    return BlocBuilder<TrailerPlayerCubit, TrailerPlayerState>(
+    return BlocConsumer<TrailerPlayerCubit, TrailerPlayerState>(
+      listenWhen: (prev, curr) => prev.isFullScreen != curr.isFullScreen,
+      listener: (_, state) => state.isFullScreen
+          ? _applyFullScreenChrome()
+          : _restoreSystemChrome(),
       builder: (context, state) {
         final video = state.video;
         if (video == null) {
@@ -110,9 +114,28 @@ class _TrailerOverlayState extends State<TrailerOverlay>
         );
         final expandedTop =
             padding.top + (size.height - padding.vertical - expandedHeight) / 2;
-        final pos = state.isMini
-            ? (_dragOffset ?? dock)
-            : Offset((size.width - expandedWidth) / 2, expandedTop);
+
+        final pos = switch (state.mode) {
+          TrailerMode.fullScreen => Offset.zero,
+          TrailerMode.mini => _dragOffset ?? dock,
+          TrailerMode.expanded => Offset(
+            (size.width - expandedWidth) / 2,
+            expandedTop,
+          ),
+        };
+        final targetWidth = switch (state.mode) {
+          TrailerMode.fullScreen => size.width,
+          TrailerMode.mini => miniWidth,
+          TrailerMode.expanded => expandedWidth,
+        };
+        final targetHeight = switch (state.mode) {
+          TrailerMode.fullScreen => size.height,
+          TrailerMode.mini => miniHeight,
+          TrailerMode.expanded => expandedHeight,
+        };
+        final surfaceRatio = state.isFullScreen && !size.isEmpty
+            ? size.width / size.height
+            : 16 / 9;
 
         return Stack(
           fit: StackFit.expand,
@@ -121,24 +144,31 @@ class _TrailerOverlayState extends State<TrailerOverlay>
               duration: animDuration,
               switchInCurve: Motion.enter,
               switchOutCurve: Motion.exit,
-              child: state.isMini
-                  ? const SizedBox.shrink(key: ValueKey('no_scrim'))
-                  : TrailerExpandedScrim(
-                      key: const ValueKey('scrim'),
-                      title: video.name,
-                      titleTop:
-                          expandedTop - padding.top + expandedHeight + Space.lg,
-                      onMinimize: cubit.minimize,
-                      onClose: cubit.dismiss,
-                    ),
+              child: switch (state.mode) {
+                TrailerMode.mini => const SizedBox.shrink(
+                  key: ValueKey('no_scrim'),
+                ),
+                TrailerMode.fullScreen => ColoredBox(
+                  key: const ValueKey('fullscreen_bg'),
+                  color: colors.surfacePrimary,
+                ),
+                TrailerMode.expanded => TrailerExpandedScrim(
+                  key: const ValueKey('scrim'),
+                  title: video.name,
+                  titleTop:
+                      expandedTop - padding.top + expandedHeight + Space.lg,
+                  onMinimize: cubit.minimize,
+                  onClose: cubit.dismiss,
+                ),
+              },
             ),
             AnimatedPositioned(
               duration: _dragOffset != null ? Duration.zero : animDuration,
               curve: Motion.standard,
               left: pos.dx,
               top: pos.dy,
-              width: state.isMini ? miniWidth : expandedWidth,
-              height: state.isMini ? miniHeight : expandedHeight,
+              width: targetWidth,
+              height: targetHeight,
               child: GestureDetector(
                 onPanStart: state.isMini
                     ? (_) => setState(() => _dragOffset = dock)
@@ -165,7 +195,9 @@ class _TrailerOverlayState extends State<TrailerOverlay>
                         : BorderRadius.zero,
                     border: state.isMini
                         ? Border.all(
-                            color: colors.surfaceDivider.withValues(alpha: 0.6),
+                            color: colors.surfaceDivider.withValues(
+                              alpha: 0.6,
+                            ),
                           )
                         : null,
                   ),
@@ -187,6 +219,10 @@ class _TrailerOverlayState extends State<TrailerOverlay>
                         child: TrailerVideoSurface(
                           key: ValueKey(video.youtubeKey),
                           youtubeKey: video.youtubeKey,
+                          isMini: state.isMini,
+                          isFullScreen: state.isFullScreen,
+                          aspectRatio: surfaceRatio,
+                          onToggleFullScreen: cubit.toggleFullScreen,
                         ),
                       ),
                     ],

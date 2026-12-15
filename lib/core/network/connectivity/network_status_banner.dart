@@ -42,7 +42,9 @@ class _NetworkStatusBannerState extends State<NetworkStatusBanner> {
         }
       },
       builder: (context, connectivityState) {
-        final isOffline = connectivityState == NetworkStatus.disconnected;
+        final isOffline =
+            connectivityState == NetworkStatus.disconnected ||
+            (connectivityState == NetworkStatus.checking && _wasOffline);
 
         return AnimatedSwitcher(
           duration: Motion.resolve(context, Motion.medium),

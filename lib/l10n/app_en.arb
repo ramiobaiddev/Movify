@@ -1513,5 +1513,13 @@
   "expandTrailer": "Expand trailer",
   "@expandTrailer": {
     "description": "Accessibility label for expanding the mini-player trailer"
+  },
+  "enterFullScreen": "Enter fullscreen",
+  "@enterFullScreen": {
+    "description": "Accessibility label for entering fullscreen trailer mode"
+  },
+  "exitFullScreen": "Exit fullscreen",
+  "@exitFullScreen": {
+    "description": "Accessibility label for exiting fullscreen trailer mode"
   }
 }

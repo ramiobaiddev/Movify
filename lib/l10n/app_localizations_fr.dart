@@ -1299,4 +1299,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get expandTrailer => 'Agrandir la bande-annonce';
+
+  @override
+  String get enterFullScreen => 'Plein écran';
+
+  @override
+  String get exitFullScreen => 'Quitter le plein écran';
 }

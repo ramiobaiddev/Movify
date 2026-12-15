@@ -12,15 +12,12 @@ class TmdbPeopleApi {
   ApiResponse popular({int page = 1}) => client.get(
     'person/popular',
     queryParams: {'page': '$page'},
-    overridePolicy: page <= pageCacheCount
-        ? CachePolicy.request
-        : CachePolicy.noCache,
+    overridePolicy: page <= pageCacheCount ? null : CachePolicy.noCache,
   );
 
   /// Profile and every movie/TV credit in one request.
   ApiResponse details(int id) => client.get(
     'person/$id',
     queryParams: {'append_to_response': 'combined_credits'},
-    overridePolicy: CachePolicy.request,
   );
 }

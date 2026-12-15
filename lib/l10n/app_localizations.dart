@@ -2541,6 +2541,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expand trailer'**
   String get expandTrailer;
+
+  /// Accessibility label for entering fullscreen trailer mode
+  ///
+  /// In en, this message translates to:
+  /// **'Enter fullscreen'**
+  String get enterFullScreen;
+
+  /// Accessibility label for exiting fullscreen trailer mode
+  ///
+  /// In en, this message translates to:
+  /// **'Exit fullscreen'**
+  String get exitFullScreen;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

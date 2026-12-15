@@ -1299,4 +1299,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expandTrailer => 'Trailer vergrößern';
+
+  @override
+  String get enterFullScreen => 'Vollbild';
+
+  @override
+  String get exitFullScreen => 'Vollbild beenden';
 }
