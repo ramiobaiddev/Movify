@@ -2003,7 +2003,7 @@ packages:
     source: hosted
     version: "3.1.4"
   youtube_player:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: youtube_player
       sha256: e98356b1b55fe6795c0fc460ad71c821b981e6887825e8e3f8754181b652b1cd
@@ -2026,14 +2026,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.1.3"
-  youtube_player_flutter:
-    dependency: "direct main"
-    description:
-      name: youtube_player_flutter
-      sha256: "996077ffc9422e2ca8999c39338ec7dff187bdfec5ce1fa3ccec6381e0ad07d3"
-      url: "https://pub.dev"
-    source: hosted
-    version: "11.0.0"
   youtube_player_html:
     dependency: transitive
     description:

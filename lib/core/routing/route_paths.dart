@@ -43,7 +43,6 @@ class RoutePaths {
   static const String splash = '/splashview';
 
   // Utility Routes
-  static const String youtubePlayer = '/player/youtubePlayerVideo';
   static const String customWebView = '/customWebView';
   static const String discover = '/discover';
   static const String chatBot = '/chatBot';
@@ -53,10 +52,9 @@ class RoutePaths {
   static const String login = '/login';
   static const String modeView = '/modeView';
   static const String notificationTesting = '/notificationTesting';
-  
+
   // Remote Config Routes
   static const String maintenance = '/maintenance';
   static const String forceUpdate = '/forceUpdate';
-     static const String aboutview = '/aboutview';
-
+  static const String aboutview = '/aboutview';
 }

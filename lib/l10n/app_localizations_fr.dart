@@ -1301,9 +1301,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expandTrailer => 'Agrandir la bande-annonce';
 
   @override
-  String get playTrailer => 'Lire la bande-annonce';
-
-  @override
   String get pauseTrailer => 'Mettre la bande-annonce en pause';
 
   @override

@@ -2,19 +2,21 @@ import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/features/details/presentation/widgets/common/trailer_progress_bar.dart';
 import 'package:movify/l10n/app_localizations.dart';
-import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:youtube_player/youtube_player.dart';
 
 /// Bottom control strip: seek bar with times plus the fullscreen toggle.
 class TrailerBottomBar extends StatelessWidget {
   const TrailerBottomBar({
     super.key,
     required this.controller,
+    required this.durationSeconds,
     required this.isFullscreen,
     required this.onToggleFullscreen,
     required this.onInteraction,
   });
 
   final YoutubePlayerController controller;
+  final double durationSeconds;
   final bool isFullscreen;
   final VoidCallback onToggleFullscreen;
   final VoidCallback onInteraction;
@@ -43,6 +45,7 @@ class TrailerBottomBar extends StatelessWidget {
               Expanded(
                 child: TrailerProgressBar(
                   controller: controller,
+                  durationSeconds: durationSeconds,
                   onInteraction: onInteraction,
                 ),
               ),

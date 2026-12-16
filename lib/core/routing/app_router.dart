@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:movify/core/remote_config/remote_config_service.dart';
 import 'package:movify/core/routing/core/refresh_stream.dart';
+import 'package:movify/core/routing/core/route_pop_guard.dart';
 import 'package:movify/core/routing/route_paths.dart';
 import 'package:movify/core/utils/app_logger.dart';
 import 'package:movify/features/auth/presentation/cubits/session_cubit.dart';
@@ -40,6 +41,7 @@ class AppRouters {
     initialLocation: RoutePaths.root,
 
     observers: [
+      RoutePopGuard.instance,
       FirebaseAnalyticsObserver(
         analytics: FirebaseAnalytics.instance,
         nameExtractor: _screenNameExtractor,

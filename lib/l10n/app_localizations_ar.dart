@@ -1307,9 +1307,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get expandTrailer => 'توسيع الإعلان';
 
   @override
-  String get playTrailer => 'تشغيل الإعلان';
-
-  @override
   String get pauseTrailer => 'إيقاف الإعلان مؤقتًا';
 
   @override

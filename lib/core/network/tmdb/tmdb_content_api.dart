@@ -27,9 +27,7 @@ class TmdbContentApi {
       'page': page.toString(),
     },
     cancelToken: cancelToken,
-    overridePolicy: page <= pageCacheCount
-        ? CachePolicy.request
-        : CachePolicy.noCache,
+    overridePolicy: page <= pageCacheCount ? null : CachePolicy.noCache,
   );
 
   /// `discover/{type}` with a ready-made query (see DiscoverQuery).
@@ -40,9 +38,7 @@ class TmdbContentApi {
   }) => client.get(
     'discover/$type',
     queryParams: queryParams,
-    overridePolicy: page <= pageCacheCount
-        ? CachePolicy.request
-        : CachePolicy.noCache,
+    overridePolicy: page <= pageCacheCount ? null : CachePolicy.noCache,
   );
 
   ApiResponse getMovies({
@@ -53,9 +49,7 @@ class TmdbContentApi {
     endPoint,
     queryParams: {'page': page.toString()},
     cancelToken: cancelToken,
-    overridePolicy: page <= pageCacheCount
-        ? CachePolicy.request
-        : CachePolicy.noCache,
+    overridePolicy: page <= pageCacheCount ? null : CachePolicy.noCache,
   );
 
   ApiResponse getTvShows({
@@ -66,9 +60,7 @@ class TmdbContentApi {
     endPoint,
     queryParams: {'page': page.toString()},
     cancelToken: cancelToken,
-    overridePolicy: page <= pageCacheCount
-        ? CachePolicy.request
-        : CachePolicy.noCache,
+    overridePolicy: page <= pageCacheCount ? null : CachePolicy.noCache,
   );
 
   ApiResponse getItemCompanies({
@@ -80,8 +72,6 @@ class TmdbContentApi {
     'discover/$type',
     queryParams: {'with_companies': companyId, 'page': page.toString()},
     cancelToken: cancelToken,
-    overridePolicy: page <= pageCacheCount
-        ? CachePolicy.request
-        : CachePolicy.noCache,
+    overridePolicy: page <= pageCacheCount ? null : CachePolicy.noCache,
   );
 }

@@ -2086,7 +2086,7 @@ abstract class AppLocalizations {
   /// **'Episode not available'**
   String get episodeNotAvailable;
 
-  /// Accessibility label for play trailer button
+  /// Accessibility label for the play button on the trailer player
   ///
   /// In en, this message translates to:
   /// **'Play trailer'**
@@ -2541,12 +2541,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expand trailer'**
   String get expandTrailer;
-
-  /// Accessibility label for the play button on the trailer player
-  ///
-  /// In en, this message translates to:
-  /// **'Play trailer'**
-  String get playTrailer;
 
   /// Accessibility label for the pause button on the trailer player
   ///

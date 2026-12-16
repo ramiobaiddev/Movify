@@ -33,7 +33,6 @@ class RouteName {
   static const String related = 'related';
   static const String episode = 'episode';
   static const String splash = 'splash';
-  static const String youtubePlayer = 'youtubePlayer';
   static const String customWebView = 'customWebView';
   static const String discover = 'discover';
   static const String chatBot = 'chatBot';

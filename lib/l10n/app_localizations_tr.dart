@@ -1301,9 +1301,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get expandTrailer => 'Fragmanı büyüt';
 
   @override
-  String get playTrailer => 'Fragmanı oynat';
-
-  @override
   String get pauseTrailer => 'Fragmanı duraklat';
 
   @override

@@ -47,7 +47,17 @@ class DioFactory {
       DioCacheInterceptor(options: cacheOptions),
       ApiKeyInterceptor(tmdbApiKey: tmdbApiKey),
 
-      RetryInterceptor(dio: dio, retryDelays: DioConfig.retryDelays),
+      RetryInterceptor(
+        dio: dio,
+        retries: DioConfig.maxRetries,
+        retryDelays: DioConfig.retryDelays,
+        retryEvaluator: (error, attempt) {
+          if (!networkInfo.isConnected) {
+            return false;
+          }
+          return RetryInterceptor.defaultRetryEvaluator(error, attempt);
+        },
+      ),
     ]);
 
     return DioClient(

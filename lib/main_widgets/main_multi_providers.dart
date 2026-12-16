@@ -23,7 +23,7 @@ class MainMultiProviders extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [
-      BlocProvider(create: (_) => getIt.get<ConnectivityCubit>()),
+      BlocProvider.value(value: getIt.get<ConnectivityCubit>()),
       BlocProvider.value(value: getIt.get<ThemeCubit>()),
       BlocProvider.value(value: getIt.get<SessionCubit>()..checkAuthStatus()),
       BlocProvider.value(value: getIt.get<SettingsCubit>()..checkSettings()),

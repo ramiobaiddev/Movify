@@ -1,16 +1,22 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:movify/core/design_system/design_system.dart';
-import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+import 'package:youtube_player/youtube_player.dart';
 
 /// Elapsed time, seek slider and total duration for the trailer controls.
 class TrailerProgressBar extends StatefulWidget {
   const TrailerProgressBar({
     super.key,
     required this.controller,
+    required this.durationSeconds,
     required this.onInteraction,
   });
 
   final YoutubePlayerController controller;
+
+  /// Latest metadata duration in seconds (available even before ticks emit).
+  final double durationSeconds;
 
   /// Called while the user scrubs so the controls stay visible.
   final VoidCallback onInteraction;
@@ -21,6 +27,18 @@ class TrailerProgressBar extends StatefulWidget {
 
 class _TrailerProgressBarState extends State<TrailerProgressBar> {
   double? _scrubSeconds;
+  double? _pendingSeekSeconds;
+  Duration? _lastTickPosition;
+
+  @override
+  void didUpdateWidget(TrailerProgressBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      _scrubSeconds = null;
+      _pendingSeekSeconds = null;
+      _lastTickPosition = null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,12 +57,21 @@ class _TrailerProgressBarState extends State<TrailerProgressBar> {
 
     return StreamBuilder<YoutubeVideoState>(
       stream: widget.controller.videoStateStream,
-      builder: (context, _) {
-        final duration = widget.controller.duration;
+      builder: (context, snapshot) {
+        final tickPosition = snapshot.data?.position;
+        if (tickPosition != null && tickPosition != _lastTickPosition) {
+          _lastTickPosition = tickPosition;
+          _pendingSeekSeconds = null;
+        }
+
+        final duration = math.max(
+          widget.controller.duration,
+          widget.durationSeconds,
+        );
         final max = duration > 0 ? duration : 1.0;
-        final value = (_scrubSeconds ?? widget.controller.currentTime)
-            .clamp(0.0, max)
-            .toDouble();
+        final liveSeconds =
+            _pendingSeekSeconds ?? widget.controller.currentTime;
+        final value = (_scrubSeconds ?? liveSeconds).clamp(0.0, max).toDouble();
 
         return Row(
           children: [
@@ -68,7 +95,10 @@ class _TrailerProgressBarState extends State<TrailerProgressBar> {
                       seconds: seconds,
                       allowSeekAhead: true,
                     );
-                    setState(() => _scrubSeconds = null);
+                    setState(() {
+                      _pendingSeekSeconds = seconds;
+                      _scrubSeconds = null;
+                    });
                     widget.onInteraction();
                   },
                 ),

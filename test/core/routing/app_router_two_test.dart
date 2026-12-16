@@ -342,9 +342,9 @@ void main() {
 
   group('6️⃣  Edge cases', () {
 
-    test('authenticated + youtubePlayer → null (utility routes are free)', () {
+    test('authenticated + customWebView → null (utility routes are free)', () {
       expect(
-        redirect(_authenticated, _notFirstTime, RoutePaths.youtubePlayer),
+        redirect(_authenticated, _notFirstTime, RoutePaths.customWebView),
         isNull,
       );
     });

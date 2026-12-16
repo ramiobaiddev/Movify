@@ -1301,9 +1301,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expandTrailer => 'Ampliar tráiler';
 
   @override
-  String get playTrailer => 'Reproducir tráiler';
-
-  @override
   String get pauseTrailer => 'Pausar tráiler';
 
   @override

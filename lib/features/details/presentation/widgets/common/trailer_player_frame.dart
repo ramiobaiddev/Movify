@@ -32,44 +32,47 @@ class TrailerPlayerFrame extends StatelessWidget {
 
     // Avoid clipping or elevation shadows around the native PlatformView
     // (WebView) so video frames don't re-mask every tick.
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: isFullscreen
-            ? colors.surfacePrimary
-            : isMini
-            ? colors.surfaceBottomSheet
-            : Colors.transparent,
-        borderRadius: isMini
-            ? const BorderRadius.vertical(top: Radius.circular(Radii.md))
-            : BorderRadius.zero,
-        border: isMini
-            ? Border.all(color: colors.surfaceDivider.withValues(alpha: 0.6))
-            : null,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedSize(
-            duration: animDuration,
-            curve: Motion.standard,
-            child: isMini
-                ? TrailerChromeBar(
-                    title: video.name,
-                    onExpand: onExpand,
-                    onClose: onClose,
-                  )
-                : const SizedBox.shrink(),
-          ),
-          Expanded(
-            child: TrailerVideoSurface(
-              key: ValueKey(video.youtubeKey),
-              youtubeKey: video.youtubeKey,
-              isFullscreen: isFullscreen,
-              isMini: isMini,
-              onToggleFullscreen: onToggleFullscreen,
+    return ClipRRect(
+      borderRadius: isMini
+          ? const BorderRadius.all(Radius.circular(Radii.md))
+          : BorderRadius.zero,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: isFullscreen
+              ? colors.surfacePrimary
+              : isMini
+              ? colors.surfaceBottomSheet
+              : Colors.transparent,
+
+          border: isMini
+              ? Border.all(color: colors.surfaceDivider.withValues(alpha: 0.6))
+              : null,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedSize(
+              duration: animDuration,
+              curve: Motion.standard,
+              child: isMini
+                  ? TrailerChromeBar(
+                      title: video.name,
+                      onExpand: onExpand,
+                      onClose: onClose,
+                    )
+                  : const SizedBox.shrink(),
             ),
-          ),
-        ],
+            Expanded(
+              child: TrailerVideoSurface(
+                key: ValueKey(video.youtubeKey),
+                youtubeKey: video.youtubeKey,
+                isFullscreen: isFullscreen,
+                isMini: isMini,
+                onToggleFullscreen: onToggleFullscreen,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -7,9 +7,9 @@ import 'package:movify/core/network/tmdb/tmdb_config.dart';
 /// easy to find, tune, and test.
 class DioConfig {
   static BaseOptions get baseOptions => BaseOptions(
-    connectTimeout: const Duration(seconds: 30),
-    receiveTimeout: const Duration(seconds: 30),
-    sendTimeout: const Duration(seconds: 30),
+    connectTimeout: const Duration(seconds: 10),
+    receiveTimeout: const Duration(seconds: 15),
+    sendTimeout: const Duration(seconds: 15),
     baseUrl: TmdbConfig.baseUrl,
 
     // Standard headers applied to every request.
@@ -27,7 +27,7 @@ class DioConfig {
   );
 
   // ── Retry configuration ───────────────────────────────────────────
-  static const int maxRetries = 3;
+  static const int maxRetries = 2;
   static const Duration baseDelay = Duration(milliseconds: 1000);
 
   /// Progressive delays: 1s, 2s, 3s (derived from [baseDelay] × index).

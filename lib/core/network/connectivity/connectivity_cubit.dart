@@ -1,5 +1,3 @@
-// ignore_for_file: inference_failure_on_untyped_parameter
-
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -21,128 +19,205 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
     implements NetworkInfo {
   final Connectivity _connectivity;
   final InternetConnection _internetChecker;
+  final bool _ownsInternetChecker;
+  final Duration _offlineDebounce;
 
   StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
   StreamSubscription<InternetStatus>? _internetSub;
   Timer? _offlineDebounceTimer;
 
-  bool _hasConnection = true;
   bool _isForeground = true;
+  int _probeGeneration = 0;
   DateTime _lastStatusChange = DateTime.now();
 
   ConnectivityCubit({
     Connectivity? connectivity,
     InternetConnection? internetChecker,
+    Duration offlineDebounce = const Duration(seconds: 2),
   }) : _connectivity = connectivity ?? Connectivity(),
+       _ownsInternetChecker = internetChecker == null,
+       _offlineDebounce = offlineDebounce,
        _internetChecker =
            internetChecker ??
            InternetConnection.createInstance(
+             checkInterval: const Duration(seconds: 5),
+             useDefaultOptions: false,
              customCheckOptions: [
-               InternetCheckOption(uri: Uri.parse('https://google.com')),
-               InternetCheckOption(uri: Uri.parse('https://example.com')),
+               InternetCheckOption(
+                 uri: Uri.parse('https://one.one.one.one'),
+                 timeout: const Duration(seconds: 2),
+               ),
+               InternetCheckOption(
+                 uri: Uri.parse('https://clients3.google.com/generate_204'),
+                 timeout: const Duration(seconds: 2),
+                 responseStatusFn: (response) => response.statusCode == 204,
+               ),
+               InternetCheckOption(
+                 uri: Uri.parse(
+                   'https://captive.apple.com/hotspot-detect.html',
+                 ),
+                 timeout: const Duration(seconds: 2),
+               ),
              ],
            ),
        super(NetworkStatus.checking) {
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _isForeground =
+        lifecycle == null || lifecycle == AppLifecycleState.resumed;
     WidgetsBinding.instance.addObserver(this);
-    _initialize();
+    unawaited(_initialize());
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    final wasForeground = _isForeground;
     _isForeground = state == AppLifecycleState.resumed;
-    if (_isForeground) {
+
+    if (_isForeground && !wasForeground) {
       _offlineDebounceTimer?.cancel();
-      // Re-verify silently without flashing offline on resume.
-      _checkInitialStatus();
-    } else {
+      _offlineDebounceTimer = null;
+      _internetSub?.resume();
+      // Re-verify silently without flashing checking/offline on resume.
+      unawaited(_verifyConnectivity(emitChecking: false));
+    } else if (!_isForeground && wasForeground) {
       _offlineDebounceTimer?.cancel();
+      _offlineDebounceTimer = null;
+      _internetSub?.pause();
     }
   }
 
   // ── Initialization ──────────────────────────────────────────────────
 
-  void _initialize() {
+  Future<void> _initialize() async {
     _connectivitySub = _connectivity.onConnectivityChanged.listen(
       _onConnectivityChanged,
-      onError: (error) {
-        _updateStatus(false, 'Connectivity error: $error');
-      },
+      onError: (_) => _updateStatus(false),
     );
+
+    // Run a single initial probe before starting periodic polling so cold
+    // start does not fire duplicate parallel HTTP checks.
+    await _verifyConnectivity(emitChecking: false);
+    if (isClosed) return;
 
     _internetSub = _internetChecker.onStatusChange.listen(
       _onInternetStatusChanged,
-      onError: (error) {
-        _updateStatus(false, 'Internet checker error: $error');
-      },
+      onError: (_) => _updateStatus(false),
     );
 
-    _checkInitialStatus();
+    if (!_isForeground) {
+      _internetSub?.pause();
+    }
   }
 
-  Future<void> _checkInitialStatus() async {
-    emit(NetworkStatus.checking);
+  Future<void> _verifyConnectivity({required bool emitChecking}) async {
+    final generation = ++_probeGeneration;
+    if (emitChecking && !isClosed) {
+      emit(NetworkStatus.checking);
+    }
+
     try {
-      final result = await _connectivity.checkConnectivity();
-      await _onConnectivityChanged(result);
-    } catch (e) {
-      _updateStatus(false, 'Initial check failed: $e');
+      final results = await _connectivity.checkConnectivity();
+      if (isClosed || generation != _probeGeneration) return;
+      await _evaluateConnectivity(results, generation: generation);
+    } catch (_) {
+      if (isClosed || generation != _probeGeneration) return;
+      _updateStatus(false);
     }
   }
 
   // ── Event handlers ──────────────────────────────────────────────────
 
   Future<void> _onConnectivityChanged(List<ConnectivityResult> results) async {
-    if (results.contains(ConnectivityResult.none)) {
-      _updateStatus(false, 'No connection');
-    } else {
-      emit(NetworkStatus.checking);
+    final generation = ++_probeGeneration;
+    await _evaluateConnectivity(results, generation: generation);
+  }
+
+  Future<void> _evaluateConnectivity(
+    List<ConnectivityResult> results, {
+    required int generation,
+  }) async {
+    final hasInterface =
+        results.isNotEmpty && results.any((r) => r != ConnectivityResult.none);
+
+    if (!hasInterface) {
+      _updateStatus(false);
+      return;
+    }
+
+    try {
       final hasInternet = await _internetChecker.hasInternetAccess;
-      _updateStatus(
-        hasInternet,
-        hasInternet ? 'Connected' : 'No internet access',
-      );
+      if (isClosed || generation != _probeGeneration) return;
+      _updateStatus(hasInternet);
+    } catch (_) {
+      if (isClosed || generation != _probeGeneration) return;
+      _updateStatus(false);
     }
   }
 
   void _onInternetStatusChanged(InternetStatus status) {
-    final online = status == InternetStatus.connected;
-    _updateStatus(online, online ? 'Internet restored' : 'Internet lost');
+    // Advance generation so any older in-flight connectivity probe cannot
+    // overwrite this newer reachability result.
+    ++_probeGeneration;
+    _updateStatus(status == InternetStatus.connected);
   }
 
   // ── Status management ───────────────────────────────────────────────
 
-  void _updateStatus(bool hasConnection, String _) {
+  void _updateStatus(bool hasConnection) {
+    if (isClosed) return;
+
     // Ignore background probe failures caused by OS background restrictions.
     if (!hasConnection && !_isForeground) {
       return;
     }
 
-    if (_hasConnection != hasConnection || state == NetworkStatus.checking) {
-      _hasConnection = hasConnection;
-
-      if (hasConnection) {
-        _offlineDebounceTimer?.cancel();
+    if (hasConnection) {
+      _offlineDebounceTimer?.cancel();
+      _offlineDebounceTimer = null;
+      if (state != NetworkStatus.connected) {
         _lastStatusChange = DateTime.now();
         emit(NetworkStatus.connected);
-      } else {
-        // Debounce disconnection to prevent false offline flashes
-        // during app startup or brief network handoffs.
-        _offlineDebounceTimer?.cancel();
-        _offlineDebounceTimer = Timer(const Duration(seconds: 2), () {
-          if (!isClosed && !_hasConnection && _isForeground) {
-            _lastStatusChange = DateTime.now();
-            emit(NetworkStatus.disconnected);
-          }
-        });
       }
+      return;
     }
+
+    // Cold start or explicit checkStatus(): emit disconnected immediately
+    // without waiting for the handoff debounce.
+    if (state == NetworkStatus.checking) {
+      _offlineDebounceTimer?.cancel();
+      _offlineDebounceTimer = null;
+      _lastStatusChange = DateTime.now();
+      emit(NetworkStatus.disconnected);
+      return;
+    }
+
+    if (state == NetworkStatus.disconnected) {
+      return;
+    }
+
+    // Debounce disconnection while connected to prevent false offline flashes
+    // during brief network handoffs (e.g. Wi-Fi <-> cellular).
+    if (_offlineDebounceTimer?.isActive ?? false) {
+      return;
+    }
+    _offlineDebounceTimer = Timer(_offlineDebounce, () {
+      _offlineDebounceTimer = null;
+      if (!isClosed && _isForeground && state == NetworkStatus.connected) {
+        _lastStatusChange = DateTime.now();
+        emit(NetworkStatus.disconnected);
+      }
+    });
   }
 
   // ── Public API ──────────────────────────────────────────────────────
 
   /// [NetworkInfo] implementation — used by the data layer.
+  ///
+  /// Returns `true` only when connectivity is confirmed so cold-start
+  /// requests on dead Wi-Fi/data serve Hive cache immediately instead of
+  /// hanging on network timeouts.
   @override
-  bool get isConnected => state != NetworkStatus.disconnected;
+  bool get isConnected => state == NetworkStatus.connected;
 
   bool get isOnline => state == NetworkStatus.connected;
   bool get isOffline => state == NetworkStatus.disconnected;
@@ -151,10 +226,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
   DateTime get lastStatusChange => _lastStatusChange;
 
   /// Force a re-check of connectivity status.
-  Future<void> checkStatus() async {
-    emit(NetworkStatus.checking);
-    await _checkInitialStatus();
-  }
+  Future<void> checkStatus() => _verifyConnectivity(emitChecking: true);
 
   // ── Lifecycle ───────────────────────────────────────────────────────
 
@@ -164,6 +236,9 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
     _connectivitySub?.cancel();
     _internetSub?.cancel();
     _offlineDebounceTimer?.cancel();
+    if (_ownsInternetChecker) {
+      unawaited(_internetChecker.dispose());
+    }
     return super.close();
   }
 }
