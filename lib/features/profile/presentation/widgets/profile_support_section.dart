@@ -6,11 +6,11 @@ import 'package:movify/core/design_system/design_system.dart';
 import 'package:movify/core/di/service_locator.dart';
 import 'package:movify/core/routing/route_name.dart';
 import 'package:movify/core/services/app_review_service.dart';
+import 'package:movify/core/utils/helper/launch_feedback_mail.dart';
 import 'package:movify/core/whats_new/whats_new_sheet.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_section.dart';
 import 'package:movify/features/profile/presentation/widgets/profile_setting_tile.dart';
 import 'package:movify/l10n/app_localizations.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// Support and legal section containing rate, share, feedback, and privacy tiles.
 class ProfileSupportSection extends StatelessWidget {
@@ -40,12 +40,7 @@ class ProfileSupportSection extends StatelessWidget {
         ProfileSettingTile(
           icon: Icons.chat_bubble_outline_rounded,
           title: l10n.sendFeedback,
-          onTap: () async {
-            final uri = Uri.parse('mailto:${Constants.supportEmail}');
-            if (await canLaunchUrl(uri)) {
-              await launchUrl(uri);
-            }
-          },
+          onTap: () => launchFeedbackEmail(context),
         ),
         ProfileSettingTile(
           icon: Icons.auto_awesome_outlined,

@@ -62,8 +62,7 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
            ),
        super(NetworkStatus.checking) {
     final lifecycle = WidgetsBinding.instance.lifecycleState;
-    _isForeground =
-        lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    _isForeground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     WidgetsBinding.instance.addObserver(this);
     unawaited(_initialize());
   }
@@ -97,7 +96,9 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
     // Run a single initial probe before starting periodic polling so cold
     // start does not fire duplicate parallel HTTP checks.
     await _verifyConnectivity(emitChecking: false);
-    if (isClosed) return;
+    if (isClosed) {
+      return;
+    }
 
     _internetSub = _internetChecker.onStatusChange.listen(
       _onInternetStatusChanged,
@@ -117,10 +118,14 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
 
     try {
       final results = await _connectivity.checkConnectivity();
-      if (isClosed || generation != _probeGeneration) return;
+      if (isClosed || generation != _probeGeneration) {
+        return;
+      }
       await _evaluateConnectivity(results, generation: generation);
     } catch (_) {
-      if (isClosed || generation != _probeGeneration) return;
+      if (isClosed || generation != _probeGeneration) {
+        return;
+      }
       _updateStatus(false);
     }
   }
@@ -146,10 +151,14 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
 
     try {
       final hasInternet = await _internetChecker.hasInternetAccess;
-      if (isClosed || generation != _probeGeneration) return;
+      if (isClosed || generation != _probeGeneration) {
+        return;
+      }
       _updateStatus(hasInternet);
     } catch (_) {
-      if (isClosed || generation != _probeGeneration) return;
+      if (isClosed || generation != _probeGeneration) {
+        return;
+      }
       _updateStatus(false);
     }
   }
@@ -164,7 +173,9 @@ class ConnectivityCubit extends Cubit<NetworkStatus>
   // ── Status management ───────────────────────────────────────────────
 
   void _updateStatus(bool hasConnection) {
-    if (isClosed) return;
+    if (isClosed) {
+      return;
+    }
 
     // Ignore background probe failures caused by OS background restrictions.
     if (!hasConnection && !_isForeground) {

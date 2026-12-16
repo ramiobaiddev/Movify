@@ -53,5 +53,9 @@
 		<string>ca-app-pub-4319849356057219~7278989672</string>
 		<key>FirebaseMessagingInstallationIdEnabled</key>
 		<true/>
+		<key>LSApplicationQueriesSchemes</key>
+		<array>
+			<string>mailto</string>
+		</array>
 	</dict>
 </plist>
